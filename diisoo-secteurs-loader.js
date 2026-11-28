@@ -134,6 +134,13 @@
     (document.head || document.documentElement).appendChild(ma);
   } catch (e) {}
 
+  /* Suspense (plus de compteurs) et anti-repetition des voix : fichier autonome */
+  try {
+    var su = document.createElement("script");
+    su.src = "diisoo-suspense.js";
+    (document.head || document.documentElement).appendChild(su);
+  } catch (e) {}
+
   /* Entree simplifiee : chargee tout de suite, avant le reste, pour que le premier ecran soit deja le bon */
   try {
     var e0 = document.createElement("script");
