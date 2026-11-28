@@ -1,4 +1,4 @@
-/* diisoo-suspense.js v2 (+ série et mots réussis du jour dans la barre des cartes) : (1) plus de nombre de mots/questions affiché (« Mot 3 sur 12 » devient « Mot 3 », les points à venir sont cachés) ;
+/* diisoo-suspense.js v3 (+ plus de nombre de thèmes sur les niveaux) (+ série et mots réussis du jour dans la barre des cartes) : (1) plus de nombre de mots/questions affiché (« Mot 3 sur 12 » devient « Mot 3 », les points à venir sont cachés) ;
  * (2) anti-répétition : une même phrase demandée deux fois à la voix en moins de 2 s n'est jouée qu'une fois (waw, yes dits deux fois). Fichier autonome. */
 (function () {
   "use strict";
@@ -29,6 +29,8 @@
       var t = labs[i].textContent;
       if (/^(Mot|Question|Phrase|Carte|Etape|Étape)\b.*\s+sur\s+\d+\s*$/i.test(t.trim()) && labs[i].children.length === 0) labs[i].textContent = t.replace(RX, "");
     }
+    var subs = document.querySelectorAll(".lvl-sub");
+    for (var q = 0; q < subs.length; q++) { var u = subs[q].textContent; if (/\s\u00B7\s\d+\s/.test(u)) subs[q].textContent = u.replace(/\s\u00B7\s\d+\s.*$/, ""); }
     var bars = document.querySelectorAll(".fx-nav .fx-bar");
     for (var b = 0; b < bars.length; b++) bars[b].style.display = "none";
     var navs = document.querySelectorAll(".fx-nav");
