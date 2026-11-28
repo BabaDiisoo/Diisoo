@@ -233,6 +233,7 @@
       var s = document.createElement("button"); s.type = "button"; s.className = "s"; s.textContent = ok ? "Rester sur ce thème" : "Revoir les mots";
       s.onclick = function () { ov.remove(); if (!ok) { try { window.setGeneralTheme(th.id); } catch (e) {} } };
       ov.appendChild(s);
+      if (ok && suiv) { var dm = document.createElement("p"); dm.className = "pg"; dm.style.textAlign = "center"; dm.textContent = "\uD83C\uDF05 Reviens demain pour garder ta s\u00E9rie : " + suiv.title + " t'attend."; ov.appendChild(dm); }
     }
     function question() {
       if (i >= mots.length) return fin();
