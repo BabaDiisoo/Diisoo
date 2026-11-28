@@ -141,6 +141,13 @@
     (document.head || document.documentElement).appendChild(su);
   } catch (e) {}
 
+  /* Wolof releve des 12 phrases Electronique : fichier autonome */
+  try {
+    var we = document.createElement("script");
+    we.src = "diisoo-wolof-electro.js";
+    (document.head || document.documentElement).appendChild(we);
+  } catch (e) {}
+
   /* Entree simplifiee : chargee tout de suite, avant le reste, pour que le premier ecran soit deja le bon */
   try {
     var e0 = document.createElement("script");
