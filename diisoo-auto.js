@@ -1,4 +1,4 @@
-/* diisoo-auto.js v2 : lecture automatique des cartes (Wolof = le sens, puis Anglais = la cible, puis le micro pulse).
+/* diisoo-auto.js v3 (micro auto + pause) : lecture automatique des cartes (Wolof = le sens, puis Anglais = la cible, puis le micro pulse).
  * Agit seulement quand une carte est affichée seule (mode « une carte à la fois » de diisoo-focus.js) et après le premier toucher de l'utilisateur
  * (règle des navigateurs). S'arrête dès que l'utilisateur touche l'écran, ne joue rien si une fenêtre plein écran est ouverte (coach, séance, mission).
  * Interrupteurs : ?auto=0 (coupe tout) ou le bouton « Lecture auto » dans la barre des cartes. Fichier autonome, sans effet sur les autres. */
@@ -107,7 +107,7 @@
       }
       derniereP = null; c.b.en.click();
       await fin(mon); if (mon !== jeton) return;
-      if (c.b.mic) pulser(c.b.mic);
+      if (c.b.mic) { pulser(c.b.mic); if (window.DiisooMicAuto && mon === jeton) window.DiisooMicAuto.demarrer(c.b.mic); }
     } catch (e) {}
   }
 
@@ -129,7 +129,7 @@
 
   function tour() {
     try { assurer(); bouton(); } catch (e) {}
-    if (!actif() || !touche || document.hidden) return;
+    if (!actif() || !touche || document.hidden || window.__diiPause) return;
     var c = null;
     try { c = carteCourante(); } catch (e) {}
     if (!c) { derniere = ""; return; }
@@ -152,5 +152,5 @@
   document.head.appendChild(st);
 
   setInterval(tour, 500);
-  window.DiisooAuto = { version: 2, actif: actif, regler: regler };
+  window.DiisooAuto = { version: 3, actif: actif, regler: regler, stop: function () { jeton++; }, relancer: function () { jeton++; derniere = ""; } };
 })();

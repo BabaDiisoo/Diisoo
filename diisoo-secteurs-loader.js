@@ -127,6 +127,13 @@
     (document.head || document.documentElement).appendChild(xa);
   } catch (e) {}
 
+  /* Micro automatique, pause et mini-test de fin de theme : fichier autonome. Interrupteur : ?automic=0 */
+  try {
+    var ma = document.createElement("script");
+    ma.src = "diisoo-micauto.js";
+    (document.head || document.documentElement).appendChild(ma);
+  } catch (e) {}
+
   /* Entree simplifiee : chargee tout de suite, avant le reste, pour que le premier ecran soit deja le bon */
   try {
     var e0 = document.createElement("script");
