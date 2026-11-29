@@ -1,72 +1,104 @@
-/* diisoo-general-ecran.js v1 : écran Anglais général (une carte à la fois) rangé pour tenir sans défilement.
- * En haut : thème, puis 4 activités sur une seule ligne (Séance, Bilan, IA, Mission), aides, série, onglets, flèches, 3 réglages sur une ligne,
- * puis la carte. Si l'écran du téléphone est petit, la carte se compacte toute seule. Seule la mise en page change. Interrupteur : ?ecran2=0 */
+/* diisoo-general-ecran.js v2 : écran Anglais général simplifié (une carte à la fois).
+ * Au centre : le mot. En bas, dans la zone du pouce : Écouter + micro, puis les flèches. En haut : le thème et un bouton « ⋯ » qui ouvre un tiroir
+ * avec tout le reste (Séance, Bilan, IA, Mission, réglages, aides, accueil). Les boutons d'origine sont conservés (cachés) : le tiroir les actionne.
+ * Interrupteur : ?ecran2=0 (ancien affichage) */
 (function () {
   "use strict";
   if (window.__diisooGenEcran) return; window.__diisooGenEcran = true;
   try { if (new URLSearchParams(location.search).get("ecran2") === "0") return; } catch (e) {}
   var S = "#screen-general:has(#general-content .fx-nav)", B = S + " #general-content";
   var css =
-    S + "{justify-content:flex-start!important;gap:6px!important;overflow:visible!important}" +
+    S + "{justify-content:flex-start!important;gap:8px!important;overflow:visible!important;padding-bottom:132px!important}" +
     S + ">*{margin:0!important}" +
-    S + ">button:not(.ga-b){min-height:34px!important;padding:6px 12px!important;font-size:12.5px!important;border-radius:12px!important}" +
+    S + " #dsn-btn-general," + S + " #dsn-mb-general," + S + " #dcv-btn-general," + B + " #mp-btn," + B + " .aide-barre," + B + " .dii-auto-btn," + B + " .dii-pause-btn," + B + " .dii-micauto-btn," + B + " .fx-bar," + B + " .fx-rowlab{display:none!important}" +
+    S + ">button.ga-cache{display:none!important}" +
+    ".max-w-md.mx-auto.min-h-screen:has(#screen-general .fx-nav){justify-content:flex-start!important}" +
+    S + " .ga-top{width:100%;min-width:0;display:flex;gap:8px;align-items:stretch}" +
+    S + " .ga-top>button{min-height:40px;border-radius:12px;font-size:12.5px;font-weight:700}" +
+    S + " .ga-top>.ga-theme{flex:1;min-width:0;text-align:left;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    S + " .ga-more{width:48px;background:#141A2B;border:1px solid #1E2740;color:#F6F1E7;font-size:22px;line-height:1}" +
     B + "{max-height:none!important;overflow:visible!important;padding:0!important;display:flex!important;flex-direction:column;gap:6px}" +
     B + ">*{margin:0!important}" +
-    S + " .ga-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}" +
-    S + " .ga-acts>button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px!important;padding:4px 2px!important;margin:0!important;font-size:0!important;line-height:1.1;border-radius:12px!important;width:auto!important}" +
-    S + " .ga-acts>button>*{display:none!important}" +
-    S + " .ga-acts>button::before{content:attr(data-ge);font-size:20px;line-height:1.1;display:block}" +
-    S + " .ga-acts>button::after{content:attr(data-gl);font-size:11px;font-weight:800;color:#F6F1E7;display:block}" +
-    B + " .aide-barre{min-height:0!important;padding:0!important;margin:0!important}" +
-    B + " .aide-chip{min-height:32px!important;padding:2px 10px!important;font-size:12px!important}" +
     B + " .fx-nav{gap:0}" +
-    B + " .fx-secs{margin-bottom:4px!important;gap:4px!important;flex-wrap:nowrap!important}" +
+    B + " .fx-secs{margin-bottom:6px!important;gap:4px!important;flex-wrap:nowrap!important}" +
     B + " .fx-sec{flex:1;min-width:0;min-height:36px!important;padding:2px 2px!important;font-size:11px!important;line-height:1.1}" +
-    B + " .fx-row{width:100%}" +
-    B + " .fx-arr{min-height:34px!important;height:34px!important;width:60px!important}" +
-    B + " .dii-auto-btn,#general-content .dii-pause-btn,#general-content .dii-micauto-btn{display:inline-block!important;width:calc(33.333% - 4px)!important;margin:4px 2px 0!important;min-height:32px!important;padding:0 2px!important;font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
-    B + " .fx-em::before{font-size:34px!important;margin-bottom:2px!important}" +
-    B + " [data-dii-lecon]{padding:10px 14px!important}" +
+    B + " .fx-row{position:fixed;left:12px;right:12px;bottom:10px;z-index:60;display:flex;justify-content:space-between;gap:10px;width:auto}" +
+    B + " .fx-arr{flex:1;height:48px!important;min-height:48px!important;width:auto!important;border-radius:14px!important;font-size:22px}" +
+    B + " [data-dii-lecon]{padding:14px!important;text-align:left}" +
+    B + " [data-dii-lecon]>.grid.grid-cols-2{position:fixed;left:12px;right:12px;bottom:68px;z-index:60;gap:10px}" +
+    B + " [data-dii-lecon]>.grid.grid-cols-2>button{min-height:56px!important;font-size:14px!important;border-radius:14px!important}" +
+    B + " .fx-em::before{font-size:44px!important;margin-bottom:4px!important}" +
     B + " [data-dii-lecon]>*+*{margin-top:8px!important}" +
+    S + "::after{content:'';position:fixed;left:0;right:0;bottom:0;height:136px;background:linear-gradient(rgba(11,15,28,0),#0B0F1C 40%);pointer-events:none;z-index:55}" +
     "#screen-general.ga-s #general-content .fx-em::before{display:none!important}" +
-    "#screen-general.ga-s #general-content [id^='gen-res-']:empty,#screen-general.ga-s #general-content [id^='gen-res-']{min-height:0!important}" +
-    "#screen-general.ga-s #general-content [data-dii-lecon]{padding:8px 12px!important}";
+    "#ga-sheet{position:fixed;inset:0;z-index:10040;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}" +
+    "#ga-sheet .ga-p{width:100%;max-height:82vh;overflow:auto;background:#141A2B;border-radius:22px 22px 0 0;padding:14px 14px 20px;display:flex;flex-direction:column;gap:8px}" +
+    "#ga-sheet h3{font-size:11px;letter-spacing:.14em;color:#8C8064;font-weight:800;margin:6px 2px 0}" +
+    "#ga-sheet .ga-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
+    "#ga-sheet button{min-height:52px;border-radius:14px;border:1px solid #1E2740;background:#0B0F1C;color:#F6F1E7;font-size:13.5px;font-weight:700;padding:8px 10px;text-align:left}" +
+    "#ga-sheet button.ga-x{background:transparent;text-align:center;color:#A69C86;min-height:44px}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-  var ACTS = [[/S[ée]ance guid/i, "Séance"], [/Mini-bilan/i, "Bilan"], [/Converse avec/i, "Parle à l'IA"], [/^\W*Mission/i, "Mission"]];
-  function emoji(t) { var m = /^\s*(\S+)/u.exec(t); return m ? m[1] : "•"; }
-  function ranger(sc, box) {
-    var cands = Array.prototype.slice.call(sc.children).filter(function (k) { return k.tagName === "BUTTON"; });
-    var mp = box.querySelector("#mp-btn"); if (mp) cands.push(mp);
-    var trouves = [];
-    cands.forEach(function (k) {
-      var t = (k.textContent || "").replace(/\s+/g, " ").trim();
-      for (var i = 0; i < ACTS.length; i++) if (ACTS[i][0].test(t)) { trouves.push({ b: k, nom: ACTS[i][1], t: t }); return; }
-    });
-    if (trouves.length < 2) return;
-    var ex = sc.querySelector(":scope>.ga-acts"); if (ex && ex.children.length === trouves.length) return;
-    var g = ex || document.createElement("div"); g.className = "ga-acts";
-    trouves.forEach(function (x) {
-      x.b.classList.add("ga-b");
-      x.b.setAttribute("data-ge", x.b.id === "mp-btn" ? "\uD83E\uDD1D" : emoji(x.t));
-      x.b.setAttribute("data-gl", x.nom);
-      g.appendChild(x.b);
-    });
-    sc.insertBefore(g, box);
+    function q(s, r) { return (r || document).querySelector(s); }
+  function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
+
+  /* ---- en-tête : thème + ⋯ ---- */
+  function entete(sc, box) {
+    var top = sc.querySelector(":scope>.ga-top");
+    var th = null, kids = sc.children;
+    for (var i = 0; i < kids.length; i++) if (kids[i].tagName === "BUTTON" && /changer de th[eè]me|N\d\s*·/.test(txt(kids[i]))) { th = kids[i]; break; }
+    if (top) { var t0 = top.querySelector(".ga-theme"); if (t0 && th && th !== t0) { /* bouton recréé par un autre module */ t0.replaceWith(th); th.classList.add("ga-theme"); } return; }
+    if (!th) return;
+    top = document.createElement("div"); top.className = "ga-top";
+    th.classList.add("ga-theme");
+    var more = document.createElement("button"); more.type = "button"; more.className = "ga-more"; more.setAttribute("aria-label", "Plus d'options"); more.textContent = "⋯";
+    more.onclick = ouvrirTiroir;
+    sc.insertBefore(top, th); top.appendChild(th); top.appendChild(more);
   }
+
+  /* ---- tiroir : actionne les boutons d'origine (cachés) ---- */
+  function proxy(parent, orig, fermer, libre) {
+    if (!orig) return;
+    var b = document.createElement("button"); b.type = "button";
+    var t = libre || txt(orig); b.textContent = t;
+    b.onclick = function () {
+      try { orig.click(); } catch (e) {}
+      if (fermer) fermerTiroir(); else setTimeout(function () { if (!libre) b.textContent = txt(orig); }, 120);
+    };
+    parent.appendChild(b);
+  }
+  function fermerTiroir() { var s = document.getElementById("ga-sheet"); if (s) s.remove(); }
+  function ouvrirTiroir() {
+    fermerTiroir();
+    var sc = document.getElementById("screen-general"), box = document.getElementById("general-content"); if (!sc || !box) return;
+    var ov = document.createElement("div"); ov.id = "ga-sheet";
+    ov.addEventListener("click", function (e) { if (e.target === ov) fermerTiroir(); });
+    var p = document.createElement("div"); p.className = "ga-p"; ov.appendChild(p);
+    function titre(t) { var h = document.createElement("h3"); h.textContent = t; p.appendChild(h); }
+    function grille() { var g = document.createElement("div"); g.className = "ga-g"; p.appendChild(g); return g; }
+    titre("ACTIVITÉS"); var g1 = grille();
+    [["#dsn-btn-general", "\u25B6\uFE0F S\u00E9ance guid\u00E9e"], ["#dsn-mb-general", "\uD83C\uDFAF Mini-bilan"], ["#dcv-btn-general", "\uD83D\uDCAC Parle \u00E0 l'IA"], ["#mp-btn", "\uD83E\uDD1D Mission"]].forEach(function (x) { proxy(g1, q(x[0], sc), true, x[1]); });
+    titre("RÉGLAGES"); var g2 = grille();
+    [".dii-auto-btn", ".dii-pause-btn", ".dii-micauto-btn"].forEach(function (s) { proxy(g2, q(s, box), false, null); });
+    titre("AIDES"); var g3 = grille();
+    ["#aide-fr", "#aide-wo", "#aide-wolof"].forEach(function (s) { proxy(g3, q(s, box), false, null); });
+    var th = q(".ga-theme", sc); titre("THÈME"); var g4 = grille(); proxy(g4, th, true, "📚 Changer de thème");
+    var kids = sc.children, ac = null;
+    for (var i = kids.length - 1; i >= 0; i--) if (kids[i].tagName === "BUTTON" && /Accueil/.test(txt(kids[i]))) { ac = kids[i]; break; }
+    if (ac) { ac.classList.add("ga-cache"); proxy(g4, ac, true, "⬅️ Accueil"); }
+    var x = document.createElement("button"); x.type = "button"; x.className = "ga-x"; x.textContent = "Fermer"; x.onclick = fermerTiroir; p.appendChild(x);
+    document.body.appendChild(ov);
+  }
+
   function ajuster() {
-    var sc = document.getElementById("screen-general"); if (!sc || sc.classList.contains("hidden")) return;
+    var sc = document.getElementById("screen-general");
+    if (!sc || sc.classList.contains("hidden")) { fermerTiroir(); return; }
     var box = document.getElementById("general-content"); if (!box || !box.querySelector(".fx-nav")) return;
-    ranger(sc, box);
-    /* certains modules recréent leur bouton : on remet l'icône et le nom à chaque passage */
-    var gb = sc.querySelectorAll(":scope>.ga-acts>button");
-    for (var q = 0; q < gb.length; q++) {
-      var bt = gb[q]; if (bt.getAttribute("data-gl")) continue;
-      var tx = (bt.textContent || "").replace(/\s+/g, " ").trim();
-      for (var r = 0; r < ACTS.length; r++) if (ACTS[r][0].test(tx)) { bt.setAttribute("data-ge", emoji(tx)); bt.setAttribute("data-gl", ACTS[r][1]); bt.classList.add("ga-b"); }
-    }
+    entete(sc, box);
+    var kids = sc.children;
+    for (var i = kids.length - 1; i >= 0; i--) if (kids[i].tagName === "BUTTON" && /Accueil/.test(txt(kids[i]))) { kids[i].classList.add("ga-cache"); break; }
     sc.classList.remove("ga-s");
-    if (document.documentElement.scrollHeight > window.innerHeight + 2 || sc.scrollHeight > sc.clientHeight + 2) sc.classList.add("ga-s");
+    if (document.documentElement.scrollHeight > window.innerHeight + 2) sc.classList.add("ga-s");
   }
   setInterval(function () { try { ajuster(); } catch (e) {} }, 500);
 })();
