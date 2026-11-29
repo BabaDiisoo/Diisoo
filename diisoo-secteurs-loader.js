@@ -204,6 +204,13 @@
     (document.head || document.documentElement).appendChild(bt);
   } catch (e) {}
 
+  /* Voix anglaise : phrases suivantes telechargees en avance. Interrupteur : ?prefetch=0 */
+  try {
+    var pf = document.createElement("script");
+    pf.src = "diisoo-voix-prefetch.js?v=20261129c";
+    (document.head || document.documentElement).appendChild(pf);
+  } catch (e) {}
+
   /* Ecran Anglais general range pour tenir sans defilement : fichier autonome. Interrupteur : ?ecran2=0 */
   try {
     var ge = document.createElement("script");
