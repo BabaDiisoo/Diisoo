@@ -78,8 +78,12 @@
     var p = document.createElement("div"); p.className = "ga-p"; ov.appendChild(p);
     function titre(t) { var h = document.createElement("h3"); h.textContent = t; p.appendChild(h); }
     function grille() { var g = document.createElement("div"); g.className = "ga-g"; p.appendChild(g); return g; }
-    titre("ACTIVITÉS"); var g1 = grille();
-    [["#dsn-btn-general", "\u25B6\uFE0F S\u00E9ance guid\u00E9e"], ["#dsn-mb-general", "\uD83C\uDFAF Mini-bilan"], ["#dcv-btn-general", "\uD83D\uDCAC Parle \u00E0 l'IA"], ["#mp-btn", "\uD83E\uDD1D Mission"]].forEach(function (x) { proxy(g1, q(x[0], sc), true, x[1]); });
+    var nJ = 0, themeOk = false;
+    try { var oj = JSON.parse(localStorage.getItem("diisoo_reussis_jour") || "null"); if (oj && oj.d === new Date().toISOString().slice(0, 10)) nJ = oj.n | 0; } catch (e) {}
+    try { var lo = JSON.parse(localStorage.getItem("diisoo_themes_ok") || "{}"), tj = new Date().toISOString().slice(0, 10); for (var kk in lo) if (new Date(lo[kk]).toISOString().slice(0, 10) === tj) themeOk = true; } catch (e) {}
+    /* priorités : on ne montre que ce qui sert à ce moment-là */
+    var acts = [["#dsn-btn-general", "\u25B6\uFE0F S\u00E9ance guid\u00E9e", nJ < 5], ["#dsn-mb-general", "\uD83C\uDFAF Mini-bilan", nJ >= 5], ["#dcv-btn-general", "\uD83D\uDCAC Parle \u00E0 l'IA", themeOk || nJ >= 15], ["#mp-btn", "\uD83E\uDD1D Mission", themeOk]].filter(function (x) { return x[2] && q(x[0], sc); });
+    if (acts.length) { titre("POUR TOI MAINTENANT"); var g1 = grille(); acts.forEach(function (x) { proxy(g1, q(x[0], sc), true, x[1]); }); }
     titre("RÉGLAGES"); var g2 = grille();
     [".dii-auto-btn", ".dii-pause-btn", ".dii-micauto-btn"].forEach(function (s) { proxy(g2, q(s, box), false, null); });
     titre("AIDES"); var g3 = grille();
