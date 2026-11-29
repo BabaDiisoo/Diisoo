@@ -7,6 +7,8 @@
   if (window.__diisooGenEcran) return; window.__diisooGenEcran = true;
   try { if (new URLSearchParams(location.search).get("ecran2") === "0") return; } catch (e) {}
   var VIS = ":not(.hidden):not(.lvl-hide):not([style*='display: none']):not([style*='display:none'])";
+  var CSS_REC = "#ga-sheet .ga-rec{border-color:#E1693F!important;box-shadow:0 0 0 1px #E1693F inset;position:relative}#ga-sheet .ga-badge{display:block;margin-top:2px;font-size:10px;font-weight:800;color:#F3A94E;letter-spacing:.06em;text-transform:uppercase}";
+  try { var stR = document.createElement("style"); stR.textContent = CSS_REC; document.head.appendChild(stR); } catch (e) {}
   var S = "#screen-general:has(#general-content" + VIS + " .fx-nav)", B = S + " #general-content";
   var css =
     S + "{justify-content:flex-start!important;gap:8px!important;overflow:visible!important;padding-bottom:132px!important}" +
@@ -82,8 +84,16 @@
     try { var oj = JSON.parse(localStorage.getItem("diisoo_reussis_jour") || "null"); if (oj && oj.d === new Date().toISOString().slice(0, 10)) nJ = oj.n | 0; } catch (e) {}
     try { var lo = JSON.parse(localStorage.getItem("diisoo_themes_ok") || "{}"), tj = new Date().toISOString().slice(0, 10); for (var kk in lo) if (new Date(lo[kk]).toISOString().slice(0, 10) === tj) themeOk = true; } catch (e) {}
     /* priorités : on ne montre que ce qui sert à ce moment-là */
-    var acts = [["#dsn-btn-general", "\u25B6\uFE0F S\u00E9ance guid\u00E9e", nJ < 5], ["#dsn-mb-general", "\uD83C\uDFAF Mini-bilan", nJ >= 5], ["#dcv-btn-general", "\uD83D\uDCAC Parle \u00E0 l'IA", themeOk || nJ >= 15], ["#mp-btn", "\uD83E\uDD1D Mission", themeOk]].filter(function (x) { return x[2] && q(x[0], sc); });
-    if (acts.length) { titre("POUR TOI MAINTENANT"); var g1 = grille(); acts.forEach(function (x) { proxy(g1, q(x[0], sc), true, x[1]); }); }
+    var rec = themeOk ? "#dcv-btn-general" : (nJ >= 5 ? "#dsn-mb-general" : "#dsn-btn-general");
+    var acts = [["#dsn-btn-general", "\u25B6\uFE0F S\u00E9ance guid\u00E9e"], ["#dsn-mb-general", "\uD83C\uDFAF Mini-bilan"], ["#dcv-btn-general", "\uD83D\uDCAC Parle \u00E0 l'IA"], ["#mp-btn", "\uD83E\uDD1D Mission"]].filter(function (x) { return q(x[0], sc); });
+    acts.sort(function (a, b) { return (b[0] === rec ? 1 : 0) - (a[0] === rec ? 1 : 0); });
+    if (acts.length) {
+      titre("ACTIVITÉS"); var g1 = grille();
+      acts.forEach(function (x) {
+        proxy(g1, q(x[0], sc), true, x[1]);
+        if (x[0] === rec) { var b1 = g1.lastChild; if (b1) { b1.classList.add("ga-rec"); var sp = document.createElement("small"); sp.className = "ga-badge"; sp.textContent = "Conseillé"; b1.appendChild(sp); } }
+      });
+    }
     titre("RÉGLAGES"); var g2 = grille();
     [".dii-auto-btn", ".dii-pause-btn", ".dii-micauto-btn"].forEach(function (s) { proxy(g2, q(s, box), false, null); });
     titre("AIDES"); var g3 = grille();
