@@ -197,6 +197,13 @@
     (document.head || document.documentElement).appendChild(ep);
   } catch (e) {}
 
+  /* Mini-test de fin de secteur Business. Interrupteur : ?biztest=0 */
+  try {
+    var bt = document.createElement("script");
+    bt.src = "diisoo-biz-test.js?v=20261129c";
+    (document.head || document.documentElement).appendChild(bt);
+  } catch (e) {}
+
   /* Ecran Anglais general range pour tenir sans defilement : fichier autonome. Interrupteur : ?ecran2=0 */
   try {
     var ge = document.createElement("script");
