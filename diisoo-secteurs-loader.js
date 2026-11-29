@@ -169,6 +169,13 @@
     (document.head || document.documentElement).appendChild(we);
   } catch (e) {}
 
+  /* Voix d'accueil et bouton haut-parleur : seulement le premier jour. Interrupteur : ?accueil=1 */
+  try {
+    var ac = document.createElement("script");
+    ac.src = "diisoo-accueil-calme.js";
+    (document.head || document.documentElement).appendChild(ac);
+  } catch (e) {}
+
   /* Ecran Anglais general range pour tenir sans defilement : fichier autonome. Interrupteur : ?ecran2=0 */
   try {
     var ge = document.createElement("script");
