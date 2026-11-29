@@ -1,6 +1,6 @@
 /* diisoo-mesure.js v1 : mesure du temps jusqu'au premier écran visible, pour comprendre les départs à l'entrée.
- * Envoie UN événement (type « mesure », nom « affichage ») dans diisoo_evenements : temps jusqu'à l'affichage en ms, chargement, connexion.
- * Si la personne part avant l'affichage : événement « abandon_avant_affichage » avec le temps passé. Aucun contenu personnel. Interrupteur : ?mesure=0. Fichier autonome. */
+ * Envoie UN événement (type « action », nom « mesure_affichage ») dans diisoo_evenements : temps jusqu'à l'affichage en ms, chargement, connexion.
+ * Si la personne part avant l'affichage : événement « mesure_abandon_avant_affichage » avec le temps passé. Aucun contenu personnel. Interrupteur : ?mesure=0. Fichier autonome. */
 (function () {
   "use strict";
   if (window.__diisooMesure) return; window.__diisooMesure = true;
@@ -28,7 +28,7 @@
       fetch(String(u).replace(/\/$/, "") + "/rest/v1/diisoo_evenements", {
         method: "POST", keepalive: !!garde,
         headers: { apikey: k, Authorization: "Bearer " + k, "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify([{ anon: anon(), type: "mesure", nom: nom, detail: ("ms=" + ms + ";" + infos()).slice(0, 300), ecran: "", appareil: appareil(), version: "mesure1" }])
+        body: JSON.stringify([{ anon: anon(), type: "action", nom: "mesure_" + nom, detail: ("ms=" + ms + ";" + infos()).slice(0, 300), ecran: "", appareil: appareil(), version: "mesure1" }])
       }).catch(function () {});
       return true;
     } catch (e) { return false; }

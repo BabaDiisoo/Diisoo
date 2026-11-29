@@ -214,7 +214,7 @@
   /* Mesure du temps du premier ecran (comprendre les departs a l'entree). Interrupteur : ?mesure=0 */
   try {
     var ms = document.createElement("script");
-    ms.src = "diisoo-mesure.js?v=20261129e";
+    ms.src = "diisoo-mesure.js?v=20261129f";
     (document.head || document.documentElement).appendChild(ms);
   } catch (e) {}
 
