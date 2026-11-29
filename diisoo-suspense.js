@@ -1,4 +1,4 @@
-/* diisoo-suspense.js v3 (+ plus de nombre de thèmes sur les niveaux) (+ série et mots réussis du jour dans la barre des cartes) : (1) plus de nombre de mots/questions affiché (« Mot 3 sur 12 » devient « Mot 3 », les points à venir sont cachés) ;
+/* diisoo-suspense.js v4 (+ plus de nombres de contenu, bouton de niveau comme les thèmes) (+ plus de nombre de thèmes sur les niveaux) (+ série et mots réussis du jour dans la barre des cartes) : (1) plus de nombre de mots/questions affiché (« Mot 3 sur 12 » devient « Mot 3 », les points à venir sont cachés) ;
  * (2) anti-répétition : une même phrase demandée deux fois à la voix en moins de 2 s n'est jouée qu'une fois (waw, yes dits deux fois). Fichier autonome. */
 (function () {
   "use strict";
@@ -72,5 +72,28 @@
     var t = "\uD83D\uDD25 " + n + (n > 1 ? " jours" : " jour") + " \u00B7 \u2705 " + m + (m > 1 ? " mots r\u00E9ussis" : " mot r\u00E9ussi") + " aujourd'hui";
     if (b.textContent !== t) b.textContent = t;
   }
-  setInterval(function () { try { garde(); cacher(); branche(); bandeau(); } catch (e) {} }, 300);
+  /* ---- plus aucun nombre de contenu (« 15 phrases », « · 6 thèmes », « 84 phrases »...), partout ---- */
+  var U = "(?:phrases?|mots?|march\u00E9s?|th\u00E8mes?|tests?|exercices?|passages?|le\u00E7ons?|situations?)";
+  var R1 = new RegExp("^\\s*\\d+\\s*" + U + "\\s*$", "i"), R2 = new RegExp("\\s*[\\u00B7\\u2022|]\\s*\\d+\\s*" + U + "\\s*$", "i");
+  var sale = true;
+  try { new MutationObserver(function () { sale = true; }).observe(document.documentElement, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+  function epurer() {
+    if (!sale || !document.body) return; sale = false;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, lot = [];
+    while ((n = w.nextNode())) { var v = n.nodeValue; if (v && v.length < 45 && /\d/.test(v)) lot.push(n); }
+    for (var i = 0; i < lot.length; i++) {
+      var nd = lot[i], v = nd.nodeValue, p = nd.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) continue;
+      if (R1.test(v)) { nd.nodeValue = ""; if (p.children.length === 0 && p.id !== "am-test") p.style.display = "none"; }
+      else if (R2.test(v)) nd.nodeValue = v.replace(R2, "");
+    }
+  }
+  var stN = document.createElement("style");
+  stN.textContent = "button.lvl-back{background:#141A2B!important;border-color:#1E2740!important;color:#E4DCC9!important;text-align:left!important}";
+  stN.textContent += "button.dii-acc{margin-left:0!important}";
+  document.head.appendChild(stN);
+  function aligner() {
+    var bs = document.querySelectorAll("button.flex-1");
+    for (var i = 0; i < bs.length; i++) if (!bs[i].classList.contains("dii-acc") && /Accueil/.test(bs[i].textContent || "") && bs[i].parentElement && bs[i].parentElement.querySelectorAll("button").length <= 2) bs[i].classList.add("dii-acc");
+  }
+  setInterval(function () { try { garde(); cacher(); branche(); bandeau(); epurer(); aligner(); } catch (e) {} }, 300);
 })();
