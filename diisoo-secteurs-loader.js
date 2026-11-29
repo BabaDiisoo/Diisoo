@@ -183,6 +183,13 @@
     (document.head || document.documentElement).appendChild(gi);
   } catch (e) {}
 
+  /* Mini-test de fin de section Dialogue (Anglais general). Interrupteur : ?dlgtest=0 */
+  try {
+    var dt = document.createElement("script");
+    dt.src = "diisoo-dialogue-test.js";
+    (document.head || document.documentElement).appendChild(dt);
+  } catch (e) {}
+
   /* Ecran Anglais general range pour tenir sans defilement : fichier autonome. Interrupteur : ?ecran2=0 */
   try {
     var ge = document.createElement("script");
