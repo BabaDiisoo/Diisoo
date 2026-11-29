@@ -1,3 +1,24 @@
+/* diisoo-calme : l'ecran ne bouge plus au demarrage. La page reste invisible (fond sombre) jusqu'a ce que l'accueil ait fini de se composer
+ * (plus aucun changement pendant 300 ms, 1,5 s au maximum), puis elle apparait d'un coup. Securite : meme si ce script plante, une regle CSS
+ * rend la page visible apres 1,8 s. Interrupteur : ?calme=0 */
+(function () {
+  "use strict";
+  try { if (new URLSearchParams(location.search).get("calme") === "0") return; } catch (e) {}
+  var de = document.documentElement, st = document.createElement("style");
+  st.textContent = "html{background:#0B0F1C}@keyframes diiCalme{to{opacity:1}}html:not(.dii-ok) body{opacity:0;animation:diiCalme 0s 1.8s forwards}html.dii-ok body{opacity:1;transition:opacity .12s ease-out}";
+  (document.head || de).appendChild(st);
+  var fait = false, t0 = Date.now(), tm = null, obs = null;
+  function reveler() { if (fait) return; fait = true; try { obs && obs.disconnect(); } catch (e) {} clearTimeout(tm); de.classList.add("dii-ok"); }
+  function armer() { clearTimeout(tm); var reste = 1500 - (Date.now() - t0); tm = setTimeout(reveler, Math.max(0, Math.min(300, reste))); }
+  function demarrer() {
+    if (!document.body) return setTimeout(demarrer, 10);
+    try { obs = new MutationObserver(armer); obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "hidden"] }); } catch (e) {}
+    armer();
+  }
+  demarrer();
+  setTimeout(reveler, 1500);
+})();
+
 /* diisoo-ios-perf.js : allege l'app sur iPhone. Une quarantaine de modules surveillent la page entiere (MutationObserver sur body,
  * sous-arbre complet) et se reveillent a CHAQUE changement : sur un ecran qui bouge (chronometre, conversation) l'iPhone fige.
  * Ici, les observateurs de la page entiere sont regroupes : au plus un reveil toutes les 250 ms, avec tous les changements d'un coup.
