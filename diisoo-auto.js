@@ -117,13 +117,13 @@
     var nav = document.querySelector(".fx-nav");
     if (!nav) return;
     var b = nav.querySelector(".dii-auto-btn");
-    var txt = actif() ? "🔁 Lecture auto : oui" : "🔁 Lecture auto : non";
+    var txt = actif() ? "🔁 Auto : oui" : "🔁 Auto : non";
     if (b) { if (b.textContent !== txt) b.textContent = txt; return; }
     b = document.createElement("button");
     b.type = "button"; b.className = "dii-auto-btn"; b.textContent = txt;
     b.onclick = function (e) {
       e.stopPropagation();
-      var on = !actif(); regler(on); b.textContent = on ? "🔁 Lecture auto : oui" : "🔁 Lecture auto : non";
+      var on = !actif(); regler(on); b.textContent = on ? "🔁 Auto : oui" : "🔁 Auto : non";
       derniere = "";
     };
     nav.appendChild(b);

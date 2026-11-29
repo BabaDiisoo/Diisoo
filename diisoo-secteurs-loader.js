@@ -169,6 +169,13 @@
     (document.head || document.documentElement).appendChild(we);
   } catch (e) {}
 
+  /* Ecran Anglais general range pour tenir sans defilement : fichier autonome. Interrupteur : ?ecran2=0 */
+  try {
+    var ge = document.createElement("script");
+    ge.src = "diisoo-general-ecran.js";
+    (document.head || document.documentElement).appendChild(ge);
+  } catch (e) {}
+
   /* Entree simplifiee : chargee tout de suite, avant le reste, pour que le premier ecran soit deja le bon */
   try {
     var e0 = document.createElement("script");

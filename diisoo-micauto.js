@@ -192,10 +192,10 @@
       nav.appendChild(p);
     }
     if (p.textContent !== tp) p.textContent = tp;
-    var m = nav.querySelector(".dii-micauto-btn"), tm = actif() ? "🎙️ Micro auto : oui" : "🎙️ Micro auto : non";
+    var m = nav.querySelector(".dii-micauto-btn"), tm = actif() ? "🎙️ Micro : oui" : "🎙️ Micro : non";
     if (!m) {
       m = document.createElement("button"); m.type = "button"; m.className = "dii-mini-btn dii-micauto-btn";
-      m.onclick = function (e) { e.stopPropagation(); regler(!actif()); m.textContent = actif() ? "🎙️ Micro auto : oui" : "🎙️ Micro auto : non"; };
+      m.onclick = function (e) { e.stopPropagation(); regler(!actif()); m.textContent = actif() ? "🎙️ Micro : oui" : "🎙️ Micro : non"; };
       nav.appendChild(m);
     }
     if (m.textContent !== tm) m.textContent = tm;
