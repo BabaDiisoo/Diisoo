@@ -176,6 +176,13 @@
     (document.head || document.documentElement).appendChild(ac);
   } catch (e) {}
 
+  /* Bouton « Dis-moi ce que tu veux etudier » en petite icone dans l'en-tete. Interrupteur : ?guide2=0 */
+  try {
+    var gi = document.createElement("script");
+    gi.src = "diisoo-guide-icone.js";
+    (document.head || document.documentElement).appendChild(gi);
+  } catch (e) {}
+
   /* Ecran Anglais general range pour tenir sans defilement : fichier autonome. Interrupteur : ?ecran2=0 */
   try {
     var ge = document.createElement("script");
