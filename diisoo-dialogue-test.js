@@ -84,11 +84,12 @@
   function poser() {
     var fil = document.getElementById("dlg-fil"), b = document.getElementById("dt-btn");
     if (!fil) { if (b) b.remove(); return; }
-    if (b && b.previousElementSibling === fil) return;
+    var vis = !!(fil.offsetParent !== null && fil.getClientRects().length);
+    if (b && b.previousElementSibling === fil) { b.style.display = vis ? "block" : "none"; return; }
     if (b) b.remove();
     b = document.createElement("button"); b.type = "button"; b.id = "dt-btn"; b.textContent = "🎯 Mini-test du dialogue";
     b.onclick = function () { var th = theme(); if (th) ouvrir(th); };
-    fil.parentNode.insertBefore(b, fil.nextSibling);
+    fil.parentNode.insertBefore(b, fil.nextSibling); b.style.display = vis ? "block" : "none";
   }
   setInterval(function () { try { poser(); } catch (e) {} }, 700);
   window.DiisooDlgTest = { version: 1, theme: theme, questions: questions };

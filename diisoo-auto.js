@@ -87,7 +87,7 @@
     return pause(450).then(function () {
       if (mon !== jeton) return;
       var p = derniereP;
-      if (p && typeof p.then === "function") return Promise.race([p.then(function () {}, function () {}), pause(12000)]);
+      if (p && typeof p.then === "function") return Promise.race([p.then(function () {}, function () {}), pause(5000)]);
       return pause(2500);
     });
   }

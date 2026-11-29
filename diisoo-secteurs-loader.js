@@ -137,63 +137,70 @@
   /* Lecture automatique des cartes (Anglais puis Wolof) : fichier autonome, hors bundle. Interrupteur : ?auto=0 */
   try {
     var au = document.createElement("script");
-    au.src = "diisoo-auto.js";
+    au.src = "diisoo-auto.js?v=20261129c";
     (document.head || document.documentElement).appendChild(au);
   } catch (e) {}
 
   /* Accueil unique des examens (grille de tuiles, sans defilement) : fichier autonome. Interrupteur : ?examen2=0 */
   try {
     var xa = document.createElement("script");
-    xa.src = "diisoo-examen-accueil.js";
+    xa.src = "diisoo-examen-accueil.js?v=20261129c";
     (document.head || document.documentElement).appendChild(xa);
   } catch (e) {}
 
   /* Micro automatique, pause et mini-test de fin de theme : fichier autonome. Interrupteur : ?automic=0 */
   try {
     var ma = document.createElement("script");
-    ma.src = "diisoo-micauto.js";
+    ma.src = "diisoo-micauto.js?v=20261129c";
     (document.head || document.documentElement).appendChild(ma);
   } catch (e) {}
 
   /* Suspense (plus de compteurs) et anti-repetition des voix : fichier autonome */
   try {
     var su = document.createElement("script");
-    su.src = "diisoo-suspense.js";
+    su.src = "diisoo-suspense.js?v=20261129c";
     (document.head || document.documentElement).appendChild(su);
   } catch (e) {}
 
   /* Wolof releve des 12 phrases Electronique : fichier autonome */
   try {
     var we = document.createElement("script");
-    we.src = "diisoo-wolof-electro.js";
+    we.src = "diisoo-wolof-electro.js?v=20261129c";
     (document.head || document.documentElement).appendChild(we);
   } catch (e) {}
 
   /* Voix d'accueil et bouton haut-parleur : seulement le premier jour. Interrupteur : ?accueil=1 */
   try {
     var ac = document.createElement("script");
-    ac.src = "diisoo-accueil-calme.js";
+    ac.src = "diisoo-accueil-calme.js?v=20261129c";
     (document.head || document.documentElement).appendChild(ac);
   } catch (e) {}
 
   /* Bouton « Dis-moi ce que tu veux etudier » en petite icone dans l'en-tete. Interrupteur : ?guide2=0 */
   try {
     var gi = document.createElement("script");
-    gi.src = "diisoo-guide-icone.js";
+    gi.src = "diisoo-guide-icone.js?v=20261129c";
     (document.head || document.documentElement).appendChild(gi);
   } catch (e) {}
 
   /* Mini-test de fin de section Dialogue (Anglais general). Interrupteur : ?dlgtest=0 */
   try {
     var dt = document.createElement("script");
-    dt.src = "diisoo-dialogue-test.js";
+    dt.src = "diisoo-dialogue-test.js?v=20261129c";
     (document.head || document.documentElement).appendChild(dt);
+  } catch (e) {}
+
+  /* Ecran « Format reel » des examens, mise en page sobre. Interrupteur : ?polish=0 */
+  try {
+    var ep = document.createElement("script");
+    ep.src = "diisoo-exams-polish.js?v=20261129c";
+    (document.head || document.documentElement).appendChild(ep);
   } catch (e) {}
 
   /* Ecran Anglais general range pour tenir sans defilement : fichier autonome. Interrupteur : ?ecran2=0 */
   try {
     var ge = document.createElement("script");
-    ge.src = "diisoo-general-ecran.js";
+    ge.src = "diisoo-general-ecran.js?v=20261129c";
     (document.head || document.documentElement).appendChild(ge);
   } catch (e) {}
 
