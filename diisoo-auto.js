@@ -1,4 +1,4 @@
-/* diisoo-auto.js v3 (micro auto + pause) : lecture automatique des cartes (Wolof = le sens, puis Anglais = la cible, puis le micro pulse).
+/* diisoo-auto.js v3.1 (micro auto + pause) : lecture automatique des cartes (Wolof = le sens, puis Anglais = la cible, puis le micro pulse).
  * Agit seulement quand une carte est affichée seule (mode « une carte à la fois » de diisoo-focus.js) et après le premier toucher de l'utilisateur
  * (règle des navigateurs). S'arrête dès que l'utilisateur touche l'écran, ne joue rien si une fenêtre plein écran est ouverte (coach, séance, mission).
  * Interrupteurs : ?auto=0 (coupe tout) ou le bouton « Lecture auto » dans la barre des cartes. Fichier autonome, sans effet sur les autres. */
@@ -75,7 +75,9 @@
         if (!visible(c)) continue;
         var b = boutons(c);
         if (!b.en) continue;
-        return { box: box, carte: c, cle: box.id + ":" + n + ":" + (c.textContent || "").trim().slice(0, 60), b: b };
+        /* la clé ignore les zones de résultat (✅, mot entendu) : sinon le résultat du micro change la clé et relance toute la lecture (waaw / yes répétés) */
+        var cl = c.cloneNode(true), rz = cl.querySelectorAll('[id*="res"],[id*="Res"],.dii-serie,.xo-done'); for (var z = 0; z < rz.length; z++) rz[z].remove();
+        return { box: box, carte: c, cle: box.id + ":" + n + ":" + (cl.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60), b: b };
       }
     }
     return null;
