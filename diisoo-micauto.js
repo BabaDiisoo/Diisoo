@@ -128,6 +128,11 @@
     }
     return null;
   }
+  function idxActif() {
+    var d = document.querySelectorAll(".fx-nav .fx-dot");
+    for (var i = 0; i < d.length; i++) if (/fx-on/.test(d[i].className)) return i;
+    var l = document.querySelector(".fx-nav .fx-rowlab"); return l ? l.textContent : -1;
+  }
   function suivant() {
     var nav = document.querySelector(".fx-nav"); if (!nav) return false;
     var a = nav.querySelector('.fx-arr[aria-label="Suivant"]');
@@ -142,26 +147,26 @@
     if (!btn || !document.body.contains(btn)) return;
     if (document.getElementById("am-test")) return;
     AM.btn = btn; AM.auto = true; window.__waCancel = false; AM.essais = 1;
-    var res = zoneRes(btn);
+    var res = zoneRes(btn), i0 = idxActif(), reussi = false, bloque = false;
     for (var tour = 0; tour < 2; tour++) {
       try { btn.click(); } catch (e) { break; }
-      /* on attend la fin de l'écoute : la barre se ferme */
       await pause(400);
       var t = Date.now();
       while (bar && bar.style.display === "flex" && Date.now() - t < 20000) await pause(200);
       await pause(500);
-      if (!AM.auto || window.__diiPause || nt !== AM.nbTouch) { break; }
+      if (!AM.auto || window.__diiPause || nt !== AM.nbTouch) { AM.auto = false; return; }
       var txt = res ? (res.textContent || "") : "";
-      if (txt.indexOf("✅") > -1) {
-        await pause(1100);
-        if (AM.auto && !window.__diiPause && nt === AM.nbTouch) suivant();
-        break;
-      }
-      if (/Micro bloqué|pas disponible/i.test(txt)) break;
-      if (tour === 0) await pause(900);   /* 2e chance automatique */
+      if (txt.indexOf("✅") > -1) { reussi = true; break; }
+      if (/Micro bloqué|pas disponible/i.test(txt)) { bloque = true; break; }
+      if (tour === 0) await pause(900);
+    }
+    if (!bloque) {
+      await pause(reussi ? 1700 : 1200);
+      /* l'application avance déjà seule après une réussite : on avance seulement si la carte n'a pas changé */
+      if (AM.auto && !window.__diiPause && nt === AM.nbTouch && idxActif() === i0) suivant();
     }
     AM.auto = false;
-    if (btn && btn.classList) { btn.classList.remove("dii-pulse"); void btn.offsetWidth; btn.classList.add("dii-pulse"); }
+    if (btn && btn.classList && document.body.contains(btn)) { btn.classList.remove("dii-pulse"); void btn.offsetWidth; btn.classList.add("dii-pulse"); }
   }
 
   /* appelé par diisoo-auto.js quand l'anglais est fini */
