@@ -6,13 +6,15 @@
   "use strict";
   if (window.__diisooGenEcran) return; window.__diisooGenEcran = true;
   try { if (new URLSearchParams(location.search).get("ecran2") === "0") return; } catch (e) {}
-  var S = "#screen-general:has(#general-content .fx-nav)", B = S + " #general-content";
+  var VIS = ":not(.hidden):not(.lvl-hide):not([style*='display: none']):not([style*='display:none'])";
+  var S = "#screen-general:has(#general-content" + VIS + " .fx-nav)", B = S + " #general-content";
   var css =
     S + "{justify-content:flex-start!important;gap:8px!important;overflow:visible!important;padding-bottom:132px!important}" +
     S + ">*{margin:0!important}" +
     S + " #dsn-btn-general," + S + " #dsn-mb-general," + S + " #dcv-btn-general," + B + " #mp-btn," + B + " .aide-barre," + B + " .dii-auto-btn," + B + " .dii-pause-btn," + B + " .dii-micauto-btn," + B + " .fx-bar," + B + " .fx-rowlab{display:none!important}" +
     S + ">button.ga-cache{display:none!important}" +
     ".max-w-md.mx-auto.min-h-screen:has(#screen-general .fx-nav){justify-content:flex-start!important}" +
+    "#screen-general:not(:has(#general-content" + VIS + " .fx-nav)) .ga-top{display:none!important}" +
     S + " .ga-top{width:100%;min-width:0;display:flex;gap:8px;align-items:stretch}" +
     S + " .ga-top>button{min-height:40px;border-radius:12px;font-size:12.5px;font-weight:700}" +
     S + " .ga-top>.ga-theme{flex:1;min-width:0;text-align:left;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
@@ -93,7 +95,7 @@
   function ajuster() {
     var sc = document.getElementById("screen-general");
     if (!sc || sc.classList.contains("hidden")) { fermerTiroir(); return; }
-    var box = document.getElementById("general-content"); if (!box || !box.querySelector(".fx-nav")) return;
+    var box = document.getElementById("general-content"); if (!box || !box.querySelector(".fx-nav") || box.classList.contains("hidden") || box.classList.contains("lvl-hide") || /display:\s*none/.test(box.getAttribute("style") || "")) return;
     entete(sc, box);
     var kids = sc.children;
     for (var i = kids.length - 1; i >= 0; i--) if (kids[i].tagName === "BUTTON" && /Accueil/.test(txt(kids[i]))) { kids[i].classList.add("ga-cache"); break; }
