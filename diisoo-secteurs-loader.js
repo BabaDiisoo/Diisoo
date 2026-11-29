@@ -211,6 +211,13 @@
     (document.head || document.documentElement).appendChild(pf);
   } catch (e) {}
 
+  /* Accueil par priorites. Interrupteur : ?ordre=0 */
+  try {
+    var ao = document.createElement("script");
+    ao.src = "diisoo-accueil-ordre.js?v=20261129d";
+    (document.head || document.documentElement).appendChild(ao);
+  } catch (e) {}
+
   /* Ecran Anglais general range pour tenir sans defilement : fichier autonome. Interrupteur : ?ecran2=0 */
   try {
     var ge = document.createElement("script");
