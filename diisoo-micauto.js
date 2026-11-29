@@ -30,6 +30,9 @@
     "#am-bar .wv{display:flex;align-items:center;gap:3px;height:22px;flex:1}" +
     "#am-bar .wv i{display:block;width:3px;border-radius:2px;background:#25D366;height:6px;animation:amwave .9s ease-in-out infinite}" +
     "#am-bar .wv i:nth-child(2n){animation-delay:.15s}#am-bar .wv i:nth-child(3n){animation-delay:.3s}#am-bar .wv i:nth-child(5n){animation-delay:.45s}" +
+    "#am-ctl{position:fixed;left:10px;right:10px;bottom:14px;max-width:480px;margin:0 auto;z-index:10019;display:none;gap:8px}" +
+    "#am-ctl button{flex:1;min-height:46px;border:1px solid #2A3454;border-radius:14px;background:#141A2B;color:#E4DCC9;font-size:14px;font-weight:800}" +
+    "#am-ctl .pa{background:linear-gradient(135deg,#E1693F,#C2542D);border:0;color:#fff}" +
     "#am-bar button{border:0;border-radius:50%;width:40px;height:40px;font-size:18px;font-weight:800;color:#fff;flex:none}" +
     "#am-bar .ok{background:#25D366}#am-bar .no{background:#5A1A1A}" +
     "@keyframes amblink{0%,100%{opacity:1}50%{opacity:.25}}@keyframes amwave{0%,100%{height:5px}50%{height:20px}}" +
@@ -133,6 +136,32 @@
     for (var i = 0; i < d.length; i++) if (/fx-on/.test(d[i].className)) return i;
     var l = document.querySelector(".fx-nav .fx-rowlab"); return l ? l.textContent : -1;
   }
+  function modele(btn) {  /* rejoue la voix anglaise du modèle */
+    var box = btn; for (var i = 0; i < 6 && box && !(box.matches && box.matches("[data-dii-lecon]")); i++) box = box.parentElement;
+    var bs = (box || document).querySelectorAll("button");
+    for (var k = 0; k < bs.length; k++) if (/(^|\s)(English|Écouter)$/i.test((bs[k].textContent || "").replace(/\s+/g, " ").trim())) { try { bs[k].click(); } catch (e) {} return; }
+  }
+  var ctl = null;
+  function commande() {
+    if (!ctl) {
+      ctl = document.createElement("div"); ctl.id = "am-ctl";
+      ctl.innerHTML = '<button type="button" class="re">🔁 Réécouter</button><button type="button" class="pa">⏭ Passer</button>';
+      ctl.querySelector(".re").onclick = function () {
+        window.__waCancel = true; AM.auto = false; AM.nbTouch++; try { AM.h && AM.h.stop(); } catch (e) {}
+        try { window.DiisooAuto && window.DiisooAuto.relancer(); } catch (e) {}
+        modele(AM.btn || document.querySelector("[data-dii-lecon] button"));
+      };
+      ctl.querySelector(".pa").onclick = function () {
+        window.__waCancel = true; AM.auto = false; AM.nbTouch++; try { AM.h && AM.h.stop(); } catch (e) {}
+        try { window.Diisoo.voix.arreter(); } catch (e) {}
+        suivant();
+      };
+      document.body.appendChild(ctl);
+    }
+    var nav = document.querySelector(".fx-nav"), ok = !!(nav && nav.offsetParent !== null) && actif() && !window.__diiPause && !document.getElementById("am-test") && !(bar && bar.style.display === "flex");
+    ctl.style.display = ok ? "flex" : "none";
+  }
+  setInterval(function () { try { commande(); } catch (e) {} }, 400);
   function suivant() {
     var nav = document.querySelector(".fx-nav"); if (!nav) return false;
     var a = nav.querySelector('.fx-arr[aria-label="Suivant"]');
@@ -148,7 +177,7 @@
     if (document.getElementById("am-test")) return;
     AM.btn = btn; AM.auto = true; window.__waCancel = false; AM.essais = 1;
     var res = zoneRes(btn), i0 = idxActif(), reussi = false, bloque = false;
-    for (var tour = 0; tour < 2; tour++) {
+    for (var tour = 0; tour < 3; tour++) {
       try { btn.click(); } catch (e) { break; }
       await pause(400);
       var t = Date.now();
@@ -158,13 +187,14 @@
       var txt = res ? (res.textContent || "") : "";
       if (txt.indexOf("✅") > -1) { reussi = true; break; }
       if (/Micro bloqué|pas disponible/i.test(txt)) { bloque = true; break; }
-      if (tour === 0) await pause(900);
+      if (tour < 2) { await pause(700); modele(btn); await pause(2600); if (!AM.auto || window.__diiPause || nt !== AM.nbTouch) { AM.auto = false; return; } }
     }
-    if (!bloque) {
-      await pause(reussi ? 1700 : 1200);
+    if (!bloque && reussi) {
+      await pause(1700);
       /* l'application avance déjà seule après une réussite : on avance seulement si la carte n'a pas changé */
       if (AM.auto && !window.__diiPause && nt === AM.nbTouch && idxActif() === i0) suivant();
     }
+    /* échec après 3 essais : on RESTE sur la phrase, l'apprenant choisit (Maintiens pour réessayer, ⏭ pour passer) */
     AM.auto = false;
     if (btn && btn.classList && document.body.contains(btn)) { btn.classList.remove("dii-pulse"); void btn.offsetWidth; btn.classList.add("dii-pulse"); }
   }
