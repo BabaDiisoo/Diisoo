@@ -1,0 +1,30 @@
+name: Sw bump
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "sw.js"
+      - "version.json"
+permissions:
+  contents: write
+  pages: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Incrementer la version du cache
+        run: |
+          N=$(grep -oP 'diisoo-cache-v\K[0-9]+' sw.js | head -1)
+          sed -i "s/diisoo-cache-v$N/diisoo-cache-v$((N+1))/" sw.js
+          git config user.name "sw-bot"
+          git config user.email "sw-bot@users.noreply.github.com"
+          git add sw.js
+          git commit -m "sw v$((N+1))" || exit 0
+          git pull --rebase || true
+          git push
+      - name: Relancer la publication
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
