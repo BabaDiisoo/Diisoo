@@ -211,6 +211,13 @@
     (document.head || document.documentElement).appendChild(pf);
   } catch (e) {}
 
+  /* Mesure du temps du premier ecran (comprendre les departs a l'entree). Interrupteur : ?mesure=0 */
+  try {
+    var ms = document.createElement("script");
+    ms.src = "diisoo-mesure.js?v=20261129e";
+    (document.head || document.documentElement).appendChild(ms);
+  } catch (e) {}
+
   /* Accueil par priorites. Interrupteur : ?ordre=0 */
   try {
     var ao = document.createElement("script");
