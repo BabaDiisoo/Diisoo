@@ -1,5 +1,6 @@
 /* Envoie les rappels Diisoo (Web Push). Lance par GitHub Actions toutes les 15 minutes.
-   Secrets requis : SUPABASE_URL, SUPABASE_SERVICE_KEY, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY.
+   Secrets requis : SUPABASE_URL, SUPABASE_SERVICE_KEY. Les cles VAPID sont creees au premier lancement et gardees
+   dans la table privee diisoo_config (jamais affichees : seule la cle publique apparait dans le journal).
    DRY_RUN=true : n'envoie rien, liste seulement ce qui partirait. */
 const webpush = require("web-push");
 const URL_ = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
@@ -28,11 +29,19 @@ async function api(chemin, opt) {
   if (!r.ok) throw new Error(chemin + " -> " + r.status + " " + (await r.text()).slice(0, 200));
   return r;
 }
+async function chargerCles() {
+  const lu = await (await api("diisoo_config?cle=eq.vapid&select=valeur", { method: "GET" })).json();
+  if (lu.length && lu[0].valeur && lu[0].valeur.priv) return lu[0].valeur;
+  const k = webpush.generateVAPIDKeys();
+  const v = { pub: k.publicKey, priv: k.privateKey };
+  await api("diisoo_config", { method: "POST", body: JSON.stringify({ cle: "vapid", valeur: v }) });
+  console.log("NOUVELLE CLE PUBLIQUE VAPID (a donner a Claude) :", v.pub);
+  return v;
+}
 async function main() {
   if (!URL_ || !KEY) throw new Error("SUPABASE_URL / SUPABASE_SERVICE_KEY manquants");
-  const pub = process.env.VAPID_PUBLIC_KEY, priv = process.env.VAPID_PRIVATE_KEY;
-  if (!DRY && (!pub || !priv)) throw new Error("Cles VAPID manquantes");
-  if (pub && priv) webpush.setVapidDetails("mailto:babacardioum477@gmail.com", pub, priv);
+  const cles = await chargerCles();
+  webpush.setVapidDetails("mailto:babacardioum477@gmail.com", cles.pub, cles.priv);
   const lignes = await (await api("diisoo_push?actif=eq.true&select=*", { method: "GET" })).json();
   const maintenant = new Date();
   const dues = lignes.filter(r => aEnvoyer(r, maintenant));
