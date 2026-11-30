@@ -218,6 +218,13 @@
     (document.head || document.documentElement).appendChild(ms);
   } catch (e) {}
 
+  /* Cle publique des rappels lue depuis Supabase + reabonnement silencieux. Interrupteur : ?rappelcle=0 */
+  try {
+    var rc = document.createElement("script");
+    rc.src = "diisoo-rappel-cle.js?v=20261201a";
+    (document.head || document.documentElement).appendChild(rc);
+  } catch (e) {}
+
   /* Memoire de repetition espacee (n'affiche rien). Interrupteur : ?srs=0 */
   try {
     var sr = document.createElement("script");
