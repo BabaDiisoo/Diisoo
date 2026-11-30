@@ -114,7 +114,7 @@
         b.querySelector(".tm").textContent = fmt(now - AM.t0);
         try {
           if (AM.texte && AM.dernier && now - AM.dernier > 1400) { h.stop(); AM.dernier = 0; }       /* silence après la phrase : envoi */
-          else if (!AM.texte && now - AM.t0 > 8000) { h.stop(); }                                  /* rien entendu */
+          else if (!AM.texte && now - AM.t0 > 12000) { h.stop(); }                                  /* rien entendu */
         } catch (e) {}
       }, 200);
       if (h && h.promise && h.promise.then) h.promise.then(function () { fermerBarre(); }, function () { fermerBarre(); });
@@ -192,17 +192,21 @@
     if (document.getElementById("am-test")) return;
     AM.btn = btn; AM.auto = true; window.__waCancel = false; AM.essais = 1;
     var res = zoneRes(btn), i0 = idxActif(), reussi = false, bloque = false;
-    for (var tour = 0; tour < 3; tour++) {
+    var essais = 0, silences = 0;
+    while (essais < 3 && silences < 2) {
+      AM.texte = "";
       try { btn.click(); } catch (e) { break; }
       await pause(400);
       var t = Date.now();
-      while (bar && bar.style.display === "flex" && Date.now() - t < 20000) await pause(200);
+      while (bar && bar.style.display === "flex" && Date.now() - t < 25000) await pause(200);
       await pause(500);
       if (!AM.auto || window.__diiPause || nt !== AM.nbTouch) { AM.auto = false; return; }
       var txt = res ? (res.textContent || "") : "";
       if (txt.indexOf("✅") > -1) { reussi = true; break; }
       if (/Micro bloqué|pas disponible/i.test(txt)) { bloque = true; break; }
-      if (tour < 2) { await pause(700); modele(btn); await pause(2600); if (!AM.auto || window.__diiPause || nt !== AM.nbTouch) { AM.auto = false; return; } }
+      if (!AM.texte) { silences++; await pause(600); continue; }   /* rien entendu : ce n'est pas un échec, on te laisse le temps */
+      essais++;
+      if (essais < 3) { await pause(700); modele(btn); await pause(2600); if (!AM.auto || window.__diiPause || nt !== AM.nbTouch) { AM.auto = false; return; } }
     }
     if (!bloque && reussi) {
       await pause(1700);
