@@ -218,6 +218,13 @@
     (document.head || document.documentElement).appendChild(ms);
   } catch (e) {}
 
+  /* Memoire de repetition espacee (n'affiche rien). Interrupteur : ?srs=0 */
+  try {
+    var sr = document.createElement("script");
+    sr.src = "diisoo-srs.js?v=20261130a";
+    (document.head || document.documentElement).appendChild(sr);
+  } catch (e) {}
+
   /* Accueil par priorites. Interrupteur : ?ordre=0 */
   try {
     var ao = document.createElement("script");
