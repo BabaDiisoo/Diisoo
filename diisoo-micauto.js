@@ -141,7 +141,22 @@
     var bs = (box || document).querySelectorAll("button");
     for (var k = 0; k < bs.length; k++) if (/(^|\s)(English|Écouter)$/i.test((bs[k].textContent || "").replace(/\s+/g, " ").trim())) { try { bs[k].click(); } catch (e) {} return; }
   }
-  var ctl = null;
+  var ctl = null, joue = 0, finVoix = 0;
+  function suivreVoix() {
+    try {
+      var V = window.Diisoo && window.Diisoo.voix;
+      if (!V || typeof V.jouer !== "function" || V.jouer.__am2) return;
+      var j = V.jouer;
+      V.jouer = function () {
+        joue++;
+        var r; try { r = j.apply(this, arguments); } catch (e) { joue--; finVoix = Date.now(); throw e; }
+        Promise.resolve(r).then(function () { joue = Math.max(0, joue - 1); finVoix = Date.now(); }, function () { joue = Math.max(0, joue - 1); finVoix = Date.now(); });
+        return r;
+      };
+      V.jouer.__am2 = 1;
+    } catch (e) {}
+  }
+  setInterval(suivreVoix, 500);
   function commande() {
     if (!ctl) {
       ctl = document.createElement("div"); ctl.id = "am-ctl";
@@ -158,7 +173,7 @@
       };
       document.body.appendChild(ctl);
     }
-    var nav = document.querySelector(".fx-nav"), ok = !!(nav && nav.offsetParent !== null) && actif() && !window.__diiPause && !document.getElementById("am-test") && !(bar && bar.style.display === "flex");
+    var nav = document.querySelector(".fx-nav"), ok = !!(nav && nav.offsetParent !== null) && actif() && !window.__diiPause && !document.getElementById("am-test") && !(bar && bar.style.display === "flex") && (AM.auto || joue > 0 || Date.now() - finVoix < 1200);
     ctl.style.display = ok ? "flex" : "none";
   }
   setInterval(function () { try { commande(); } catch (e) {} }, 400);
