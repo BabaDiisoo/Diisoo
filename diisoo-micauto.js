@@ -32,9 +32,9 @@
     "#am-bar .wv i:nth-child(2n){animation-delay:.15s}#am-bar .wv i:nth-child(3n){animation-delay:.3s}#am-bar .wv i:nth-child(5n){animation-delay:.45s}" +
     "#am-ctl{position:fixed;left:10px;right:10px;bottom:14px;max-width:480px;margin:0 auto;z-index:10019;display:none;gap:8px}" +
     "#am-ctl button{flex:1;min-height:46px;border:1px solid #2A3454;border-radius:14px;background:#141A2B;color:#E4DCC9;font-size:14px;font-weight:800}" +
-    "#am-ctl .pa{background:linear-gradient(135deg,#E1693F,#C2542D);border:0;color:#fff}" +
+    "#am-ctl .pr{flex:0 0 56px!important}#am-ctl .pa{background:linear-gradient(135deg,#E1693F,#C2542D);border:0;color:#fff}" +
     "#am-bar button{border:0;border-radius:50%;width:40px;height:40px;font-size:18px;font-weight:800;color:#fff;flex:none}" +
-    "#am-bar .ok{background:#25D366}#am-bar .no{background:#5A1A1A}" +
+    "#am-bar .pv,#am-bar .nx{background:#2A3454;font-size:15px;width:36px!important;height:36px!important}#am-bar .ok{background:#25D366}#am-bar .no{background:#5A1A1A}" +
     "@keyframes amblink{0%,100%{opacity:1}50%{opacity:.25}}@keyframes amwave{0%,100%{height:5px}50%{height:20px}}" +
     ".dii-mini-btn{width:100%;margin-top:6px;min-height:34px;border-radius:10px;border:1px solid #1E2740;background:transparent;color:#A69C86;font-size:12px;font-weight:700}" +
     ".dii-mini-btn.on{border-color:#E1693F;color:#F0906B}" +
@@ -86,7 +86,9 @@
     if (bar) return bar;
     bar = document.createElement("div"); bar.id = "am-bar";
     bar.innerHTML = '<span class="dot"></span><span class="tm">0:00</span><span class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
-      '<button type="button" class="no" aria-label="Annuler">✖</button><button type="button" class="ok" aria-label="Envoyer">✓</button>';
+      '<button type="button" class="pv" aria-label="Question précédente">⏮</button><button type="button" class="nx" aria-label="Passer">⏭</button><button type="button" class="no" aria-label="Annuler">✖</button><button type="button" class="ok" aria-label="Envoyer">✓</button>';
+    bar.querySelector(".pv").onclick = function () { arreterTout(); precedent(); };
+    bar.querySelector(".nx").onclick = function () { arreterTout(); suivant(); };
     bar.querySelector(".ok").onclick = function () { try { AM.h && AM.h.stop(); } catch (e) {} };
     bar.querySelector(".no").onclick = function () { window.__waCancel = true; AM.auto = false; try { AM.h && AM.h.stop(); } catch (e) {} };
     document.body.appendChild(bar);
@@ -160,7 +162,8 @@
   function commande() {
     if (!ctl) {
       ctl = document.createElement("div"); ctl.id = "am-ctl";
-      ctl.innerHTML = '<button type="button" class="re">🔁 Réécouter</button><button type="button" class="pa">⏭ Passer</button>';
+      ctl.innerHTML = '<button type="button" class="pr" aria-label="Question précédente">⏮</button><button type="button" class="re">🔁 Réécouter</button><button type="button" class="pa">⏭ Passer</button>';
+      ctl.querySelector(".pr").onclick = function () { arreterTout(); precedent(); };
       ctl.querySelector(".re").onclick = function () {
         window.__waCancel = true; AM.auto = false; AM.nbTouch++; try { AM.h && AM.h.stop(); } catch (e) {}
         try { window.DiisooAuto && window.DiisooAuto.relancer(); } catch (e) {}
@@ -177,6 +180,15 @@
     ctl.style.display = ok ? "flex" : "none";
   }
   setInterval(function () { try { commande(); } catch (e) {} }, 400);
+  function precedent() {
+    var nav = document.querySelector(".fx-nav"); if (!nav) return false;
+    var a = nav.querySelector('.fx-arr[aria-label="Précédent"]') || nav.querySelector('.fx-arr[aria-label="Precedent"]');
+    if (a) { a.click(); return true; }
+    var d = nav.querySelectorAll(".fx-dot");
+    for (var i = 1; i < d.length; i++) if (/fx-on/.test(d[i].className)) { d[i - 1].click(); return true; }
+    return false;
+  }
+  function arreterTout() { window.__waCancel = true; AM.auto = false; AM.nbTouch++; try { AM.h && AM.h.stop(); } catch (e) {} try { window.Diisoo.voix.arreter(); } catch (e) {} }
   function suivant() {
     var nav = document.querySelector(".fx-nav"); if (!nav) return false;
     var a = nav.querySelector('.fx-arr[aria-label="Suivant"]');

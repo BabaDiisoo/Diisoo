@@ -151,7 +151,7 @@
   /* Micro automatique, pause et mini-test de fin de theme : fichier autonome. Interrupteur : ?automic=0 */
   try {
     var ma = document.createElement("script");
-    ma.src = "diisoo-micauto.js?v=20261129c";
+    ma.src = "diisoo-micauto.js?v=20261130a";
     (document.head || document.documentElement).appendChild(ma);
   } catch (e) {}
 
