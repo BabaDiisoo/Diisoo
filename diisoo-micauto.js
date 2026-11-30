@@ -225,16 +225,26 @@
       /* l'application avance déjà seule après une réussite : on avance seulement si la carte n'a pas changé */
       if (AM.auto && !window.__diiPause && nt === AM.nbTouch && idxActif() === i0) suivant();
     }
-    /* échec après 3 essais : on note la phrase à revoir, puis on passe à la suivante (l'apprenant ne reste jamais bloqué) */
-    if (!bloque && !reussi && essais >= 3 && AM.auto && !window.__diiPause && nt === AM.nbTouch && idxActif() === i0) {
+    /* échec après 3 essais : on RESTE sur la phrase. Dès que l'apprenant réussit en maintenant le bouton, on passe à la suivante */
+    if (!bloque && !reussi && essais >= 3 && idxActif() === i0) {
+      AM.echec = { i: i0, btn: btn, res: res, fait: false };
       try { var L = JSON.parse(localStorage.getItem("diisoo_arevoir") || "[]"); var ph = ((btn.closest("[data-dii-lecon]") || {}).textContent || "").trim().slice(0, 80); if (ph && L.indexOf(ph) < 0) { L.push(ph); localStorage.setItem("diisoo_arevoir", JSON.stringify(L.slice(-100))); } } catch (e) {}
-      try { var m = document.createElement("div"); m.textContent = "On passe à la suivante. Tu la reverras."; m.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:10040;background:#141A2B;border:1px solid #3A4A78;color:#F6F1E7;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700"; document.body.appendChild(m); setTimeout(function () { m.remove(); }, 2300); } catch (e) {}
-      await pause(2400);
-      if (AM.auto && !window.__diiPause && nt === AM.nbTouch && idxActif() === i0) suivant();
     }
     AM.auto = false;
     if (btn && btn.classList && document.body.contains(btn)) { btn.classList.remove("dii-pulse"); void btn.offsetWidth; btn.classList.add("dii-pulse"); }
   }
+
+
+  /* réussite manuelle après un échec : on avance */
+  setInterval(function () {
+    var E = AM.echec; if (!E || E.fait) return;
+    if (idxActif() !== E.i) { AM.echec = null; return; }
+    var r = E.res && document.body.contains(E.res) ? E.res : zoneRes(E.btn);
+    if (r && (r.textContent || "").indexOf("✅") > -1) {
+      E.fait = true;
+      setTimeout(function () { if (idxActif() === E.i && !window.__diiPause) suivant(); AM.echec = null; }, 1700);
+    }
+  }, 400);
 
   /* appelé par diisoo-auto.js quand l'anglais est fini */
   function demarrer(btn) {
