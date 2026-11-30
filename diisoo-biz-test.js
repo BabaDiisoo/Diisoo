@@ -9,6 +9,7 @@
   var st = document.createElement("style");
   st.textContent =
     "#bt-ov{position:fixed;inset:0;z-index:10050;background:#0B0F1C;color:#F6F1E7;display:flex;flex-direction:column;gap:12px;padding:18px 16px;overflow:auto}" +
+    "#bt-ov .bk{align-self:flex-start;background:#141A2B;border:1px solid #1E2740;color:#F6F1E7;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;min-height:40px}" +
     "#bt-ov h2{font-size:18px;font-weight:800;margin:0}#bt-ov .pg{font-size:12px;color:#8C8064}" +
     "#bt-ov .q{font-size:18px;font-weight:800;text-align:center;margin:10px 0}" +
     "#bt-ov .o{width:100%;text-align:left;background:#141A2B;border:1px solid #1E2740;border-radius:14px;padding:14px;font-size:15px;color:#F6F1E7;min-height:52px}" +
@@ -43,6 +44,7 @@
       var w = mots[i], ecoute = i % 2 === 0;
       var autres = melanger(V.filter(function (x) { return x.en !== w.en && x.fr !== w.fr; })).slice(0, 2), opts = melanger([w].concat(autres));
       ov.innerHTML = "<h2>Mini-test : " + (sec.title || sk) + '</h2><div class="pg">Question ' + (i + 1) + " sur " + mots.length + "</div>";
+      var bk = document.createElement("button"); bk.type = "button"; bk.className = "bk"; bk.textContent = "\u2190 Retour"; bk.onclick = function () { ov.remove(); }; ov.insertBefore(bk, ov.firstChild);
       var q = document.createElement("div"); q.className = "q"; ov.appendChild(q);
       if (ecoute) { q.textContent = "🔊 Écoute puis choisis le sens"; var r = document.createElement("button"); r.type = "button"; r.className = "s"; r.textContent = "🔊 Réécouter"; r.onclick = function () { dire(w.en); }; ov.appendChild(r); }
       else q.textContent = "Comment dit-on « " + w.fr + " » en anglais ?";

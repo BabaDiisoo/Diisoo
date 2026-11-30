@@ -10,6 +10,7 @@
   st.textContent =
     "#dt-btn{width:100%;min-height:48px;margin-top:8px;border-radius:14px;border:0;background:linear-gradient(135deg,#E1693F,#C2542D);color:#fff;font-weight:800;font-size:14px}" +
     "#dt-ov{position:fixed;inset:0;z-index:10050;background:#0B0F1C;color:#F6F1E7;display:flex;flex-direction:column;gap:12px;padding:18px 16px;overflow:auto}" +
+    "#dt-ov .bk{align-self:flex-start;background:#141A2B;border:1px solid #1E2740;color:#F6F1E7;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;min-height:40px}" +
     "#dt-ov h2{font-size:18px;font-weight:800;margin:0}#dt-ov .pg{font-size:12px;color:#8C8064}" +
     "#dt-ov .q{font-size:18px;font-weight:800;text-align:center;margin:10px 0}" +
     "#dt-ov .o{width:100%;text-align:left;background:#141A2B;border:1px solid #1E2740;border-radius:14px;padding:14px;font-size:15px;color:#F6F1E7;min-height:52px}" +
@@ -65,6 +66,7 @@
       if (i >= qs.length) return fin();
       var q = qs[i];
       ov.innerHTML = "<h2>Mini-test : dialogue</h2>" + '<div class="pg">Question ' + (i + 1) + " sur " + qs.length + "</div>";
+      var bk = document.createElement("button"); bk.type = "button"; bk.className = "bk"; bk.textContent = "\u2190 Retour"; bk.onclick = function () { ov.remove(); }; ov.insertBefore(bk, ov.firstChild);
       var t = document.createElement("div"); t.className = "q"; t.textContent = "« " + q.a + " » Que répond l'autre personne ?"; ov.appendChild(t);
       q.opts.forEach(function (o) {
         var b = document.createElement("button"); b.type = "button"; b.className = "o"; b.textContent = o;
