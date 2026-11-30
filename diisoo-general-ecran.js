@@ -43,6 +43,35 @@
     "#ga-sheet button.ga-x{background:transparent;text-align:center;color:#A69C86;min-height:44px}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
+  /* ---- v3 : refonte 3 zones ---- */
+  var BK = "body.ga-on #dnav-back";
+  var css3 =
+    BK + "{width:40px;min-height:40px!important;height:40px;padding:0!important;justify-content:center;font-size:0!important;gap:0!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important}" +
+    BK + "::before{content:'\\2190';font-size:20px;line-height:1;color:#F6F1E7}" +
+    S + " .ga-top{margin-left:50px!important;width:auto!important;align-self:stretch!important;max-width:calc(100% - 50px)!important;box-sizing:border-box;overflow:hidden}" +
+    S + " .ga-top>button{min-height:40px!important}" +
+    S + " .ga-more{width:44px}" +
+    B + "{flex:1 1 auto;min-height:calc(100dvh - 300px)!important}" +
+    B + "{justify-content:flex-start!important}" + B + " .fx-nav{flex:0 0 auto!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;min-height:0;height:auto!important}" +
+    B + " .dii-serie{font-size:11px!important;font-weight:600!important;text-align:center;opacity:.85;margin:0 0 4px!important;order:0}" +
+    B + " .fx-secs{order:1}" +
+    B + " [data-dii-lecon]{margin-top:clamp(8px,calc((100dvh - 520px) / 3),120px)!important;margin-bottom:0!important;padding:18px 16px!important;text-align:center}" +
+    B + " [data-dii-lecon]>.flex{justify-content:center!important;text-align:center}" +
+    B + " [data-dii-lecon]>.flex>*{text-align:center}" +
+    B + " .fx-sec{border-radius:999px!important}" +
+    S + ".ga-nodlg [data-practice='dlg-all']{display:none!important}" +
+    B + " [data-dii-lecon]>.grid.grid-cols-2{grid-template-columns:76px 1fr!important;bottom:68px}" +
+    B + " [data-dii-lecon]>.grid.grid-cols-2>button:first-child{min-height:60px!important;padding:0!important}" +
+    B + " [data-dii-lecon]>.grid.grid-cols-2>button:first-child .dii-c{display:none!important}" +
+    B + " [data-dii-lecon]>.grid.grid-cols-2>button:first-child .dii-i{font-size:24px!important}" +
+    B + " [data-dii-lecon]>.grid.grid-cols-2>button:last-child{min-height:60px!important;font-size:15px!important}" +
+    B + " .fx-row{bottom:10px}" +
+    B + " .fx-arr{height:44px!important;min-height:44px!important}" +
+    "body.ga-on #am-ctl{display:none!important}" +
+    "body.ga-on #am-bar{bottom:10px!important}";
+  var V3 = !/[?&]ecran3=0/.test(location.search);
+  if (V3) { var st3 = document.createElement("style"); st3.textContent = css3; document.head.appendChild(st3); }
+
     function q(s, r) { return (r || document).querySelector(s); }
   function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
 
@@ -108,11 +137,12 @@
 
   function ajuster() {
     var sc = document.getElementById("screen-general");
-    if (!sc || sc.classList.contains("hidden")) { fermerTiroir(); return; }
+    if (!sc || sc.classList.contains("hidden")) { document.body.classList.remove("ga-on"); fermerTiroir(); return; }
     var box = document.getElementById("general-content"); if (!box || !box.querySelector(".fx-nav") || box.classList.contains("hidden") || box.classList.contains("lvl-hide") || /display:\s*none/.test(box.getAttribute("style") || "")) return;
-    entete(sc, box);
+    entete(sc, box); document.body.classList.add("ga-on"); try { var tp = sc.querySelector(".ga-top"), bk = document.getElementById("dnav-back"); if (tp && bk) { var r = tp.getBoundingClientRect(); if (r.height) bk.style.setProperty("top", Math.max(4, Math.round(r.top + (r.height - 40) / 2)) + "px", "important"); } } catch (e) {}
     var kids = sc.children;
     for (var i = kids.length - 1; i >= 0; i--) if (kids[i].tagName === "BUTTON" && /Accueil/.test(txt(kids[i]))) { kids[i].classList.add("ga-cache"); break; }
+    var on = box.querySelector(".fx-sec.on"); sc.classList.toggle("ga-nodlg", !(on && /Dialogue/i.test(txt(on))));
     sc.classList.remove("ga-s");
     if (document.documentElement.scrollHeight > window.innerHeight + 2) sc.classList.add("ga-s");
   }
