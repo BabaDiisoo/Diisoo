@@ -246,6 +246,13 @@
     (document.head || document.documentElement).appendChild(ge);
   } catch (e) {}
 
+  /* Ecran Anglais Wolof en 3 zones : fichier autonome. Interrupteur : ?ecranw=0 */
+  try {
+    var wo = document.createElement("script");
+    wo.src = "diisoo-wolof-ecran.js?v=20261201a";
+    (document.head || document.documentElement).appendChild(wo);
+  } catch (e) {}
+
   /* Entree simplifiee : chargee tout de suite, avant le reste, pour que le premier ecran soit deja le bon */
   try {
     var e0 = document.createElement("script");
