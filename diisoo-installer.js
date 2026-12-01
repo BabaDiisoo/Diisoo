@@ -87,7 +87,12 @@
   function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function note(n) { try { window.DiisooSuivi && DiisooSuivi.noter && DiisooSuivi.noter("action", n, NOM + (IOS ? " iOS" : " Android")); } catch (e) {} }
-  function occupe() { return !!document.querySelector("#dsn:not(.hidden), #dcv:not(.hidden), #dii-fmt, #dar, #dsr, #dii-obj, #dii-defi, .dii4-ov, [role='dialog'], [aria-modal='true']"); }
+  function occupe() {
+    /* le guide de bienvenue ne compte pas : c'est justement là que le visiteur TikTok doit voir le conseil « ouvre dans ton navigateur » */
+    var l = document.querySelectorAll("#dsn:not(.hidden), #dcv:not(.hidden), #dii-fmt, #dar, #dsr, #dii-obj, #dii-defi, .dii4-ov, [role='dialog'], [aria-modal='true']");
+    for (var i = 0; i < l.length; i++) { if (l[i].id === "screen-tutorial" || l[i].id === "dg-welcome" || (l[i].closest && l[i].closest("#screen-tutorial, #dg-welcome"))) continue; if (l[i].id === "dii-inapp") continue; return true; }
+    return false;
+  }
   function montrer() {
     if (document.getElementById("dii-inapp") || occupe()) return false;
     var d = document.createElement("div"); d.id = "dii-inapp";
@@ -106,10 +111,10 @@
     };
     return true;
   }
-  /* une fois par jour au plus, jamais pendant un exercice, après 12 s de présence */
+  /* une fois par jour au plus, jamais pendant un exercice, après 4 s de présence (avant : 12 s, trop tard : la plupart des visiteurs TikTok sont déjà partis) */
   setTimeout(function () {
     var j = new Date().toISOString().slice(0, 10), n = 0;
     if (lire("diisoo_inapp_j") === j) return;
-    var t = setInterval(function () { n++; if (n > 40) { clearInterval(t); return; } if (montrer()) { clearInterval(t); ecrire("diisoo_inapp_j", j); } }, 3000);
-  }, 12000);
+    var t = setInterval(function () { n++; if (n > 80) { clearInterval(t); return; } if (montrer()) { clearInterval(t); ecrire("diisoo_inapp_j", j); } }, 1500);
+  }, 4000);
 })();
