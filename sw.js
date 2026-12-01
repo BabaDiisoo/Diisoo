@@ -174,19 +174,33 @@ self.addEventListener("fetch", (e) => {
   );
 });
 
+/* journal des rappels : savoir si la notification est recue et cliquee (type action, ecran sw) */
+function journalRappel(nom, detail) {
+  try {
+    return fetch("https://jkwtyoefqvafnlqkhium.supabase.co/rest/v1/diisoo_evenements", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: "sb_publishable__lzrlmMaJdFC_kav6DkfEA_UbH6DiTC", Authorization: "Bearer sb_publishable__lzrlmMaJdFC_kav6DkfEA_UbH6DiTC", Prefer: "return=minimal" },
+      body: JSON.stringify({ anon: "sw" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), type: "action", nom: nom, detail: String(detail || "").slice(0, 200), ecran: "sw", version: "sw" })
+    }).catch(function () {});
+  } catch (x) { return Promise.resolve(); }
+}
+
 self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) {}
-  e.waitUntil(self.registration.showNotification(d.titre || "Diisoo", {
-    body: d.corps || "Ton objectif du jour t'attend.",
-    icon: "./icon-192.png", badge: "./icon-192.png",
-    tag: "diisoo-rappel", renotify: false,
-    data: { url: d.url || "/?source=rappel" }
-  }));
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(d.titre || "Diisoo", {
+      body: d.corps || "Ton objectif du jour t'attend.",
+      icon: "./icon-192.png", badge: "./icon-192.png",
+      tag: "diisoo-rappel", renotify: false,
+      data: { url: d.url || "/?source=rappel" }
+    }).then(function () { return journalRappel("rappel_affiche", ""); }, function (err) { return journalRappel("rappel_erreur", err && err.message); })
+  ]));
 });
 
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
+  e.waitUntil(journalRappel("rappel_clic", ""));
   const url = (e.notification.data && e.notification.data.url) || "/?source=rappel";
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => {
     for (const c of cs) { if ("focus" in c) return c.focus(); }
