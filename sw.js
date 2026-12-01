@@ -191,7 +191,7 @@ self.addEventListener("push", (e) => {
   e.waitUntil(Promise.all([
     self.registration.showNotification(d.titre || "Diisoo", {
       body: d.corps || "Ton objectif du jour t'attend.",
-      icon: "./icon-192.png", badge: "./icon-192.png",
+      icon: "./icon-192.png", badge: "./badge-96.png",
       tag: "diisoo-rappel", renotify: false,
       data: { url: d.url || "/?source=rappel" }
     }).then(function () { return journalRappel("rappel_affiche", ""); }, function (err) { return journalRappel("rappel_erreur", err && err.message); })
