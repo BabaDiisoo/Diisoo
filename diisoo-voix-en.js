@@ -85,20 +85,26 @@
   function installer(V) {
     var jouerOrig = V.jouer, arreterOrig = V.arreter;
     V.arreter = function () { arreterNotre(); return arreterOrig.apply(this, arguments); };
+    /* Filet anti-blocage : la voix du telephone (repli) ne se termine parfois jamais (iPhone, ordinateur). On rend la main apres une duree proportionnelle a la phrase. */
+    function repli(self, args, texte) {
+      var mots = String(texte || "").split(/\s+/).length, dur = Math.min(45000, 5000 + mots * 650), fin = false;
+      var rep = Promise.resolve(jouerOrig.apply(self, args));
+      return Promise.race([rep, new Promise(function (r) { setTimeout(function () { if (!fin) { try { arreterOrig.call(self); } catch (x) {} r(false); } }, dur); })]).then(function (v) { fin = true; return v; }, function (e) { fin = true; throw e; });
+    }
     V.jouer = async function (texte, langue, options) {
       var o = options || {};
       if (langue !== "en" || !texte) return jouerOrig.apply(this, arguments);
       var ctx = contexte(); try { if (ctx && ctx.state === "suspended") ctx.resume(); } catch (e) {}  /* dans le geste de l'utilisateur (iPhone) */
       var args = arguments, self = this;
       try {
-        var idx = await index(); if (!idx) return jouerOrig.apply(self, args);
+        var idx = await index(); if (!idx) return repli(self, args, texte);
         var ck = cle(texte), fm = await indexF(), ef = fm && fm.i ? fm.i[ck] : null, e = ef || idx.i[ck], man = null;
         if (!e) { var mm = await indexM(); man = mm[norm(texte)] || null; }
-        if (!e && !man) { console.error("[diisoo-voix-en] absente", String(texte).slice(0, 160)); return jouerOrig.apply(self, args); }
-        if (!ctx) return jouerOrig.apply(self, args);
+        if (!e && !man) { console.error("[diisoo-voix-en] absente", String(texte).slice(0, 160)); return repli(self, args, texte); }
+        if (!ctx) return repli(self, args, texte);
         V.arreter(); var mon = JETON;
         if (o.onAttente && e && !TR[nomPaquet(e[0], !!ef) + "?r=" + e[1] + "-" + (e[1] + e[2] - 1)]) o.onAttente();
-        var seg = e ? await tranche(e, !!ef) : await entier(man); if (!seg) return jouerOrig.apply(self, args);
+        var seg = e ? await tranche(e, !!ef) : await entier(man); if (!seg) return repli(self, args, texte);
         if (mon !== JETON) return false;
         /* on decode une copie : decodeAudioData vide le tampon d'origine, ce qui empechait de rejouer la meme phrase */
         var copie = seg.slice(0);
@@ -106,7 +112,7 @@
         if (mon !== JETON) return false;
         /* iPhone : un moteur audio suspendu ne joue rien et ne se termine jamais. On le reveille (1 s max), sinon repli sur l'ancien chemin. */
         if (ctx.state !== "running") { try { await Promise.race([ctx.resume(), new Promise(function (r) { setTimeout(r, 1000); })]); } catch (x) {} }
-        if (ctx.state !== "running") { tentes++; if (tentes < 50) console.error("[diisoo-voix-en] moteur suspendu"); return jouerOrig.apply(self, args); }
+        if (ctx.state !== "running") { tentes++; if (tentes < 50) console.error("[diisoo-voix-en] moteur suspendu"); return repli(self, args, texte); }
         if (mon !== JETON) return false;
         if (o.onDebut) { try { o.onDebut(); } catch (x) {} }
         return await new Promise(function (fin) {
@@ -118,7 +124,7 @@
         });
       } catch (err) {
         tentes++; if (tentes < 50) console.error("[diisoo-voix-en] erreur", String((err && err.message) || err).slice(0, 80));
-        return jouerOrig.apply(self, args);
+        return repli(self, args, texte);
       }
     };
     window.__voixEn = { cle: cle, index: index, indexF: indexF, indexM: indexM };
