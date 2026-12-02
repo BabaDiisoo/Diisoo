@@ -20,6 +20,8 @@
     S + " .wo-acts>button{flex:1 1 0;min-width:0;min-height:44px;border-radius:12px;font-size:12.5px;font-weight:800;line-height:1.15;padding:6px 8px;text-align:center}" +
     S + " .wo-acts>.wo-g1{background:linear-gradient(135deg,#F59E5B,#D9622B);color:#fff;border:0}" +
     S + " .wo-acts>.wo-g2{background:#10301F;color:#7BE3A8;border:1px solid #2FA56A}" +
+    S + " .wo-ctl{display:flex;gap:8px;margin-left:0!important}" +
+    S + " .wo-ctl>button{flex:1 1 0;min-width:0;min-height:42px;border-radius:12px;background:#141A2B;border:1px solid #2A3454;color:#F6F1E7;font-size:12.5px;font-weight:700;padding:6px 8px}" +
     S + " .wo-more{width:44px;background:#141A2B;border:1px solid #1E2740;color:#F6F1E7;font-size:22px;line-height:1}" +
     B + "{max-height:none!important;overflow:visible!important;padding:0!important;display:flex!important;flex-direction:column;gap:6px;min-height:calc(100dvh - 300px)}" +
     B + ">*{margin:0!important}" +
@@ -56,7 +58,7 @@
 
   function entete(sc) {
     var top = q(":scope>.wo-top", sc), th = q("#thbar-wolof", sc);
-    if (top) { var t0 = q(".wo-theme", top); if (t0 && th && th !== t0) { t0.replaceWith(th); th.classList.add("wo-theme"); } return; }
+    if (top) { if (th && th.parentElement !== top) { th.classList.add("wo-theme"); var t0 = q(".wo-theme", top); if (t0 && t0 !== th) t0.remove(); top.insertBefore(th, top.firstChild); } return; }
     if (!th) return;
     top = document.createElement("div"); top.className = "wo-top";
     th.classList.add("wo-theme");
@@ -67,14 +69,31 @@
   function actions(sc) {
     var top = q(":scope>.wo-top", sc); if (!top) return;
     var a = q(":scope>.wo-acts", sc);
-    var o1 = q("#dsn-btn-wolof", sc), o2 = q("#dcv-btn-wolof", sc), n = (o1 ? 1 : 0) + (o2 ? 1 : 0);
+    var o1 = q("#dsn-btn-wolof", sc), o2 = q("#dcv-btn-wolof", sc), ia = !o2 && window.DiisooConversation && window.DiisooConversation.demarrer, n = (o1 ? 1 : 0) + (o2 || ia ? 1 : 0);
     if (a && a.getAttribute("data-n") == String(n)) return;
     if (a) a.remove();
     if (!n) return;
     a = document.createElement("div"); a.className = "wo-acts"; a.setAttribute("data-n", String(n));
     function mk(o, cl, lib) { if (!o) return; var b = document.createElement("button"); b.type = "button"; b.className = cl; b.textContent = lib; b.onclick = function () { try { o.click(); } catch (e) {} }; a.appendChild(b); }
     mk(o1, "wo-g1", "\u25B6\uFE0F S\u00E9ance guid\u00E9e"); mk(o2, "wo-g2", "\uD83D\uDCAC Converse avec l'IA");
+    if (ia) mk({ click: function () {
+      var t = "Conversation", th = q(".wo-theme", sc); if (th) t = txt(th).split(/\s*:\s*/)[0].replace(/^[^A-Za-z\u00C0-\u017F]+/, "") || t;
+      var niv = "A2"; try { niv = ["A1", "A2", "B1"][window.DiisooOrga.niveau("wolof") - 1] || "A2"; } catch (e) {}
+      window.DiisooConversation.demarrer("You are a friendly person chatting with the learner about this topic: " + t + ". Ask simple questions about it.", niv, t);
+    } }, "wo-g2", "\uD83D\uDCAC Converse avec l'IA");
     top.insertAdjacentElement("afterend", a);
+  }
+  function controles(sc) {
+    var a = q(":scope>.wo-acts", sc), top = q(":scope>.wo-top", sc), anc = a || top; if (!anc) return;
+    var c = q(":scope>.wo-ctl", sc);
+    var o1 = q(".dii-auto-btn", sc), o2 = q(".dii-pause-btn", sc);
+    if (!o1 && !o2) { if (c) c.remove(); return; }
+    if (!c) {
+      c = document.createElement("div"); c.className = "wo-ctl";
+      [o1, o2].forEach(function (o, i) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-i", i); b.onclick = function () { var orig = q(i ? ".dii-pause-btn" : ".dii-auto-btn", sc); if (orig) { try { orig.click(); } catch (e) {} } }; c.appendChild(b); });
+      anc.insertAdjacentElement("afterend", c);
+    } else if (c.previousElementSibling !== anc) anc.insertAdjacentElement("afterend", c);
+    Array.prototype.forEach.call(c.children, function (b, i) { var orig = q(i ? ".dii-pause-btn" : ".dii-auto-btn", sc), t = orig ? txt(orig) : ""; if (b.textContent !== t) b.textContent = t; b.style.display = orig ? "" : "none"; });
   }
   function fermerTiroir() { var s = document.getElementById("wo-sheet"); if (s) s.remove(); }
   function proxy(parent, orig, fermer, libre) {
@@ -122,7 +141,7 @@
     if (!sc || sc.classList.contains("hidden")) { document.body.classList.remove("wo-on"); fermerTiroir(); return; }
     var box = document.getElementById("lexicon-container");
     if (!box || !box.querySelector(".fx-nav") || box.classList.contains("hidden") || box.classList.contains("lvl-hide")) { document.body.classList.remove("wo-on"); return; }
-    entete(sc); rangee(sc); actions(sc);
+    entete(sc); rangee(sc); actions(sc); controles(sc);
     document.body.classList.add("wo-on");
     try { var tp = q(".wo-top", sc), bk = document.getElementById("dnav-back"); if (tp && bk) { var r = tp.getBoundingClientRect(); if (r.height) bk.style.setProperty("top", Math.max(4, Math.round(r.top + (r.height - 40) / 2)) + "px", "important"); } } catch (e) {}
     var kids = sc.children;

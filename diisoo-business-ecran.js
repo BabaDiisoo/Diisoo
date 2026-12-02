@@ -19,6 +19,8 @@
     S + " .bz-acts>button{flex:1 1 0;min-width:0;min-height:44px;border-radius:12px;font-size:12.5px;font-weight:800;line-height:1.15;padding:6px 8px;text-align:center}" +
     S + " .bz-acts>.bz-g1{background:linear-gradient(135deg,#F59E5B,#D9622B);color:#fff;border:0}" +
     S + " .bz-acts>.bz-g2{background:#10301F;color:#7BE3A8;border:1px solid #2FA56A}" +
+    S + " .bz-ctl{display:flex;gap:8px;margin-left:0!important}" +
+    S + " .bz-ctl>button{flex:1 1 0;min-width:0;min-height:42px;border-radius:12px;background:#141A2B;border:1px solid #2A3454;color:#F6F1E7;font-size:12.5px;font-weight:700;padding:6px 8px}" +
     S + " .bz-more{flex:0 0 44px;width:44px;background:#141A2B;border:1px solid #1E2740;color:#F6F1E7;font-size:22px;line-height:1}" +
     B + "{max-height:none!important;overflow:visible!important;padding:0!important;display:flex!important;flex-direction:column;gap:6px;min-height:calc(100dvh - 300px)}" +
     B + ">*{margin:0!important}" +
@@ -51,7 +53,7 @@
 
   function entete(sc) {
     var top = q(":scope>.bz-top", sc), th = q("#bizback-sec", sc);
-    if (top) return;
+    if (top) { if (th && th.parentElement !== top) { th.classList.add("bz-theme"); top.insertBefore(th, top.firstChild); } return; }
     if (!th) return;
     top = document.createElement("div"); top.className = "bz-top";
     th.classList.add("bz-theme");
@@ -70,6 +72,18 @@
     function mk(o, cl, lib) { if (!o) return; var b = document.createElement("button"); b.type = "button"; b.className = cl; b.textContent = lib; b.onclick = function () { try { o.click(); } catch (e) {} }; a.appendChild(b); }
     mk(o1, "bz-g1", "\u25B6\uFE0F S\u00E9ance guid\u00E9e"); mk(o2, "bz-g2", "\uD83D\uDCAC Converse avec l'IA");
     top.insertAdjacentElement("afterend", a);
+  }
+  function controles(sc) {
+    var a = q(":scope>.bz-acts", sc), top = q(":scope>.bz-top", sc), anc = a || top; if (!anc) return;
+    var c = q(":scope>.bz-ctl", sc);
+    var o1 = q(".dii-auto-btn", sc), o2 = q(".dii-pause-btn", sc);
+    if (!o1 && !o2) { if (c) c.remove(); return; }
+    if (!c) {
+      c = document.createElement("div"); c.className = "bz-ctl";
+      [o1, o2].forEach(function (o, i) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-i", i); b.onclick = function () { var orig = q(i ? ".dii-pause-btn" : ".dii-auto-btn", sc); if (orig) { try { orig.click(); } catch (e) {} } }; c.appendChild(b); });
+      anc.insertAdjacentElement("afterend", c);
+    } else if (c.previousElementSibling !== anc) anc.insertAdjacentElement("afterend", c);
+    Array.prototype.forEach.call(c.children, function (b, i) { var orig = q(i ? ".dii-pause-btn" : ".dii-auto-btn", sc), t = orig ? txt(orig) : ""; if (b.textContent !== t) b.textContent = t; b.style.display = orig ? "" : "none"; });
   }
   function fermerTiroir() { var s = document.getElementById("bz-sheet"); if (s) s.remove(); }
   function proxy(parent, orig, fermer, libre) {
@@ -124,7 +138,7 @@
     if (!sc || sc.classList.contains("hidden")) { document.body.classList.remove("bz-on"); fermerTiroir(); return; }
     var box = document.getElementById("business-content");
     if (!box || !box.querySelector(".fx-nav") || box.classList.contains("hidden") || box.classList.contains("lvl-hide")) { document.body.classList.remove("bz-on"); return; }
-    entete(sc); rangee(sc); actions(sc);
+    entete(sc); rangee(sc); actions(sc); controles(sc);
     (function () { var nv = q(".fx-nav", box), k = nv && nv.nextElementSibling, c = null;
       while (k) { if (k.querySelector && (k.querySelector("button.mt-1") || k.querySelector(".grid.grid-cols-2")) && k.offsetParent !== null) { c = k; break; } k = k.nextElementSibling; }
       Array.prototype.forEach.call(box.querySelectorAll(".bz-card"), function (x) { if (x !== c) x.classList.remove("bz-card"); });
