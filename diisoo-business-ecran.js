@@ -5,12 +5,13 @@
   "use strict";
   if (window.__diisooBzEcran) return; window.__diisooBzEcran = true;
   try { if (new URLSearchParams(location.search).get("ecranb") === "0") return; } catch (e) {}
-  var S = "#screen-business:has(#business-content .fx-nav)", B = S + " #business-content", C = B + " .fx-nav+div";
+  var S = "#screen-business:has(#business-content:not(.lvl-hide) .fx-nav)", B = S + " #business-content", C = B + " .fx-nav+div";
   var css =
     S + "{justify-content:flex-start!important;gap:8px!important;overflow:visible!important;padding-bottom:174px!important}" +
     S + ">*{margin:0!important}" +
     S + " #dsn-btn-business," + S + " #dcv-btn-business," + S + " .dsn-go," + S + " .dcv-go," + S + " #bizback-lvl," + S + " .bz-cache," + B + " .dii-auto-btn," + B + " .dii-pause-btn," + B + " .dii-micauto-btn," + B + " .fx-dot," + B + " .fx-lab," + B + " .fx-bar," + C + " .dl-plus," + C + " .dl-sec{display:none!important}" +
-    ".max-w-md.mx-auto.min-h-screen:has(#screen-business .fx-nav){justify-content:flex-start!important}" +
+    "#screen-business:not(:has(#business-content:not(.lvl-hide) .fx-nav)) .bz-top,#screen-business:not(:has(#business-content:not(.lvl-hide) .fx-nav)) .bz-row{display:none!important}" +
+    ".max-w-md.mx-auto.min-h-screen:has(#screen-business #business-content:not(.lvl-hide) .fx-nav){justify-content:flex-start!important}" +
     S + " .bz-top{display:flex;gap:8px;align-items:stretch;margin-left:50px!important;width:calc(100% - 50px);max-width:calc(100% - 50px);box-sizing:border-box;overflow:hidden}" +
     S + " .bz-top>button{min-height:40px!important;border-radius:12px;font-size:12.5px;font-weight:700}" +
     S + " .bz-top>.bz-theme{flex:1 1 0;min-width:0;text-align:left;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:auto!important;display:block!important}" +
@@ -106,7 +107,7 @@
     var sc = document.getElementById("screen-business");
     if (!sc || sc.classList.contains("hidden")) { document.body.classList.remove("bz-on"); fermerTiroir(); return; }
     var box = document.getElementById("business-content");
-    if (!box || !box.querySelector(".fx-nav") || box.classList.contains("hidden")) { document.body.classList.remove("bz-on"); return; }
+    if (!box || !box.querySelector(".fx-nav") || box.classList.contains("hidden") || box.classList.contains("lvl-hide")) { document.body.classList.remove("bz-on"); return; }
     entete(sc); rangee(sc);
     document.body.classList.add("bz-on");
     /* tout ce qui precede la barre de navigation (titre du secteur, mission) est range dans le tiroir */

@@ -5,14 +5,14 @@
   "use strict";
   if (window.__diisooWoEcran) return; window.__diisooWoEcran = true;
   try { if (new URLSearchParams(location.search).get("ecranw") === "0") return; } catch (e) {}
-  var S = "#screen-wolof:has(#lexicon-container .fx-nav)", B = S + " #lexicon-container", G = B + " .fx-nav+div>.grid.grid-cols-3";
+  var S = "#screen-wolof:has(#lexicon-container:not(.lvl-hide) .fx-nav)", B = S + " #lexicon-container", G = B + " .fx-nav+div>.grid.grid-cols-3";
   var css =
     S + "{justify-content:flex-start!important;gap:8px!important;overflow:visible!important;padding-bottom:158px!important}" +
     S + ">*{margin:0!important}" +
     S + " #dsn-btn-wolof," + S + " #dcv-btn-wolof," + S + " .dsn-go," + S + " .dcv-go," + S + " #step-wolof," + B + " .dii-auto-btn," + B + " .dii-pause-btn," + B + " .dii-micauto-btn," + B + " .fx-dot," + B + " .fx-lab," + B + " .fx-bar{display:none!important}" +
     S + ">button.wo-cache{display:none!important}" +
-    "#screen-wolof:not(:has(#lexicon-container .fx-nav)) .wo-top{display:none!important}" +
-    ".max-w-md.mx-auto.min-h-screen:has(#screen-wolof .fx-nav){justify-content:flex-start!important}" +
+    "#screen-wolof:not(:has(#lexicon-container:not(.lvl-hide) .fx-nav)) .wo-top," + "#screen-wolof:not(:has(#lexicon-container:not(.lvl-hide) .fx-nav)) .wo-row{display:none!important}" +
+    ".max-w-md.mx-auto.min-h-screen:has(#screen-wolof #lexicon-container:not(.lvl-hide) .fx-nav){justify-content:flex-start!important}" +
     S + " .wo-top{display:flex;gap:8px;align-items:stretch;margin-left:50px!important;max-width:calc(100% - 50px);box-sizing:border-box}" +
     S + " .wo-top>button{min-height:40px!important;border-radius:12px;font-size:12.5px;font-weight:700}" +
     S + " .wo-top>.wo-theme{flex:1;min-width:0;text-align:left;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:auto!important}" +
