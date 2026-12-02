@@ -253,6 +253,13 @@
     (document.head || document.documentElement).appendChild(wo);
   } catch (e) {}
 
+  /* Ecran Business en 3 zones : fichier autonome. Interrupteur : ?ecranb=0 */
+  try {
+    var bz = document.createElement("script");
+    bz.src = "diisoo-business-ecran.js?v=20261202a";
+    (document.head || document.documentElement).appendChild(bz);
+  } catch (e) {}
+
   /* Entree simplifiee : chargee tout de suite, avant le reste, pour que le premier ecran soit deja le bon */
   try {
     var e0 = document.createElement("script");
