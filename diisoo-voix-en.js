@@ -87,7 +87,7 @@
     V.arreter = function () { arreterNotre(); return arreterOrig.apply(this, arguments); };
     /* Filet anti-blocage : la voix du telephone (repli) ne se termine parfois jamais (iPhone, ordinateur). On rend la main apres une duree proportionnelle a la phrase. */
     function repli(self, args, texte) {
-      var mots = String(texte || "").split(/\s+/).length, dur = Math.min(45000, 5000 + mots * 650), fin = false;
+      var mots = String(texte || "").split(/\s+/).length, dur = Math.min(300000, 8000 + mots * 900), fin = false;
       var rep = Promise.resolve(jouerOrig.apply(self, args));
       return Promise.race([rep, new Promise(function (r) { setTimeout(function () { if (!fin) { try { arreterOrig.call(self); } catch (x) {} r(false); } }, dur); })]).then(function (v) { fin = true; return v; }, function (e) { fin = true; throw e; });
     }

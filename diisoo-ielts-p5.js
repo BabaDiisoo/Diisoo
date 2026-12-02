@@ -108,8 +108,11 @@
       else {
         var bl = bouton("ie-p", "▶ Écouter (une seule fois)", function () {
           if (ecoutes >= 1 || lecture) return; lecture = true; ecoutes++; bl.disabled = true; bl.innerHTML = "🔊 Écoute en cours…";
+          var t1 = Date.now(), mots = String(EX.texte || "").split(/\s+/).length;
           var fin = function () { lecture = false; bl.innerHTML = "Écoute terminée"; };
-          try { window.Diisoo.voix.debloquer(); Promise.resolve(window.Diisoo.voix.jouer(EX.texte, "en", {})).then(fin, function () { fin(); bl.innerHTML = "Son indisponible"; }); } catch (e) { fin(); }
+          /* le son n'a pas démarré (erreur, ou fin immédiate sur un long texte) : l'écoute n'est pas comptée, on peut réessayer */
+          var rate = function () { lecture = false; ecoutes = 0; bl.disabled = false; bl.innerHTML = "⚠️ Le son n'a pas démarré. Touche pour réessayer"; };
+          try { window.Diisoo.voix.debloquer(); Promise.resolve(window.Diisoo.voix.jouer(EX.texte, "en", {})).then(function (r) { if (r === false && mots > 8 && Date.now() - t1 < 1500) rate(); else fin(); }, rate); } catch (e) { rate(); }
         });
         w.appendChild(bl);
       }
