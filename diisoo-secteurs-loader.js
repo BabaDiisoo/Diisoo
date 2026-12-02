@@ -221,7 +221,7 @@
   /* Cle publique des rappels lue depuis Supabase + reabonnement silencieux. Interrupteur : ?rappelcle=0 */
   try {
     var rc = document.createElement("script");
-    rc.src = "diisoo-rappel-cle.js?v=20261202e";
+    rc.src = "diisoo-rappel-cle.js?v=20261202f";
     (document.head || document.documentElement).appendChild(rc);
   } catch (e) {}
 
@@ -249,14 +249,14 @@
   /* Ecran Anglais Wolof en 3 zones : fichier autonome. Interrupteur : ?ecranw=0 */
   try {
     var wo = document.createElement("script");
-    wo.src = "diisoo-wolof-ecran.js?v=20261202e";
+    wo.src = "diisoo-wolof-ecran.js?v=20261202f";
     (document.head || document.documentElement).appendChild(wo);
   } catch (e) {}
 
   /* Ecran Business en 3 zones : fichier autonome. Interrupteur : ?ecranb=0 */
   try {
     var bz = document.createElement("script");
-    bz.src = "diisoo-business-ecran.js?v=20261202e";
+    bz.src = "diisoo-business-ecran.js?v=20261202f";
     (document.head || document.documentElement).appendChild(bz);
   } catch (e) {}
 
