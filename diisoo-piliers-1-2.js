@@ -43,7 +43,7 @@ See you tomorrow | À demain | Ba ëllëg
 A> Good morning. What is your full name? | Bonjour. Quel est votre nom complet ? | Salaamaalekum. Noo tudd, ak sa sant ?
 B> My first name is Moussa and my surname is Diop. | Mon prénom est Moussa et mon nom de famille est Diop. | Maa ngi tudd Moussa, sama sant mooy Jóob.
 A> Where were you born? | Où êtes-vous né ? | Fan nga juddoo ?
-B> I was born in Thiès in 1993. | Je suis né à Thiès en 1993. | Thiès laa juddoo, ci at mi 1993.
+B> I was born in Dakar in 1990. | Je suis né à Dakar en 1990. | Dakar laa juddoo, ci at mi 1990.
 A> What is your phone number? | Quel est votre numéro de téléphone ? | Ban nimero telefon nga am ?
 B> It is seven seven, one two three, four five six seven. | C'est le sept sept, un deux trois, quatre cinq six sept. | Mooy juróom-ñaar juróom-ñaar, benn ñaar ñett, ñeent juróom juróom-benn juróom-ñaar.
 `),
