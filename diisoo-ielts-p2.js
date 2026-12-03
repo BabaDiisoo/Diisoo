@@ -70,7 +70,11 @@
       var fin = function () { lecture = false; if (depuisConsigne) { page(); } };
       try {
         window.Diisoo.voix.debloquer();
-        Promise.resolve(window.Diisoo.voix.jouer(EX.texte, "en", {})).then(fin, function () { lecture = false; toast("Son indisponible. Réessaie."); });
+        var lire = function () { return Promise.resolve(window.Diisoo.voix.jouer(EX.texte, "en", {})); };
+        lire().then(fin, function (e1) {
+          console.error("[diisoo-ielts] son indisponible (1er essai)", (e1 && e1.message) || e1);
+          setTimeout(function () { try { window.Diisoo.voix.debloquer(); } catch (x) {} lire().then(fin, function (e2) { lecture = false; console.error("[diisoo-ielts] son indisponible (2e essai)", (e2 && e2.message) || e2); toast("Son indisponible. Réessaie."); }); }, 400);
+        });
       } catch (e) { lecture = false; toast("Son indisponible sur cet appareil."); }
     }
     function toast(t) { var n = el("div", "ie-warn", esc(t)); var w = U.racine(); w.insertBefore(n, w.firstChild.nextSibling); setTimeout(function () { try { n.remove(); } catch (e) {} }, 2500); }

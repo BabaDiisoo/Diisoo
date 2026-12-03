@@ -112,7 +112,11 @@
           var fin = function () { lecture = false; bl.innerHTML = "Écoute terminée"; };
           /* le son n'a pas démarré (erreur, ou fin immédiate sur un long texte) : l'écoute n'est pas comptée, on peut réessayer */
           var rate = function () { lecture = false; ecoutes = 0; bl.disabled = false; bl.innerHTML = "⚠️ Le son n'a pas démarré. Touche pour réessayer"; };
-          try { window.Diisoo.voix.debloquer(); Promise.resolve(window.Diisoo.voix.jouer(EX.texte, "en", {})).then(function (r) { if (r === false && mots > 8 && Date.now() - t1 < 1500) rate(); else fin(); }, rate); } catch (e) { rate(); }
+          try { window.Diisoo.voix.debloquer(); var lire = function () { return Promise.resolve(window.Diisoo.voix.jouer(EX.texte, "en", {})); };
+          lire().then(function (r) { if (r === false && mots > 8 && Date.now() - t1 < 1500) rate(); else fin(); }, function (e1) {
+            console.error("[diisoo-ielts] son indisponible (1er essai)", (e1 && e1.message) || e1);
+            setTimeout(function () { try { window.Diisoo.voix.debloquer(); } catch (x) {} lire().then(fin, function (e2) { console.error("[diisoo-ielts] son indisponible (2e essai)", (e2 && e2.message) || e2); rate(); }); }, 400);
+          }); } catch (e) { rate(); }
         });
         w.appendChild(bl);
       }
