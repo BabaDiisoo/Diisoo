@@ -298,6 +298,9 @@
     var ie5 = document.createElement("script");
     ie5.src = "diisoo-ielts-p5.js";
     (document.head || document.documentElement).appendChild(ie5);
+    var ie7 = document.createElement("script");
+    ie7.src = "diisoo-ielts-speaking.js?v=20261203a";
+    (document.head || document.documentElement).appendChild(ie7);
     var ie6 = document.createElement("script");
     ie6.src = "diisoo-ielts-p6.js";
     (document.head || document.documentElement).appendChild(ie6);
