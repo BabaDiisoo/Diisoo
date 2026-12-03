@@ -23,7 +23,17 @@
     "#dii-etape5 button.d-go{background:linear-gradient(135deg,#F59E5B,#D9622B);color:#fff;border:0}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-  function fermer() { if (minuteur) { clearTimeout(minuteur); minuteur = null; } if (carte) { carte.remove(); carte = null; } }
+  var gele = false;
+  function figer() {
+    /* coupe la voix en cours et suspend l'enchainement automatique pendant que l'apprenant decide */
+    try { if (typeof window.stopAllAudio === "function") window.stopAllAudio(); } catch (e) {}
+    try { if (window.Diisoo && window.Diisoo.voix && window.Diisoo.voix.arreter) window.Diisoo.voix.arreter(); } catch (e) {}
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    try { if (window.DiisooAuto && window.DiisooAuto.stop) window.DiisooAuto.stop(); } catch (e) {}
+    try { if (!window.__diiPause) { window.__diiPause = true; gele = true; } } catch (e) {}
+  }
+  function degeler() { try { if (gele) { window.__diiPause = false; gele = false; } } catch (e) {} }
+  function fermer() { if (minuteur) { clearTimeout(minuteur); minuteur = null; } if (carte) { carte.remove(); carte = null; } degeler(); }
   function actif() {
     var r = document.getElementById("screen-revision"); if (r && !r.classList.contains("hidden") && r.offsetParent) return false;
     if (document.getElementById("dii-etape5")) return false;
@@ -38,7 +48,7 @@
     carte.innerHTML = '<p class="d-t">🎯 5 phrases réussies, bravo !</p><p class="d-s">Défi de révision d\'environ 1 minute pour bien les retenir. Tu peux le faire plus tard.</p><div class="d-b"><button type="button" class="d-later">Plus tard</button><button type="button" class="d-go">Lancer le défi</button></div>';
     carte.querySelector(".d-later").onclick = function () { noter("etape5_plus_tard"); fermer(); };
     carte.querySelector(".d-go").onclick = function () { noter("etape5_lance"); fermer(); try { window.openRevision(); } catch (e) {} };
-    document.body.appendChild(carte);
+    document.body.appendChild(carte); figer();
     minuteur = setTimeout(function () { if (carte) { noter("etape5_ignore"); fermer(); } }, 20000);
   }
   function compter(cle) {
