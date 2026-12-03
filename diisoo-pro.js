@@ -42,6 +42,8 @@ genererOolel = async function (texte) {
   if (!rep.data || !rep.data.audio_base64) throw new Error("reponse vocale vide");
   return depaqueter(rep.data.audio_base64, rep.data.mime);
 };
+/* v190 : l'anglais ne passe plus par OpenAI. Voix preenregistrees Kokoro d'abord (diisoo-voix-en.js), sinon voix du telephone. */
+genererAnglais = async function () { throw new Error("anglais : voix preenregistree uniquement"); };
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const CONFIG = {
   SUPABASE_URL: "https://jkwtyoefqvafnlqkhium.supabase.co",
