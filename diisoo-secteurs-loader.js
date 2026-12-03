@@ -260,6 +260,13 @@
     (document.head || document.documentElement).appendChild(bz);
   } catch (e) {}
 
+  /* Etape de 5 phrases : defi de revision optionnel. Fichier autonome. Interrupteur : ?etape5=0 */
+  try {
+    var e5 = document.createElement("script");
+    e5.src = "diisoo-etape5.js?v=20261203a";
+    (document.head || document.documentElement).appendChild(e5);
+  } catch (e) {}
+
   /* Entree simplifiee : chargee tout de suite, avant le reste, pour que le premier ecran soit deja le bon */
   try {
     var e0 = document.createElement("script");
