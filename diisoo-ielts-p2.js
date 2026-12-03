@@ -13,9 +13,11 @@
     var U = I.ui, el = U.el, esc = U.esc, bouton = U.bouton;
     var FILTRE = "";
     var MODE = "practice", EX = null, REP = {}, IDX = 0, T0 = 0, chrono = null, ecoutes = 0, lecture = false;
+    var qtmr = null, qlu = -1;
+    function stopQ() { if (qtmr) { clearInterval(qtmr); qtmr = null; } }
 
     function sb() { return U.sb(); }
-    function stopChrono() { if (chrono) { clearInterval(chrono); chrono = null; } }
+    function stopChrono() { if (chrono) { clearInterval(chrono); chrono = null; } stopQ(); }
     function arreterVoix() { try { window.Diisoo.voix.arreter(); } catch (e) {} }
 
     function liste() {
@@ -70,11 +72,7 @@
       var fin = function () { lecture = false; if (depuisConsigne) { page(); } };
       try {
         window.Diisoo.voix.debloquer();
-        var lire = function () { return Promise.resolve(window.Diisoo.voix.jouer(EX.texte, "en", {})); };
-        lire().then(fin, function (e1) {
-          console.error("[diisoo-ielts] son indisponible (1er essai)", (e1 && e1.message) || e1);
-          setTimeout(function () { try { window.Diisoo.voix.debloquer(); } catch (x) {} lire().then(fin, function (e2) { lecture = false; console.error("[diisoo-ielts] son indisponible (2e essai)", (e2 && e2.message) || e2); toast("Son indisponible. Réessaie."); }); }, 400);
-        });
+        Promise.resolve(window.Diisoo.voix.jouer(EX.texte, "en", {})).then(fin, function () { lecture = false; toast("Son indisponible. Réessaie."); });
       } catch (e) { lecture = false; toast("Son indisponible sur cet appareil."); }
     }
     function toast(t) { var n = el("div", "ie-warn", esc(t)); var w = U.racine(); w.insertBefore(n, w.firstChild.nextSibling); setTimeout(function () { try { n.remove(); } catch (e) {} }, 2500); }
@@ -105,8 +103,35 @@
         w.appendChild(el("div", "ie-note", "Écoute terminée (une seule écoute en mode examen)."));
       }
       w.appendChild(el("h2", "", esc(q.prompt)));
+      stopQ();
+      var zoneT = null;
+      if (EX.skill === "listening") {
+        /* v2 : la question est lue par l'examinateur, puis un temps est donné pour répondre (limite stricte en mode examen) */
+        var QSEC = MODE === "exam" ? 20 : 30;
+        zoneT = el("div", "", '<div class="ie-row"><span id="ie-qmsg">🎙️ L\'examinateur lit la question…</span><b id="ie-qt"></b></div><div class="ie-bar"><i id="ie-qb" style="width:100%"></i></div>');
+        w.appendChild(zoneT);
+        var monIdx = IDX;
+        var demarrerT = function () {
+          if (monIdx !== IDX) return;
+          var reste = QSEC, m = document.getElementById("ie-qmsg"); if (m) m.textContent = MODE === "exam" ? "⏱ Réponds maintenant" : "⏱ Temps conseillé pour répondre";
+          stopQ();
+          qtmr = setInterval(function () {
+            reste--;
+            var t = document.getElementById("ie-qt"), bb = document.getElementById("ie-qb");
+            if (t) t.textContent = reste + " s"; if (bb) bb.style.width = Math.max(0, reste / QSEC * 100) + "%";
+            if (reste <= 0) {
+              stopQ();
+              if (MODE === "exam") { if (IDX === n - 1) envoyer(); else { IDX++; page(); } }
+              else { var mm = document.getElementById("ie-qmsg"); if (mm) mm.textContent = "Temps écoulé : choisis ta réponse et continue."; }
+            }
+          }, 1000);
+          var t0 = document.getElementById("ie-qt"); if (t0) t0.textContent = reste + " s";
+        };
+        if (REP[q.id] != null) demarrerT();
+        else { try { window.Diisoo.voix.debloquer(); Promise.resolve(window.Diisoo.voix.jouer(q.prompt, "en", {})).then(demarrerT, demarrerT); } catch (e) { demarrerT(); } }
+      }
       var choisi = REP[q.id];
-      var suiv = bouton("ie-p", IDX === n - 1 ? "Terminer" : "Suivant", function () { if (IDX === n - 1) envoyer(); else { IDX++; page(); } });
+      var suiv = bouton("ie-p", IDX === n - 1 ? "Terminer" : "Suivant", function () { stopQ(); if (IDX === n - 1) envoyer(); else { IDX++; page(); } });
       suiv.disabled = choisi == null;
       (q.options || []).forEach(function (t, i) {
         w.appendChild(bouton(choisi === i ? "ie-sel" : "", esc(t), function () {
