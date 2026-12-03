@@ -17067,7 +17067,7 @@ try{
 (function () {
   "use strict";
   if (window.DiisooSuivi) return;
-  var VERSION = "b1", MAX_SESSION = 80, file = [], envoyes = 0, vus = {}, minuteur = null;
+  var VERSION = "b1", MAX_SESSION = 80, file = [], envoyes = 0, vus = {}, minuteur = null; var nbErr = 0, dernierDoublon = { k: "", t: 0 };
 
   function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -17108,8 +17108,15 @@ try{
   function planifier() { if (!minuteur) minuteur = setTimeout(function () { minuteur = null; envoyer(false); }, 8000); }
 
   function noter(type, nom, detail) {
-    if (envoyes >= MAX_SESSION) return;
     nom = String(nom || "").slice(0, 80); if (!nom) return;
+    /* v189 : les erreurs passent toujours (jusqu'a 60), les actions sont limitees, et un doublon identique a moins de 600 ms est ignore */
+    if (type === "erreur") { if (nbErr >= 60) return; nbErr++; }
+    else {
+      if (envoyes >= MAX_SESSION) return;
+      var dk = type + "|" + nom + "|" + (detail || ""), nw = Date.now();
+      if (dernierDoublon.k === dk && nw - dernierDoublon.t < 600) return;
+      dernierDoublon = { k: dk, t: nw };
+    }
     if (type === "erreur") { var c = nom + "|" + (detail || ""); if (vus[c]) return; vus[c] = 1; }
     envoyes++;
     file.push({ anon: anonId(), type: type, nom: nom, detail: detail ? String(detail).slice(0, 300) : null, ecran: ecran(), appareil: appareil(), version: VERSION });
