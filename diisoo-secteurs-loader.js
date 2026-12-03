@@ -267,6 +267,13 @@
     (document.head || document.documentElement).appendChild(e5);
   } catch (e) {}
 
+  /* Trace des pannes de voix (usage long). Fichier autonome. Interrupteur : ?audiotrace=0 */
+  try {
+    var at = document.createElement("script");
+    at.src = "diisoo-audio-trace.js?v=20261203a";
+    (document.head || document.documentElement).appendChild(at);
+  } catch (e) {}
+
   /* Entree simplifiee : chargee tout de suite, avant le reste, pour que le premier ecran soit deja le bon */
   try {
     var e0 = document.createElement("script");
