@@ -16,6 +16,11 @@
     var qtmr = null, qlu = -1;
     function stopQ() { if (qtmr) { clearInterval(qtmr); qtmr = null; } }
 
+    function pasActif() { try { return localStorage.getItem("diisoo_ie_pas") === "1"; } catch (e) { return false; } }
+    function pasBasculer() { try { localStorage.setItem("diisoo_ie_pas", pasActif() ? "0" : "1"); } catch (e) {} }
+    function pasBouton(rafraichir) {
+      return bouton(pasActif() ? "ie-sel" : "", '<div class="ie-n">🎙️ Questions une par une : ' + (pasActif() ? "Oui" : "Non") + '</div><div class="ie-s">Option : après l\'écoute, l\'examinateur lit chaque question et tu as 20 s pour répondre</div>', function () { pasBasculer(); rafraichir(); });
+    }
     function sb() { return U.sb(); }
     function stopChrono() { if (chrono) { clearInterval(chrono); chrono = null; } stopQ(); }
     function arreterVoix() { try { window.Diisoo.voix.arreter(); } catch (e) {} }
@@ -31,6 +36,7 @@
         b.style.flex = "1"; m.appendChild(b);
       });
       w.appendChild(m);
+      w.appendChild(pasBouton(liste));
       var c = sb();
       if (!c) { w.appendChild(el("p", "", "Connexion indisponible.")); return; }
       c.rpc("ielts_liste_exercices", { p_skill: null }).then(function (r) {
@@ -105,7 +111,7 @@
       w.appendChild(el("h2", "", esc(q.prompt)));
       stopQ();
       var zoneT = null;
-      if (EX.skill === "listening") {
+      if (EX.skill === "listening" && pasActif()) {
         /* v2 : la question est lue par l'examinateur, puis un temps est donné pour répondre (limite stricte en mode examen) */
         var QSEC = MODE === "exam" ? 20 : 30;
         zoneT = el("div", "", '<div class="ie-row"><span id="ie-qmsg">🎙️ L\'examinateur lit la question…</span><b id="ie-qt"></b></div><div class="ie-bar"><i id="ie-qb" style="width:100%"></i></div>');

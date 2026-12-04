@@ -417,7 +417,7 @@
     return true;
   }
 
-  /* carte dans le parcours IELTS : remplace "Oral (Speaking)" par le format officiel */
+  /* carte dans le parcours IELTS : AJOUTEE sous "Oral (Speaking)", l'ancien oral reste intact */
   function ajouterCarte() {
     try {
       new MutationObserver(function () {
@@ -427,10 +427,11 @@
           var b = btns[i];
           if (b.__spk || !/Oral \(Speaking\)/.test(b.textContent) || /officiel/.test(b.textContent)) continue;
           b.__spk = true;
-          var n = b.querySelector(".ie-n"), s = b.querySelector(".ie-s");
-          if (n) n.textContent = "Oral (Speaking) · format officiel";
-          if (s) s.textContent = "3 parties comme au vrai test, retour sur les 4 critères";
-          b.addEventListener("click", function (ev) { ev.stopImmediatePropagation(); ev.preventDefault(); window.DiisooIelts.speaking(); }, true);
+          var n = b.cloneNode(false);
+          n.__spk = true;
+          n.innerHTML = '<div class="ie-n">Speaking officiel (3 parties)</div><div class="ie-s">Nouveau : format du vrai test, avec retour sur les 4 critères</div>';
+          n.addEventListener("click", function () { window.DiisooIelts.speaking(); });
+          b.parentNode.insertBefore(n, b.nextSibling);
         }
       }).observe(document.documentElement, { childList: true, subtree: true });
     } catch (e) {}

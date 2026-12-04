@@ -31,10 +31,16 @@
       ["lsk-b1-", "Life Skills B1 : écoute", "Sans note, appréciation d'entraînement", "listening"]
     ];
 
+    function pasActif() { try { return localStorage.getItem("diisoo_ie_pas") === "1"; } catch (e) { return false; } }
+    function pasBasculer() { try { localStorage.setItem("diisoo_ie_pas", pasActif() ? "0" : "1"); } catch (e) {} }
+    function pasBouton(rafraichir) {
+      return bouton(pasActif() ? "ie-sel" : "", '<div class="ie-n">🎙️ Questions une par une : ' + (pasActif() ? "Oui" : "Non") + '</div><div class="ie-s">Option : après l\'écoute, l\'examinateur lit chaque question et tu as 20 s pour répondre</div>', function () { pasBasculer(); rafraichir(); });
+    }
     function accueil() {
       stop(); arreterVoix(); M = null; U.vider(); U.entete("Examens blancs", U.accueil);
       var w = U.racine();
       w.appendChild(el("p", "", "Conditions d'examen : chrono, une seule écoute, pas de pause. Choisis ta simulation."));
+      w.appendChild(pasBouton(accueil));
       TYPES.forEach(function (t) {
         w.appendChild(bouton(t[0] === "complet" ? "ie-p" : "", '<div class="ie-n">' + t[1] + '</div><div class="ie-s">' + t[2] + "</div>", function () { lancer(t[0]); }));
       });
@@ -74,7 +80,7 @@
       U.vider(); U.entete(M.nom, quitter);
       var w = U.racine();
       w.appendChild(el("h2", "", "Partie " + (M.i + 1) + " / " + M.steps.length + " : " + esc(s.k === "writing" ? "Écriture" : s.titre)));
-      var regle = s.k === "listening" ? "Tu n'as qu'une seule écoute. Les questions te sont posées une par une après l'écoute, avec 20 secondes pour répondre." : s.k === "reading" ? "Lis le texte puis réponds. Le chrono envoie tes réponses à la fin du temps." : "Écris ta rédaction. À la fin du temps, ton texte est envoyé tel qu'il est.";
+      var regle = s.k === "listening" ? "Tu n'as qu'une seule écoute. " + (pasActif() ? "Les questions te sont posées une par une après l'écoute, avec 20 secondes pour répondre." : "Les questions sont visibles pendant l'écoute.") + "" : s.k === "reading" ? "Lis le texte puis réponds. Le chrono envoie tes réponses à la fin du temps." : "Écris ta rédaction. À la fin du temps, ton texte est envoyé tel qu'il est.";
       w.appendChild(el("div", "ie-warn", regle + " Il n'y a pas de pause."));
       w.appendChild(bouton("ie-p", "Commencer la partie", function () { section(); }));
     }
@@ -119,7 +125,7 @@
           }); } catch (e) { rate(); }
         });
         w.appendChild(bl);
-        w.appendChild(el("div", "ie-note", "Écoute d'abord : les questions te seront posées une par une, après l'audio."));
+        if (pasActif()) w.appendChild(el("div", "ie-note", "Écoute d'abord : les questions te seront posées une par une, après l'audio."));
       }
       var zone = el("div", "", ""); zone.style.cssText = "display:flex;flex-direction:column;gap:10px"; w.appendChild(zone);
       var fait = false, pasLance = false;
@@ -133,7 +139,7 @@
       }
       /* v2 : écoute terminée -> l'examinateur lit chaque question, 20 s pour répondre, passage automatique */
       function pasAPas() {
-        if (pasLance || fait || EX.skill !== "listening") return; pasLance = true;
+        if (pasLance || fait || EX.skill !== "listening" || !pasActif()) return; pasLance = true;
         var n = EX.questions.length;
         function question(i) {
           if (fait) return;
@@ -168,7 +174,7 @@
         }
         question(0);
       }
-      if (EX.skill !== "listening") EX.questions.forEach(function (q, qi) {
+      if (EX.skill !== "listening" || !pasActif()) EX.questions.forEach(function (q, qi) {
         var b = el("div", "", ""); b.style.cssText = "border:1px solid #1E2740;background:#141A2B;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px";
         b.appendChild(el("div", "ie-n", (qi + 1) + ". " + esc(q.prompt)));
         var bs = [];
@@ -178,7 +184,7 @@
         });
         w.appendChild(b);
       });
-      if (EX.skill !== "listening") w.appendChild(bouton("ie-p", "Terminer cette partie", function () { if (window.confirm("Envoyer tes réponses ?")) envoyer(); }));
+      if (EX.skill !== "listening" || !pasActif()) w.appendChild(bouton("ie-p", "Terminer cette partie", function () { if (window.confirm("Envoyer tes réponses ?")) envoyer(); }));
       minuteur(EX.duree_min * 60, envoyer);
     }
 
