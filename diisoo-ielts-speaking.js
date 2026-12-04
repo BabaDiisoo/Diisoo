@@ -204,13 +204,14 @@
     function dire(txt) { try { window.Diisoo.voix.debloquer(); return Promise.resolve(window.Diisoo.voix.jouer(txt, "en", {})).catch(function () {}); } catch (e) { return Promise.resolve(); } }
 
     function menu() {
-      arreter(); U.vider(); U.entete("Speaking officiel", U.accueil);
+      arreter(); U.vider(); U.entete("Speaking officiel", function () { if (I.__oralOrig) hub(I.__oralOrig); else U.accueil(); });
       var w = U.racine();
-      w.appendChild(el("p", "", "Le test oral IELTS dure 11 à 14 minutes, avec un examinateur, en 3 parties : (1) questions sur toi, (2) un sujet à développer pendant 1 à 2 minutes après 1 minute de préparation, (3) une discussion plus abstraite."));
-      w.appendChild(bouton("ie-p", '<div class="ie-n">Entraînement</div><div class="ie-s" style="color:#fff;opacity:.92">Retour et réponses types après chaque réponse</div>', function () { lancer("entrainement", [1, 2, 3]); }));
-      w.appendChild(bouton("ie-p", '<div class="ie-n">Examen blanc complet</div><div class="ie-s" style="color:#fff;opacity:.92">Les 3 parties à la suite, retour à la fin comme au vrai test</div>', function () { lancer("examen", [1, 2, 3]); }));
-      w.appendChild(bouton("", '<div class="ie-n">Partie 1 seulement</div><div class="ie-s">3 thèmes, 12 questions</div>', function () { lancer("entrainement", [1]); }));
-      w.appendChild(bouton("", '<div class="ie-n">Parties 2 et 3 seulement</div><div class="ie-s">Sujet, préparation, parole, discussion</div>', function () { lancer("entrainement", [2, 3]); }));
+      w.appendChild(el("p", "", "Bienvenue ! Le vrai test oral dure 11 à 14 minutes avec un examinateur. Il a 3 parties :"));
+      w.appendChild(el("div", "ie-ctx", "<b>1️⃣ Parle de toi</b> : des questions simples sur ta vie<br><b>2️⃣ Un sujet à développer</b> : 1 minute pour préparer, puis 1 à 2 minutes pour parler<br><b>3️⃣ Discussion</b> : on échange sur des idées plus générales"));
+      w.appendChild(bouton("ie-p", '<div class="ie-n">🌱 Entraînement</div><div class="ie-s" style="color:#fff;opacity:.92">Retour et réponses types après chaque réponse</div>', function () { lancer("entrainement", [1, 2, 3]); }));
+      w.appendChild(bouton("ie-p", '<div class="ie-n">🏁 Examen blanc complet</div><div class="ie-s" style="color:#fff;opacity:.92">Les 3 parties à la suite, retour à la fin comme au vrai test</div>', function () { lancer("examen", [1, 2, 3]); }));
+      w.appendChild(bouton("", '<div class="ie-n">1️⃣ Partie 1 seulement</div><div class="ie-s">3 thèmes, 12 questions</div>', function () { lancer("entrainement", [1]); }));
+      w.appendChild(bouton("", '<div class="ie-n">2️⃣3️⃣ Parties 2 et 3 seulement</div><div class="ie-s">Sujet, préparation, parole, discussion</div>', function () { lancer("entrainement", [2, 3]); }));
       w.appendChild(el("div", "ie-warn", "Diisoo estime ton niveau sur les 4 critères officiels (fluidité, vocabulaire, grammaire, prononciation). Ce n'est pas une note IELTS."));
       w.appendChild(el("div", "ie-note", "Utilise Chrome avec le micro pour la prononciation. Sans micro, tu peux écrire tes réponses. Contenus créés par Diisoo : ce ne sont pas des sujets officiels."));
     }
@@ -242,7 +243,7 @@
 
     function entetePart(titre, sous) {
       var tete = el("div", "ie-top", ""); tete.appendChild(el("h2", "", titre));
-      var x = el("button", "ie-x", "Quitter"); x.onclick = function () { if (confirm("Quitter le test oral ?")) menu(); }; tete.appendChild(x);
+      var x = el("button", "ie-x", "← Retour"); x.onclick = function () { if (confirm("Revenir au menu ? Ton test en cours sera perdu.")) menu(); }; tete.appendChild(x);
       var w = U.racine(); w.appendChild(tete);
       w.appendChild(el("div", "ie-bar", "<i style='width:" + Math.round(S.i / S.e.length * 100) + "%'></i>"));
       if (sous) w.appendChild(el("div", "ie-note", sous));
@@ -355,6 +356,7 @@
     function retour(r) {
       U.vider(); var e = r.e, a = r.a;
       var w = entetePart("Ton retour", null);
+      if (!(e.libre || e.court)) w.appendChild(el("div", "ie-ctx", a.pert.ok && a.n >= 15 ? "<b>👏 Bien joué !</b> Voici comment l'améliorer encore." : "<b>💪 Bon début !</b> Voici comment aller plus loin."));
       w.appendChild(el("div", "ie-ctx", esc(r.texte || "(aucune réponse)")));
       if (e.libre || e.court) { w.appendChild(el("div", "ie-note", "Cette question sert d'introduction, elle n'est pas notée.")); }
       else {
@@ -417,7 +419,16 @@
     return true;
   }
 
-  /* carte dans le parcours IELTS : AJOUTEE sous "Oral (Speaking)", l'ancien oral reste intact */
+  /* Regroupement : la carte "Oral (Speaking)" ouvre un petit menu avec 2 choix. L'ancien oral reste intact (1er choix). */
+  function hub(orig) {
+    var I = window.DiisooIelts, U = I.ui, el = U.el, bouton = U.bouton;
+    I.__oralOrig = orig; U.vider(); U.entete("Oral (Speaking)", U.accueil);
+    var w = U.racine();
+    w.appendChild(el("p", "", "Choisis comment tu veux t'entraîner à parler. Tu peux changer quand tu veux 😊"));
+    w.appendChild(bouton("ie-p", '<div class="ie-n">🎓 Speaking officiel · 3 parties</div><div class="ie-s" style="color:#fff;opacity:.92">Comme au vrai test : questions sur toi, un sujet à développer, une discussion. Avec retour sur tes réponses.</div>', function () { I.speaking(); }));
+    w.appendChild(bouton("", '<div class="ie-n">🎤 Entraînement oral</div><div class="ie-s">Le format habituel de Diisoo, simple et rapide</div>', function () { orig.__bypass = true; orig.click(); orig.__bypass = false; }));
+    w.appendChild(el("div", "ie-note", "Diisoo estime ton niveau, il ne donne pas de note IELTS officielle."));
+  }
   function ajouterCarte() {
     try {
       new MutationObserver(function () {
@@ -425,13 +436,11 @@
         var btns = document.querySelectorAll("button");
         for (var i = 0; i < btns.length; i++) {
           var b = btns[i];
-          if (b.__spk || !/Oral \(Speaking\)/.test(b.textContent) || /officiel/.test(b.textContent)) continue;
+          if (b.__spk || !/Oral \(Speaking\)/.test(b.textContent)) continue;
           b.__spk = true;
-          var n = b.cloneNode(false);
-          n.__spk = true;
-          n.innerHTML = '<div class="ie-n">Speaking officiel (3 parties)</div><div class="ie-s">Nouveau : format du vrai test, avec retour sur les 4 critères</div>';
-          n.addEventListener("click", function () { window.DiisooIelts.speaking(); });
-          b.parentNode.insertBefore(n, b.nextSibling);
+          (function (orig) {
+            orig.addEventListener("click", function (ev) { if (orig.__bypass) return; ev.stopImmediatePropagation(); ev.preventDefault(); hub(orig); }, true);
+          })(b);
         }
       }).observe(document.documentElement, { childList: true, subtree: true });
     } catch (e) {}
