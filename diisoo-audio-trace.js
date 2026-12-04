@@ -21,6 +21,7 @@
         var m = String(arguments[0] || "");
         if (/^Erreur Audio Diisoo/.test(m)) {
           var a = arguments[1];
+          if (/voix preenregistree uniquement|HTTP 404/.test(String((a && (a.message || a)) || ""))) return ce.apply(this, arguments);
           noter("[diisoo-audio] panne voix", (a && (a.message || a)) + " | " + contexte());
         }
       } catch (e) {}
@@ -36,6 +37,5 @@
       g.__at = 1; v.jouer = g; return true;
     } catch (e) { return false; }
   }
-  var n = 0, iv = setInterval(function () { n++; if (brancher() || n > 60) clearInterval(iv); }, 500);
-  setInterval(brancher, 5000);
+  var fait = false, n = 0, iv = setInterval(function () { n++; if (!fait) fait = brancher(); if (fait || n > 60) clearInterval(iv); }, 500);
 })();

@@ -30,9 +30,10 @@
   /* on note la promesse de la dernière lecture pour savoir quand elle se termine (se remet par-dessus les autres modules) */
   function assurer() {
     var V = window.Diisoo && window.Diisoo.voix;
-    if (!V || typeof V.jouer !== "function" || V.jouer === monWrap) return;
+    if (!V || typeof V.jouer !== "function" || V.jouer.__auto) return;
     var o = V.jouer;
     monWrap = function () { var p = o.apply(this, arguments); derniereP = p; return p; };
+    monWrap.__auto = 1;
     V.jouer = monWrap;
   }
 

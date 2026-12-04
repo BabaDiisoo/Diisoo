@@ -1,3 +1,9 @@
+/* Garde anti-empilement de la voix (charge en premier). Interrupteur : ?garde=0 */
+(function () {
+  try { if (new URLSearchParams(location.search).get("garde") === "0") return; } catch (e) {}
+  try { var gj = document.createElement("script"); gj.src = "diisoo-jouer-garde.js?v=20261204a"; (document.head || document.documentElement).appendChild(gj); } catch (e) {}
+})();
+
 /* diisoo-calme : l'ecran ne bouge plus au demarrage. La page reste invisible (fond sombre) jusqu'a ce que l'accueil ait fini de se composer
  * (plus aucun changement pendant 300 ms, 1,5 s au maximum), puis elle apparait d'un coup. Securite : meme si ce script plante, une regle CSS
  * rend la page visible apres 1,8 s. Interrupteur : ?calme=0 */
@@ -137,7 +143,7 @@
   /* Lecture automatique des cartes (Anglais puis Wolof) : fichier autonome, hors bundle. Interrupteur : ?auto=0 */
   try {
     var au = document.createElement("script");
-    au.src = "diisoo-auto.js?v=20261129c";
+    au.src = "diisoo-auto.js?v=20261204a";
     (document.head || document.documentElement).appendChild(au);
   } catch (e) {}
 
@@ -158,7 +164,7 @@
   /* Suspense (plus de compteurs) et anti-repetition des voix : fichier autonome */
   try {
     var su = document.createElement("script");
-    su.src = "diisoo-suspense.js?v=20261129c";
+    su.src = "diisoo-suspense.js?v=20261204a";
     (document.head || document.documentElement).appendChild(su);
   } catch (e) {}
 
@@ -270,7 +276,7 @@
   /* Trace des pannes de voix (usage long). Fichier autonome. Interrupteur : ?audiotrace=0 */
   try {
     var at = document.createElement("script");
-    at.src = "diisoo-audio-trace.js?v=20261203a";
+    at.src = "diisoo-audio-trace.js?v=20261204a";
     (document.head || document.documentElement).appendChild(at);
   } catch (e) {}
 

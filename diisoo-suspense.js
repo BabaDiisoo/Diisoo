@@ -9,7 +9,7 @@
   var mon = null, der = { k: "", t: 0, p: null };
   function garde() {
     var V = window.Diisoo && window.Diisoo.voix;
-    if (!V || typeof V.jouer !== "function" || V.jouer === mon) return;
+    if (!V || typeof V.jouer !== "function" || V.jouer.__sus) return;
     var o = V.jouer;
     mon = function (texte, langue) {
       var k = langue + "|" + norm(texte), now = Date.now();
@@ -18,6 +18,7 @@
       der = { k: k, t: now, p: p };
       return p;
     };
+    mon.__sus = 1;
     V.jouer = mon;
   }
 
