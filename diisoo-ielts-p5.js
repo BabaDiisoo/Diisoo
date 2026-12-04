@@ -12,10 +12,10 @@
     if (!I || !I.ui) return false;
     if (I.blanc) return true;
     var U = I.ui, el = U.el, esc = U.esc, bouton = U.bouton;
-    var M = null, chrono = null, ecoutes = 0, lecture = false;
+    var M = null, chrono = null, ecoutes = 0, lecture = false, qtm = null;
 
     function sb() { return U.sb(); }
-    function stop() { if (chrono) { clearInterval(chrono); chrono = null; } }
+    function stop() { if (chrono) { clearInterval(chrono); chrono = null; } if (qtm) { clearInterval(qtm); qtm = null; } }
     function arreterVoix() { try { window.Diisoo.voix.arreter(); } catch (e) {} }
     function fmt(s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
     function histoLire() { try { return JSON.parse(localStorage.getItem("diisoo_ielts_blancs") || "[]") || []; } catch (e) { return []; } }
@@ -74,7 +74,7 @@
       U.vider(); U.entete(M.nom, quitter);
       var w = U.racine();
       w.appendChild(el("h2", "", "Partie " + (M.i + 1) + " / " + M.steps.length + " : " + esc(s.k === "writing" ? "Écriture" : s.titre)));
-      var regle = s.k === "listening" ? "Tu n'as qu'une seule écoute. Les questions sont visibles pendant l'écoute." : s.k === "reading" ? "Lis le texte puis réponds. Le chrono envoie tes réponses à la fin du temps." : "Écris ta rédaction. À la fin du temps, ton texte est envoyé tel qu'il est.";
+      var regle = s.k === "listening" ? "Tu n'as qu'une seule écoute. Les questions te sont posées une par une après l'écoute, avec 20 secondes pour répondre." : s.k === "reading" ? "Lis le texte puis réponds. Le chrono envoie tes réponses à la fin du temps." : "Écris ta rédaction. À la fin du temps, ton texte est envoyé tel qu'il est.";
       w.appendChild(el("div", "ie-warn", regle + " Il n'y a pas de pause."));
       w.appendChild(bouton("ie-p", "Commencer la partie", function () { section(); }));
     }
@@ -109,7 +109,7 @@
         var bl = bouton("ie-p", "▶ Écouter (une seule fois)", function () {
           if (ecoutes >= 1 || lecture) return; lecture = true; ecoutes++; bl.disabled = true; bl.innerHTML = "🔊 Écoute en cours…";
           var t1 = Date.now(), mots = String(EX.texte || "").split(/\s+/).length;
-          var fin = function () { lecture = false; bl.innerHTML = "Écoute terminée"; };
+          var fin = function () { lecture = false; bl.innerHTML = "Écoute terminée"; pasAPas(); };
           /* le son n'a pas démarré (erreur, ou fin immédiate sur un long texte) : l'écoute n'est pas comptée, on peut réessayer */
           var rate = function () { lecture = false; ecoutes = 0; bl.disabled = false; bl.innerHTML = "⚠️ Le son n'a pas démarré. Touche pour réessayer"; };
           try { window.Diisoo.voix.debloquer(); var lire = function () { return Promise.resolve(window.Diisoo.voix.jouer(EX.texte, "en", {})); };
@@ -119,8 +119,10 @@
           }); } catch (e) { rate(); }
         });
         w.appendChild(bl);
+        w.appendChild(el("div", "ie-note", "Écoute d'abord : les questions te seront posées une par une, après l'audio."));
       }
-      var fait = false;
+      var zone = el("div", "", ""); zone.style.cssText = "display:flex;flex-direction:column;gap:10px"; w.appendChild(zone);
+      var fait = false, pasLance = false;
       function envoyer() {
         if (fait) return; fait = true; stop(); arreterVoix();
         U.vider(); U.entete(M.nom, accueil); U.racine().appendChild(el("p", "", "Correction en cours…"));
@@ -129,7 +131,44 @@
           M.res.push({ k: s.k, titre: EX.titre, bons: r.data.bons, total: r.data.total, taux: r.data.taux, det: r.data.details, EX: EX }); suite();
         }).catch(erreurSection);
       }
-      EX.questions.forEach(function (q, qi) {
+      /* v2 : écoute terminée -> l'examinateur lit chaque question, 20 s pour répondre, passage automatique */
+      function pasAPas() {
+        if (pasLance || fait || EX.skill !== "listening") return; pasLance = true;
+        var n = EX.questions.length;
+        function question(i) {
+          if (fait) return;
+          if (qtm) { clearInterval(qtm); qtm = null; }
+          if (i >= n) { envoyer(); return; }
+          var q = EX.questions[i];
+          zone.innerHTML = "";
+          zone.appendChild(el("h2", "", "Question " + (i + 1) + " / " + n));
+          zone.appendChild(el("div", "ie-bar", "<i style='width:" + Math.round(i / n * 100) + "%'></i>"));
+          zone.appendChild(el("h2", "", esc(q.prompt)));
+          var st = el("div", "", '<div class="ie-row"><span id="ie-qmsg">🎙️ L\'examinateur lit la question…</span><b id="ie-qt"></b></div><div class="ie-bar"><i id="ie-qb" style="width:100%"></i></div>');
+          zone.appendChild(st);
+          var bs = [];
+          (q.options || []).forEach(function (t, oi) {
+            var o = bouton("", esc(t), function () { REP[q.id] = oi; bs.forEach(function (x) { x.classList.remove("ie-sel"); }); o.classList.add("ie-sel"); });
+            bs.push(o); zone.appendChild(o);
+          });
+          zone.appendChild(bouton("ie-p", i === n - 1 ? "Terminer" : "Suivant", function () { question(i + 1); }));
+          var QSEC = 20, partis = false;
+          var go = function () {
+            if (partis || fait) return; partis = true;
+            var reste = QSEC, m = document.getElementById("ie-qmsg"); if (m) m.textContent = "⏱ Réponds maintenant";
+            var t0 = document.getElementById("ie-qt"); if (t0) t0.textContent = reste + " s";
+            qtm = setInterval(function () {
+              reste--;
+              var t = document.getElementById("ie-qt"), bb = document.getElementById("ie-qb");
+              if (t) t.textContent = reste + " s"; if (bb) bb.style.width = Math.max(0, reste / QSEC * 100) + "%";
+              if (reste <= 0) { clearInterval(qtm); qtm = null; question(i + 1); }
+            }, 1000);
+          };
+          try { window.Diisoo.voix.debloquer(); Promise.resolve(window.Diisoo.voix.jouer(q.prompt, "en", {})).then(go, go); } catch (e) { go(); }
+        }
+        question(0);
+      }
+      if (EX.skill !== "listening") EX.questions.forEach(function (q, qi) {
         var b = el("div", "", ""); b.style.cssText = "border:1px solid #1E2740;background:#141A2B;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px";
         b.appendChild(el("div", "ie-n", (qi + 1) + ". " + esc(q.prompt)));
         var bs = [];
@@ -139,7 +178,7 @@
         });
         w.appendChild(b);
       });
-      w.appendChild(bouton("ie-p", "Terminer cette partie", function () { if (window.confirm("Envoyer tes réponses ?")) envoyer(); }));
+      if (EX.skill !== "listening") w.appendChild(bouton("ie-p", "Terminer cette partie", function () { if (window.confirm("Envoyer tes réponses ?")) envoyer(); }));
       minuteur(EX.duree_min * 60, envoyer);
     }
 
