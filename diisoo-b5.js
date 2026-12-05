@@ -1278,7 +1278,7 @@ try{
 
   /* ---------- partage en un geste ---------- */
   var PHRASE = {
-    visa: "pour préparer son visa et son examen d'anglais",
+    visa: "pour préparer ses entretiens et son examen d'anglais",
     business: "pour l'anglais du commerce et des affaires",
     tourisme: "pour parler anglais avec les touristes",
     wolof: "pour apprendre le wolof et l'anglais"
@@ -1501,7 +1501,10 @@ try{
   function charger() {
     if (PROM) return PROM;
     PROM = fetch("exam-formats.json", { cache: "no-cache" }).then(function (r) { return r.json(); })
-      .then(function (j) { REG = j; return j; }).catch(function () { PROM = null; return null; });
+      .then(function (j) {
+        /* Lien privé ?tous=1 : la simulation consulaire (clients de l'agence) remplace l'entretien de mobilité */
+        if (j && j.consulaire && /[?&]tous=1(&|$)/.test(location.search)) j.examens.visa = j.consulaire;
+        REG = j; return j; }).catch(function () { PROM = null; return null; });
     return PROM;
   }
   function son(n) { try { if (window.DiisooSon && window.DiisooSon.jouer) window.DiisooSon.jouer(n); } catch (e) {} }

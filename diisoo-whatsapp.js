@@ -48,7 +48,7 @@
     },
     examensVisas: function (o) {
       o = o || {};
-      ouvrir("EXAMENS-VISAS", ["Bonjour ABC-GLOBAL,", "Ma question porte sur : " + (o.sujet || "examen / visa") + ".", o.details || ""].concat(lignesCommunes()));
+      ouvrir("EXAMENS-VISAS", ["Bonjour ABC-GLOBAL,", "Ma question porte sur : " + (o.sujet || "examen / entretien") + ".", o.details || ""].concat(lignesCommunes()));
     },
     supportTech: function (o) {
       o = o || {};

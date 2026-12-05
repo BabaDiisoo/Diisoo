@@ -116,15 +116,15 @@
     if (document.getElementById("dar")) return;
     var o = document.createElement("div"); o.id = "dar";
     o.innerHTML =
-      '<div class="k">Entretien visa · 1 minute</div>' +
-      '<h1>Écoute la question, réponds à voix haute</h1><div class="d">Un petit aperçu de Diisoo : anglais, wolof, visa et examens, gratuit.</div>' +
+      '<div class="k">Entretien en anglais · 1 minute</div>' +
+      '<h1>Écoute la question, réponds à voix haute</h1><div class="d">Un petit aperçu de Diisoo : anglais, wolof, entretiens et examens, gratuit.</div>' +
       '<div class="q" id="dar-q">' + QUESTION + '</div>' +
       '<button class="b2" id="dar-ec" type="button">🔊 Écouter la question</button>' +
       '<button class="m" id="dar-mic" type="button" aria-label="Parler">🎙️</button>' +
       '<div class="r" id="dar-r">Touche le micro et réponds en anglais.</div>' +
       '<div id="dar-fin" style="display:none;width:100%;max-width:320px;flex-direction:column;gap:8px;align-items:center">' +
       '<button class="b2" id="dar-mod" type="button">🔊 Écouter une réponse modèle</button>' +
-      '<button class="b1" id="dar-visa" type="button">Continuer l\'entretien visa</button>' +
+      '<button class="b1" id="dar-visa" type="button">Continuer l\'entretien</button>' +
       '<button class="b2" id="dar-ex" type="button">Voir tous les examens</button></div>' +
       '<button class="b2" id="dar-pass" type="button">Ouvrir toute l\'application Diisoo</button>' +
       '<div class="d">Préparation indépendante. Diisoo n\'est pas affilié aux organismes d\'examen.</div>';

@@ -59,7 +59,8 @@ try:
             if "id" not in t or "titre" not in t: bloquants.append("Test sans id ou titre dans %s" % k)
         ids = [t.get("id") for t in e.get("tests", [])]
         if len(ids) != len(set(ids)): bloquants.append("Identifiants de test en double dans %s" % k)
-    for b, lst in ef["visa"].get("pool", {}).items():
+    tout = json.load(open("exam-formats.json", encoding="utf-8"))
+    for b, lst in list(ef["visa"].get("pool", {}).items()) + list(tout.get("consulaire", {}).get("pool", {}).items()):
         qq = [x["q"] for x in lst]
         if len(qq) != len(set(qq)): bloquants.append("Question en double dans la réserve visa (%s)" % b)
         for x in lst:

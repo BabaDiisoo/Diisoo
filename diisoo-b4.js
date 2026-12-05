@@ -3033,18 +3033,26 @@ try{
 try{
 /* ---- diisoo-mission-visa.js ---- */
 /* diisoo-mission-visa.js v1 : Mission « Entretien visa »
-   L'app joue l'officier (voix), la personne repond a voix haute (micro). 5 questions, 4 bonnes reponses sur 5 = badge « Entretien reussi ».
+   L'app joue le jury (ou l'officier avec ?tous=1) (voix), la personne repond a voix haute (micro). 5 questions, 4 bonnes reponses sur 5 = badge « Entretien reussi ».
    Bouton place en haut du theme « Visa & Entretien consulaire » (Anglais). Essai : https://diisoo.sn/?mission=visa */
 (function () {
   "use strict";
   if (window.DiisooMissionVisa) return;
   var Q = [
+    { q: "What would you like to study?", kw: /study|management|science|engineering|health|business|english|computer|agriculture/i, m: "I would like to study business management." },
+    { q: "Why did you choose this university?", kw: /because|program|course|quality|professor|good|strong/i, m: "I chose it because it has a strong program." },
+    { q: "How will you pay for your studies?", kw: /scholarship|savings|family|myself|my |parents|work/i, m: "A scholarship and my family will pay." },
+    { q: "Where will you live during your studies?", kw: /campus|residence|room|family|apartment|house|friend/i, m: "I will live in a student residence." },
+    { q: "What will you do after your studies?", kw: /return|come back|senegal|work|business|help|start|teach/i, m: "I will return to Senegal and start my project." }
+  ];
+  var Q_CONSULAIRE = [
     { q: "What is the purpose of your trip?", kw: /business|visit|family|study|tourism|holiday|travel|buy|work/i, m: "I am travelling for business." },
     { q: "How long will you stay?", kw: /day|week|month/i, m: "I will stay for ten days." },
     { q: "Where will you stay?", kw: /hotel|friend|family|brother|sister|house|apartment/i, m: "I will stay at a hotel." },
     { q: "Who is paying for your trip?", kw: /myself|my |family|company|brother|sister|father|mother|employer/i, m: "I am paying for myself." },
     { q: "How can I be sure that you will come back?", kw: /family|business|shop|job|work|ticket|return|home|children|wife|husband/i, m: "My family and my business are in Senegal." }
-  ];
+  ];  if (/[?&]tous=1(&|$)/.test(location.search)) Q = Q_CONSULAIRE;
+
   function noter(n, d) { try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", n, d || ""); } catch (e) {} }
   function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
   function parler(t) { try { if (typeof speak === "function") return speak(t, "en-US", 0.9); } catch (e) {} }

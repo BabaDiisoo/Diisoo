@@ -48,10 +48,13 @@
     if (h) { return; }
     h = document.createElement("div"); h.id = "xh-hub";
     h.innerHTML = "<h2>Examens &amp; Mobilité académique</h2><p class='xh-s'>Format réel, avec ta voix. Choisis ton examen.</p>";
-    var big = btn("xh-big", "🎙️", "Préparation aux entretiens", "Entretien en anglais, à l'oral", function () {
-      try { generalThemeId = "visa"; openGeneralModule(); } catch (e) {}
+    var big = btn("xh-big", "🎙️", "Préparation aux entretiens", "Mobilité académique : études et bourse", function () {
+      ouv("visa");
     });
     h.appendChild(big);
+    if (/[?&]tous=1(&|$)/.test(location.search)) {
+      big.querySelector(".xh-n").innerHTML = "Entretien consulaire<small>Simulation réservée aux clients de l'agence</small>";
+    }
     var g = document.createElement("div"); g.className = "xh-g";
     EX.forEach(function (e) { g.appendChild(btn(e[0] === "business" ? "xh-biz" : "", e[1], e[2], e[3], function () { ouv(e[0]); })); });
     h.appendChild(g);

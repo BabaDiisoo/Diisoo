@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "mis_a_jour": "2026-11-02",
+ "mis_a_jour": "2026-12-05",
  "note": "Registre des formats d'examens. Pour suivre un changement officiel, on modifie ce fichier seulement : le moteur diisoo-exams2.js lit les tâches, les durées et les banques d'items ici. Les tests sont originaux (créés pour Diisoo), construits sur le format publié de chaque examen. Aucun sujet officiel n'est copié.",
  "examens": {
   "ielts": {
@@ -2763,86 +2763,86 @@
    ]
   },
   "visa": {
-   "nom": "Entretien visa · Consulat",
-   "court": "Visa",
-   "groupe": "Visa",
+   "nom": "Entretien de mobilité académique",
+   "court": "Mobilité",
+   "groupe": "Mobilité",
    "bouton": "Entretien",
-   "format": "Entretien consulaire en anglais, questions tirées au sort sans répétition",
-   "verifie_le": "2026-11-21",
-   "confiance": "Scénarios créés par Diisoo à partir des questions fréquentes des entretiens de visa (tourisme, études, affaires, famille). Ce n'est pas un test officiel : il t'entraîne à répondre calmement, avec des phrases courtes et claires.",
-   "resume": "Comme au guichet d'une ambassade : documents, identité, but du voyage, séjour, argent, attaches au pays, voyages précédents, puis une question surprise. 12 questions courtes, tirées au hasard parmi 162, jamais les mêmes d'une séance à l'autre.",
+   "format": "Entretien d'admission et de bourse en anglais, questions tirées au sort sans répétition",
+   "verifie_le": "2026-12-05",
+   "confiance": "Scénarios créés par Diisoo à partir de questions fréquentes aux entretiens d'admission, de bourse et d'échange. Ce n'est pas un entretien officiel et il ne garantit aucune admission : il t'entraîne à répondre avec des phrases courtes et claires.",
+   "resume": "Comme devant un jury : présentation, parcours, projet d'études, université, bourse, vie sur le campus, retour au pays, puis une question surprise. 12 questions tirées au hasard parmi 59.",
    "gratuits": 6,
    "sources": [],
    "taches": [
     {
      "id": "documents",
      "type": "question",
-     "titre": "Accueil et documents",
+     "titre": "Accueil et présentation",
      "nb": 1,
      "prep_s": 0,
-     "rep_s": 12,
-     "banque": "documents",
-     "consigne": "L'officier prend ton dossier. Réponds simplement."
+     "rep_s": 15,
+     "banque": "ac_accueil",
+     "consigne": "Le jury t'accueille. Présente-toi simplement."
     },
     {
      "id": "identite",
      "type": "question",
-     "titre": "Identité",
+     "titre": "Parcours et expérience",
      "nb": 2,
      "prep_s": 0,
-     "rep_s": 15,
-     "banque": "identite",
-     "consigne": "Réponds par une ou deux phrases courtes."
+     "rep_s": 25,
+     "banque": "ac_parcours",
+     "consigne": "Donne un fait précis et un exemple."
     },
     {
      "id": "but",
      "type": "question",
-     "titre": "But du voyage",
+     "titre": "Projet d'études",
      "nb": 2,
      "prep_s": 0,
-     "rep_s": 20,
-     "banque": "but",
-     "consigne": "Explique pourquoi tu voyages. Sois clair et honnête."
+     "rep_s": 30,
+     "banque": "ac_projet",
+     "consigne": "Explique ce que tu veux étudier et pourquoi."
     },
     {
      "id": "sejour",
      "type": "question",
-     "titre": "Séjour prévu",
-     "nb": 1,
+     "titre": "Université et programme",
+     "nb": 2,
      "prep_s": 0,
-     "rep_s": 18,
-     "banque": "sejour",
-     "consigne": "Donne des dates et des lieux précis."
+     "rep_s": 25,
+     "banque": "ac_universite",
+     "consigne": "Montre que tu connais le programme choisi."
     },
     {
      "id": "finances",
      "type": "question",
-     "titre": "Argent et financement",
+     "titre": "Bourse et financement",
      "nb": 2,
      "prep_s": 0,
-     "rep_s": 20,
-     "banque": "finances",
-     "consigne": "Montre que tu peux payer ton voyage."
+     "rep_s": 25,
+     "banque": "ac_bourse",
+     "consigne": "Montre ta motivation et ton budget."
     },
     {
      "id": "attaches",
      "type": "question",
-     "titre": "Attaches au pays",
-     "nb": 2,
+     "titre": "Vie sur le campus",
+     "nb": 1,
      "prep_s": 0,
-     "rep_s": 25,
-     "banque": "attaches",
-     "consigne": "Montre que tu reviendras : famille, travail, maison."
+     "rep_s": 20,
+     "banque": "ac_vie",
+     "consigne": "Dis comment tu vas t'adapter."
     },
     {
      "id": "antecedents",
      "type": "question",
-     "titre": "Voyages précédents",
+     "titre": "Retour au pays et impact",
      "nb": 1,
      "prep_s": 0,
-     "rep_s": 15,
-     "banque": "antecedents",
-     "consigne": "Réponds avec honnêteté. Ne mens jamais à un consulat."
+     "rep_s": 30,
+     "banque": "ac_retour",
+     "consigne": "Explique ce que tu apporteras à ton pays."
     },
     {
      "id": "suivi",
@@ -2850,2108 +2850,709 @@
      "titre": "Question surprise",
      "nb": 1,
      "prep_s": 0,
-     "rep_s": 25,
-     "banque": "suivi",
-     "consigne": "Une question inattendue, comme dans un vrai entretien. Reste calme."
+     "rep_s": 30,
+     "banque": "ac_surprise",
+     "consigne": "Une question inattendue. Reste calme."
     }
    ],
    "tests": [
     {
-     "id": "d-tourisme",
-     "titre": "✈️ Visa tourisme",
-     "dyn": "tourisme"
+     "id": "m-licence",
+     "titre": "🎓 Licence",
+     "dyn": "licence"
     },
     {
-     "id": "d-etudes",
-     "titre": "🎓 Visa études",
-     "dyn": "etudes"
+     "id": "m-master",
+     "titre": "📘 Master",
+     "dyn": "master"
     },
     {
-     "id": "d-affaires",
-     "titre": "💼 Visa affaires",
-     "dyn": "affaires"
+     "id": "m-bourse",
+     "titre": "🏅 Bourse d'études",
+     "dyn": "bourse"
     },
     {
-     "id": "d-famille",
-     "titre": "👨‍👩‍👧 Visite familiale",
-     "dyn": "famille"
+     "id": "m-echange",
+     "titre": "🌍 Programme d'échange",
+     "dyn": "echange"
     },
     {
-     "id": "d-soins",
-     "titre": "🏥 Soins médicaux",
-     "dyn": "soins"
+     "id": "m-formation",
+     "titre": "🛠️ Formation courte",
+     "dyn": "formation"
     },
     {
-     "id": "d-mixte",
+     "id": "m-mixte",
      "titre": "🎲 Entretien surprise",
      "dyn": "mixte"
     }
    ],
    "pool": {
-    "documents": [
+    "ac_accueil": [
      {
-      "q": "Good morning. May I see your passport and your supporting documents?",
-      "cles": [
-       "passport|here|documents",
-       "please|thank|good morning"
-      ],
-      "modele": "Good morning. Here is my passport and my documents. Thank you.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Do you have the invitation letter from your host?",
-      "cles": [
-       "yes|have|letter",
-       "host|friend|cousin|sister|brother|invitation"
-      ],
-      "modele": "Yes, I have the letter from my cousin. It shows her address and her phone number.",
-      "v": [
-       "famille",
-       "tourisme"
-      ]
-     },
-     {
-      "q": "Where is your admission letter from the university?",
-      "cles": [
-       "admission|letter|here",
-       "university|school|accepted"
-      ],
-      "modele": "Here is my admission letter. The university accepted me for the master's programme.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Do you have your bank statements for the last three months?",
-      "cles": [
-       "bank|statements|yes",
-       "months|three|salary|money"
-      ],
-      "modele": "Yes, I have my bank statements for three months. They show my salary and my savings.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Is this your business registration document?",
-      "cles": [
-       "business|registration|yes",
-       "company|name|years"
-      ],
-      "modele": "Yes, this is my business registration. My company has existed for six years.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Do you have the medical appointment confirmation from the hospital?",
-      "cles": [
-       "appointment|hospital|yes",
-       "doctor|treatment|date"
-      ],
-      "modele": "Yes, here is the confirmation from the hospital. The appointment is with the heart doctor on the tenth.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "Can you show me your hotel reservation?",
-      "cles": [
-       "hotel|reservation|here",
-       "nights|days|booked"
-      ],
-      "modele": "Yes, here it is. I booked a hotel for seven nights near the city centre.",
-      "v": [
-       "tourisme",
-       "affaires"
-      ]
-     },
-     {
-      "q": "Do you have travel insurance?",
-      "cles": [
-       "insurance|yes|have",
-       "medical|trip|covers"
-      ],
-      "modele": "Yes, I bought travel insurance. It covers medical costs during my trip.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Is this the only passport you have?",
-      "cles": [
-       "only|yes|one",
-       "passport|old|valid"
-      ],
-      "modele": "Yes, it is my only passport. It is valid for two more years.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Who signed this sponsorship letter?",
-      "cles": [
-       "signed|sponsor|my",
-       "uncle|brother|father|sister|friend|employer"
-      ],
-      "modele": "My uncle signed it. He lives there and he will pay for my studies.",
-      "v": [
-       "etudes",
-       "famille"
-      ]
-     },
-     {
-      "q": "Do you have a letter from your employer?",
-      "cles": [
-       "letter|employer|yes",
-       "leave|work|company|job"
-      ],
-      "modele": "Yes, my employer gave me a letter. It says I have two weeks of leave and I must return to work.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     }
-    ],
-    "identite": [
-     {
-      "q": "What is your name and how old are you?",
+      "q": "Good morning. Please introduce yourself in a few words.",
       "cles": [
        "name|am",
-       "years|old"
+       "from|live|study|work"
       ],
-      "modele": "My name is Awa Diop and I am twenty-eight years old.",
+      "modele": "Good morning. My name is Awa Diop and I come from Thiès, Senegal.",
       "v": [
-       "tourisme"
+       "*"
       ]
      },
      {
-      "q": "Where do you live and what do you do?",
+      "q": "Hello, and welcome. How are you today?",
       "cles": [
-       "live|from",
-       "work|job|study|teacher|nurse|trader|driver"
+       "fine|good|well|great",
+       "thank|you"
       ],
-      "modele": "I live in Thiès, Senegal. I work as a seamstress in my own shop.",
+      "modele": "I am very well, thank you. I am happy to be here.",
       "v": [
-       "tourisme"
+       "*"
       ]
      },
      {
-      "q": "Are you married? Do you have children?",
+      "q": "May I see your application file?",
       "cles": [
-       "married|single",
-       "children|child|daughter|son|no"
+       "yes|here",
+       "file|documents|letter"
       ],
-      "modele": "I am married and I have two children. They live with my husband in Thiès.",
+      "modele": "Yes, of course. Here is my application file with my documents.",
       "v": [
-       "tourisme"
+       "*"
       ]
      },
      {
-      "q": "Please introduce yourself.",
+      "q": "Can you tell me your full name and your city?",
       "cles": [
        "name|am",
-       "student|study|school|university|bac"
+       "city|from|live"
       ],
-      "modele": "My name is Moussa Fall. I am twenty years old and I finished high school in Thiès.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "What was your result at the baccalaureate?",
-      "cles": [
-       "bac|baccalaureate|result|mention",
-       "good|well|passed|mark|honours"
-      ],
-      "modele": "I passed the baccalaureate with a good mention.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Do you speak English or French well?",
-      "cles": [
-       "yes|no|little|well|good",
-       "English|French"
-      ],
-      "modele": "Yes, I speak French and English well. I also have an English certificate.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "What is your job and where do you work?",
-      "cles": [
-       "work|job|manager|owner|director",
-       "company|shop|agency|business"
-      ],
-      "modele": "I am the manager of a travel agency in Thiès. I have worked there for six years.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "How long has your company existed?",
-      "cles": [
-       "years|year|since",
-       "company|agency|business"
-      ],
-      "modele": "My company has existed since two thousand twenty-two. It has three employees.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "What do you sell or what services do you offer?",
-      "cles": [
-       "sell|offer|service|product",
-       "travel|spare|parts|clothes|food|transport"
-      ],
-      "modele": "My agency offers flight tickets, hotels and travel services for individuals and companies.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Please tell me your name and your date of birth.",
-      "cles": [
-       "name|am",
-       "born|birth|nineteen|twenty|January|February|March|April|May|June|July|August|September|October|November|December"
-      ],
-      "modele": "My name is Fatou Sow. I was born on the tenth of May, nineteen ninety-five.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "What do you do in Senegal?",
-      "cles": [
-       "work|job|study|student|teacher|nurse|trader",
-       "Senegal|Thiès|Dakar"
-      ],
-      "modele": "I work as a nurse in a clinic in Thiès.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "Are your parents alive? Do you live with them?",
-      "cles": [
-       "mother|father|parents",
-       "live|lives|alive|house"
-      ],
-      "modele": "My mother is alive and I live with her. My father passed away.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "Please tell me your name and your job.",
-      "cles": [
-       "name|am",
-       "work|job|retired|student|farmer|teacher|trader"
-      ],
-      "modele": "My name is Ibrahima Ndiaye. I am a teacher in Thiès.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "Who is the patient, you or someone else?",
-      "cles": [
-       "patient|I|my|me",
-       "mother|father|son|daughter|wife|husband|myself"
-      ],
-      "modele": "The patient is my father. I will travel with him as his companion.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "How old is the patient?",
-      "cles": [
-       "years|old|age",
-       "sixty|seventy|fifty|forty|\\d"
-      ],
-      "modele": "My father is sixty-eight years old.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "Tell me about yourself and your work.",
-      "cles": [
-       "name|am",
-       "work|job|mechanic|tailor|farmer|teacher|nurse|trader"
-      ],
-      "modele": "My name is Cheikh Mbaye. I am a mechanic and I have my own garage in Thiès.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "How many years of experience do you have?",
-      "cles": [
-       "years|year",
-       "experience|work|worked"
-      ],
-      "modele": "I have ten years of experience in car repair.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Do you have a diploma or a certificate?",
-      "cles": [
-       "yes|no",
-       "diploma|certificate|degree|training"
-      ],
-      "modele": "Yes, I have a professional certificate in mechanics.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Please tell me your name and your situation.",
-      "cles": [
-       "name|am",
-       "work|job|married|single|student|business"
-      ],
-      "modele": "My name is Mariama Ba. I am married and I run a small shop in Thiès.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     },
-     {
-      "q": "Have you applied for a visa before?",
-      "cles": [
-       "yes|no",
-       "once|twice|before|last year|refused|accepted"
-      ],
-      "modele": "Yes, I applied last year, but my visa was refused.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     },
-     {
-      "q": "Why do you think your visa was refused?",
-      "cles": [
-       "documents|proof|money|bank|invitation|reason",
-       "not|missing|enough|incomplete|unclear"
-      ],
-      "modele": "I think my documents were incomplete. I did not have enough proof of my income.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     },
-     {
-      "q": "Please introduce yourself and your organisation.",
-      "cles": [
-       "name|am",
-       "organisation|association|company|university|project|work"
-      ],
-      "modele": "My name is Khady Sarr. I work for a small association that supports women in Thiès.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "What is your position there?",
-      "cles": [
-       "I|my|am|coordinator|manager|director|teacher|member",
-       "association|organisation|project|company"
-      ],
-      "modele": "I am the project coordinator of my association.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "How long have you worked there?",
-      "cles": [
-       "years|year|since|months",
-       "work|worked|association|organisation"
-      ],
-      "modele": "I have worked there for four years.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "What is your full name?",
-      "cles": [
-       "name|my",
-       "is|am"
-      ],
-      "modele": "My name is Awa Diop.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "How old are you?",
-      "cles": [
-       "years|old",
-       "am|i"
-      ],
-      "modele": "I am thirty-two years old.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "What do you do for a living?",
-      "cles": [
-       "work|job|teacher|nurse|trader|driver|study|business",
-       "for|as|in"
-      ],
-      "modele": "I work as a teacher in a private school in Thiès.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Are you married?",
-      "cles": [
-       "married|single|divorced",
-       "husband|wife|children|no|yes"
-      ],
-      "modele": "Yes, I am married. My husband works in Dakar.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Where do you live in Senegal?",
-      "cles": [
-       "live",
-       "Thiès|Dakar|Saint-Louis|Kaolack|Touba|Ziguinchor|house|city"
-      ],
-      "modele": "I live in Thiès with my family, in a rented house.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Do you have children?",
-      "cles": [
-       "children|child|son|daughter|no",
-       "two|one|three|yes|have"
-      ],
-      "modele": "Yes, I have two children. They are six and nine years old.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Where were you born?",
-      "cles": [
-       "born",
-       "Senegal|Dakar|Thiès|city|village"
-      ],
-      "modele": "I was born in Thiès, Senegal.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "What is your level of education?",
-      "cles": [
-       "degree|bachelor|master|high school|university|studied",
-       "in|from"
-      ],
-      "modele": "I have a bachelor's degree in transport and logistics.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Who do you live with?",
-      "cles": [
-       "live|with",
-       "family|parents|wife|husband|children|alone"
-      ],
-      "modele": "I live with my wife and our two children.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "How long have you had your current job?",
-      "cles": [
-       "for|years|since",
-       "job|work|company|school"
-      ],
-      "modele": "I have worked in the same company for five years.",
+      "modele": "My full name is Moussa Ndiaye and I live in Dakar.",
       "v": [
        "*"
       ]
      }
     ],
-    "but": [
+    "ac_parcours": [
      {
-      "q": "Why do you want to go to France?",
+      "q": "What did you study before?",
       "cles": [
-       "visit|tourist|holiday|see|trip",
-       "friend|cousin|city|Paris|museum"
+       "studied|study|degree|diploma",
+       "school|university|business|science|english"
       ],
-      "modele": "I want to visit Paris for a holiday. I would like to see the museums and the Eiffel Tower.",
+      "modele": "I studied transport and logistics at a university in Dakar.",
       "v": [
-       "tourisme"
+       "*"
       ]
      },
      {
-      "q": "How long will you stay in France?",
+      "q": "What was your favourite subject, and why?",
       "cles": [
-       "days|weeks|week",
-       "return|come back|back"
+       "favourite|like|enjoyed",
+       "because"
       ],
-      "modele": "I will stay for two weeks. Then I will come back to Senegal.",
+      "modele": "My favourite subject was English because I like to communicate with people.",
       "v": [
-       "tourisme"
+       "*"
       ]
      },
      {
-      "q": "Where will you sleep?",
+      "q": "Tell me about your work experience.",
       "cles": [
-       "hotel|friend|cousin|apartment|booked|reservation"
+       "work|worked|job",
+       "year|years|company|school|shop"
       ],
-      "modele": "I will stay in a hotel in Paris. I have a reservation for fourteen nights.",
+      "modele": "I worked for two years in a travel agency in Thiès.",
       "v": [
-       "tourisme"
+       "*"
       ]
      },
      {
-      "q": "Do you know someone in France?",
+      "q": "What is your greatest achievement so far?",
       "cles": [
-       "yes|no",
-       "cousin|friend|brother|sister|nobody|nobody"
+       "proud|achievement|succeeded|won",
+       "because|my"
       ],
-      "modele": "No, I do not know anyone there. I travel alone as a tourist.",
+      "modele": "I am proud of my diploma because I studied and worked at the same time.",
       "v": [
-       "tourisme"
+       "*"
       ]
      },
      {
-      "q": "Why do you want to study abroad?",
+      "q": "How did you learn English?",
       "cles": [
-       "study|degree|course|programme",
-       "better|quality|opportunity|good"
+       "learn|learned|practise|study",
+       "school|app|course|every day"
       ],
-      "modele": "I want to study abroad because the programme is excellent and it will give me a better professional future.",
+      "modele": "I learned English at school and I practise every day.",
       "v": [
-       "etudes"
+       "*"
       ]
      },
+     {
+      "q": "Tell me about a difficulty you overcame.",
+      "cles": [
+       "difficult|problem|hard",
+       "worked|learned|solved"
+      ],
+      "modele": "It was difficult to study and work, but I learned to plan my time.",
+      "v": [
+       "*"
+      ]
+     },
+     {
+      "q": "Are you involved in your community?",
+      "cles": [
+       "yes|volunteer|help|member",
+       "community|association|young|school"
+      ],
+      "modele": "Yes, I volunteer in a youth association and I help students.",
+      "v": [
+       "*"
+      ]
+     },
+     {
+      "q": "What are your strengths as a student?",
+      "cles": [
+       "strength|am",
+       "hard|organised|motivated|curious"
+      ],
+      "modele": "I am motivated and organised. I always finish my work on time.",
+      "v": [
+       "*"
+      ]
+     }
+    ],
+    "ac_projet": [
+     {
+      "q": "What would you like to study?",
+      "cles": [
+       "study|would like|want",
+       "management|science|engineering|health|business|english|agriculture|computer"
+      ],
+      "modele": "I would like to study logistics management.",
+      "v": [
+       "*"
+      ]
+     },
+     {
+      "q": "Why did you choose this field?",
+      "cles": [
+       "because|choose|chose",
+       "country|work|future|job|love"
+      ],
+      "modele": "I chose this field because my country needs good logistics experts.",
+      "v": [
+       "*"
+      ]
+     },
+     {
+      "q": "Why do you want to do a Bachelor's degree abroad?",
+      "cles": [
+       "because|want",
+       "learn|skills|experience|quality"
+      ],
+      "modele": "I want to learn new skills and gain international experience.",
+      "v": [
+       "licence"
+      ]
+     },
+     {
+      "q": "Why do you want to do a Master's degree now?",
+      "cles": [
+       "because|now|want",
+       "experience|skills|career"
+      ],
+      "modele": "Now I have work experience and I want to improve my skills.",
+      "v": [
+       "master"
+      ]
+     },
+     {
+      "q": "What topic would you like to research?",
+      "cles": [
+       "research|topic|study",
+       "transport|water|education|energy|health|agriculture"
+      ],
+      "modele": "I would like to research transport for farm products in Senegal.",
+      "v": [
+       "master"
+      ]
+     },
+     {
+      "q": "What skill do you want to gain from this training?",
+      "cles": [
+       "skill|learn|gain|want",
+       "digital|management|teaching|technical|business"
+      ],
+      "modele": "I want to gain digital skills to help small businesses.",
+      "v": [
+       "formation"
+      ]
+     },
+     {
+      "q": "Why do you want to join an exchange program?",
+      "cles": [
+       "because|want",
+       "culture|learn|english|share"
+      ],
+      "modele": "I want to learn about another culture and share my own culture.",
+      "v": [
+       "echange"
+      ]
+     },
+     {
+      "q": "What do you already know about this subject?",
+      "cles": [
+       "know|learned|studied",
+       "about|experience|work|school"
+      ],
+      "modele": "I already know the basics because I studied it and I worked in this area.",
+      "v": [
+       "*"
+      ]
+     },
+     {
+      "q": "How is this project connected to your past experience?",
+      "cles": [
+       "because|connected|experience",
+       "work|studied|job"
+      ],
+      "modele": "It is connected to my job. I want to do it better.",
+      "v": [
+       "*"
+      ]
+     },
+     {
+      "q": "Describe your study project in two sentences.",
+      "cles": [
+       "project|want|study",
+       "then|after|help|become"
+      ],
+      "modele": "I want to study agriculture. After that, I want to help farmers in my region.",
+      "v": [
+       "bourse"
+      ]
+     }
+    ],
+    "ac_universite": [
      {
       "q": "Why did you choose this university?",
       "cles": [
-       "university|school|programme|course",
-       "engineering|business|computer|medicine|master|degree"
+       "because|choose|chose",
+       "program|programme|quality|courses|professors"
       ],
-      "modele": "I chose this university because it has a strong computer science programme. It offers good internships.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "How long is your programme?",
-      "cles": [
-       "year|years|two|three|semester"
-      ],
-      "modele": "My programme lasts three years. I will start in September.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Where will you live during your studies?",
-      "cles": [
-       "student|residence|room|apartment|campus|uncle|aunt"
-      ],
-      "modele": "I will live in a student residence near the university. I have already booked a room.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Why are you travelling to China?",
-      "cles": [
-       "buy|supplier|meeting|fair|factory|business",
-       "goods|products|parts|machines|clothes"
-      ],
-      "modele": "I am going to China to meet suppliers and buy goods for my business. I will also visit a trade fair.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Who will you meet there?",
-      "cles": [
-       "supplier|partner|company|manager|client",
-       "invitation|letter|contact|meeting|appointment"
-      ],
-      "modele": "I will meet two suppliers in Guangzhou. I have an invitation letter and a list of appointments.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "How long will the trip last?",
-      "cles": [
-       "days|week|weeks",
-       "return|back|come back"
-      ],
-      "modele": "The trip will last ten days. I return to Dakar on the eleventh day.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Have you worked with this company before?",
-      "cles": [
-       "yes|no",
-       "order|ordered|bought|contract|first|before"
-      ],
-      "modele": "Yes, I made two small orders last year. This time I want to sign a larger contract.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Why do you want to visit your sister?",
-      "cles": [
-       "sister|brother|aunt|uncle|family",
-       "visit|see|miss|birthday|wedding|baby"
-      ],
-      "modele": "I want to visit my sister because I miss her. She has a new baby and I want to meet him.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "When did you last see her?",
-      "cles": [
-       "year|years|ago|month|months",
-       "last|before|saw|ago"
-      ],
-      "modele": "I last saw her three years ago in Dakar.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "Where will you stay and for how long?",
-      "cles": [
-       "sister|her|house|apartment|home",
-       "weeks|days|month"
-      ],
-      "modele": "I will stay at my sister's apartment in Lyon for three weeks.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "What does your sister do in France?",
-      "cles": [
-       "work|works|student|job|nurse|teacher|resident",
-       "France|Lyon|Paris"
-      ],
-      "modele": "My sister works as a nurse in Lyon. She has lived in France for six years.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "What is the medical problem?",
-      "cles": [
-       "heart|eye|kidney|cancer|bone|surgery|illness|disease|treatment|problem",
-       "doctor|hospital|specialist"
-      ],
-      "modele": "My father has a heart problem. The doctors in Senegal say he needs a specialist operation.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "Why can he not be treated in Senegal?",
-      "cles": [
-       "equipment|specialist|machine|expert|no|not",
-       "Senegal|here|country"
-      ],
-      "modele": "The specialist and the equipment he needs are not available in Senegal.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "Which hospital accepted him?",
-      "cles": [
-       "hospital|clinic",
-       "Paris|Lyon|Marseille|France|appointment|accepted"
-      ],
-      "modele": "A hospital in Paris accepted him. I have the appointment letter and the doctor's report.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "How long will you stay?",
-      "cles": [
-       "weeks|days|month|months",
-       "treatment|operation|recovery|return"
-      ],
-      "modele": "We will stay for about six weeks, until the end of the treatment.",
-      "v": [
-       "soins",
-       "etudes"
-      ]
-     },
-     {
-      "q": "Why do you want to follow this training?",
-      "cles": [
-       "training|course|learn|skills",
-       "modern|new|better|electric|machines|technology"
-      ],
-      "modele": "I want to learn modern techniques for electric cars. It will improve my skills and my garage.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Who organises the training?",
-      "cles": [
-       "company|school|centre|institute|organisation",
-       "Germany|France|Belgium|Italy|Spain|invited"
-      ],
-      "modele": "A technical institute in Germany organises it. I have an invitation and a registration letter.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "How will you pay for the training and your stay?",
-      "cles": [
-       "pay|paid|scholarship|company|savings|my|sponsor",
-       "training|stay|food|hotel"
-      ],
-      "modele": "The institute covers the training costs. I will pay for my housing with my savings.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "What has changed since your last application?",
-      "cles": [
-       "new|more|now|changed|better",
-       "bank|statement|income|business|job|documents"
-      ],
-      "modele": "Now I have six months of bank statements and my business is stable. My documents are complete.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     },
-     {
-      "q": "What is the purpose of this trip?",
-      "cles": [
-       "visit|tourism|holiday|family|friend|trade fair|conference",
-       "days|weeks|stay"
-      ],
-      "modele": "I want to visit my cousin in Madrid for two weeks.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     },
-     {
-      "q": "Do you have an invitation?",
-      "cles": [
-       "yes|no",
-       "cousin|friend|brother|sister|letter|invitation"
-      ],
-      "modele": "Yes, I have an invitation letter from my cousin and a copy of her residence permit.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     },
-     {
-      "q": "Where will you stay?",
-      "cles": [
-       "cousin|friend|hotel|apartment|house",
-       "Madrid|Spain|city"
-      ],
-      "modele": "I will stay at my cousin's apartment in Madrid.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     },
-     {
-      "q": "What is the name of the event?",
-      "cles": [
-       "conference|forum|summit|workshop|fair|congress",
-       "name|called|is"
-      ],
-      "modele": "It is the African Women Entrepreneurs Forum in Brussels.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Why were you invited?",
-      "cles": [
-       "invited|speaker|participant|selected|project",
-       "women|business|entrepreneurs|experience"
-      ],
-      "modele": "I was selected as a speaker to present our project for women entrepreneurs.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "How many days will the event last?",
-      "cles": [
-       "days|day|three|four|five",
-       "event|conference|forum"
-      ],
-      "modele": "The forum lasts three days, and I will stay five days in total.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Do you have a letter from the organisers?",
-      "cles": [
-       "yes|no",
-       "letter|invitation|programme|registration|email"
-      ],
-      "modele": "Yes, I have the invitation letter, the programme and my registration confirmation.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "What is the purpose of your trip?",
-      "cles": [
-       "visit|study|business|treatment|meeting",
-       "because|to|for"
-      ],
-      "modele": "I am traveling for a short business meeting with my partner.",
+      "modele": "I chose this university because it has a strong program in my field.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "Why do you want to visit this country?",
+      "q": "Why do you want to study in this country?",
       "cles": [
-       "visit|see|holiday|tourist",
-       "museum|city|culture|friends|beach"
+       "because|want",
+       "education|english|quality|program"
       ],
-      "modele": "I want to visit it for a holiday. I would like to see its museums and its old cities.",
+      "modele": "I want to study there because the education is excellent and I can improve my English.",
       "v": [
-       "tourisme"
+       "*"
       ]
      },
      {
-      "q": "Which cities will you visit?",
+      "q": "Did you apply to other universities?",
       "cles": [
-       "cities|visit|Paris|Lyon|Rome|London",
-       "days|first|then"
+       "yes|no|applied",
+       "university|universities|also|only"
       ],
-      "modele": "First I will stay three days in Paris, then I will visit Lyon for two days.",
+      "modele": "Yes, I applied to two other universities, but this one is my first choice.",
       "v": [
-       "tourisme"
+       "*"
       ]
      },
      {
-      "q": "Why did you choose this country and not another one?",
+      "q": "Which courses interest you most?",
       "cles": [
-       "because|chose",
-       "culture|language|friend|history|food"
+       "course|courses|interested",
+       "management|data|english|science|project"
       ],
-      "modele": "I chose it because I love its history and I speak the language a little.",
+      "modele": "The courses in project management interest me the most.",
       "v": [
-       "tourisme"
+       "*"
       ]
      },
      {
-      "q": "Which university will you attend?",
+      "q": "How will you follow classes in English?",
       "cles": [
-       "university|school|college",
-       "name|city|accepted|programme"
+       "english|will",
+       "practise|study|listen|ask|improve"
       ],
-      "modele": "I will attend the University of Lyon, in the master's programme in logistics.",
+      "modele": "I practise English every day, and I will ask questions when I need help.",
       "v": [
-       "etudes"
+       "*"
       ]
      },
      {
-      "q": "Why did you choose this course?",
+      "q": "What will you do if the studies are difficult?",
       "cles": [
-       "because|chose",
-       "job|career|work|future|logistics|business"
+       "will|if",
+       "ask|work|help|study"
       ],
-      "modele": "I chose it because it matches my job. I want to improve my skills in logistics.",
+      "modele": "I will work harder and ask my professors for help.",
       "v": [
-       "etudes"
+       "*"
       ]
      },
      {
-      "q": "Why do you want to study abroad and not in Senegal?",
+      "q": "How long is your program?",
       "cles": [
-       "because",
-       "programme|quality|course|experience|research"
+       "year|years|month|months|semester",
+       "program|programme|is|lasts"
       ],
-      "modele": "This programme does not exist in Senegal, and I want international experience.",
+      "modele": "My program lasts two years.",
       "v": [
-       "etudes"
+       "*"
       ]
      },
      {
-      "q": "What will you do after your studies?",
+      "q": "What will you bring to your host university?",
       "cles": [
-       "return|come back|after",
-       "Senegal|company|business|job|work"
+       "bring|share|will",
+       "culture|experience|language"
       ],
-      "modele": "I will return to Senegal and work in my family's company.",
+      "modele": "I will share my culture and my experience from Senegal.",
       "v": [
-       "etudes"
+       "echange"
       ]
      },
      {
-      "q": "What is the purpose of your business trip?",
+      "q": "Why is this training center right for you?",
       "cles": [
-       "meeting|business|contract|fair|supplier",
-       "company|partner|buy|sell"
+       "because|center|training",
+       "practical|quality|skills|teachers"
       ],
-      "modele": "I will meet my supplier to sign a contract for spare parts.",
+      "modele": "It is right for me because the training is practical.",
       "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Which company will you meet?",
-      "cles": [
-       "company|meet",
-       "name|manager|supplier|partner"
-      ],
-      "modele": "I will meet Mr. Chen from Guangzhou Auto Parts. Here is his email.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "What does your company sell?",
-      "cles": [
-       "sell|company",
-       "products|parts|clothes|fruit|goods"
-      ],
-      "modele": "My company sells car spare parts to garages in Thiès.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Who will you visit?",
-      "cles": [
-       "visit|my",
-       "sister|brother|cousin|uncle|friend|mother"
-      ],
-      "modele": "I will visit my sister. She has lived there for eight years.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "What is your relationship with this person?",
-      "cles": [
-       "sister|brother|cousin|uncle|friend|aunt",
-       "my|is"
-      ],
-      "modele": "She is my older sister. We have the same mother.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "What is the occasion for your visit?",
-      "cles": [
-       "wedding|birthday|baptism|holiday|visit|funeral",
-       "family|sister|cousin"
-      ],
-      "modele": "My nephew is getting married, so the family asked me to attend.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "What treatment do you need?",
-      "cles": [
-       "treatment|surgery|doctor|disease",
-       "need|have|hospital"
-      ],
-      "modele": "I need a heart operation. My doctor in Dakar sent me to a specialist.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "Why can you not receive this treatment in Senegal?",
-      "cles": [
-       "because|not",
-       "specialist|equipment|machine|hospital|doctor"
-      ],
-      "modele": "The machine for this treatment is not available in Senegal.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "How long is the treatment?",
-      "cles": [
-       "weeks|days|months",
-       "after|then|return"
-      ],
-      "modele": "The treatment takes three weeks, then I will come home.",
-      "v": [
-       "soins"
+       "formation"
       ]
      }
     ],
-    "sejour": [
+    "ac_bourse": [
      {
-      "q": "How long will you stay?",
+      "q": "Why should you receive this scholarship?",
       "cles": [
-       "days|weeks|week|month",
-       "stay|will"
+       "because|should",
+       "work|motivated|community|country|help"
       ],
-      "modele": "I will stay for ten days.",
+      "modele": "I should receive it because I am motivated and I want to help my community.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "When do you plan to leave?",
+      "q": "How will you pay for your living expenses?",
       "cles": [
-       "leave|date|will",
-       "on|in|after"
+       "pay|scholarship|savings|family",
+       "will|my|support"
       ],
-      "modele": "I will leave on the fifth of March and come back on the fifteenth.",
+      "modele": "The scholarship and my savings will pay for my living expenses.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "Where will you sleep during your stay?",
+      "q": "What will you do if you do not get the scholarship?",
       "cles": [
-       "hotel|home|stay|sleep",
-       "with|in|booked"
+       "will|if",
+       "apply|again|work|save"
       ],
-      "modele": "I will stay in a hotel in the city centre. I have the reservation.",
+      "modele": "I will keep working, save money and apply again next year.",
       "v": [
-       "tourisme",
-       "affaires"
+       "*"
       ]
      },
      {
-      "q": "Where will you stay?",
+      "q": "How will this scholarship change your life?",
       "cles": [
-       "stay|live|sleep",
-       "sister|cousin|friend|host|house"
+       "will|change|help",
+       "career|future|family|community"
       ],
-      "modele": "I will stay at my sister's house. She lives near the city centre.",
+      "modele": "It will help my career, and I will be able to support my community.",
       "v": [
-       "famille"
+       "bourse",
+       "master"
       ]
      },
+     {
+      "q": "What makes you different from other candidates?",
+      "cles": [
+       "different|am|have",
+       "experience|motivated|community|work"
+      ],
+      "modele": "I have real work experience and I already help young people.",
+      "v": [
+       "bourse"
+      ]
+     },
+     {
+      "q": "Who supports your project?",
+      "cles": [
+       "family|teacher|employer|friend",
+       "support|helps|encourage"
+      ],
+      "modele": "My family supports me, and my former teacher encourages me.",
+      "v": [
+       "*"
+      ]
+     },
+     {
+      "q": "Have you prepared a budget for your studies?",
+      "cles": [
+       "yes|budget|prepared",
+       "fees|housing|food|transport"
+      ],
+      "modele": "Yes, I have a budget for fees, housing, food and transport.",
+      "v": [
+       "*"
+      ]
+     },
+     {
+      "q": "What does leadership mean to you?",
+      "cles": [
+       "leadership|means|leader",
+       "help|team|listen|example"
+      ],
+      "modele": "For me, leadership means listening and giving a good example.",
+      "v": [
+       "bourse",
+       "echange"
+      ]
+     }
+    ],
+    "ac_vie": [
      {
       "q": "Where will you live during your studies?",
       "cles": [
        "live|stay",
-       "residence|apartment|student|room"
+       "campus|room|residence|family|apartment"
       ],
-      "modele": "I will live in a student residence near the university.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "What will you do on a normal day there?",
-      "cles": [
-       "visit|go|see|meet",
-       "morning|afternoon|day"
-      ],
-      "modele": "In the morning I will visit places, and in the afternoon I will rest.",
-      "v": [
-       "tourisme"
-      ]
-     },
-     {
-      "q": "Is this your first visit to this country?",
-      "cles": [
-       "first|yes|no",
-       "time|visit|before"
-      ],
-      "modele": "Yes, it is my first visit.",
+      "modele": "I will live in a student residence near the campus.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "Will you travel alone?",
+      "q": "How will you make new friends there?",
       "cles": [
-       "alone|with|yes|no",
-       "husband|friend|colleague|sister"
+       "will|friends",
+       "club|activities|class|meet"
       ],
-      "modele": "Yes, I will travel alone, but my sister will meet me at the airport.",
+      "modele": "I will join student clubs and activities.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "Have you already booked your flight?",
+      "q": "How will you manage far from your family?",
       "cles": [
-       "flight|ticket|booked|yes",
-       "return|date|airline"
+       "will|call|manage",
+       "family|friends|phone|time"
       ],
-      "modele": "Yes, I have a return ticket for the fifteenth.",
+      "modele": "I will call my family often and make new friends.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "How will you move around during your stay?",
+      "q": "What activities would you like to join on campus?",
       "cles": [
-       "bus|metro|train|taxi|walk",
-       "city|public"
+       "join|would like",
+       "club|sport|volunteer|association"
       ],
-      "modele": "I will use public transport and I will walk in the city.",
-      "v": [
-       "tourisme",
-       "famille"
-      ]
-     }
-    ],
-    "finances": [
-     {
-      "q": "Who will pay for your trip?",
-      "cles": [
-       "pay|my|sponsor",
-       "savings|salary|company|brother|myself"
-      ],
-      "modele": "I will pay with my own savings. I also have my salary.",
+      "modele": "I would like to join a volunteer club and play football.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "How much money will you bring?",
+      "q": "What would you like people to learn about Senegal?",
       "cles": [
-       "euros|dollars|money|bring",
-       "about|around|card"
+       "senegal|people|learn",
+       "teranga|culture|food|hospitality|music"
       ],
-      "modele": "I will bring about one thousand euros and my bank card.",
+      "modele": "I would like them to learn about teranga, our hospitality.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "What is your monthly income?",
+      "q": "How will you respect rules and customs that are new to you?",
       "cles": [
-       "income|salary|earn|month",
-       "francs|CFA|euros|about"
+       "respect|will",
+       "rules|learn|listen|ask"
       ],
-      "modele": "I earn around four hundred thousand CFA francs per month.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "How long have you had this bank account?",
-      "cles": [
-       "account|years|since",
-       "bank|open"
-      ],
-      "modele": "I opened it five years ago, and my salary goes into it.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Who is your sponsor and what does he do?",
-      "cles": [
-       "sponsor|he|she",
-       "work|job|company|doctor|engineer"
-      ],
-      "modele": "My sponsor is my uncle. He is an engineer and he has lived there for fifteen years.",
-      "v": [
-       "etudes",
-       "famille"
-      ]
-     },
-     {
-      "q": "Can you explain this large deposit in your account?",
-      "cles": [
-       "deposit|money|sold|from",
-       "business|sale|savings|land|customer"
-      ],
-      "modele": "It comes from the sale of goods to a big customer. I have the invoice.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "How much does your ticket cost?",
-      "cles": [
-       "ticket|cost|euros|francs",
-       "about|around|return"
-      ],
-      "modele": "The return ticket cost about six hundred euros.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "How much is the tuition fee and who will pay it?",
-      "cles": [
-       "tuition|fee|euros",
-       "pay|sponsor|father|uncle|scholarship"
-      ],
-      "modele": "The fee is eight thousand euros per year. My uncle will pay it and the bank statement is here.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Who will pay the hospital bills?",
-      "cles": [
-       "pay|bills|hospital",
-       "insurance|family|savings|I"
-      ],
-      "modele": "My family and I will pay. I have the quote from the hospital and the money in my account.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "Is your company paying for this trip?",
-      "cles": [
-       "company|pay|yes",
-       "business|trip|mission|invitation"
-      ],
-      "modele": "Yes, my company pays for the flight and my partner pays for the hotel.",
-      "v": [
-       "affaires"
-      ]
-     }
-    ],
-    "attaches": [
-     {
-      "q": "Who will pay for your trip?",
-      "cles": [
-       "pay|my|savings|money",
-       "shop|business|work|salary"
-      ],
-      "modele": "I will pay for my trip with the money from my shop. I have savings in my bank account.",
-      "v": [
-       "tourisme"
-      ]
-     },
-     {
-      "q": "How can I be sure you will come back to Senegal?",
-      "cles": [
-       "family|children|husband|shop|work|job",
-       "return|come back|back"
-      ],
-      "modele": "My family and my shop are in Senegal. I have two children, so I must come back.",
-      "v": [
-       "tourisme"
-      ]
-     },
-     {
-      "q": "Have you travelled abroad before?",
-      "cles": [
-       "yes|no",
-       "Gambia|Mali|Morocco|Dakar|Europe|never|once|before"
-      ],
-      "modele": "Yes, I travelled to Gambia and Morocco, and I always came back on time.",
-      "v": [
-       "tourisme"
-      ]
-     },
-     {
-      "q": "Who will pay for your studies and your living costs?",
-      "cles": [
-       "father|mother|uncle|scholarship|sponsor|family|parents",
-       "pay|paid|bank|account|money"
-      ],
-      "modele": "My parents will pay for my studies. They have a stable income and there is money in the bank account.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "What will you do after your studies?",
-      "cles": [
-       "return|come back|back",
-       "Senegal|country|home",
-       "company|work|job|business|engineer"
-      ],
-      "modele": "After my studies I will return to Senegal. I want to work as an engineer in a company and help my country.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Do you plan to stay in Europe after your studies?",
-      "cles": [
-       "no|not|return|come back",
-       "Senegal|home|family"
-      ],
-      "modele": "No, I do not plan to stay in Europe. My family is in Senegal and I want to build my career there.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "How do you finance this trip?",
-      "cles": [
-       "company|business|my|savings|profit",
-       "bank|account|statement|money"
-      ],
-      "modele": "My company pays for the trip. I can show my bank statements and invoices.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "What will happen to your business while you are away?",
-      "cles": [
-       "employee|employees|staff|manager|colleague|team",
-       "shop|company|agency|business|work"
-      ],
-      "modele": "My two employees will run the agency while I am away. I will call them every day.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Do you have documents to prove your business?",
-      "cles": [
-       "yes|have",
-       "registration|RCCM|NINEA|licence|invoice|statement|tax"
-      ],
-      "modele": "Yes, I have my business registration number, my tax number and my bank statements.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Why should I trust that you will come back?",
-      "cles": [
-       "job|work|clinic|nurse",
-       "mother|family|house|Senegal"
-      ],
-      "modele": "I have a job at a clinic and my mother is waiting for me in Senegal. I must return to work.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "Who will pay for the trip?",
-      "cles": [
-       "sister|I|my|savings|salary",
-       "ticket|pay|paid|money|bank"
-      ],
-      "modele": "I will pay for my ticket with my salary. My sister will give me food and housing.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "Do you have an invitation from your sister?",
-      "cles": [
-       "yes|no",
-       "letter|invitation|document|passport|residence"
-      ],
-      "modele": "Yes, I have an invitation letter from my sister, and a copy of her residence permit.",
-      "v": [
-       "famille"
-      ]
-     },
-     {
-      "q": "Who will pay for the treatment?",
-      "cles": [
-       "pay|paid|insurance|family|savings|sister|brother",
-       "hospital|treatment|bill|cost"
-      ],
-      "modele": "My family will pay the hospital bill. We have saved the money and I can show the bank statements.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "Where will you stay during the treatment?",
-      "cles": [
-       "hotel|hospital|cousin|sister|apartment|house",
-       "near|close|Paris"
-      ],
-      "modele": "We will stay at my cousin's apartment, close to the hospital.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "Will you come back after the treatment?",
-      "cles": [
-       "yes|will",
-       "return|come back|back",
-       "Senegal|family|work"
-      ],
-      "modele": "Yes, we will come back to Senegal after the treatment. My family and my work are here.",
-      "v": [
-       "soins"
-      ]
-     },
-     {
-      "q": "What will you do after the training?",
-      "cles": [
-       "return|come back|back",
-       "garage|work|business|shop|Senegal"
-      ],
-      "modele": "I will return to Senegal and use my new skills in my garage.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Who will take care of your garage while you are away?",
-      "cles": [
-       "employee|employees|brother|partner|apprentice|colleague",
-       "garage|shop|work"
-      ],
-      "modele": "My brother and two apprentices will run the garage while I am away.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Have you travelled before and returned on time?",
-      "cles": [
-       "yes|no",
-       "Gambia|Mali|Morocco|Mauritania|abroad|before|never"
-      ],
-      "modele": "Yes, I travelled to Mali and Mauritania for work and I always returned on time.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Why will you come back to Senegal this time?",
-      "cles": [
-       "family|children|husband|shop|business|work",
-       "return|come back|back"
-      ],
-      "modele": "My children, my husband and my shop are in Senegal. I will come back after two weeks.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     },
-     {
-      "q": "Can you prove your income?",
-      "cles": [
-       "yes|bank|statement|tax|income",
-       "shop|business|account|salary"
-      ],
-      "modele": "Yes, I have my bank statements and my business registration for my shop.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     },
-     {
-      "q": "What if the visa is refused again?",
-      "cles": [
-       "accept|understand|respect|decision|try|again",
-       "documents|prepare|improve"
-      ],
-      "modele": "I will respect the decision and prepare my documents better for the next time.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     },
-     {
-      "q": "Who pays for your flight and your hotel?",
-      "cles": [
-       "organisers|organisation|association|forum|I",
-       "flight|ticket|hotel|accommodation|stay"
-      ],
-      "modele": "The organisers pay for my hotel, and my association pays for my flight ticket.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Do you have projects waiting for you in Senegal?",
-      "cles": [
-       "yes|project|projects|training|women|activities",
-       "Senegal|Thiès|association|return|waiting"
-      ],
-      "modele": "Yes, we have training sessions with fifty women starting next month in Thiès.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Will you return directly after the event?",
-      "cles": [
-       "yes|will",
-       "return|come back|back",
-       "Senegal|Dakar|flight|ticket"
-      ],
-      "modele": "Yes, I have a return ticket for the day after the forum ends.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Why will you come back to Senegal?",
-      "cles": [
-       "because|come back|return",
-       "family|job|children|business|home"
-      ],
-      "modele": "Because my family, my job and my home are in Senegal.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Do you have family in Senegal?",
-      "cles": [
-       "family|parents|wife|husband|children",
-       "Senegal|Thiès|Dakar|live"
-      ],
-      "modele": "Yes, my husband, my children and my parents all live in Senegal.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Who will take care of your children while you travel?",
-      "cles": [
-       "husband|mother|sister|grandmother|take care",
-       "children|they"
-      ],
-      "modele": "My mother will take care of them. They will stay at home and go to school.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "soins"
-      ]
-     },
-     {
-      "q": "What happens to your job while you are away?",
-      "cles": [
-       "job|work|leave|return",
-       "employer|boss|colleagues|shop"
-      ],
-      "modele": "I have an authorised leave. My job waits for me and my colleague replaces me.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     },
-     {
-      "q": "Do you own a house or land in Senegal?",
-      "cles": [
-       "house|land|own|rent",
-       "Thiès|Dakar|family|business"
-      ],
-      "modele": "My family owns the house where I live, and I have a small plot of land in Mbour.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "What will you do after you return?",
-      "cles": [
-       "return|after|back",
-       "job|business|work|family|shop"
-      ],
-      "modele": "I will go back to my job and continue my business.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Do you have relatives living in this country?",
-      "cles": [
-       "relatives|family|yes|no",
-       "cousin|sister|brother|uncle"
-      ],
-      "modele": "Yes, my sister lives there. She has legal residence and a job.",
-      "v": [
-       "tourisme",
-       "famille"
-      ]
-     },
-     {
-      "q": "Do you plan to work there?",
-      "cles": [
-       "no|not|work",
-       "only|study|visit|holiday"
-      ],
-      "modele": "No, I do not plan to work there. I will only visit and then return.",
-      "v": [
-       "tourisme",
-       "famille"
-      ]
-     },
-     {
-      "q": "What if you meet someone and want to stay?",
-      "cles": [
-       "return|will|not",
-       "family|job|plan|visa|rules"
-      ],
-      "modele": "I would not stay. I respect the visa rules and my family is waiting for me.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Why should I believe you will return?",
-      "cles": [
-       "because|my",
-       "family|job|business|children|house|ticket"
-      ],
-      "modele": "Because I have a family, a job and a business in Senegal, and my return ticket is booked.",
+      "modele": "I will listen, ask questions and respect the rules.",
       "v": [
        "*"
       ]
      }
     ],
-    "antecedents": [
+    "ac_retour": [
      {
-      "q": "Have you traveled outside Senegal before?",
+      "q": "What are your plans after your studies?",
       "cles": [
-       "yes|no|traveled",
-       "Gambia|Mali|Morocco|France|Europe|countries"
+       "after|plan|will",
+       "return|come back|senegal|work|start"
       ],
-      "modele": "Yes, I traveled to The Gambia and Morocco, and I came back on time each time.",
+      "modele": "After my studies, I will return to Senegal and start my own project.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "Have you ever been refused a visa?",
+      "q": "How will your country benefit from your studies?",
       "cles": [
-       "no|yes|refused|never",
-       "visa|before|once"
+       "will|help|benefit",
+       "country|senegal|community|young"
       ],
-      "modele": "No, I have never been refused a visa. This is my first application for this country.",
+      "modele": "I will use my new skills to help my community in Senegal.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "Have you ever stayed longer than allowed in any country?",
+      "q": "Where do you see yourself in five years?",
       "cles": [
-       "no|never",
-       "stay|longer|rules|time"
+       "years|will|see",
+       "work|manager|business|teacher|senegal"
       ],
-      "modele": "No, never. I always return before the end of my visa.",
+      "modele": "In five years, I will manage a logistics company in Senegal.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "Have you applied for this visa before?",
+      "q": "Why do you want to return home after the program?",
       "cles": [
-       "yes|no|applied",
-       "time|before|last year|first"
+       "because|return|come back",
+       "family|country|project|community"
       ],
-      "modele": "Yes, I applied last year, but my documents were not complete. Now I have everything.",
+      "modele": "I will come back because my family and my project are in Senegal.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "Which countries have you visited?",
+      "q": "How will you share what you learned?",
       "cles": [
-       "visited|countries",
-       "Gambia|Mali|Morocco|Mauritania|Ivory|Côte"
+       "share|will|teach|train",
+       "young|community|colleagues|students"
       ],
-      "modele": "I have visited The Gambia, Mali and Côte d'Ivoire.",
+      "modele": "I will train young people and share what I learned with my colleagues.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "Have you ever been to this country before?",
+      "q": "What problem in your community do you want to solve?",
       "cles": [
-       "yes|no|never|first",
-       "time|visit|before"
+       "problem|solve|want",
+       "water|jobs|education|health|transport"
       ],
-      "modele": "No, this will be my first time in this country.",
+      "modele": "I want to solve the problem of transport for farmers.",
       "v": [
-       "*"
+       "master",
+       "bourse"
       ]
      },
      {
-      "q": "Do you have any family members living in the country you want to visit?",
+      "q": "How will you use this training in your work?",
       "cles": [
-       "yes|no|have",
-       "brother|sister|cousin|uncle|family|nobody"
+       "use|will",
+       "work|job|business|school"
       ],
-      "modele": "Yes, I have a cousin who lives there, but I am not going to stay with him. I will go back to my job in Senegal.",
+      "modele": "I will use it to improve the way we work in my business.",
       "v": [
-       "tourisme",
-       "famille"
+       "formation"
       ]
      },
      {
-      "q": "Have you ever been deported or asked to leave a country?",
+      "q": "What project will you start after the exchange?",
       "cles": [
-       "no|never|not",
-       "country|deported|asked"
+       "project|start|will",
+       "club|english|community|school"
       ],
-      "modele": "No, never. I have always respected the rules of every country I visited.",
+      "modele": "I will start an English club for young people in my town.",
       "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Have you ever worked or studied abroad?",
-      "cles": [
-       "yes|no|never",
-       "abroad|studied|worked|Senegal"
-      ],
-      "modele": "No, I have always lived and worked in Senegal. This will be my first long stay abroad.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Do you hold a valid passport? Since when?",
-      "cles": [
-       "yes|passport|valid",
-       "since|year|expires|issued"
-      ],
-      "modele": "Yes, my passport is valid. It was issued two years ago and it expires in eight years.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "Have you ever had a visa for another country? Which one?",
-      "cles": [
-       "yes|no|visa",
-       "Morocco|Turkey|Schengen|Europe|never"
-      ],
-      "modele": "Yes, I had a visa for Morocco two years ago. I used it and came back on time.",
-      "v": [
-       "tourisme",
-       "affaires"
-      ]
-     },
-     {
-      "q": "Has anyone in your family been refused a visa for this country?",
-      "cles": [
-       "no|yes|not",
-       "family|brother|sister|never"
-      ],
-      "modele": "No, nobody in my family has been refused. My brother visited this country last year and came back.",
-      "v": [
-       "*"
+       "echange"
       ]
      }
     ],
-    "suivi": [
+    "ac_surprise": [
      {
-      "q": "Your bank account shows a lot of money recently. Why?",
+      "q": "If you could change one thing in your country, what would it be?",
       "cles": [
-       "because|money|sold",
-       "sale|business|savings|customer|land"
+       "would|change",
+       "because|education|jobs|health"
       ],
-      "modele": "It comes from the sale of goods in my shop. I can show the invoices.",
+      "modele": "I would improve education because it helps everyone.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "This is your third application. What is different now?",
+      "q": "Who is a person who inspires you, and why?",
       "cles": [
-       "now|different|have",
-       "documents|job|invitation|savings|letter"
+       "inspires|person|mother|father|teacher",
+       "because"
       ],
-      "modele": "Now I have a stronger file: a letter from my employer, more savings and a clear plan.",
+      "modele": "My mother inspires me because she works hard and never gives up.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "Tell me something about the city you will visit.",
+      "q": "Tell me about a time you worked in a team.",
       "cles": [
-       "city|it|is",
-       "known|famous|river|museum|population"
+       "team|together|we",
+       "project|worked|helped"
       ],
-      "modele": "It is famous for its old centre and its museums. I read about them before my trip.",
-      "v": [
-       "tourisme",
-       "famille"
-      ]
-     },
-     {
-      "q": "What will you do if your visa is refused?",
-      "cles": [
-       "if|will",
-       "apply|continue|work|ask|reason"
-      ],
-      "modele": "I will accept the decision, ask for the reason and apply again with better documents.",
+      "modele": "We worked as a team to organise an event at my school.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "How did you meet your sponsor?",
+      "q": "Do you have any questions for us?",
       "cles": [
-       "met|know|friend|family",
-       "years|work|church|school"
+       "yes|question",
+       "program|scholarship|support|campus"
       ],
-      "modele": "He is my cousin. We grew up together in Thiès.",
-      "v": [
-       "famille",
-       "etudes"
-      ]
-     },
-     {
-      "q": "Why are you traveling alone and not with your husband?",
-      "cles": [
-       "because|husband|work",
-       "children|home|stay|leave"
-      ],
-      "modele": "My husband must work and look after our children, so I travel alone for a short trip.",
-      "v": [
-       "tourisme",
-       "famille"
-      ]
-     },
-     {
-      "q": "Why this period of the year?",
-      "cles": [
-       "because|period|time",
-       "holiday|vacation|course|conference|leave"
-      ],
-      "modele": "Because I have my annual leave and the weather is good for visiting.",
-      "v": [
-       "tourisme",
-       "famille"
-      ]
-     },
-     {
-      "q": "What is the name and address of your host?",
-      "cles": [
-       "name|address",
-       "street|city|my|lives"
-      ],
-      "modele": "His name is Moussa Fall and he lives at twelve Rue Victor Hugo in Lyon.",
-      "v": [
-       "famille",
-       "etudes"
-      ]
-     },
-     {
-      "q": "In one sentence, why should I give you this visa?",
-      "cles": [
-       "because|I",
-       "return|plan|documents|family|job"
-      ],
-      "modele": "Because my plan is clear, my documents are complete and I will return to my family and my job.",
+      "modele": "Yes. What support do you offer to international students?",
       "v": [
        "*"
       ]
      },
      {
-      "q": "Your passport has few stamps. Why do you want to travel now?",
+      "q": "What will you do in your first week there?",
       "cles": [
-       "because|now|first",
-       "time|saved|plan|ready|job"
+       "will|first",
+       "visit|meet|campus|library"
       ],
-      "modele": "Because I now have savings, a stable job and a clear plan. Before, I was not ready.",
+      "modele": "I will visit the campus, meet my professors and find the library.",
       "v": [
        "*"
       ]
      },
      {
-      "q": "Who will pay for your ticket and your hotel?",
+      "q": "Can you explain your project to a child?",
       "cles": [
-       "I|my|will",
-       "pay|myself|company|employer|savings"
+       "want|will|my",
+       "help|learn|food|school|people"
       ],
-      "modele": "I will pay myself from my savings. I can show my bank statements.",
-      "v": [
-       "tourisme",
-       "affaires"
-      ]
-     },
-     {
-      "q": "What is your monthly income?",
-      "cles": [
-       "income|salary|earn",
-       "month|francs|CFA|euros|about"
-      ],
-      "modele": "I earn about four hundred thousand CFA francs per month from my business.",
+      "modele": "I want to learn new things to help people in my town.",
       "v": [
        "*"
-      ]
-     },
-     {
-      "q": "Why should I believe that you will come back to Senegal?",
-      "cles": [
-       "because|I|will",
-       "family|job|business|house|children|wife"
-      ],
-      "modele": "Because my family, my job and my business are in Senegal. I have too much to lose.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "What will your employer do while you are away?",
-      "cles": [
-       "employer|company|my",
-       "leave|colleague|replace|approved|allowed"
-      ],
-      "modele": "My employer approved my leave. A colleague will replace me for two weeks.",
-      "v": [
-       "tourisme",
-       "affaires",
-       "famille"
-      ]
-     },
-     {
-      "q": "Which documents did you bring today?",
-      "cles": [
-       "I|have|brought",
-       "passport|bank|letter|invitation|ticket|insurance"
-      ],
-      "modele": "I brought my passport, bank statements, employer letter, hotel booking and travel insurance.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "What is the address of the hotel where you will stay?",
-      "cles": [
-       "hotel|address|name",
-       "street|city|booked|reservation|located"
-      ],
-      "modele": "I booked the Hotel Central, in the city centre. I have the reservation with me.",
-      "v": [
-       "tourisme",
-       "affaires"
-      ]
-     },
-     {
-      "q": "Have you bought your plane ticket already?",
-      "cles": [
-       "yes|no|not",
-       "ticket|reservation|booked|after|visa"
-      ],
-      "modele": "No, I have only a reservation. I will buy the ticket after I get my visa.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "How will you move around the city during your stay?",
-      "cles": [
-       "I|will|use",
-       "bus|metro|taxi|train|walk|public"
-      ],
-      "modele": "I will use public transport and I will also walk. I checked the metro map before coming.",
-      "v": [
-       "*"
-      ]
-     },
-     {
-      "q": "What if you fall sick during your trip?",
-      "cles": [
-       "if|insurance|doctor",
-       "hospital|covered|travel|pay|clinic"
-      ],
-      "modele": "I have travel insurance that covers medical costs, so I can go to a hospital without problem.",
-      "v": [
-       "tourisme",
-       "famille",
-       "affaires"
-      ]
-     },
-     {
-      "q": "Can you tell me about your sponsor's job?",
-      "cles": [
-       "he|she|works",
-       "job|company|engineer|nurse|teacher|business"
-      ],
-      "modele": "He works as an engineer in a company in Lyon. He has lived there for ten years.",
-      "v": [
-       "famille",
-       "etudes"
-      ]
-     },
-     {
-      "q": "What is the purpose of the meeting you will attend?",
-      "cles": [
-       "meeting|conference|purpose",
-       "business|partner|contract|products|supplier"
-      ],
-      "modele": "I will meet my supplier to sign a contract and see his products.",
-      "v": [
-       "affaires"
-      ]
-     },
-     {
-      "q": "Why did you choose this school and not one in Senegal?",
-      "cles": [
-       "because|school|program",
-       "course|quality|field|not|offer"
-      ],
-      "modele": "Because this program is not offered in Senegal and the school is known for this field.",
-      "v": [
-       "etudes"
-      ]
-     },
-     {
-      "q": "Who will pay for your treatment and your stay?",
-      "cles": [
-       "I|my|family|insurance",
-       "pay|treatment|hospital|savings|sponsor"
-      ],
-      "modele": "My family will pay for the treatment and I have the hospital's estimate with me.",
-      "v": [
-       "soins"
       ]
      }
     ]
@@ -5415,6 +4016,2201 @@
        ],
        "modele": "In ten years I will live in Dakar with my family and I will own a company. To get there, I will save money, learn English and work hard every day."
       }
+     ]
+    }
+   ]
+  }
+ },
+ "consulaire": {
+  "nom": "Entretien visa · Consulat",
+  "court": "Visa",
+  "groupe": "Visa",
+  "bouton": "Entretien",
+  "format": "Entretien consulaire en anglais, questions tirées au sort sans répétition",
+  "verifie_le": "2026-11-21",
+  "confiance": "Scénarios créés par Diisoo à partir des questions fréquentes des entretiens de visa (tourisme, études, affaires, famille). Ce n'est pas un test officiel : il t'entraîne à répondre calmement, avec des phrases courtes et claires.",
+  "resume": "Comme au guichet d'une ambassade : documents, identité, but du voyage, séjour, argent, attaches au pays, voyages précédents, puis une question surprise. 12 questions courtes, tirées au hasard parmi 162, jamais les mêmes d'une séance à l'autre.",
+  "gratuits": 6,
+  "sources": [],
+  "taches": [
+   {
+    "id": "documents",
+    "type": "question",
+    "titre": "Accueil et documents",
+    "nb": 1,
+    "prep_s": 0,
+    "rep_s": 12,
+    "banque": "documents",
+    "consigne": "L'officier prend ton dossier. Réponds simplement."
+   },
+   {
+    "id": "identite",
+    "type": "question",
+    "titre": "Identité",
+    "nb": 2,
+    "prep_s": 0,
+    "rep_s": 15,
+    "banque": "identite",
+    "consigne": "Réponds par une ou deux phrases courtes."
+   },
+   {
+    "id": "but",
+    "type": "question",
+    "titre": "But du voyage",
+    "nb": 2,
+    "prep_s": 0,
+    "rep_s": 20,
+    "banque": "but",
+    "consigne": "Explique pourquoi tu voyages. Sois clair et honnête."
+   },
+   {
+    "id": "sejour",
+    "type": "question",
+    "titre": "Séjour prévu",
+    "nb": 1,
+    "prep_s": 0,
+    "rep_s": 18,
+    "banque": "sejour",
+    "consigne": "Donne des dates et des lieux précis."
+   },
+   {
+    "id": "finances",
+    "type": "question",
+    "titre": "Argent et financement",
+    "nb": 2,
+    "prep_s": 0,
+    "rep_s": 20,
+    "banque": "finances",
+    "consigne": "Montre que tu peux payer ton voyage."
+   },
+   {
+    "id": "attaches",
+    "type": "question",
+    "titre": "Attaches au pays",
+    "nb": 2,
+    "prep_s": 0,
+    "rep_s": 25,
+    "banque": "attaches",
+    "consigne": "Montre que tu reviendras : famille, travail, maison."
+   },
+   {
+    "id": "antecedents",
+    "type": "question",
+    "titre": "Voyages précédents",
+    "nb": 1,
+    "prep_s": 0,
+    "rep_s": 15,
+    "banque": "antecedents",
+    "consigne": "Réponds avec honnêteté. Ne mens jamais à un consulat."
+   },
+   {
+    "id": "suivi",
+    "type": "question",
+    "titre": "Question surprise",
+    "nb": 1,
+    "prep_s": 0,
+    "rep_s": 25,
+    "banque": "suivi",
+    "consigne": "Une question inattendue, comme dans un vrai entretien. Reste calme."
+   }
+  ],
+  "tests": [
+   {
+    "id": "d-tourisme",
+    "titre": "✈️ Visa tourisme",
+    "dyn": "tourisme"
+   },
+   {
+    "id": "d-etudes",
+    "titre": "🎓 Visa études",
+    "dyn": "etudes"
+   },
+   {
+    "id": "d-affaires",
+    "titre": "💼 Visa affaires",
+    "dyn": "affaires"
+   },
+   {
+    "id": "d-famille",
+    "titre": "👨‍👩‍👧 Visite familiale",
+    "dyn": "famille"
+   },
+   {
+    "id": "d-soins",
+    "titre": "🏥 Soins médicaux",
+    "dyn": "soins"
+   },
+   {
+    "id": "d-mixte",
+    "titre": "🎲 Entretien surprise",
+    "dyn": "mixte"
+   }
+  ],
+  "pool": {
+   "documents": [
+    {
+     "q": "Good morning. May I see your passport and your supporting documents?",
+     "cles": [
+      "passport|here|documents",
+      "please|thank|good morning"
+     ],
+     "modele": "Good morning. Here is my passport and my documents. Thank you.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Do you have the invitation letter from your host?",
+     "cles": [
+      "yes|have|letter",
+      "host|friend|cousin|sister|brother|invitation"
+     ],
+     "modele": "Yes, I have the letter from my cousin. It shows her address and her phone number.",
+     "v": [
+      "famille",
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Where is your admission letter from the university?",
+     "cles": [
+      "admission|letter|here",
+      "university|school|accepted"
+     ],
+     "modele": "Here is my admission letter. The university accepted me for the master's programme.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Do you have your bank statements for the last three months?",
+     "cles": [
+      "bank|statements|yes",
+      "months|three|salary|money"
+     ],
+     "modele": "Yes, I have my bank statements for three months. They show my salary and my savings.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Is this your business registration document?",
+     "cles": [
+      "business|registration|yes",
+      "company|name|years"
+     ],
+     "modele": "Yes, this is my business registration. My company has existed for six years.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Do you have the medical appointment confirmation from the hospital?",
+     "cles": [
+      "appointment|hospital|yes",
+      "doctor|treatment|date"
+     ],
+     "modele": "Yes, here is the confirmation from the hospital. The appointment is with the heart doctor on the tenth.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "Can you show me your hotel reservation?",
+     "cles": [
+      "hotel|reservation|here",
+      "nights|days|booked"
+     ],
+     "modele": "Yes, here it is. I booked a hotel for seven nights near the city centre.",
+     "v": [
+      "tourisme",
+      "affaires"
+     ]
+    },
+    {
+     "q": "Do you have travel insurance?",
+     "cles": [
+      "insurance|yes|have",
+      "medical|trip|covers"
+     ],
+     "modele": "Yes, I bought travel insurance. It covers medical costs during my trip.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Is this the only passport you have?",
+     "cles": [
+      "only|yes|one",
+      "passport|old|valid"
+     ],
+     "modele": "Yes, it is my only passport. It is valid for two more years.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Who signed this sponsorship letter?",
+     "cles": [
+      "signed|sponsor|my",
+      "uncle|brother|father|sister|friend|employer"
+     ],
+     "modele": "My uncle signed it. He lives there and he will pay for my studies.",
+     "v": [
+      "etudes",
+      "famille"
+     ]
+    },
+    {
+     "q": "Do you have a letter from your employer?",
+     "cles": [
+      "letter|employer|yes",
+      "leave|work|company|job"
+     ],
+     "modele": "Yes, my employer gave me a letter. It says I have two weeks of leave and I must return to work.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    }
+   ],
+   "identite": [
+    {
+     "q": "What is your name and how old are you?",
+     "cles": [
+      "name|am",
+      "years|old"
+     ],
+     "modele": "My name is Awa Diop and I am twenty-eight years old.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Where do you live and what do you do?",
+     "cles": [
+      "live|from",
+      "work|job|study|teacher|nurse|trader|driver"
+     ],
+     "modele": "I live in Thiès, Senegal. I work as a seamstress in my own shop.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Are you married? Do you have children?",
+     "cles": [
+      "married|single",
+      "children|child|daughter|son|no"
+     ],
+     "modele": "I am married and I have two children. They live with my husband in Thiès.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Please introduce yourself.",
+     "cles": [
+      "name|am",
+      "student|study|school|university|bac"
+     ],
+     "modele": "My name is Moussa Fall. I am twenty years old and I finished high school in Thiès.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "What was your result at the baccalaureate?",
+     "cles": [
+      "bac|baccalaureate|result|mention",
+      "good|well|passed|mark|honours"
+     ],
+     "modele": "I passed the baccalaureate with a good mention.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Do you speak English or French well?",
+     "cles": [
+      "yes|no|little|well|good",
+      "English|French"
+     ],
+     "modele": "Yes, I speak French and English well. I also have an English certificate.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "What is your job and where do you work?",
+     "cles": [
+      "work|job|manager|owner|director",
+      "company|shop|agency|business"
+     ],
+     "modele": "I am the manager of a travel agency in Thiès. I have worked there for six years.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "How long has your company existed?",
+     "cles": [
+      "years|year|since",
+      "company|agency|business"
+     ],
+     "modele": "My company has existed since two thousand twenty-two. It has three employees.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "What do you sell or what services do you offer?",
+     "cles": [
+      "sell|offer|service|product",
+      "travel|spare|parts|clothes|food|transport"
+     ],
+     "modele": "My agency offers flight tickets, hotels and travel services for individuals and companies.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Please tell me your name and your date of birth.",
+     "cles": [
+      "name|am",
+      "born|birth|nineteen|twenty|January|February|March|April|May|June|July|August|September|October|November|December"
+     ],
+     "modele": "My name is Fatou Sow. I was born on the tenth of May, nineteen ninety-five.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "What do you do in Senegal?",
+     "cles": [
+      "work|job|study|student|teacher|nurse|trader",
+      "Senegal|Thiès|Dakar"
+     ],
+     "modele": "I work as a nurse in a clinic in Thiès.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "Are your parents alive? Do you live with them?",
+     "cles": [
+      "mother|father|parents",
+      "live|lives|alive|house"
+     ],
+     "modele": "My mother is alive and I live with her. My father passed away.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "Please tell me your name and your job.",
+     "cles": [
+      "name|am",
+      "work|job|retired|student|farmer|teacher|trader"
+     ],
+     "modele": "My name is Ibrahima Ndiaye. I am a teacher in Thiès.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "Who is the patient, you or someone else?",
+     "cles": [
+      "patient|I|my|me",
+      "mother|father|son|daughter|wife|husband|myself"
+     ],
+     "modele": "The patient is my father. I will travel with him as his companion.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "How old is the patient?",
+     "cles": [
+      "years|old|age",
+      "sixty|seventy|fifty|forty|\\d"
+     ],
+     "modele": "My father is sixty-eight years old.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "Tell me about yourself and your work.",
+     "cles": [
+      "name|am",
+      "work|job|mechanic|tailor|farmer|teacher|nurse|trader"
+     ],
+     "modele": "My name is Cheikh Mbaye. I am a mechanic and I have my own garage in Thiès.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "How many years of experience do you have?",
+     "cles": [
+      "years|year",
+      "experience|work|worked"
+     ],
+     "modele": "I have ten years of experience in car repair.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Do you have a diploma or a certificate?",
+     "cles": [
+      "yes|no",
+      "diploma|certificate|degree|training"
+     ],
+     "modele": "Yes, I have a professional certificate in mechanics.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Please tell me your name and your situation.",
+     "cles": [
+      "name|am",
+      "work|job|married|single|student|business"
+     ],
+     "modele": "My name is Mariama Ba. I am married and I run a small shop in Thiès.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    },
+    {
+     "q": "Have you applied for a visa before?",
+     "cles": [
+      "yes|no",
+      "once|twice|before|last year|refused|accepted"
+     ],
+     "modele": "Yes, I applied last year, but my visa was refused.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    },
+    {
+     "q": "Why do you think your visa was refused?",
+     "cles": [
+      "documents|proof|money|bank|invitation|reason",
+      "not|missing|enough|incomplete|unclear"
+     ],
+     "modele": "I think my documents were incomplete. I did not have enough proof of my income.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    },
+    {
+     "q": "Please introduce yourself and your organisation.",
+     "cles": [
+      "name|am",
+      "organisation|association|company|university|project|work"
+     ],
+     "modele": "My name is Khady Sarr. I work for a small association that supports women in Thiès.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "What is your position there?",
+     "cles": [
+      "I|my|am|coordinator|manager|director|teacher|member",
+      "association|organisation|project|company"
+     ],
+     "modele": "I am the project coordinator of my association.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "How long have you worked there?",
+     "cles": [
+      "years|year|since|months",
+      "work|worked|association|organisation"
+     ],
+     "modele": "I have worked there for four years.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "What is your full name?",
+     "cles": [
+      "name|my",
+      "is|am"
+     ],
+     "modele": "My name is Awa Diop.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "How old are you?",
+     "cles": [
+      "years|old",
+      "am|i"
+     ],
+     "modele": "I am thirty-two years old.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "What do you do for a living?",
+     "cles": [
+      "work|job|teacher|nurse|trader|driver|study|business",
+      "for|as|in"
+     ],
+     "modele": "I work as a teacher in a private school in Thiès.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Are you married?",
+     "cles": [
+      "married|single|divorced",
+      "husband|wife|children|no|yes"
+     ],
+     "modele": "Yes, I am married. My husband works in Dakar.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Where do you live in Senegal?",
+     "cles": [
+      "live",
+      "Thiès|Dakar|Saint-Louis|Kaolack|Touba|Ziguinchor|house|city"
+     ],
+     "modele": "I live in Thiès with my family, in a rented house.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Do you have children?",
+     "cles": [
+      "children|child|son|daughter|no",
+      "two|one|three|yes|have"
+     ],
+     "modele": "Yes, I have two children. They are six and nine years old.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Where were you born?",
+     "cles": [
+      "born",
+      "Senegal|Dakar|Thiès|city|village"
+     ],
+     "modele": "I was born in Thiès, Senegal.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "What is your level of education?",
+     "cles": [
+      "degree|bachelor|master|high school|university|studied",
+      "in|from"
+     ],
+     "modele": "I have a bachelor's degree in transport and logistics.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Who do you live with?",
+     "cles": [
+      "live|with",
+      "family|parents|wife|husband|children|alone"
+     ],
+     "modele": "I live with my wife and our two children.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "How long have you had your current job?",
+     "cles": [
+      "for|years|since",
+      "job|work|company|school"
+     ],
+     "modele": "I have worked in the same company for five years.",
+     "v": [
+      "*"
+     ]
+    }
+   ],
+   "but": [
+    {
+     "q": "Why do you want to go to France?",
+     "cles": [
+      "visit|tourist|holiday|see|trip",
+      "friend|cousin|city|Paris|museum"
+     ],
+     "modele": "I want to visit Paris for a holiday. I would like to see the museums and the Eiffel Tower.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "How long will you stay in France?",
+     "cles": [
+      "days|weeks|week",
+      "return|come back|back"
+     ],
+     "modele": "I will stay for two weeks. Then I will come back to Senegal.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Where will you sleep?",
+     "cles": [
+      "hotel|friend|cousin|apartment|booked|reservation"
+     ],
+     "modele": "I will stay in a hotel in Paris. I have a reservation for fourteen nights.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Do you know someone in France?",
+     "cles": [
+      "yes|no",
+      "cousin|friend|brother|sister|nobody|nobody"
+     ],
+     "modele": "No, I do not know anyone there. I travel alone as a tourist.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Why do you want to study abroad?",
+     "cles": [
+      "study|degree|course|programme",
+      "better|quality|opportunity|good"
+     ],
+     "modele": "I want to study abroad because the programme is excellent and it will give me a better professional future.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Why did you choose this university?",
+     "cles": [
+      "university|school|programme|course",
+      "engineering|business|computer|medicine|master|degree"
+     ],
+     "modele": "I chose this university because it has a strong computer science programme. It offers good internships.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "How long is your programme?",
+     "cles": [
+      "year|years|two|three|semester"
+     ],
+     "modele": "My programme lasts three years. I will start in September.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Where will you live during your studies?",
+     "cles": [
+      "student|residence|room|apartment|campus|uncle|aunt"
+     ],
+     "modele": "I will live in a student residence near the university. I have already booked a room.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Why are you travelling to China?",
+     "cles": [
+      "buy|supplier|meeting|fair|factory|business",
+      "goods|products|parts|machines|clothes"
+     ],
+     "modele": "I am going to China to meet suppliers and buy goods for my business. I will also visit a trade fair.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Who will you meet there?",
+     "cles": [
+      "supplier|partner|company|manager|client",
+      "invitation|letter|contact|meeting|appointment"
+     ],
+     "modele": "I will meet two suppliers in Guangzhou. I have an invitation letter and a list of appointments.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "How long will the trip last?",
+     "cles": [
+      "days|week|weeks",
+      "return|back|come back"
+     ],
+     "modele": "The trip will last ten days. I return to Dakar on the eleventh day.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Have you worked with this company before?",
+     "cles": [
+      "yes|no",
+      "order|ordered|bought|contract|first|before"
+     ],
+     "modele": "Yes, I made two small orders last year. This time I want to sign a larger contract.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Why do you want to visit your sister?",
+     "cles": [
+      "sister|brother|aunt|uncle|family",
+      "visit|see|miss|birthday|wedding|baby"
+     ],
+     "modele": "I want to visit my sister because I miss her. She has a new baby and I want to meet him.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "When did you last see her?",
+     "cles": [
+      "year|years|ago|month|months",
+      "last|before|saw|ago"
+     ],
+     "modele": "I last saw her three years ago in Dakar.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "Where will you stay and for how long?",
+     "cles": [
+      "sister|her|house|apartment|home",
+      "weeks|days|month"
+     ],
+     "modele": "I will stay at my sister's apartment in Lyon for three weeks.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "What does your sister do in France?",
+     "cles": [
+      "work|works|student|job|nurse|teacher|resident",
+      "France|Lyon|Paris"
+     ],
+     "modele": "My sister works as a nurse in Lyon. She has lived in France for six years.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "What is the medical problem?",
+     "cles": [
+      "heart|eye|kidney|cancer|bone|surgery|illness|disease|treatment|problem",
+      "doctor|hospital|specialist"
+     ],
+     "modele": "My father has a heart problem. The doctors in Senegal say he needs a specialist operation.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "Why can he not be treated in Senegal?",
+     "cles": [
+      "equipment|specialist|machine|expert|no|not",
+      "Senegal|here|country"
+     ],
+     "modele": "The specialist and the equipment he needs are not available in Senegal.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "Which hospital accepted him?",
+     "cles": [
+      "hospital|clinic",
+      "Paris|Lyon|Marseille|France|appointment|accepted"
+     ],
+     "modele": "A hospital in Paris accepted him. I have the appointment letter and the doctor's report.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "How long will you stay?",
+     "cles": [
+      "weeks|days|month|months",
+      "treatment|operation|recovery|return"
+     ],
+     "modele": "We will stay for about six weeks, until the end of the treatment.",
+     "v": [
+      "soins",
+      "etudes"
+     ]
+    },
+    {
+     "q": "Why do you want to follow this training?",
+     "cles": [
+      "training|course|learn|skills",
+      "modern|new|better|electric|machines|technology"
+     ],
+     "modele": "I want to learn modern techniques for electric cars. It will improve my skills and my garage.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Who organises the training?",
+     "cles": [
+      "company|school|centre|institute|organisation",
+      "Germany|France|Belgium|Italy|Spain|invited"
+     ],
+     "modele": "A technical institute in Germany organises it. I have an invitation and a registration letter.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "How will you pay for the training and your stay?",
+     "cles": [
+      "pay|paid|scholarship|company|savings|my|sponsor",
+      "training|stay|food|hotel"
+     ],
+     "modele": "The institute covers the training costs. I will pay for my housing with my savings.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "What has changed since your last application?",
+     "cles": [
+      "new|more|now|changed|better",
+      "bank|statement|income|business|job|documents"
+     ],
+     "modele": "Now I have six months of bank statements and my business is stable. My documents are complete.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    },
+    {
+     "q": "What is the purpose of this trip?",
+     "cles": [
+      "visit|tourism|holiday|family|friend|trade fair|conference",
+      "days|weeks|stay"
+     ],
+     "modele": "I want to visit my cousin in Madrid for two weeks.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    },
+    {
+     "q": "Do you have an invitation?",
+     "cles": [
+      "yes|no",
+      "cousin|friend|brother|sister|letter|invitation"
+     ],
+     "modele": "Yes, I have an invitation letter from my cousin and a copy of her residence permit.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    },
+    {
+     "q": "Where will you stay?",
+     "cles": [
+      "cousin|friend|hotel|apartment|house",
+      "Madrid|Spain|city"
+     ],
+     "modele": "I will stay at my cousin's apartment in Madrid.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    },
+    {
+     "q": "What is the name of the event?",
+     "cles": [
+      "conference|forum|summit|workshop|fair|congress",
+      "name|called|is"
+     ],
+     "modele": "It is the African Women Entrepreneurs Forum in Brussels.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Why were you invited?",
+     "cles": [
+      "invited|speaker|participant|selected|project",
+      "women|business|entrepreneurs|experience"
+     ],
+     "modele": "I was selected as a speaker to present our project for women entrepreneurs.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "How many days will the event last?",
+     "cles": [
+      "days|day|three|four|five",
+      "event|conference|forum"
+     ],
+     "modele": "The forum lasts three days, and I will stay five days in total.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Do you have a letter from the organisers?",
+     "cles": [
+      "yes|no",
+      "letter|invitation|programme|registration|email"
+     ],
+     "modele": "Yes, I have the invitation letter, the programme and my registration confirmation.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "What is the purpose of your trip?",
+     "cles": [
+      "visit|study|business|treatment|meeting",
+      "because|to|for"
+     ],
+     "modele": "I am traveling for a short business meeting with my partner.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Why do you want to visit this country?",
+     "cles": [
+      "visit|see|holiday|tourist",
+      "museum|city|culture|friends|beach"
+     ],
+     "modele": "I want to visit it for a holiday. I would like to see its museums and its old cities.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Which cities will you visit?",
+     "cles": [
+      "cities|visit|Paris|Lyon|Rome|London",
+      "days|first|then"
+     ],
+     "modele": "First I will stay three days in Paris, then I will visit Lyon for two days.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Why did you choose this country and not another one?",
+     "cles": [
+      "because|chose",
+      "culture|language|friend|history|food"
+     ],
+     "modele": "I chose it because I love its history and I speak the language a little.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Which university will you attend?",
+     "cles": [
+      "university|school|college",
+      "name|city|accepted|programme"
+     ],
+     "modele": "I will attend the University of Lyon, in the master's programme in logistics.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Why did you choose this course?",
+     "cles": [
+      "because|chose",
+      "job|career|work|future|logistics|business"
+     ],
+     "modele": "I chose it because it matches my job. I want to improve my skills in logistics.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Why do you want to study abroad and not in Senegal?",
+     "cles": [
+      "because",
+      "programme|quality|course|experience|research"
+     ],
+     "modele": "This programme does not exist in Senegal, and I want international experience.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "What will you do after your studies?",
+     "cles": [
+      "return|come back|after",
+      "Senegal|company|business|job|work"
+     ],
+     "modele": "I will return to Senegal and work in my family's company.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "What is the purpose of your business trip?",
+     "cles": [
+      "meeting|business|contract|fair|supplier",
+      "company|partner|buy|sell"
+     ],
+     "modele": "I will meet my supplier to sign a contract for spare parts.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Which company will you meet?",
+     "cles": [
+      "company|meet",
+      "name|manager|supplier|partner"
+     ],
+     "modele": "I will meet Mr. Chen from Guangzhou Auto Parts. Here is his email.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "What does your company sell?",
+     "cles": [
+      "sell|company",
+      "products|parts|clothes|fruit|goods"
+     ],
+     "modele": "My company sells car spare parts to garages in Thiès.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Who will you visit?",
+     "cles": [
+      "visit|my",
+      "sister|brother|cousin|uncle|friend|mother"
+     ],
+     "modele": "I will visit my sister. She has lived there for eight years.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "What is your relationship with this person?",
+     "cles": [
+      "sister|brother|cousin|uncle|friend|aunt",
+      "my|is"
+     ],
+     "modele": "She is my older sister. We have the same mother.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "What is the occasion for your visit?",
+     "cles": [
+      "wedding|birthday|baptism|holiday|visit|funeral",
+      "family|sister|cousin"
+     ],
+     "modele": "My nephew is getting married, so the family asked me to attend.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "What treatment do you need?",
+     "cles": [
+      "treatment|surgery|doctor|disease",
+      "need|have|hospital"
+     ],
+     "modele": "I need a heart operation. My doctor in Dakar sent me to a specialist.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "Why can you not receive this treatment in Senegal?",
+     "cles": [
+      "because|not",
+      "specialist|equipment|machine|hospital|doctor"
+     ],
+     "modele": "The machine for this treatment is not available in Senegal.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "How long is the treatment?",
+     "cles": [
+      "weeks|days|months",
+      "after|then|return"
+     ],
+     "modele": "The treatment takes three weeks, then I will come home.",
+     "v": [
+      "soins"
+     ]
+    }
+   ],
+   "sejour": [
+    {
+     "q": "How long will you stay?",
+     "cles": [
+      "days|weeks|week|month",
+      "stay|will"
+     ],
+     "modele": "I will stay for ten days.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "When do you plan to leave?",
+     "cles": [
+      "leave|date|will",
+      "on|in|after"
+     ],
+     "modele": "I will leave on the fifth of March and come back on the fifteenth.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Where will you sleep during your stay?",
+     "cles": [
+      "hotel|home|stay|sleep",
+      "with|in|booked"
+     ],
+     "modele": "I will stay in a hotel in the city centre. I have the reservation.",
+     "v": [
+      "tourisme",
+      "affaires"
+     ]
+    },
+    {
+     "q": "Where will you stay?",
+     "cles": [
+      "stay|live|sleep",
+      "sister|cousin|friend|host|house"
+     ],
+     "modele": "I will stay at my sister's house. She lives near the city centre.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "Where will you live during your studies?",
+     "cles": [
+      "live|stay",
+      "residence|apartment|student|room"
+     ],
+     "modele": "I will live in a student residence near the university.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "What will you do on a normal day there?",
+     "cles": [
+      "visit|go|see|meet",
+      "morning|afternoon|day"
+     ],
+     "modele": "In the morning I will visit places, and in the afternoon I will rest.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Is this your first visit to this country?",
+     "cles": [
+      "first|yes|no",
+      "time|visit|before"
+     ],
+     "modele": "Yes, it is my first visit.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Will you travel alone?",
+     "cles": [
+      "alone|with|yes|no",
+      "husband|friend|colleague|sister"
+     ],
+     "modele": "Yes, I will travel alone, but my sister will meet me at the airport.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Have you already booked your flight?",
+     "cles": [
+      "flight|ticket|booked|yes",
+      "return|date|airline"
+     ],
+     "modele": "Yes, I have a return ticket for the fifteenth.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "How will you move around during your stay?",
+     "cles": [
+      "bus|metro|train|taxi|walk",
+      "city|public"
+     ],
+     "modele": "I will use public transport and I will walk in the city.",
+     "v": [
+      "tourisme",
+      "famille"
+     ]
+    }
+   ],
+   "finances": [
+    {
+     "q": "Who will pay for your trip?",
+     "cles": [
+      "pay|my|sponsor",
+      "savings|salary|company|brother|myself"
+     ],
+     "modele": "I will pay with my own savings. I also have my salary.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "How much money will you bring?",
+     "cles": [
+      "euros|dollars|money|bring",
+      "about|around|card"
+     ],
+     "modele": "I will bring about one thousand euros and my bank card.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "What is your monthly income?",
+     "cles": [
+      "income|salary|earn|month",
+      "francs|CFA|euros|about"
+     ],
+     "modele": "I earn around four hundred thousand CFA francs per month.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "How long have you had this bank account?",
+     "cles": [
+      "account|years|since",
+      "bank|open"
+     ],
+     "modele": "I opened it five years ago, and my salary goes into it.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Who is your sponsor and what does he do?",
+     "cles": [
+      "sponsor|he|she",
+      "work|job|company|doctor|engineer"
+     ],
+     "modele": "My sponsor is my uncle. He is an engineer and he has lived there for fifteen years.",
+     "v": [
+      "etudes",
+      "famille"
+     ]
+    },
+    {
+     "q": "Can you explain this large deposit in your account?",
+     "cles": [
+      "deposit|money|sold|from",
+      "business|sale|savings|land|customer"
+     ],
+     "modele": "It comes from the sale of goods to a big customer. I have the invoice.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "How much does your ticket cost?",
+     "cles": [
+      "ticket|cost|euros|francs",
+      "about|around|return"
+     ],
+     "modele": "The return ticket cost about six hundred euros.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "How much is the tuition fee and who will pay it?",
+     "cles": [
+      "tuition|fee|euros",
+      "pay|sponsor|father|uncle|scholarship"
+     ],
+     "modele": "The fee is eight thousand euros per year. My uncle will pay it and the bank statement is here.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Who will pay the hospital bills?",
+     "cles": [
+      "pay|bills|hospital",
+      "insurance|family|savings|I"
+     ],
+     "modele": "My family and I will pay. I have the quote from the hospital and the money in my account.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "Is your company paying for this trip?",
+     "cles": [
+      "company|pay|yes",
+      "business|trip|mission|invitation"
+     ],
+     "modele": "Yes, my company pays for the flight and my partner pays for the hotel.",
+     "v": [
+      "affaires"
+     ]
+    }
+   ],
+   "attaches": [
+    {
+     "q": "Who will pay for your trip?",
+     "cles": [
+      "pay|my|savings|money",
+      "shop|business|work|salary"
+     ],
+     "modele": "I will pay for my trip with the money from my shop. I have savings in my bank account.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "How can I be sure you will come back to Senegal?",
+     "cles": [
+      "family|children|husband|shop|work|job",
+      "return|come back|back"
+     ],
+     "modele": "My family and my shop are in Senegal. I have two children, so I must come back.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Have you travelled abroad before?",
+     "cles": [
+      "yes|no",
+      "Gambia|Mali|Morocco|Dakar|Europe|never|once|before"
+     ],
+     "modele": "Yes, I travelled to Gambia and Morocco, and I always came back on time.",
+     "v": [
+      "tourisme"
+     ]
+    },
+    {
+     "q": "Who will pay for your studies and your living costs?",
+     "cles": [
+      "father|mother|uncle|scholarship|sponsor|family|parents",
+      "pay|paid|bank|account|money"
+     ],
+     "modele": "My parents will pay for my studies. They have a stable income and there is money in the bank account.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "What will you do after your studies?",
+     "cles": [
+      "return|come back|back",
+      "Senegal|country|home",
+      "company|work|job|business|engineer"
+     ],
+     "modele": "After my studies I will return to Senegal. I want to work as an engineer in a company and help my country.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Do you plan to stay in Europe after your studies?",
+     "cles": [
+      "no|not|return|come back",
+      "Senegal|home|family"
+     ],
+     "modele": "No, I do not plan to stay in Europe. My family is in Senegal and I want to build my career there.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "How do you finance this trip?",
+     "cles": [
+      "company|business|my|savings|profit",
+      "bank|account|statement|money"
+     ],
+     "modele": "My company pays for the trip. I can show my bank statements and invoices.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "What will happen to your business while you are away?",
+     "cles": [
+      "employee|employees|staff|manager|colleague|team",
+      "shop|company|agency|business|work"
+     ],
+     "modele": "My two employees will run the agency while I am away. I will call them every day.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Do you have documents to prove your business?",
+     "cles": [
+      "yes|have",
+      "registration|RCCM|NINEA|licence|invoice|statement|tax"
+     ],
+     "modele": "Yes, I have my business registration number, my tax number and my bank statements.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Why should I trust that you will come back?",
+     "cles": [
+      "job|work|clinic|nurse",
+      "mother|family|house|Senegal"
+     ],
+     "modele": "I have a job at a clinic and my mother is waiting for me in Senegal. I must return to work.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "Who will pay for the trip?",
+     "cles": [
+      "sister|I|my|savings|salary",
+      "ticket|pay|paid|money|bank"
+     ],
+     "modele": "I will pay for my ticket with my salary. My sister will give me food and housing.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "Do you have an invitation from your sister?",
+     "cles": [
+      "yes|no",
+      "letter|invitation|document|passport|residence"
+     ],
+     "modele": "Yes, I have an invitation letter from my sister, and a copy of her residence permit.",
+     "v": [
+      "famille"
+     ]
+    },
+    {
+     "q": "Who will pay for the treatment?",
+     "cles": [
+      "pay|paid|insurance|family|savings|sister|brother",
+      "hospital|treatment|bill|cost"
+     ],
+     "modele": "My family will pay the hospital bill. We have saved the money and I can show the bank statements.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "Where will you stay during the treatment?",
+     "cles": [
+      "hotel|hospital|cousin|sister|apartment|house",
+      "near|close|Paris"
+     ],
+     "modele": "We will stay at my cousin's apartment, close to the hospital.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "Will you come back after the treatment?",
+     "cles": [
+      "yes|will",
+      "return|come back|back",
+      "Senegal|family|work"
+     ],
+     "modele": "Yes, we will come back to Senegal after the treatment. My family and my work are here.",
+     "v": [
+      "soins"
+     ]
+    },
+    {
+     "q": "What will you do after the training?",
+     "cles": [
+      "return|come back|back",
+      "garage|work|business|shop|Senegal"
+     ],
+     "modele": "I will return to Senegal and use my new skills in my garage.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Who will take care of your garage while you are away?",
+     "cles": [
+      "employee|employees|brother|partner|apprentice|colleague",
+      "garage|shop|work"
+     ],
+     "modele": "My brother and two apprentices will run the garage while I am away.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Have you travelled before and returned on time?",
+     "cles": [
+      "yes|no",
+      "Gambia|Mali|Morocco|Mauritania|abroad|before|never"
+     ],
+     "modele": "Yes, I travelled to Mali and Mauritania for work and I always returned on time.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Why will you come back to Senegal this time?",
+     "cles": [
+      "family|children|husband|shop|business|work",
+      "return|come back|back"
+     ],
+     "modele": "My children, my husband and my shop are in Senegal. I will come back after two weeks.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    },
+    {
+     "q": "Can you prove your income?",
+     "cles": [
+      "yes|bank|statement|tax|income",
+      "shop|business|account|salary"
+     ],
+     "modele": "Yes, I have my bank statements and my business registration for my shop.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    },
+    {
+     "q": "What if the visa is refused again?",
+     "cles": [
+      "accept|understand|respect|decision|try|again",
+      "documents|prepare|improve"
+     ],
+     "modele": "I will respect the decision and prepare my documents better for the next time.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    },
+    {
+     "q": "Who pays for your flight and your hotel?",
+     "cles": [
+      "organisers|organisation|association|forum|I",
+      "flight|ticket|hotel|accommodation|stay"
+     ],
+     "modele": "The organisers pay for my hotel, and my association pays for my flight ticket.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Do you have projects waiting for you in Senegal?",
+     "cles": [
+      "yes|project|projects|training|women|activities",
+      "Senegal|Thiès|association|return|waiting"
+     ],
+     "modele": "Yes, we have training sessions with fifty women starting next month in Thiès.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Will you return directly after the event?",
+     "cles": [
+      "yes|will",
+      "return|come back|back",
+      "Senegal|Dakar|flight|ticket"
+     ],
+     "modele": "Yes, I have a return ticket for the day after the forum ends.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Why will you come back to Senegal?",
+     "cles": [
+      "because|come back|return",
+      "family|job|children|business|home"
+     ],
+     "modele": "Because my family, my job and my home are in Senegal.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Do you have family in Senegal?",
+     "cles": [
+      "family|parents|wife|husband|children",
+      "Senegal|Thiès|Dakar|live"
+     ],
+     "modele": "Yes, my husband, my children and my parents all live in Senegal.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Who will take care of your children while you travel?",
+     "cles": [
+      "husband|mother|sister|grandmother|take care",
+      "children|they"
+     ],
+     "modele": "My mother will take care of them. They will stay at home and go to school.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "soins"
+     ]
+    },
+    {
+     "q": "What happens to your job while you are away?",
+     "cles": [
+      "job|work|leave|return",
+      "employer|boss|colleagues|shop"
+     ],
+     "modele": "I have an authorised leave. My job waits for me and my colleague replaces me.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    },
+    {
+     "q": "Do you own a house or land in Senegal?",
+     "cles": [
+      "house|land|own|rent",
+      "Thiès|Dakar|family|business"
+     ],
+     "modele": "My family owns the house where I live, and I have a small plot of land in Mbour.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "What will you do after you return?",
+     "cles": [
+      "return|after|back",
+      "job|business|work|family|shop"
+     ],
+     "modele": "I will go back to my job and continue my business.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Do you have relatives living in this country?",
+     "cles": [
+      "relatives|family|yes|no",
+      "cousin|sister|brother|uncle"
+     ],
+     "modele": "Yes, my sister lives there. She has legal residence and a job.",
+     "v": [
+      "tourisme",
+      "famille"
+     ]
+    },
+    {
+     "q": "Do you plan to work there?",
+     "cles": [
+      "no|not|work",
+      "only|study|visit|holiday"
+     ],
+     "modele": "No, I do not plan to work there. I will only visit and then return.",
+     "v": [
+      "tourisme",
+      "famille"
+     ]
+    },
+    {
+     "q": "What if you meet someone and want to stay?",
+     "cles": [
+      "return|will|not",
+      "family|job|plan|visa|rules"
+     ],
+     "modele": "I would not stay. I respect the visa rules and my family is waiting for me.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Why should I believe you will return?",
+     "cles": [
+      "because|my",
+      "family|job|business|children|house|ticket"
+     ],
+     "modele": "Because I have a family, a job and a business in Senegal, and my return ticket is booked.",
+     "v": [
+      "*"
+     ]
+    }
+   ],
+   "antecedents": [
+    {
+     "q": "Have you traveled outside Senegal before?",
+     "cles": [
+      "yes|no|traveled",
+      "Gambia|Mali|Morocco|France|Europe|countries"
+     ],
+     "modele": "Yes, I traveled to The Gambia and Morocco, and I came back on time each time.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Have you ever been refused a visa?",
+     "cles": [
+      "no|yes|refused|never",
+      "visa|before|once"
+     ],
+     "modele": "No, I have never been refused a visa. This is my first application for this country.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Have you ever stayed longer than allowed in any country?",
+     "cles": [
+      "no|never",
+      "stay|longer|rules|time"
+     ],
+     "modele": "No, never. I always return before the end of my visa.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Have you applied for this visa before?",
+     "cles": [
+      "yes|no|applied",
+      "time|before|last year|first"
+     ],
+     "modele": "Yes, I applied last year, but my documents were not complete. Now I have everything.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Which countries have you visited?",
+     "cles": [
+      "visited|countries",
+      "Gambia|Mali|Morocco|Mauritania|Ivory|Côte"
+     ],
+     "modele": "I have visited The Gambia, Mali and Côte d'Ivoire.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Have you ever been to this country before?",
+     "cles": [
+      "yes|no|never|first",
+      "time|visit|before"
+     ],
+     "modele": "No, this will be my first time in this country.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Do you have any family members living in the country you want to visit?",
+     "cles": [
+      "yes|no|have",
+      "brother|sister|cousin|uncle|family|nobody"
+     ],
+     "modele": "Yes, I have a cousin who lives there, but I am not going to stay with him. I will go back to my job in Senegal.",
+     "v": [
+      "tourisme",
+      "famille"
+     ]
+    },
+    {
+     "q": "Have you ever been deported or asked to leave a country?",
+     "cles": [
+      "no|never|not",
+      "country|deported|asked"
+     ],
+     "modele": "No, never. I have always respected the rules of every country I visited.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Have you ever worked or studied abroad?",
+     "cles": [
+      "yes|no|never",
+      "abroad|studied|worked|Senegal"
+     ],
+     "modele": "No, I have always lived and worked in Senegal. This will be my first long stay abroad.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Do you hold a valid passport? Since when?",
+     "cles": [
+      "yes|passport|valid",
+      "since|year|expires|issued"
+     ],
+     "modele": "Yes, my passport is valid. It was issued two years ago and it expires in eight years.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Have you ever had a visa for another country? Which one?",
+     "cles": [
+      "yes|no|visa",
+      "Morocco|Turkey|Schengen|Europe|never"
+     ],
+     "modele": "Yes, I had a visa for Morocco two years ago. I used it and came back on time.",
+     "v": [
+      "tourisme",
+      "affaires"
+     ]
+    },
+    {
+     "q": "Has anyone in your family been refused a visa for this country?",
+     "cles": [
+      "no|yes|not",
+      "family|brother|sister|never"
+     ],
+     "modele": "No, nobody in my family has been refused. My brother visited this country last year and came back.",
+     "v": [
+      "*"
+     ]
+    }
+   ],
+   "suivi": [
+    {
+     "q": "Your bank account shows a lot of money recently. Why?",
+     "cles": [
+      "because|money|sold",
+      "sale|business|savings|customer|land"
+     ],
+     "modele": "It comes from the sale of goods in my shop. I can show the invoices.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "This is your third application. What is different now?",
+     "cles": [
+      "now|different|have",
+      "documents|job|invitation|savings|letter"
+     ],
+     "modele": "Now I have a stronger file: a letter from my employer, more savings and a clear plan.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Tell me something about the city you will visit.",
+     "cles": [
+      "city|it|is",
+      "known|famous|river|museum|population"
+     ],
+     "modele": "It is famous for its old centre and its museums. I read about them before my trip.",
+     "v": [
+      "tourisme",
+      "famille"
+     ]
+    },
+    {
+     "q": "What will you do if your visa is refused?",
+     "cles": [
+      "if|will",
+      "apply|continue|work|ask|reason"
+     ],
+     "modele": "I will accept the decision, ask for the reason and apply again with better documents.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "How did you meet your sponsor?",
+     "cles": [
+      "met|know|friend|family",
+      "years|work|church|school"
+     ],
+     "modele": "He is my cousin. We grew up together in Thiès.",
+     "v": [
+      "famille",
+      "etudes"
+     ]
+    },
+    {
+     "q": "Why are you traveling alone and not with your husband?",
+     "cles": [
+      "because|husband|work",
+      "children|home|stay|leave"
+     ],
+     "modele": "My husband must work and look after our children, so I travel alone for a short trip.",
+     "v": [
+      "tourisme",
+      "famille"
+     ]
+    },
+    {
+     "q": "Why this period of the year?",
+     "cles": [
+      "because|period|time",
+      "holiday|vacation|course|conference|leave"
+     ],
+     "modele": "Because I have my annual leave and the weather is good for visiting.",
+     "v": [
+      "tourisme",
+      "famille"
+     ]
+    },
+    {
+     "q": "What is the name and address of your host?",
+     "cles": [
+      "name|address",
+      "street|city|my|lives"
+     ],
+     "modele": "His name is Moussa Fall and he lives at twelve Rue Victor Hugo in Lyon.",
+     "v": [
+      "famille",
+      "etudes"
+     ]
+    },
+    {
+     "q": "In one sentence, why should I give you this visa?",
+     "cles": [
+      "because|I",
+      "return|plan|documents|family|job"
+     ],
+     "modele": "Because my plan is clear, my documents are complete and I will return to my family and my job.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Your passport has few stamps. Why do you want to travel now?",
+     "cles": [
+      "because|now|first",
+      "time|saved|plan|ready|job"
+     ],
+     "modele": "Because I now have savings, a stable job and a clear plan. Before, I was not ready.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Who will pay for your ticket and your hotel?",
+     "cles": [
+      "I|my|will",
+      "pay|myself|company|employer|savings"
+     ],
+     "modele": "I will pay myself from my savings. I can show my bank statements.",
+     "v": [
+      "tourisme",
+      "affaires"
+     ]
+    },
+    {
+     "q": "What is your monthly income?",
+     "cles": [
+      "income|salary|earn",
+      "month|francs|CFA|euros|about"
+     ],
+     "modele": "I earn about four hundred thousand CFA francs per month from my business.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "Why should I believe that you will come back to Senegal?",
+     "cles": [
+      "because|I|will",
+      "family|job|business|house|children|wife"
+     ],
+     "modele": "Because my family, my job and my business are in Senegal. I have too much to lose.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "What will your employer do while you are away?",
+     "cles": [
+      "employer|company|my",
+      "leave|colleague|replace|approved|allowed"
+     ],
+     "modele": "My employer approved my leave. A colleague will replace me for two weeks.",
+     "v": [
+      "tourisme",
+      "affaires",
+      "famille"
+     ]
+    },
+    {
+     "q": "Which documents did you bring today?",
+     "cles": [
+      "I|have|brought",
+      "passport|bank|letter|invitation|ticket|insurance"
+     ],
+     "modele": "I brought my passport, bank statements, employer letter, hotel booking and travel insurance.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "What is the address of the hotel where you will stay?",
+     "cles": [
+      "hotel|address|name",
+      "street|city|booked|reservation|located"
+     ],
+     "modele": "I booked the Hotel Central, in the city centre. I have the reservation with me.",
+     "v": [
+      "tourisme",
+      "affaires"
+     ]
+    },
+    {
+     "q": "Have you bought your plane ticket already?",
+     "cles": [
+      "yes|no|not",
+      "ticket|reservation|booked|after|visa"
+     ],
+     "modele": "No, I have only a reservation. I will buy the ticket after I get my visa.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "How will you move around the city during your stay?",
+     "cles": [
+      "I|will|use",
+      "bus|metro|taxi|train|walk|public"
+     ],
+     "modele": "I will use public transport and I will also walk. I checked the metro map before coming.",
+     "v": [
+      "*"
+     ]
+    },
+    {
+     "q": "What if you fall sick during your trip?",
+     "cles": [
+      "if|insurance|doctor",
+      "hospital|covered|travel|pay|clinic"
+     ],
+     "modele": "I have travel insurance that covers medical costs, so I can go to a hospital without problem.",
+     "v": [
+      "tourisme",
+      "famille",
+      "affaires"
+     ]
+    },
+    {
+     "q": "Can you tell me about your sponsor's job?",
+     "cles": [
+      "he|she|works",
+      "job|company|engineer|nurse|teacher|business"
+     ],
+     "modele": "He works as an engineer in a company in Lyon. He has lived there for ten years.",
+     "v": [
+      "famille",
+      "etudes"
+     ]
+    },
+    {
+     "q": "What is the purpose of the meeting you will attend?",
+     "cles": [
+      "meeting|conference|purpose",
+      "business|partner|contract|products|supplier"
+     ],
+     "modele": "I will meet my supplier to sign a contract and see his products.",
+     "v": [
+      "affaires"
+     ]
+    },
+    {
+     "q": "Why did you choose this school and not one in Senegal?",
+     "cles": [
+      "because|school|program",
+      "course|quality|field|not|offer"
+     ],
+     "modele": "Because this program is not offered in Senegal and the school is known for this field.",
+     "v": [
+      "etudes"
+     ]
+    },
+    {
+     "q": "Who will pay for your treatment and your stay?",
+     "cles": [
+      "I|my|family|insurance",
+      "pay|treatment|hospital|savings|sponsor"
+     ],
+     "modele": "My family will pay for the treatment and I have the hospital's estimate with me.",
+     "v": [
+      "soins"
      ]
     }
    ]

@@ -16,7 +16,7 @@
 
   /* ---------- partage en un geste ---------- */
   var PHRASE = {
-    visa: "pour préparer son visa et son examen d'anglais",
+    visa: "pour préparer ses entretiens et son examen d'anglais",
     business: "pour l'anglais du commerce et des affaires",
     tourisme: "pour parler anglais avec les touristes",
     wolof: "pour apprendre le wolof et l'anglais"

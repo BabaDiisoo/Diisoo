@@ -11181,18 +11181,26 @@ try{
 try{
 /* ---- diisoo-mission-visa.js ---- */
 /* diisoo-mission-visa.js v1 : Mission « Entretien visa »
-   L'app joue l'officier (voix), la personne repond a voix haute (micro). 5 questions, 4 bonnes reponses sur 5 = badge « Entretien reussi ».
+   L'app joue le jury (ou l'officier avec ?tous=1) (voix), la personne repond a voix haute (micro). 5 questions, 4 bonnes reponses sur 5 = badge « Entretien reussi ».
    Bouton place en haut du theme « Visa & Entretien consulaire » (Anglais). Essai : https://diisoo.sn/?mission=visa */
 (function () {
   "use strict";
   if (window.DiisooMissionVisa) return;
   var Q = [
+    { q: "What would you like to study?", kw: /study|management|science|engineering|health|business|english|computer|agriculture/i, m: "I would like to study business management." },
+    { q: "Why did you choose this university?", kw: /because|program|course|quality|professor|good|strong/i, m: "I chose it because it has a strong program." },
+    { q: "How will you pay for your studies?", kw: /scholarship|savings|family|myself|my |parents|work/i, m: "A scholarship and my family will pay." },
+    { q: "Where will you live during your studies?", kw: /campus|residence|room|family|apartment|house|friend/i, m: "I will live in a student residence." },
+    { q: "What will you do after your studies?", kw: /return|come back|senegal|work|business|help|start|teach/i, m: "I will return to Senegal and start my project." }
+  ];
+  var Q_CONSULAIRE = [
     { q: "What is the purpose of your trip?", kw: /business|visit|family|study|tourism|holiday|travel|buy|work/i, m: "I am travelling for business." },
     { q: "How long will you stay?", kw: /day|week|month/i, m: "I will stay for ten days." },
     { q: "Where will you stay?", kw: /hotel|friend|family|brother|sister|house|apartment/i, m: "I will stay at a hotel." },
     { q: "Who is paying for your trip?", kw: /myself|my |family|company|brother|sister|father|mother|employer/i, m: "I am paying for myself." },
     { q: "How can I be sure that you will come back?", kw: /family|business|shop|job|work|ticket|return|home|children|wife|husband/i, m: "My family and my business are in Senegal." }
-  ];
+  ];  if (/[?&]tous=1(&|$)/.test(location.search)) Q = Q_CONSULAIRE;
+
   function noter(n, d) { try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", n, d || ""); } catch (e) {} }
   function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
   function parler(t) { try { if (typeof speak === "function") return speak(t, "en-US", 0.9); } catch (e) {} }
@@ -13067,7 +13075,7 @@ try{
 
   /* ---------- partage en un geste ---------- */
   var PHRASE = {
-    visa: "pour préparer son visa et son examen d'anglais",
+    visa: "pour préparer ses entretiens et son examen d'anglais",
     business: "pour l'anglais du commerce et des affaires",
     tourisme: "pour parler anglais avec les touristes",
     wolof: "pour apprendre le wolof et l'anglais"
@@ -13290,7 +13298,10 @@ try{
   function charger() {
     if (PROM) return PROM;
     PROM = fetch("exam-formats.json", { cache: "no-cache" }).then(function (r) { return r.json(); })
-      .then(function (j) { REG = j; return j; }).catch(function () { PROM = null; return null; });
+      .then(function (j) {
+        /* Lien privé ?tous=1 : la simulation consulaire (clients de l'agence) remplace l'entretien de mobilité */
+        if (j && j.consulaire && /[?&]tous=1(&|$)/.test(location.search)) j.examens.visa = j.consulaire;
+        REG = j; return j; }).catch(function () { PROM = null; return null; });
     return PROM;
   }
   function son(n) { try { if (window.DiisooSon && window.DiisooSon.jouer) window.DiisooSon.jouer(n); } catch (e) {} }
@@ -15652,10 +15663,13 @@ try{
     if (h) { return; }
     h = document.createElement("div"); h.id = "xh-hub";
     h.innerHTML = "<h2>Examens &amp; Mobilité académique</h2><p class='xh-s'>Format réel, avec ta voix. Choisis ton examen.</p>";
-    var big = btn("xh-big", "🎙️", "Préparation aux entretiens", "Entretien en anglais, à l'oral", function () {
-      try { generalThemeId = "visa"; openGeneralModule(); } catch (e) {}
+    var big = btn("xh-big", "🎙️", "Préparation aux entretiens", "Mobilité académique : études et bourse", function () {
+      ouv("visa");
     });
     h.appendChild(big);
+    if (/[?&]tous=1(&|$)/.test(location.search)) {
+      big.querySelector(".xh-n").innerHTML = "Entretien consulaire<small>Simulation réservée aux clients de l'agence</small>";
+    }
     var g = document.createElement("div"); g.className = "xh-g";
     EX.forEach(function (e) { g.appendChild(btn(e[0] === "business" ? "xh-biz" : "", e[1], e[2], e[3], function () { ouv(e[0]); })); });
     h.appendChild(g);
@@ -15874,15 +15888,15 @@ try{
     if (document.getElementById("dar")) return;
     var o = document.createElement("div"); o.id = "dar";
     o.innerHTML =
-      '<div class="k">Entretien visa · 1 minute</div>' +
-      '<h1>Écoute la question, réponds à voix haute</h1><div class="d">Un petit aperçu de Diisoo : anglais, wolof, visa et examens, gratuit.</div>' +
+      '<div class="k">Entretien en anglais · 1 minute</div>' +
+      '<h1>Écoute la question, réponds à voix haute</h1><div class="d">Un petit aperçu de Diisoo : anglais, wolof, entretiens et examens, gratuit.</div>' +
       '<div class="q" id="dar-q">' + QUESTION + '</div>' +
       '<button class="b2" id="dar-ec" type="button">🔊 Écouter la question</button>' +
       '<button class="m" id="dar-mic" type="button" aria-label="Parler">🎙️</button>' +
       '<div class="r" id="dar-r">Touche le micro et réponds en anglais.</div>' +
       '<div id="dar-fin" style="display:none;width:100%;max-width:320px;flex-direction:column;gap:8px;align-items:center">' +
       '<button class="b2" id="dar-mod" type="button">🔊 Écouter une réponse modèle</button>' +
-      '<button class="b1" id="dar-visa" type="button">Continuer l\'entretien visa</button>' +
+      '<button class="b1" id="dar-visa" type="button">Continuer l\'entretien</button>' +
       '<button class="b2" id="dar-ex" type="button">Voir tous les examens</button></div>' +
       '<button class="b2" id="dar-pass" type="button">Ouvrir toute l\'application Diisoo</button>' +
       '<div class="d">Préparation indépendante. Diisoo n\'est pas affilié aux organismes d\'examen.</div>';
@@ -15938,7 +15952,7 @@ try{
 
 try{
 /* ---- diisoo-question-jour.js ---- */
-/* diisoo-question-jour.js v1 : carte "Question du jour" (entretien visa, examens, business) + serie de jours */
+/* diisoo-question-jour.js v1 : carte "Question du jour" (entretiens, examens, business) + serie de jours */
 (function () {
   "use strict";
   var Q = [
@@ -15954,7 +15968,7 @@ try{
     ["Do you have a return ticket?", "Yes, I have a return ticket for the same month."],
     ["Do you have a job in your country?", "Yes, I have a job and my family is in Senegal."],
     ["Are you married?", "Yes, I am married and I have two children."],
-    ["Why should we give you a visa?", "You should give me a visa because I will come back to my family and my job."],
+    ["Why should you receive this scholarship?", "I should receive it because I am motivated and I want to help my community."],
     ["What will you study?", "I will study business management."],
     ["Why did you choose this university?", "I chose this university because it has a good program."],
     ["How will you pay for your studies?", "My family will pay for my studies."],
@@ -16938,8 +16952,8 @@ try{
   "use strict";
   if (window.DiisooABC) return;
   var CAS = [
-    { fin: "mv-x2", ok: /Visa accordé/, cle: "visa", t: "Tu es prêt. Besoin d'aide pour ton dossier de visa ?", b: "Parler à ABC-GLOBAL",
-      m: "Bonjour ABC-GLOBAL, j'ai réussi la mission visa sur Diisoo. Je voudrais de l'aide pour mon dossier de visa." },
+    { fin: "mv-x2", ok: /Entretien réussi|Interview passed/, cle: "visa", t: "Tu es prêt. Besoin d'aide pour ton projet d'études à l'étranger ?", b: "Parler à ABC-GLOBAL",
+      m: "Bonjour ABC-GLOBAL, j'ai réussi la mission entretien sur Diisoo. Je voudrais de l'aide pour mon projet d'études à l'étranger." },
     { fin: "mvy-x2", ok: /Bon voyage/, cle: "voyage", t: "Tu voyages bientôt ? On réserve ton billet.", b: "Demander un billet",
       m: "Bonjour ABC-GLOBAL, j'ai fini la mission voyage sur Diisoo. Je voudrais un billet d'avion." },
     { fin: "mp-x2", ok: /Belle rencontre/, cle: "presentation", t: "Tu veux parler anglais en confiance ? Cours accompagné ABC-GLOBAL.", b: "En savoir plus",
@@ -18095,6 +18109,35 @@ try{
     "Format réel, avec ta voix. Choisis ton examen.": "Real format, with your voice. Choose your exam.",
     "Préparation aux entretiens": "Interview preparation",
     "Entretien en anglais, à l'oral": "Spoken interview in English",
+    "Le jury t'accueille. Présente-toi simplement.": "The panel welcomes you. Introduce yourself simply.",
+    "Donne un fait précis et un exemple.": "Give one precise fact and an example.",
+    "Explique ce que tu veux étudier et pourquoi.": "Explain what you want to study and why.",
+    "Montre que tu connais le programme choisi.": "Show that you know the program you chose.",
+    "Montre ta motivation et ton budget.": "Show your motivation and your budget.",
+    "Dis comment tu vas t'adapter.": "Say how you will adapt.",
+    "Explique ce que tu apporteras à ton pays.": "Explain what you will bring to your country.",
+    "Une question inattendue. Reste calme.": "An unexpected question. Stay calm.",
+    "Mobilité académique : études et bourse": "Academic mobility: studies and scholarship",
+    "Entretien consulaire": "Consular interview",
+    "Simulation réservée aux clients de l'agence": "Simulation for agency clients",
+    "Entretien de mobilité académique": "Academic mobility interview",
+    "🏅 Bourse d'études": "🏅 Scholarship",
+    "Bourse d'études": "Scholarship",
+    "🌍 Programme d'échange": "🌍 Exchange program",
+    "Programme d'échange": "Exchange program",
+    "🛠️ Formation courte": "🛠️ Short training",
+    "Formation courte": "Short training",
+    "🎲 Entretien surprise": "🎲 Surprise interview",
+    "🎓 Licence": "🎓 Bachelor",
+    "📘 Master": "📘 Master",
+    "Accueil et présentation": "Welcome and introduction",
+    "Parcours et expérience": "Background and experience",
+    "Projet d'études": "Study project",
+    "Université et programme": "University and program",
+    "Bourse et financement": "Scholarship and funding",
+    "Vie sur le campus": "Campus life",
+    "Retour au pays et impact": "Return home and impact",
+    "Question surprise": "Surprise question",
     "Écoute + micro": "Listening + mic", "Life Skills A1": "Life Skills A1", "Simulation pro": "Business simulation",
     "S'entraîner avant": "Warm up first", "Parle": "Speak", "Seul, avec correction": "Solo, with feedback",
     "Écoute": "Listen", "Comprendre": "Understanding", "Retour à l'accueil": "Back to home",

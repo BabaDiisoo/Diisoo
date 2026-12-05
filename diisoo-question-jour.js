@@ -1,4 +1,4 @@
-/* diisoo-question-jour.js v1 : carte "Question du jour" (entretien visa, examens, business) + serie de jours */
+/* diisoo-question-jour.js v1 : carte "Question du jour" (entretiens, examens, business) + serie de jours */
 (function () {
   "use strict";
   var Q = [
@@ -14,7 +14,7 @@
     ["Do you have a return ticket?", "Yes, I have a return ticket for the same month."],
     ["Do you have a job in your country?", "Yes, I have a job and my family is in Senegal."],
     ["Are you married?", "Yes, I am married and I have two children."],
-    ["Why should we give you a visa?", "You should give me a visa because I will come back to my family and my job."],
+    ["Why should you receive this scholarship?", "I should receive it because I am motivated and I want to help my community."],
     ["What will you study?", "I will study business management."],
     ["Why did you choose this university?", "I chose this university because it has a good program."],
     ["How will you pay for your studies?", "My family will pay for my studies."],
