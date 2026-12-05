@@ -65,8 +65,8 @@ async function ecrans() {
   log("### Écrans");
   await etape("Accueil", async () => { await neuve(); });
   await etape("Wolof (niveau, carte)", async () => { await neuve(); await p.evaluate(() => openWolofModule()); await p.waitForTimeout(800); await p.locator('#screen-wolof button:has-text("Débutant")').first().click(); await p.waitForTimeout(1200); await p.locator("#wolof-tabs button").first().click(); await p.waitForSelector("#lexicon-container .fx-nav", { timeout: 8000 }); });
-  await etape("Business (niveau, carte)", async () => { await neuve(); await p.evaluate(() => openBusinessModule()); await p.waitForTimeout(800); await p.locator('#screen-business button:has-text("Débutant")').first().click(); await p.waitForTimeout(1500); await p.mouse.click(160, 245); await p.waitForTimeout(2500); await p.waitForSelector("#business-content .fx-nav", { timeout: 8000 }); });
-  await etape("Examens et visa", async () => { await neuve(); await p.evaluate(() => startTestSimulation()); await p.waitForSelector("#screen-test-simulation button", { timeout: 8000 }); });
+  await etape("Business (niveau, carte)", async () => { await neuve(); await p.evaluate(() => openBusinessModule()); await p.waitForTimeout(800); await p.locator('#screen-business button:has-text("Débutant")').first().click(); await p.waitForTimeout(1500); await p.locator("#biz-grid button").first().click(); await p.waitForTimeout(2500); await p.waitForSelector("#business-content .fx-nav", { timeout: 8000 }); });
+  await etape("Examens & Mobilité académique", async () => { await neuve(); await p.evaluate(() => startTestSimulation()); await p.waitForSelector("#screen-test-simulation button", { timeout: 8000 }); });
   await b.close(); srv.close();
   if (erreurs.length) echec = true;
 }
