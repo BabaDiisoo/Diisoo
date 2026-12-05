@@ -40,8 +40,21 @@
   }
   var GM = null;
   /* v6 : tranche de m001.mp3 par requete Range (mise en cache par tranche), repli sur le fichier entier si le serveur ne gere pas Range. */
+  /* decalage : le depot peut ajouter une etiquette (ID3/C2PA) en tete de m001.mp3 ; l'index suppose une etiquette de 35 octets (donnees des l'octet 45) */
+  var DEC = null;
+  async function decalage() {
+    if (DEC !== null) return DEC;
+    try {
+      var r = await fetch("audio-en/m001.mp3", { headers: { Range: "bytes=0-9" } });
+      var b = new Uint8Array(await r.arrayBuffer());
+      if (b.length >= 10 && b[0] === 73 && b[1] === 68 && b[2] === 51) DEC = 10 + ((b[6] & 127) << 21 | (b[7] & 127) << 14 | (b[8] & 127) << 7 | (b[9] & 127)) - 45;
+      else DEC = 0;
+    } catch (x) { return 0; }
+    return DEC;
+  }
   async function entier(man) {
-    var deb = man[0], fin = man[0] + man[1] - 1, cl = "audio-en/m001.mp3?r=" + deb + "-" + fin;
+    var dc = await decalage();
+    var deb = man[0] + dc, fin = deb + man[1] - 1, cl = "audio-en/m001.mp3?r=" + deb + "-" + fin;
     try {
       var c = window.caches ? await caches.open(CACHE) : null, r = c ? await c.match(cl) : null;
       if (r) return await r.arrayBuffer();
