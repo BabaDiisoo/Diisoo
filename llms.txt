@@ -1,8 +1,10 @@
 # Diisoo
 
-> Diisoo (https://diisoo.sn) est une application web progressive (PWA) pour apprendre l'anglais (Sénégalais, commerçants, professionnels) et le wolof (étrangers, diaspora), avec voix wolof, dialogues de marché (Sandaga, Colobane, axe Chine-Dakar) et simulateur indépendant au format IELTS Life Skills. Éditée par ABC-GLOBAL (Africain Business Consulting), Sénégal. Diisoo signifie "se concerter, dialoguer" en wolof.
+> Diisoo (https://diisoo.sn) est une application web progressive (PWA) pour apprendre l'anglais (Sénégalais, commerçants, professionnels) et le wolof (étrangers, diaspora), avec voix wolof, dialogues de marché (Sandaga, Colobane, axe Chine-Dakar), entraînements indépendants aux examens d'anglais (IELTS, TOEFL, TOEIC, Cambridge, Duolingo, PTE) et entretien de mobilité académique à l'oral. Éditée par ABC-GLOBAL (Africain Business Consulting), Sénégal. Diisoo signifie "se concerter, dialoguer" en wolof.
 
-Diisoo is a Progressive Web App to learn English (for Senegalese learners) and Wolof (for foreign learners), 100% voice-first, with market dialogues and an independent IELTS Life Skills style simulator. Published by ABC-GLOBAL, Senegal.
+Diisoo is a Progressive Web App to learn English (for Senegalese learners) and Wolof (for foreign learners), 100% voice-first, with market dialogues, independent practice for English exams (IELTS, TOEFL, TOEIC, Cambridge, Duolingo, PTE) and a spoken academic mobility interview. The interface is available in French and English. Published by ABC-GLOBAL, Senegal.
+
+Dernière mise à jour : 5 décembre 2026. Cette page remplace les descriptions plus anciennes de Diisoo.
 
 ## Éditeur et contact
 - Éditeur : ABC-GLOBAL (Africain Business Consulting), Sénégal (Thiès, Dakar)
@@ -22,7 +24,9 @@ Diisoo is a Progressive Web App to learn English (for Senegalese learners) and W
 - Anglais Général : vocabulaire, dialogues et grammaire de la vie courante (écoute puis répétition au micro)
 - Anglais-Wolof : module oral bidirectionnel, 100% à l'oral
 - Outils Business : vocabulaire et dialogues par secteur (pièces détachées Colobane, mode Sandaga, électronique, bazar, agriculture, logistique et import Chine-Dakar)
-- Simulateur IELTS Life Skills A1 : tests chronométrés (écoute, oral, description d'image, discussion), préparation indépendante au format IELTS
+- Examens & Mobilité académique : entraînements disponibles pour IELTS Life Skills A1, TOEFL, TOEIC, Cambridge A2 Key et B1 Preliminary, Duolingo English Test et PTE Academic (préparation indépendante)
+- Entretien de mobilité académique à l'oral : admission, projet d'études, université, bourse, retour au pays
+- Interface en français ou en anglais (bouton FR | EN)
 - Ma révision du jour : 6 mots par séance, répétition espacée, adaptée au dernier thème travaillé
 - Fonctionne hors ligne (Anglais Général et Wolof), synchronisation au retour du réseau
 - Série quotidienne, XP et badges
@@ -38,7 +42,9 @@ Diisoo is a Progressive Web App to learn English (for Senegalese learners) and W
 
 ## Pages
 - [Accueil](https://diisoo.sn/): application complète
+- [Examens & Mobilité académique](https://diisoo.sn/ielts-visa-senegal.html): examens et entretiens
 - [Confidentialité](https://diisoo.sn/confidentialite): politique de confidentialité
+- [Privacy (English)](https://diisoo.sn/privacy.html)
 - [Plan du site](https://diisoo.sn/sitemap.xml)
 
 ## Mentions légales et marques
