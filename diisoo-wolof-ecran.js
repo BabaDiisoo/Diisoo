@@ -115,7 +115,7 @@
     [".dii-auto-btn", ".dii-pause-btn", ".dii-micauto-btn"].forEach(function (s) { proxy(g2, q(s, sc), false, null); });
     titre("THÈME"); var g3 = grille(); proxy(g3, q(".wo-theme", sc), true, "📚 Changer de thème");
     var kids = sc.children, ac = null;
-    for (var i = kids.length - 1; i >= 0; i--) if (kids[i].tagName === "BUTTON" && /Accueil/.test(txt(kids[i]))) { ac = kids[i]; break; }
+    for (var i = kids.length - 1; i >= 0; i--) if (kids[i].tagName === "BUTTON" && /Accueil|Home/.test(txt(kids[i]))) { ac = kids[i]; break; }
     if (ac) { ac.classList.add("wo-cache"); proxy(g3, ac, true, "⬅️ Accueil"); }
     var x = document.createElement("button"); x.type = "button"; x.className = "wo-x"; x.textContent = "Fermer"; x.onclick = fermerTiroir; p.appendChild(x);
     document.body.appendChild(ov);
@@ -145,7 +145,7 @@
     document.body.classList.add("wo-on");
     try { var tp = q(".wo-top", sc), bk = document.getElementById("dnav-back"); if (tp && bk) { var r = tp.getBoundingClientRect(); if (r.height) bk.style.setProperty("top", Math.max(4, Math.round(r.top + (r.height - 40) / 2)) + "px", "important"); } } catch (e) {}
     var kids = sc.children;
-    for (var i = kids.length - 1; i >= 0; i--) if (kids[i].tagName === "BUTTON" && /Accueil/.test(txt(kids[i]))) { kids[i].classList.add("wo-cache"); break; }
+    for (var i = kids.length - 1; i >= 0; i--) if (kids[i].tagName === "BUTTON" && /Accueil|Home/.test(txt(kids[i]))) { kids[i].classList.add("wo-cache"); break; }
   }
   setInterval(function () { try { ajuster(); } catch (e) {} }, 500);
 })();

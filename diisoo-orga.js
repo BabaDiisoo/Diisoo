@@ -217,6 +217,7 @@
       if (!m) continue;
       var cap = esc(m[2]);
       if (t === LIB) cap = 'Maintiens<span class="dii-x"> pour parler</span>';
+      if (t === "🎤 Hold to speak") cap = 'Hold<span class="dii-x"> to speak</span>';
       b.innerHTML = '<span class="dii-i">' + m[1] + '</span> <span class="dii-c">' + cap + "</span>";
       b.classList.add("dii-b");
     }

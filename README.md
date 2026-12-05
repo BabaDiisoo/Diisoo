@@ -11,7 +11,7 @@ Live: https://diisoo.sn
 | Anglais | English for daily life, by theme |
 | Anglais Wolof | Wolof to English, word by word |
 | Business | English for trade, by sector (spare parts, fashion, electronics, furniture, agriculture, logistics and import) plus market English (Colobane, Sandaga, Centenaire, Guangzhou) |
-| Examens et visa | The 6 exams, then the test you choose |
+| Examens & Mobilité académique | The 6 exams, then the test you choose |
 
 ## How it works
 
@@ -32,7 +32,7 @@ Advanced levels are locked. To open one, pass a short **placement test** (8 ques
 - Static web app served by GitHub Pages from `main`. Backend: Supabase.
 - `index.html` is large. New features are separate classic JS files, loaded in order by `diisoo-secteurs-loader.js` (array `FICHIERS`). Add a new file there instead of editing `index.html`.
 - Main feature files:
-  - `diisoo-direct.js`: Examens et visa in 2 steps (exam, then test)
+  - `diisoo-direct.js`: Examens & Mobilité académique in 2 steps (exam, then test)
   - `diisoo-orga.js`: level, theme, lesson flow for Anglais and Wolof, uniform buttons
   - `diisoo-biz.js`: level, sector, phrases flow for Business
   - `diisoo-passage.js`: placement tests

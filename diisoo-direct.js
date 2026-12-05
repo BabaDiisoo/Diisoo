@@ -1,4 +1,4 @@
-/* diisoo-direct.js v2 : Examens et visa en 2 etapes
+/* diisoo-direct.js v2 : Examens & Mobilité académique en 2 etapes
    - supprime l'explication apres inscription
    - Etape 1 : les 6 examens en grille
    - Etape 2 : les tests de l'examen choisi, numerotes (fait, Premium), avec un gros bouton "Continuer" */
@@ -36,7 +36,7 @@
   document.head.appendChild(st);
 
   var EXAMS = [
-    ["ielts", "IELTS", "🇬🇧", "Visa A1"],
+    ["ielts", "IELTS", "🇬🇧", "Life Skills A1"],
     ["toefl", "TOEFL", "🎓", "Speaking"],
     ["toeic", "TOEIC", "💼", "Speaking"],
     ["cambridge", "Cambridge", "📘", "A2/B1"],

@@ -113,7 +113,7 @@
           "audience": [
             {
               "@type": "Audience",
-              "audienceType": "Sénégalais qui apprennent l'anglais pour le travail, le commerce, le voyage et le visa",
+              "audienceType": "Sénégalais qui apprennent l'anglais pour le travail, le commerce, le voyage et la mobilité académique",
               "geographicArea": { "@type": "Country", "name": "Sénégal" }
             },
             {
@@ -288,7 +288,7 @@ button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:trans
 <noscript>
     <main style="max-width:640px;margin:40px auto;padding:0 16px;font-family:sans-serif;color:#fff">
         <h1>Diisoo : apprendre l'anglais et le wolof</h1>
-        <p>Diisoo est une application pour les Sénégalais qui apprennent l'anglais (anglais général, anglais du commerce, simulateur IELTS Life Skills, préparation au visa) et pour les étrangers qui veulent apprendre le wolof, avec voix wolof et dialogues de marché.</p>
+        <p>Diisoo est une application pour les Sénégalais qui apprennent l'anglais (anglais général, anglais du commerce, simulateur IELTS Life Skills, préparation aux entretiens) et pour les étrangers qui veulent apprendre le wolof, avec voix wolof et dialogues de marché.</p>
         <p>Diisoo is an app to learn English (for Senegalese learners) and Wolof (for foreign learners), with Wolof voice, real market dialogues and an IELTS Life Skills simulator.</p>
         <p>Activez JavaScript pour utiliser l'application. Please enable JavaScript to use the app.</p>
     </main>
@@ -314,7 +314,7 @@ button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:trans
                     <div class="flex items-start space-x-3 bg-[#0B0F1C]/60 rounded-xl p-3"><span class="text-xl">📚</span><p class="text-xs text-[#C9BFA8]"><b class="text-[#F6F1E7]">Anglais Général :</b> écoutez un mot, répétez-le au micro, puis testez votre grammaire.</p></div>
                     <div class="flex items-start space-x-3 bg-[#0B0F1C]/60 rounded-xl p-3"><span class="text-xl">🇸🇳</span><p class="text-xs text-[#C9BFA8]"><b class="text-[#F6F1E7]">Anglais Wolof :</b> apprenez les deux langues ensemble, 100% à l'oral.</p></div>
                     <div class="flex items-start space-x-3 bg-[#0B0F1C]/60 rounded-xl p-3"><span class="text-xl">💼</span><p class="text-xs text-[#C9BFA8]"><b class="text-[#F6F1E7]">Outils Business :</b> vocabulaire et dialogues authentiques par métier (Colobane, Sandaga, Chine...), avec écoute et entraînement au micro.</p></div>
-                    <div class="flex items-start space-x-3 bg-[#0B0F1C]/60 rounded-xl p-3"><span class="text-xl">⏱️</span><p class="text-xs text-[#C9BFA8]"><b class="text-[#F6F1E7]">Examens et visa :</b> simulateur IELTS Life Skills A1 disponible, dans les conditions réelles, avec écoute et discussion en binôme. TOEFL, TOEIC, Cambridge, Duolingo et PTE arrivent bientôt.</p></div>
+                    <div class="flex items-start space-x-3 bg-[#0B0F1C]/60 rounded-xl p-3"><span class="text-xl">⏱️</span><p class="text-xs text-[#C9BFA8]"><b class="text-[#F6F1E7]">Examens &amp; Mobilité académique :</b> simulateur IELTS Life Skills A1 disponible, dans les conditions réelles, avec écoute et discussion en binôme.</p></div>
                     <div class="flex items-start space-x-3 bg-[#0B0F1C]/60 rounded-xl p-3"><span class="text-xl">🔥</span><p class="text-xs text-[#C9BFA8]"><b class="text-[#F6F1E7]">Série & badges :</b> revenez chaque jour pour garder votre série active et débloquer des badges.</p></div>
                 </div>
                 <button onclick="closeTutorial()" class="w-full py-3.5 btn-primary rounded-2xl text-sm font-bold shadow-lg shadow-[#C2542D]/30">C'est parti ! 🚀</button>
@@ -544,7 +544,7 @@ button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:trans
                 <div class="grid grid-cols-2 gap-3">
                 <button onclick="startTestSimulation()" class="text-left bg-[#141A2B] p-3.5 rounded-2xl border border-[#1E2740] hover:border-[#2FC2AC]/50 transition shadow-md">
                     <span class="text-2xl block mb-1">✈️</span>
-                    <h3 class="text-[13px] font-bold text-[#F6F1E7] leading-tight">Examens &amp; visa</h3>
+                    <h3 class="text-[13px] font-bold text-[#F6F1E7] leading-tight">Examens &amp; Mobilité académique</h3>
                     <p class="text-[10px] text-[#A69C86] mt-0.5 leading-snug">IELTS, TOEFL, TOEIC, Cambridge, Duolingo, PTE</p>
                 </button>
                 <button onclick="openBusinessModule()" class="text-left bg-[#141A2B] p-3.5 rounded-2xl border border-[#1E2740] hover:border-[#B26FE0]/50 transition shadow-md">
@@ -698,10 +698,6 @@ button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:trans
                         <p class="text-[10px] font-bold text-[#8C8064] uppercase tracking-wider text-center">Autres examens d'anglais</p>
                         <div class="flex flex-wrap justify-center gap-1.5">
                             <span class="px-2.5 py-1 rounded-full bg-[#0B0F1C] border border-[#1E2740] text-[10px] text-[#A69C86]">TOEFL · bientôt</span>
-                            <span class="px-2.5 py-1 rounded-full bg-[#0B0F1C] border border-[#1E2740] text-[10px] text-[#A69C86]">TOEIC · bientôt</span>
-                            <span class="px-2.5 py-1 rounded-full bg-[#0B0F1C] border border-[#1E2740] text-[10px] text-[#A69C86]">Cambridge English · bientôt</span>
-                            <span class="px-2.5 py-1 rounded-full bg-[#0B0F1C] border border-[#1E2740] text-[10px] text-[#A69C86]">Duolingo English Test · bientôt</span>
-                            <span class="px-2.5 py-1 rounded-full bg-[#0B0F1C] border border-[#1E2740] text-[10px] text-[#A69C86]">PTE Academic · bientôt</span>
                         </div>
                         <p class="text-[10px] text-[#6B604A] text-center leading-relaxed">Préparation indépendante, au format du test. Diisoo n'est pas affilié aux organismes d'examen.</p>
                     </div>
@@ -808,7 +804,7 @@ const BADGES = {
     "serie-3": { icon: "🔥", label: "Série de 3", desc: "3 jours de révision d'affilée" },
     "serie-7": { icon: "🔥", label: "Série de 7", desc: "7 jours de révision d'affilée" },
     "serie-30": { icon: "🏆", label: "Série de 30", desc: "30 jours de révision d'affilée" },
-    "pret-visa": { icon: "🛂", label: "Prêt pour le visa", desc: "Simulateur IELTS terminé" },
+    "pret-visa": { icon: "🛂", label: "Prêt pour l'entretien", desc: "Simulateur IELTS terminé" },
     "reviseur": { icon: "🔁", label: "Réviseur", desc: "Première révision du jour terminée" }
 };
 
@@ -1438,7 +1434,7 @@ function majMenuSession() {
     try { const p = getProfile(); if (p && p.first_name) nom = p.first_name + (p.last_name ? " " + p.last_name : ""); } catch (e) {}
     const n = $("menu-etat-nom"), st = $("menu-etat-statut");
     if (n) n.textContent = nom;
-    if (st) st.textContent = connecte ? "🟢 Connecté · progression sauvegardée" : "⚪ Non connecté · progression sur ce téléphone seulement";
+    if (st) st.textContent = connecte ? "🟢 Connecté · progression sauvegardée" : "";
     const base = "block w-full text-left px-4 py-3 text-xs font-bold hover:bg-[#1E2740] active:bg-[#1E2740] ";
     box.innerHTML = connecte
         ? '<button type="button" role="menuitem" onclick="menuDeconnexion()" class="' + base + 'text-[#EE85A3]">🚪 Déconnexion</button>'
@@ -1474,8 +1470,8 @@ const PREMIUM_CONFIG = {
     offres: [
         { id: "premium", icone: "⭐", titre: "Premium", prix: "5 000 FCFA / mois", dispo: false,
           texte: "Simulateur IELTS complet, discussion libre avec l'IA, formations avancées. Les leçons vocales restent gratuites." },
-        { id: "visa", icone: "✈️", titre: "Pack Visa + Anglais", prix: "35 000 FCFA", dispo: true,
-          texte: "Préparation IELTS Life Skills et entretien visa, avec les conseils de l'agence ABC-GLOBAL. Aucune garantie d'obtention du visa." },
+        { id: "visa", icone: "✈️", titre: "Pack Mobilité + Anglais", prix: "35 000 FCFA", dispo: true,
+          texte: "Préparation IELTS Life Skills et aux entretiens, avec les conseils de l'agence ABC-GLOBAL. Aucune garantie de résultat." },
         { id: "commercants", icone: "🧰", titre: "Pack Commerçants", prix: "5 000 FCFA", dispo: true,
           texte: "Niveaux Intermédiaire et Avancé de tous les secteurs : pièces détachées, mode, électronique, import Chine. Paiement unique, accès à vie." },
         { id: "coaching", icone: "🎧", titre: "Coaching accompagné", prix: "15 000 FCFA / mois", dispo: true,
@@ -2120,7 +2116,7 @@ const GENERAL_THEMES = [
         { q: "There ___ five people in my class.", o: ["are", "is", "be"], a: 0, why: "Pluriel : there are." }
       ]
     },
-    { id: "visa", title: "Visa & Entretien consulaire",
+    { id: "visa", title: "Mobilité & Entretiens",
       vocab: [
         { en: "Visa application", fr: "Demande de visa", wo: "Ñaan visa" },
         { en: "Passport", fr: "Passeport", wo: "Paspoor bi" },
@@ -4924,7 +4920,7 @@ function sendPairsNow() {
 
 async function loadPairsList() {
     const box = $("pairs-list");
-    if (!db) { box.innerHTML = "<p class=\"text-xs text-[#6B604A] text-center\">Mode local : les réponses des autres ne sont pas visibles.</p>"; return; }
+    if (!db) { box.innerHTML = "<p class=\"text-xs text-[#6B604A] text-center\">Les réponses des autres ne sont pas disponibles pour le moment.</p>"; return; }
     try {
         // On ne demande que les colonnes réellement affichées : le numéro de téléphone
         // (stocké pour usage interne uniquement) ne doit jamais être envoyé au client.
@@ -5576,7 +5572,6 @@ if ("serviceWorker" in navigator) {
 /* ---------- Démarrage ---------- */
 window.addEventListener("load", () => {
     updateOfflineBanner();
-    if (!db) showStatus("Mode local : Supabase n'est pas encore configuré.", "warn");
     if (getProfile()) openDashboard();
 });
 

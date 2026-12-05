@@ -1,7 +1,7 @@
 {
   "name": "Diisoo",
   "short_name": "Diisoo",
-  "description": "Apprendre l'anglais et le wolof au Sénégal : examens et visa, anglais business, voix wolof. Édité par ABC-GLOBAL.",
+  "description": "Apprendre l'anglais et le wolof au Sénégal : examens et mobilité académique, anglais business, voix wolof. Édité par ABC-GLOBAL.",
   "id": "./",
   "start_url": "./?source=pwa",
   "scope": "./",
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "Examens et visa",
+      "name": "Examens & Mobilité académique",
       "short_name": "Examens",
       "url": "./?source=raccourci-examens",
       "icons": [

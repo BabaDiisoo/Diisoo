@@ -1,4 +1,4 @@
-/* diisoo-examens-hub.js v1 : nouveau hub "Examens & visa" (remplace l'ancien simulateur) */
+/* diisoo-examens-hub.js v1 : nouveau hub "Examens & Mobilite academique" (remplace l'ancien simulateur) */
 (function () {
   "use strict";
   var CSS =
@@ -29,7 +29,7 @@
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
 
   var EX = [
-    ["visa", "🛂", "Visa", "Consulat"], ["ielts", "🇬🇧", "IELTS", "Visa A1"], ["toefl", "🎓", "TOEFL", "Speaking"],
+    ["ielts", "🇬🇧", "IELTS", "Life Skills A1"], ["toefl", "🎓", "TOEFL", "Écoute + micro"],
     ["toeic", "💼", "TOEIC", "Speaking"], ["duolingo", "🦉", "Duolingo", "English Test"],
     ["cambridge_a2", "📘", "Cambridge A2", "Key"], ["cambridge_b1", "📗", "Cambridge B1", "Preliminary"],
     ["pte", "🧪", "PTE", "Academic"], ["business", "🎯", "Business", "Simulation pro"]
@@ -47,8 +47,8 @@
     var h = document.getElementById("xh-hub");
     if (h) { return; }
     h = document.createElement("div"); h.id = "xh-hub";
-    h.innerHTML = "<h2>Examens &amp; visa</h2><p class='xh-s'>Format réel, avec ta voix. Choisis ton examen.</p>";
-    var big = btn("xh-big", "🛂", "Entretien visa", "Simule l'entretien consulaire", function () {
+    h.innerHTML = "<h2>Examens &amp; Mobilité académique</h2><p class='xh-s'>Format réel, avec ta voix. Choisis ton examen.</p>";
+    var big = btn("xh-big", "🎙️", "Préparation aux entretiens", "Entretien en anglais, à l'oral", function () {
       try { generalThemeId = "visa"; openGeneralModule(); } catch (e) {}
     });
     h.appendChild(big);

@@ -864,7 +864,7 @@ try{
     };
     return true;
   }
-  /* une fois par jour au plus, jamais pendant un exercice, après 12 s de présence */
+  /* une fois par jour au plus, jamais pendant un exercice, après 4 s de présence (avant : 12 s, trop tard : la plupart des visiteurs TikTok sont déjà partis) */
   setTimeout(function () {
     var j = new Date().toISOString().slice(0, 10), n = 0;
     if (lire("diisoo_inapp_j") === j) return;
@@ -3047,7 +3047,7 @@ try{
   /* Fin de la toute premiere seance : victoire, promesse du lendemain, puis choix libre de ce que la personne veut faire. */
   function allerA(motif) {
     fin();
-    var acc = null; Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (!acc && b.offsetParent && /Accueil/.test(b.textContent)) acc = b; });
+    var acc = null; Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (!acc && b.offsetParent && /Accueil|Home/.test(b.textContent)) acc = b; });
     if (acc) acc.click();
     setTimeout(function () {
       var cible = null; Array.prototype.forEach.call(document.querySelectorAll("#screen-dashboard button, #screen-dashboard a"), function (b) { if (!cible && b.offsetParent && motif.test(b.textContent)) cible = b; });
@@ -3063,7 +3063,7 @@ try{
       '<div class="dsn-msg" id="dsn-hmsg"></div>' +
       '<div class="dsn-lab" style="margin-top:14px">Maintenant, tu veux quoi ?</div></div>' +
       '<div class="dsn-row" style="flex-direction:column">' +
-      '<button class="dsn-b p" type="button" id="dsn-p-ex">✈️ Examens &amp; visa</button>' +
+      '<button class="dsn-b p" type="button" id="dsn-p-ex">✈️ Examens &amp; Mobilité académique</button>' +
       '<button class="dsn-b" type="button" id="dsn-p-bz">💼 Business et métiers</button>' +
       '<button class="dsn-b" type="button" id="dsn-p-wo">🇸🇳 Wolof ↔ Anglais</button>' +
       '<button class="dsn-b" type="button" id="dsn-p-en">📚 Continuer l\'anglais</button>' +
@@ -3080,7 +3080,7 @@ try{
       };
     });
     $("dsn-end").onclick = fin;
-    $("dsn-p-ex").onclick = function () { allerA(/Examens/); };
+    $("dsn-p-ex").onclick = function () { allerA(/Examens|Exams/); };
     $("dsn-p-bz").onclick = function () { allerA(/Business/); };
     $("dsn-p-wo").onclick = function () { allerA(/Wolof/); };
     $("dsn-p-en").onclick = function () { fin(); demarrer(key); };

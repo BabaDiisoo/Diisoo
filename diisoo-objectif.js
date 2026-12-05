@@ -8,7 +8,7 @@
 
   var CLE = "diisoo_obj";
   var BUTS = [
-    ["visa", "🛂", "Visa et examen"],
+    ["visa", "🛂", "Mobilité et examen"],
     ["business", "💼", "Business et commerce"],
     ["tourisme", "🏝️", "Tourisme"],
     ["wolof", "🗣️", "Parler wolof"]

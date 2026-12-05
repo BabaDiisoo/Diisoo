@@ -39,7 +39,7 @@
     function ecran() {
       var cur = Q[i];
       tentative = false;
-      o.innerHTML = '<div class="k">🛂 Entretien visa · question ' + (i + 1) + '/' + Q.length + '</div>' +
+      o.innerHTML = '<div class="k">🎙️ Entretien · question ' + (i + 1) + '/' + Q.length + '</div>' +
         '<div class="q">' + esc(cur.q) + '</div>' +
         '<div class="r" id="mv-r">Touche le micro et réponds en anglais.</div>' +
         '<button class="m" id="mv-mic" type="button" aria-label="Répondre au micro">🎤</button>' +
@@ -72,19 +72,19 @@
     function fin() {
       var ok = score >= 4;
       if (ok) {
-        try { if (typeof BADGES !== "undefined" && !BADGES["entretien-visa"]) BADGES["entretien-visa"] = { icon: "🛂", label: "Entretien réussi", desc: "Mission visa réussie à l'oral" }; } catch (e) {}
+        try { if (typeof BADGES !== "undefined" && !BADGES["entretien-visa"]) BADGES["entretien-visa"] = { icon: "🛂", label: "Entretien réussi", desc: "Mission entretien réussie à l'oral" }; } catch (e) {}
         try { if (typeof awardBadge === "function") awardBadge("entretien-visa"); } catch (e) {}
       }
       noter("mission_visa", score + "/" + Q.length);
-      o.innerHTML = '<div class="k">🛂 Mission visa</div><div class="q">' + (ok ? "Visa accordé ! 🎉" : "Pas encore…") + '</div>' +
-        '<div class="r">' + (ok ? 'Score : <b class="ok">' + score + '/' + Q.length + '</b><br>Badge « Entretien réussi » débloqué.' : 'Score : <b class="or">' + score + '/' + Q.length + '</b><br>Il faut 4 sur 5. Révise les phrases du thème Visa et réessaie.') + '</div>' +
+      o.innerHTML = '<div class="k">🎙️ Mission entretien</div><div class="q">' + (ok ? "Entretien réussi ! 🎉" : "Pas encore…") + '</div>' +
+        '<div class="r">' + (ok ? 'Score : <b class="ok">' + score + '/' + Q.length + '</b><br>Badge « Entretien réussi » débloqué.' : 'Score : <b class="or">' + score + '/' + Q.length + '</b><br>Il faut 4 sur 5. Révise les phrases du thème Mobilité et réessaie.') + '</div>' +
         (ok ? '<button class="b1" id="mv-sh" type="button">Partager sur WhatsApp</button>' : '<button class="b1" id="mv-re" type="button">Réessayer</button>') +
         '<button class="b3" id="mv-x2" type="button">Fermer</button>';
       document.getElementById("mv-x2").onclick = function () { o.remove(); };
       var re = document.getElementById("mv-re"); if (re) re.onclick = function () { o.remove(); ouvrir(); };
       var sh = document.getElementById("mv-sh");
       if (sh) sh.onclick = function () {
-        var t = "J'ai réussi mon entretien visa en anglais sur Diisoo 🛂 (" + score + "/" + Q.length + "). Teste-toi, c'est gratuit : https://diisoo.sn/?source=mission";
+        var t = "J'ai réussi mon entretien en anglais sur Diisoo 🎙️ (" + score + "/" + Q.length + "). Teste-toi, c'est gratuit : https://diisoo.sn/?source=mission";
         noter("mission_partage");
         try { if (navigator.share) { navigator.share({ text: t }); return; } } catch (e) {}
         window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank");

@@ -94,7 +94,7 @@
   document.head.appendChild(stN);
   function aligner() {
     var bs = document.querySelectorAll("button.flex-1");
-    for (var i = 0; i < bs.length; i++) if (!bs[i].classList.contains("dii-acc") && /Accueil/.test(bs[i].textContent || "") && bs[i].parentElement && bs[i].parentElement.querySelectorAll("button").length <= 2) bs[i].classList.add("dii-acc");
+    for (var i = 0; i < bs.length; i++) if (!bs[i].classList.contains("dii-acc") && /Accueil|Home/.test(bs[i].textContent || "") && bs[i].parentElement && bs[i].parentElement.querySelectorAll("button").length <= 2) bs[i].classList.add("dii-acc");
   }
   setInterval(function () { try { garde(); cacher(); branche(); bandeau(); epurer(); aligner(); } catch (e) {} }, 300);
 })();

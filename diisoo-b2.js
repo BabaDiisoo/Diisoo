@@ -1,7 +1,7 @@
 /* diisoo-b2.js : morceau 2/6 du bundle. Généré, ne pas modifier à la main. */
 try{
 /* ---- diisoo-direct.js ---- */
-/* diisoo-direct.js v2 : Examens et visa en 2 etapes
+/* diisoo-direct.js v2 : Examens & Mobilité académique en 2 etapes
    - supprime l'explication apres inscription
    - Etape 1 : les 6 examens en grille
    - Etape 2 : les tests de l'examen choisi, numerotes (fait, Premium), avec un gros bouton "Continuer" */
@@ -39,7 +39,7 @@ try{
   document.head.appendChild(st);
 
   var EXAMS = [
-    ["ielts", "IELTS", "🇬🇧", "Visa A1"],
+    ["ielts", "IELTS", "🇬🇧", "Life Skills A1"],
     ["toefl", "TOEFL", "🎓", "Speaking"],
     ["toeic", "TOEIC", "💼", "Speaking"],
     ["cambridge", "Cambridge", "📘", "A2/B1"],
@@ -390,6 +390,7 @@ try{
       if (!m) continue;
       var cap = esc(m[2]);
       if (t === LIB) cap = 'Maintiens<span class="dii-x"> pour parler</span>';
+      if (t === "🎤 Hold to speak") cap = 'Hold<span class="dii-x"> to speak</span>';
       b.innerHTML = '<span class="dii-i">' + m[1] + '</span> <span class="dii-c">' + cap + "</span>";
       b.classList.add("dii-b");
     }
@@ -536,7 +537,7 @@ try{
   });
 
   /* Meme libelle partout */
-  var LIB = "🎤 Maintiens pour parler";
+  var LIB = document.documentElement.getAttribute("data-lang") === "en" || /[?&]lang=en/.test(location.search) || localStorage.getItem("diisoo_lang") === "en" ? "🎤 Hold to speak" : "🎤 Maintiens pour parler";
   function uniformiser(root) {
     var list = (root || document).querySelectorAll("[data-practice][onclick^='practice']");
     for (var i = 0; i < list.length; i++) {

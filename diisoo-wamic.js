@@ -98,7 +98,7 @@
   });
 
   /* Meme libelle partout */
-  var LIB = "🎤 Maintiens pour parler";
+  var LIB = document.documentElement.getAttribute("data-lang") === "en" || /[?&]lang=en/.test(location.search) || localStorage.getItem("diisoo_lang") === "en" ? "🎤 Hold to speak" : "🎤 Maintiens pour parler";
   function uniformiser(root) {
     var list = (root || document).querySelectorAll("[data-practice][onclick^='practice']");
     for (var i = 0; i < list.length; i++) {

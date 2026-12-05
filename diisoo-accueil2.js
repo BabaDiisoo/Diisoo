@@ -17,7 +17,7 @@
     "body:has(#bizstep) #screen-business{height:auto!important;margin-top:0!important}" +
     "";
   document.head.appendChild(st);
-  var COURT = { "IELTS, TOEFL, TOEIC, Cambridge, Duolingo, PTE": "IELTS, TOEFL, TOEIC, visa..." };
+  var COURT = { "IELTS, TOEFL, TOEIC, Cambridge, Duolingo, PTE": "IELTS, TOEFL, TOEIC..." };
   function maj() {
     var bs = document.querySelectorAll("#screen-dashboard .grid.grid-cols-2>button");
     for (var i = 0; i < bs.length; i++) {

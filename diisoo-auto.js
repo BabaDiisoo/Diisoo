@@ -60,7 +60,7 @@
       if (!res.en && (b.getAttribute("data-biz") === "en" || /(^|\s)English$/i.test(t))) res.en = b;
       else if (!res.wo && (b.getAttribute("data-biz") === "wo" || /(^|\s)Wolof$/i.test(t))) res.wo = b;
       else if (!res.en && /(^|\s)Écouter$/i.test(t)) res.en = b;   /* Anglais général : un seul bouton « Écouter » (pas de Wolof) */
-      else if (!res.mic && /Maintiens|M'entra/i.test(t)) res.mic = b;
+      else if (!res.mic && /Maintiens|M'entra|Hold/i.test(t)) res.mic = b;
     }
     return res;
   }

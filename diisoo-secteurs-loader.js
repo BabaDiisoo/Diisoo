@@ -116,7 +116,8 @@
     "diisoo-accueil3.js",
     "diisoo-accueil4.js",
     "diisoo-fin1.js",
-    "diisoo-wolof-plus.js"
+    "diisoo-wolof-plus.js",
+    "diisoo-lang.js"
   ];
 
   /* Correctif iPhone : charge en tout premier, avant tout contexte audio (sans effet hors iOS) */
