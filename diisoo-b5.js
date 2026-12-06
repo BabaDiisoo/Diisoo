@@ -3114,6 +3114,90 @@ try{
     try { if (typeof speak === "function") speak("Bravo, " + pct + " pour cent", "en-US"); } catch (e) {}
   }
 
+  /* ---------- v4 : test éclair après chaque série de 5 mots ----------
+     La voix dit le mot en wolof (ou en français), l'apprenant répond en anglais. 4 bonnes réponses sur 5 pour réussir.
+     Sinon : on revoit seulement les mots ratés, puis un second test (2 tours au plus, jamais de blocage définitif).
+     Version douce : « Plus tard » toujours visible, « Je l'ai dit » si le micro ne comprend pas.
+     Essai comparatif : la moitié des appareils reçoit le test (groupe A), l'autre non (groupe B). ?testoral=1 force A, ?testoral=0 force B. */
+  function groupeTest() {
+    try {
+      var q = new URLSearchParams(location.search).get("testoral");
+      if (q === "1") return "A"; if (q === "0") return "B";
+      var g = localStorage.getItem("diisoo_ab_testoral");
+      if (g !== "A" && g !== "B") { g = Math.random() < 0.5 ? "A" : "B"; localStorage.setItem("diisoo_ab_testoral", g); }
+      return g;
+    } catch (e) { return "B"; }
+  }
+  function questionOrale(w, k, n, tour, mon) {
+    var wo = "", texte = w.fr || w.en, lang = "fr-FR"; /* voix française tant qu'il n'y a pas de voix wolof humaine */
+    maj(Math.round(k / n * 100));
+    ov.innerHTML = entete() +
+      '<div class="dsn-c"><div class="dsn-lab">Test éclair ' + (k + 1) + ' sur ' + n + (tour > 0 ? " · 2e essai" : "") + '</div>' +
+      '<div class="dsn-fr">Dis-le en anglais</div><div class="dsn-big">' + esc(texte) + '</div>' + 
+      '<div class="dsn-orb" id="dsn-orb" role="img" aria-label="Micro">🔊</div><div class="dsn-msg" id="dsn-msg">Écoute...</div><div id="dsn-heard" class="dsn-fr"></div></div>' +
+      '<div class="dsn-row"><button class="dsn-b" type="button" id="dsn-later">Plus tard</button><button class="dsn-b" type="button" id="dsn-said">✅ Je l\'ai dit</button></div>';
+    liens();
+    var etat = "";
+    $("dsn-later").onclick = function () { etat = "later"; try { S.h && S.h.stop(); stopAllAudio(); } catch (e) {} };
+    $("dsn-said").onclick = function () { etat = "said"; try { S.h && S.h.stop(); stopAllAudio(); } catch (e) {} };
+    return dire(texte, lang).then(function () {
+      if (!S || mon !== S.jeton) return "stop";
+      if (etat) return etat;
+      var orb = $("dsn-orb"), msg = $("dsn-msg");
+      if (orb) { orb.textContent = "🎙️"; orb.className = "dsn-orb on"; }
+      if (msg) msg.textContent = "À toi : en anglais";
+      return ecouterMot(w.en, mon);
+    }).then(function (r) {
+      if (!S || mon !== S.jeton || r === "stop") return "stop";
+      if (etat === "later") return "later";
+      var orb = $("dsn-orb"), msg = $("dsn-msg"), bon = etat === "said" || r === "said";
+      if (!bon) {
+        if (r && r.indispo) { if (msg) msg.textContent = "Micro indisponible : touche « Je l'ai dit »"; return new Promise(function (res) { var t = setInterval(function () { if (!S || mon !== S.jeton) { clearInterval(t); res("stop"); } else if (etat) { clearInterval(t); res(etat); } }, 300); }); }
+        bon = !!(r && r.text && voixJuste(norm(r.text), norm(w.en)));
+      }
+      if (bon) { note(w, true); if (orb) { orb.textContent = "✅"; orb.className = "dsn-orb ok"; } if (msg) msg.textContent = "Exact : " + w.en; }
+      else { note(w, false); if (orb) { orb.textContent = "💪"; orb.className = "dsn-orb"; } if (msg) msg.textContent = "C'était : " + w.en; }
+      return pause(bon ? 900 : 1500).then(function () { return bon ? "ok" : "rate"; });
+    });
+  }
+  function testEclair(bloc, mon, tour) {
+    var bons = 0, rates = [], n = bloc.length;
+    function suite(k) {
+      if (!S || mon !== S.jeton) return Promise.resolve("stop");
+      if (k >= n) return Promise.resolve("fini");
+      return questionOrale(bloc[k], k, n, tour, mon).then(function (r) {
+        if (r === "stop" || r === "later") return r;
+        if (r === "ok") bons++; else rates.push(bloc[k]);
+        return suite(k + 1);
+      });
+    }
+    return suite(0).then(function (r) {
+      if (r === "stop") return "stop";
+      if (r === "later") { trace("testoral_plus_tard", S.id + "|tour" + tour); return "suite"; }
+      var reussi = bons >= Math.min(4, n);
+      trace("testoral_fin", S.id + "|tour" + tour + "|" + bons + "/" + n);
+      if (reussi) {
+        ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">🏅</div><div class="dsn-big">' + bons + ' / ' + n + '</div><div class="dsn-msg">Bien joué ! Ces mots sont à toi.</div></div>';
+        liens(); try { addXP(5); } catch (e) {}
+        return pause(1500).then(function () { return "suite"; });
+      }
+      var liste = rates.map(function (w) { return w.en; }).join(", ");
+      ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">💪</div><div class="dsn-big">' + bons + ' / ' + n + '</div><div class="dsn-msg">' +
+        (tour === 0 ? "Pas encore. On revoit seulement : " + esc(liste) : "Pas grave, on continue. Le test reviendra.") + '</div></div>';
+      liens();
+      if (tour > 0) return pause(1800).then(function () { return "suite"; });
+      return pause(2000).then(function () {
+        var m = 0;
+        function revoir(j) {
+          if (!S || mon !== S.jeton) return Promise.resolve("stop");
+          if (j >= rates.length) return testEclair(bloc, mon, 1);
+          return carte(rates[j], Math.max(0, S.mots.indexOf(rates[j])), 0, mon).then(function (r2) { return r2 === "stop" ? "stop" : revoir(j + 1); });
+        }
+        return revoir(0);
+      });
+    });
+  }
+
   /* ---------- déroulé ---------- */
   function demarrer(key, max) {
     monter();
@@ -3122,8 +3206,9 @@ try{
     if (max > 0 && th.mots.length > max) th = { id: th.id, titre: th.titre, mots: th.mots.slice(0, max) }; /* v2 : premiere seance courte */
     var court = max > 0;
     if (S) fin();
-    S = { key: key, court: court, id: th.id, mots: th.mots, jeton: 1, bons: 0, qbons: 0, revoir: [], quiz: [], pct: 0, h: null };
+    S = { key: key, court: court, id: th.id, mots: th.mots, jeton: 1, bons: 0, qbons: 0, revoir: [], quiz: [], pct: 0, h: null, test: groupeTest() };
     var mon = S.jeton;
+    trace("testoral_groupe", S.test + "|" + (court ? "court" : "normal"));
     var Qs = []; try { Qs = questions(); } catch (e) {}
     if (!S || mon !== S.jeton) return; /* v3 : la seance a pu etre fermee pendant la preparation du quiz */
     S.quiz = Qs;
@@ -3138,7 +3223,13 @@ try{
       (function boucle(i) {
         if (!S || mon !== S.jeton) return;
         if (i >= S.mots.length) { suiteQuiz(0); return; }
-        carte(S.mots[i], i, 0, mon).then(function (r) { if (r === "stop" || !S || mon !== S.jeton) return; boucle(i + 1); });
+        carte(S.mots[i], i, 0, mon).then(function (r) {
+          if (r === "stop" || !S || mon !== S.jeton) return;
+          if (!S.court && S.test === "A" && !S.micOff && (i + 1) % 5 === 0 && i + 1 >= 5) {
+            trace("testoral_debut", S.id + "|" + (i + 1));
+            testEclair(S.mots.slice(i - 4, i + 1), mon, 0).then(function (r2) { if (r2 === "stop" || !S || mon !== S.jeton) return; boucle(i + 1); });
+          } else boucle(i + 1);
+        });
       })(0);
     };
     function suiteQuiz(k) {
