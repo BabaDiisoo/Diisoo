@@ -6,6 +6,41 @@
   "use strict";
   if (window.__voixEnOK) return; window.__voixEnOK = true;
   try { if (new URLSearchParams(location.search).get("voixen") === "0") return; } catch (e) {}
+  /* v7 iPhone : le moteur Web Audio est coupe par l'interrupteur de sonnerie et reste souvent « suspendu » hors d'un geste.
+   * Sur iOS on lit donc la phrase avec un element <audio> unique, debloque au premier toucher (il ignore l'interrupteur). */
+  var UA = navigator.userAgent || "";
+  var IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var AEL = null, AOK = false, AURL = null;
+  var SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=";
+  function elementAudio() {
+    if (AEL) return AEL;
+    try { AEL = new Audio(); AEL.preload = "auto"; AEL.setAttribute("playsinline", ""); } catch (e) { AEL = null; }
+    return AEL;
+  }
+  function debloquerAudio() {
+    try {
+      if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback";
+      var a = elementAudio(); if (!a || AOK) return;
+      a.src = SILENCE; var p = a.play(); if (p && p.then) p.then(function () { AOK = true; }, function () {}); else AOK = true;
+    } catch (e) {}
+  }
+  if (IOS) ["touchstart", "touchend", "pointerdown", "click"].forEach(function (ev) { document.addEventListener(ev, debloquerAudio, { capture: true, passive: true }); });
+  function lireHtml(seg, mon) {
+    return new Promise(function (fin) {
+      var a = elementAudio(); if (!a) return fin(null);
+      var fait = false, garde = null;
+      function clore(v) { if (fait) return; fait = true; clearTimeout(garde); a.onended = a.onerror = null; try { if (AURL) URL.revokeObjectURL(AURL); } catch (x) {} AURL = null; fin(v); }
+      try {
+        try { a.pause(); } catch (x) {}
+        if (AURL) { try { URL.revokeObjectURL(AURL); } catch (x) {} }
+        AURL = URL.createObjectURL(new Blob([seg], { type: "audio/mpeg" })); a.src = AURL;
+        a.onended = function () { clore(mon === JETON); };
+        a.onerror = function () { clore(null); };
+        garde = setTimeout(function () { clore(mon === JETON); }, 120000);
+        var p = a.play(); if (p && p.catch) p.catch(function () { clore(null); });
+      } catch (x) { clore(null); }
+    });
+  }
   var CACHE = "diisoo-audio-en", IDX = null, IDXP = null, FEM = null, FEMP = null, MAN = null, MANP = null, CTX = null, SRC = null, JETON = 0, tentes = 0;
 
   function norm(t) { return String(t).replace(/\s+/g, " ").trim().toLowerCase(); }
@@ -94,7 +129,7 @@
     })();
     return TR[cl];
   }
-  function arreterNotre() { JETON++; try { if (SRC) { SRC.onended = null; SRC.stop(); } } catch (e) {} SRC = null; }
+  function arreterNotre() { JETON++; try { if (IOS && AEL) AEL.pause(); } catch (e) {} try { if (SRC) { SRC.onended = null; SRC.stop(); } } catch (e) {} SRC = null; }
   function installer(V) {
     var jouerOrig = V.jouer, arreterOrig = V.arreter;
     V.arreter = function () { arreterNotre(); return arreterOrig.apply(this, arguments); };
@@ -114,11 +149,12 @@
         var ck = cle(texte), fm = await indexF(), ef = fm && fm.i ? fm.i[ck] : null, e = ef || idx.i[ck], man = null;
         if (!e) { var mm = await indexM(); man = mm[norm(texte)] || null; }
         if (!e && !man) { console.error("[diisoo-voix-en] absente", String(texte).slice(0, 160)); return repli(self, args, texte); }
-        if (!ctx) return repli(self, args, texte);
+        if (!ctx && !IOS) return repli(self, args, texte);
         V.arreter(); var mon = JETON;
         if (o.onAttente && e && !TR[nomPaquet(e[0], !!ef) + "?r=" + e[1] + "-" + (e[1] + e[2] - 1)]) o.onAttente();
         var seg = e ? await tranche(e, !!ef) : await entier(man); if (!seg) return repli(self, args, texte);
         if (mon !== JETON) return false;
+        if (IOS) { if (o.onDebut) { try { o.onDebut(); } catch (x) {} } var rh = await lireHtml(seg, mon); if (rh !== null) return rh; if (!ctx) return repli(self, args, texte); }
         /* on decode une copie : decodeAudioData vide le tampon d'origine, ce qui empechait de rejouer la meme phrase */
         var copie = seg.slice(0);
         var dec = await new Promise(function (ok, ko) { try { var p = ctx.decodeAudioData(copie, ok, ko); if (p && p.then) p.then(ok, ko); } catch (x) { ko(x); } });
