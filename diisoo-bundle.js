@@ -17229,7 +17229,7 @@ try{
 try{
 /* ---- diisoo-entree.js ---- */
 /* diisoo-entree.js : entree la plus simple possible.
- * Ecran d'accueil : un seul bouton "Commencer", prenom facultatif, plus de barre d'etapes, plus de carte "Ecoute d'abord",
+ * Ecran d'accueil : un seul bouton "Commencer", prenom facultatif, plus de barre d'etapes, une seule phrase wolof a ecouter avant l'inscription (carte "Ecoute d'abord" reduite),
  * Google en simple lien discret. Aucun faux profil : un seul appui de la personne est necessaire.
  * Interrupteur : ?entree=0 remet l'ancien ecran. Aucun fichier existant modifie. */
 (function () {
@@ -17240,7 +17240,7 @@ try{
   var st = document.createElement("style");
   st.textContent =
     "#screen-onboarding > div:first-child{display:none!important}" +
-    "#diisoo-essai{display:none!important}" +
+    "#diisoo-essai{margin-bottom:4px}#diisoo-essai>p:nth-child(2),#diisoo-essai>p:last-child,#diisoo-essai>button:nth-of-type(n+2){display:none!important}" +
     "#screen-onboarding > p.text-center{display:none!important}" +
     "#btn-google{background:transparent!important;border:0!important;box-shadow:none!important;color:#A69C86!important;font-size:12px!important;padding:4px!important;text-decoration:underline}" +
     "#btn-google svg{display:none!important}";
