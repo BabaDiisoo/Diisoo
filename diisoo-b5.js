@@ -3176,7 +3176,7 @@ try{
   function groupeTest() {
     try {
       var q = new URLSearchParams(location.search).get("testoral");
-      if (q === "1") return "A"; if (q === "0") return "B";
+      if (q === "1" || q === "0") { var f = q === "1" ? "A" : "B"; try { localStorage.setItem("diisoo_ab_testoral", f); } catch (e2) {} return f; }
       var g = localStorage.getItem("diisoo_ab_testoral");
       if (g !== "A" && g !== "B") { g = Math.random() < 0.5 ? "A" : "B"; localStorage.setItem("diisoo_ab_testoral", g); }
       return g;
@@ -3298,7 +3298,7 @@ try{
         }
         carte(S.mots[i], i, 0, mon).then(function (r) {
           if (r === "stop" || !S || mon !== S.jeton) return;
-          if (!S.court && S.test === "A" && !S.micOff && (S.refus || 0) < 2 && (i + 1) % 5 === 0 && i + 1 >= 5) {
+          if (S.test === "A" && !S.micOff && (S.refus || 0) < 2 && (i + 1) % 5 === 0 && i + 1 < S.mots.length) {
             porte("mots", mon).then(function (p) {
               if (p === "stop" || !S || mon !== S.jeton) return;
               if (p !== "go") { boucle(i + 1); return; }
