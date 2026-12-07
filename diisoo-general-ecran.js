@@ -13,7 +13,7 @@
   var css =
     S + "{justify-content:flex-start!important;gap:8px!important;overflow:visible!important;padding-bottom:132px!important}" +
     S + ">*{margin:0!important}" +
-    S + " #dsn-btn-general," + S + " #dsn-mb-general," + S + " #dcv-btn-general," + B + " #mp-btn," + B + " .aide-barre," + B + " .dii-auto-btn," + B + " .dii-pause-btn," + B + " .dii-micauto-btn," + B + " .fx-bar," + B + " .fx-rowlab{display:none!important}" +
+    S + " #dsn-btn-general," + S + " #dsn-mb-general," + S + " #dcv-btn-general," + B + " #mp-btn," + B + " .aide-barre," + B + " .fx-bar," + B + " .fx-rowlab{display:none!important}" +
     S + ">button.ga-cache{display:none!important}" +
     ".max-w-md.mx-auto.min-h-screen:has(#screen-general .fx-nav){justify-content:flex-start!important}" +
     "#screen-general:not(:has(#general-content" + VIS + " .fx-nav)) .ga-top{display:none!important}" +
@@ -207,4 +207,21 @@
   }
   setInterval(function () { try { ajuster(); } catch (e) {} }, 500);
   setInterval(function () { try { boutonDialogue(); } catch (e) {} }, 150);
+
+  /* Réglages visibles : Auto, Pause, Micro sur une seule ligne sous les flèches (ils restent aussi dans le menu ⋯). */
+  (function () {
+    var st = document.createElement("style");
+    st.textContent = "#general-content .ga-reg{display:flex!important;gap:6px;width:100%;margin-top:6px}#general-content .ga-reg>button{flex:1;margin:0!important;width:auto!important;min-height:36px!important;padding:0 4px;font-size:12px!important;white-space:nowrap}";
+    document.head.appendChild(st);
+    setInterval(function () {
+      try {
+        var nav = document.querySelector("#general-content .fx-nav"); if (!nav) return;
+        var bs = [".dii-auto-btn", ".dii-pause-btn", ".dii-micauto-btn"].map(function (q) { return nav.querySelector(q); });
+        if (!bs[0] || !bs[1] || !bs[2]) return;
+        var row = nav.querySelector(".ga-reg");
+        if (!row) { row = document.createElement("div"); row.className = "ga-reg"; nav.appendChild(row); }
+        bs.forEach(function (b) { if (b.parentNode !== row) row.appendChild(b); });
+      } catch (e) {}
+    }, 500);
+  })();
 })();

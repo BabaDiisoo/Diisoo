@@ -1113,14 +1113,14 @@ try{
       vus[id][en] = 1; derniers[id].push(en);
       var n = Object.keys(vus[id]).filter(function (x) { return x !== "__fin"; }).length, tot = 0, fin = false;
       try { tot = window.DiisooSeance && DiisooSeance.taille ? DiisooSeance.taille(key) : 0; } catch (e) {}
-      if (tot > 0 && n >= tot && !vus[id].__fin) { vus[id].__fin = 1; fin = key !== "general"; }  /* anglais général : le mini-test de fin de thème (micauto) fait déjà ce travail */
+      if (tot > 0 && n >= tot && !vus[id].__fin) { vus[id].__fin = 1; fin = true; }
       if (n % 5 === 0 || fin) {
         var liste = derniers[id].slice(-5);
         var t0 = Date.now(), lance = false;
         var go = function () {
           if (lance) return; lance = true;
           clearInterval(suiv); document.removeEventListener("pointerdown", clic, true);
-          if ((!fin && Date.now() - dernierAff < 60000) || !window.DiisooSeance || !DiisooSeance.defi || document.getElementById("am-test")) return;
+          if ((!fin && Date.now() - dernierAff < 60000) || !window.DiisooSeance || !DiisooSeance.defi) return;
           /* coupe la lecture et le micro automatiques le temps du défi, puis les relance */
           try { window.__waCancel = true; window.DiisooAuto && DiisooAuto.stop(); window.Diisoo.voix.arreter(); } catch (e) {}
           if (DiisooSeance.defi(key, liste, fin)) { dernierAff = Date.now(); var att = setInterval(function () { if (!seanceOuverte()) { clearInterval(att); try { window.__waCancel = false; window.DiisooAuto && DiisooAuto.relancer(); } catch (e) {} } }, 500); setTimeout(function () { clearInterval(att); }, 600000); } else { window.__waCancel = false; }
@@ -1130,7 +1130,7 @@ try{
         document.addEventListener("pointerdown", clic, true);
         /* mode automatique : la carte change toute seule, sans toucher */
         var i0 = idx(), suiv = setInterval(function () { if (Date.now() - t0 > 1200 && idx() !== i0) { clearInterval(suiv); setTimeout(go, 600); } }, 300);
-        setTimeout(go, 15000);
+        if (fin) setTimeout(go, 900); else setTimeout(go, 15000);
       }
     } catch (e) {}
   }

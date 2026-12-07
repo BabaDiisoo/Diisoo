@@ -297,6 +297,7 @@
   function dire(en) { try { window.Diisoo.voix.jouer(en, "en"); } catch (e) { try { window.speak(en, "en-US", 0.85); } catch (x) {} } }
   function ouvrirTest(th) {
     if (document.getElementById("am-test")) return;
+    var dsn = document.getElementById("dsn"); if (dsn && !dsn.classList.contains("hidden")) { setTimeout(function () { ouvrirTest(th); }, 1000); return; }  /* le défi oral passe d'abord */
     AM.auto = false; window.__waCancel = true; try { AM.h && AM.h.stop(); } catch (e) {}
     var mots = melanger(th.vocab).slice(0, Math.min(5, th.vocab.length));
     var ov = document.createElement("div"); ov.id = "am-test"; document.body.appendChild(ov);
