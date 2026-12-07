@@ -56,8 +56,12 @@
       big.querySelector(".xh-n").innerHTML = "Entretien consulaire<small>Simulation réservée aux clients de l'agence</small>";
     }
     var g = document.createElement("div"); g.className = "xh-g";
-    EX.forEach(function (e) { g.appendChild(btn(e[0] === "business" ? "xh-biz" : "", e[1], e[2], e[3], function () { ouv(e[0]); })); });
+    /* Débutant : 2 examens visibles (IELTS, TOEFL), les 6 autres derrière « Voir tous les examens » */
+    var plus = [];
+    EX.forEach(function (e, k) { var bt = btn(e[0] === "business" ? "xh-biz" : "", e[1], e[2], e[3], function () { ouv(e[0]); }); if (k >= 2) { bt.style.display = "none"; plus.push(bt); } g.appendChild(bt); });
     h.appendChild(g);
+    var vt = btn("xh-more", "➕", "Voir tous les examens", "TOEIC, Duolingo, Cambridge, PTE, Business", function () { plus.forEach(function (x) { x.style.display = "flex"; }); vt.style.display = "none"; });
+    vt.style.minHeight = "48px"; h.appendChild(vt);
     var l = document.createElement("div"); l.className = "xh-l"; l.textContent = "S'entraîner avant"; h.appendChild(l);
     var g2 = document.createElement("div"); g2.className = "xh-g";
     g2.appendChild(btn("", "🗣️", "Parle", "Seul, avec correction", function () { ouv("parle"); }));
