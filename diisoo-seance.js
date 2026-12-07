@@ -175,7 +175,7 @@
     });
     return out;
   }
-  function question(k, mon) {
+  function questionQCM(k, mon) {
     var Q = S.quiz[k], n = S.mots.length;
     maj(Math.round((n + k) / (n + S.quiz.length) * 100));
     ov.innerHTML = entete() + '<div class="dsn-c" style="justify-content:flex-start;padding-top:28px"><div class="dsn-lab">Mini-quiz ' + (k + 1) + ' sur ' + S.quiz.length + '</div>' +
@@ -197,6 +197,60 @@
         $("dsn-opts").appendChild(b);
       });
     }).then(function () { return (S && mon === S.jeton) ? "suite" : "stop"; });
+  }
+
+  /* v5 : question posée à voix haute, l'apprenant répond à voix haute (groupe A). Les boutons de réponse restent en secours. */
+  function question(k, mon) {
+    if (!S || S.test !== "A" || S.micOff || S.sansOral) return questionQCM(k, mon);
+    var Q = S.quiz[k], n = S.mots.length, w = Q.mot;
+    var langRep = S.key === "general" ? "fr-FR" : "en-US";
+    var parle = S.key === "general" ? Q.q : (w.fr ? "Comment dit-on « " + w.fr + " » en anglais ?" : Q.q);
+    maj(Math.round((n + k) / (n + S.quiz.length) * 100));
+    ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Question ' + (k + 1) + ' sur ' + S.quiz.length + '</div>' +
+      '<div class="dsn-big" style="font-size:24px">' + esc(Q.q) + '</div>' +
+      '<div class="dsn-orb" id="dsn-orb" role="img" aria-label="Micro">🔊</div><div class="dsn-msg" id="dsn-msg">Écoute la question...</div><div id="dsn-heard" class="dsn-fr"></div></div>' +
+      '<div class="dsn-row"><button class="dsn-b" type="button" id="dsn-choix">Choisir parmi des réponses</button><button class="dsn-b" type="button" id="dsn-said">✅ Je l\'ai dit</button></div>';
+    liens();
+    var etat = "";
+    function coupe(e) { return function () { etat = e; try { S.h && S.h.stop(); stopAllAudio(); } catch (x) {} }; }
+    $("dsn-choix").onclick = coupe("choix"); $("dsn-said").onclick = coupe("said");
+    var poser = (S.key === "wolof" && w.wo)
+      ? dire("Comment dit-on", "fr-FR").then(function () { return (S && mon === S.jeton && !etat) && dire(w.wo, "wo"); }).then(function () { return (S && mon === S.jeton && !etat) && dire("en anglais ?", "fr-FR"); })
+      : dire(parle, "fr-FR");
+    return poser.then(function () {
+      if (!S || mon !== S.jeton) return "stop";
+      if (etat) return etat;
+      var orb = $("dsn-orb"), msg = $("dsn-msg");
+      if (orb) { orb.textContent = "🎙️"; orb.className = "dsn-orb on"; }
+      if (msg) msg.textContent = S.key === "general" ? "À toi : réponds en français" : "À toi : réponds en anglais";
+      return new Promise(function (res) {
+        var h;
+        try {
+          h = startListening(langRep, 8000, false, function (t) {
+            if (!S || mon !== S.jeton) return;
+            var el = $("dsn-heard"); if (el) el.textContent = "« " + t + " »";
+            try { if (voixJuste(norm(t), norm(Q.bonne))) h.stop(); } catch (e) {}
+          });
+        } catch (e) { res({ text: "", indispo: true }); return; }
+        S.h = h;
+        h.promise.then(function (r) { r = r || {}; if (r.unsupported || r.error === "not-allowed" || r.error === "service-not-allowed") r.indispo = true; res(r); });
+      });
+    }).then(function (r) {
+      if (!S || mon !== S.jeton || r === "stop") return "stop";
+      if (r && r.indispo) { S.micOff = true; return "qcm"; }
+      if (etat === "choix") return "qcm";
+      var bon = etat === "said" || !!(r && r.text && voixJuste(norm(r.text), norm(Q.bonne)));
+      var orb = $("dsn-orb"), msg = $("dsn-msg");
+      if (!bon && !etat && !(r && r.text)) return "qcm";
+      trace("quiz_oral", S.id + "|" + (bon ? "ok" : "ko"));
+      if (bon) { S.qbons++; try { addXP(2); } catch (e) {} }
+      if (orb) { orb.textContent = bon ? "✅" : "💪"; orb.className = "dsn-orb" + (bon ? " ok" : ""); }
+      if (msg) msg.textContent = bon ? "Exact : " + Q.bonne : "C'était : " + Q.bonne;
+      return dire(w.en, "en-US").then(function () { return pause(700); }).then(function () { return "suite"; });
+    }).then(function (r) {
+      if (r === "qcm") return questionQCM(k, mon);
+      return r;
+    });
   }
 
   /* ---------- le bilan et le thème suivant ---------- */
@@ -295,7 +349,7 @@
     } catch (e) { return "B"; }
   }
   function questionOrale(w, k, n, tour, mon) {
-    var wo = "", texte = w.fr || w.en, lang = "fr-FR"; /* voix française tant qu'il n'y a pas de voix wolof humaine */
+    var wo = "", texte = (S.key === "wolof" && w.wo) ? w.wo : (w.fr || w.en), lang = "fr-FR";
     maj(Math.round(k / n * 100));
     ov.innerHTML = entete() +
       '<div class="dsn-c"><div class="dsn-lab">Test éclair ' + (k + 1) + ' sur ' + n + (tour > 0 ? " · 2e essai" : "") + '</div>' +
@@ -306,7 +360,8 @@
     var etat = "";
     $("dsn-later").onclick = function () { etat = "later"; try { S.h && S.h.stop(); stopAllAudio(); } catch (e) {} };
     $("dsn-said").onclick = function () { etat = "said"; try { S.h && S.h.stop(); stopAllAudio(); } catch (e) {} };
-    return dire(texte, lang).then(function () {
+    var dit = (S.key === "wolof" && w.wo) ? dire("Comment dit-on", "fr-FR").then(function () { return (S && mon === S.jeton && !etat) && dire(w.wo, "wo"); }).then(function () { return (S && mon === S.jeton && !etat) && dire("en anglais ?", "fr-FR"); }) : dire(texte, lang);
+    return dit.then(function () {
       if (!S || mon !== S.jeton) return "stop";
       if (etat) return etat;
       var orb = $("dsn-orb"), msg = $("dsn-msg");
@@ -364,6 +419,20 @@
     });
   }
 
+  /* v6 : écran d'arrêt avant le défi oral. Jamais imposé : « Plus tard » continue la séance (QCM pour le quiz). */
+  function porte(genre, mon) {
+    var quiz = genre === "quiz";
+    ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">🎯</div><div class="dsn-big">' + (quiz ? "Défi : réponds à voix haute" : "Défi éclair") + '</div>' +
+      '<div class="dsn-msg">' + (quiz ? "On te pose 5 questions, tu réponds à l\'oral. 1 minute." : "5 questions à l\'oral sur les mots que tu viens de voir. 1 minute.") + '</div></div>' +
+      '<div class="dsn-row" style="flex-direction:column"><button class="dsn-b p" type="button" id="dsn-go">🎙️ Je relève le défi</button><button class="dsn-b" type="button" id="dsn-later">Plus tard</button></div>';
+    liens();
+    trace("defi_propose", S.id + "|" + genre);
+    return new Promise(function (res) {
+      $("dsn-go").onclick = function () { trace("defi_accepte", S.id + "|" + genre); res("go"); };
+      $("dsn-later").onclick = function () { S.refus = (S.refus || 0) + 1; trace("defi_plus_tard", S.id + "|" + genre); res("later"); };
+    }).then(function (r) { return (!S || mon !== S.jeton) ? "stop" : r; });
+  }
+
   /* ---------- déroulé ---------- */
   function demarrer(key, max) {
     monter();
@@ -388,12 +457,20 @@
     $("dsn-go").onclick = function () {
       (function boucle(i) {
         if (!S || mon !== S.jeton) return;
-        if (i >= S.mots.length) { suiteQuiz(0); return; }
+        if (i >= S.mots.length) {
+          if (S.test === "A" && !S.micOff && (S.refus || 0) < 2) { porte("quiz", mon).then(function (p) { if (p === "stop" || !S || mon !== S.jeton) return; if (p !== "go") S.sansOral = true; suiteQuiz(0); }); }
+          else { S.sansOral = true; suiteQuiz(0); }
+          return;
+        }
         carte(S.mots[i], i, 0, mon).then(function (r) {
           if (r === "stop" || !S || mon !== S.jeton) return;
-          if (!S.court && S.test === "A" && !S.micOff && (i + 1) % 5 === 0 && i + 1 >= 5) {
-            trace("testoral_debut", S.id + "|" + (i + 1));
-            testEclair(S.mots.slice(i - 4, i + 1), mon, 0).then(function (r2) { if (r2 === "stop" || !S || mon !== S.jeton) return; boucle(i + 1); });
+          if (!S.court && S.test === "A" && !S.micOff && (S.refus || 0) < 2 && (i + 1) % 5 === 0 && i + 1 >= 5) {
+            porte("mots", mon).then(function (p) {
+              if (p === "stop" || !S || mon !== S.jeton) return;
+              if (p !== "go") { boucle(i + 1); return; }
+              trace("testoral_debut", S.id + "|" + (i + 1));
+              testEclair(S.mots.slice(i - 4, i + 1), mon, 0).then(function (r2) { if (r2 === "stop" || !S || mon !== S.jeton) return; boucle(i + 1); });
+            });
           } else boucle(i + 1);
         });
       })(0);
@@ -412,7 +489,7 @@
     var th = themeCourant(key);
     if (!th || !th.mots.length) { try { toast("Ouvre d'abord un thème"); } catch (e) {} return; }
     if (S) fin();
-    S = { key: key, court: false, id: th.id, mots: th.mots, jeton: 1, bons: 0, qbons: 0, revoir: [], quiz: [], pct: 0, h: null, mini: true };
+    S = { key: key, court: false, id: th.id, mots: th.mots, jeton: 1, bons: 0, qbons: 0, revoir: [], quiz: [], pct: 0, h: null, mini: true, test: groupeTest() };
     var mon = S.jeton, Qs = []; try { Qs = questions(); } catch (e) {}
     if (!S || mon !== S.jeton) return;
     S.quiz = Qs.slice(0, 5);
