@@ -15095,6 +15095,11 @@ try{
         }
         carte(S.mots[i], i, 0, mon).then(function (r) {
           if (r === "stop" || !S || mon !== S.jeton) return;
+          if ((i + 1) % 5 === 0 && i + 1 < S.mots.length && !(S.test === "A" && !S.micOff && (S.refus || 0) < 2)) {
+            var raison = S.test !== "A" ? "groupe" + S.test : S.micOff ? "micro" : "refus";
+            trace("defi_non_propose", S.id + "|" + raison);
+            try { if (/[?&]debugdefi=1/.test(location.search)) toast("Défi non proposé : " + raison); } catch (e) {}
+          }
           if (S.test === "A" && !S.micOff && (S.refus || 0) < 2 && (i + 1) % 5 === 0 && i + 1 < S.mots.length) {
             porte("mots", mon).then(function (p) {
               if (p === "stop" || !S || mon !== S.jeton) return;
