@@ -3268,8 +3268,8 @@ try{
     liens();
     trace("defi_propose", S.id + "|" + genre);
     return new Promise(function (res) {
-      $("dsn-go").onclick = function () { trace("defi_accepte", S.id + "|" + genre); res("go"); };
-      $("dsn-later").onclick = function () { S.refus = (S.refus || 0) + 1; trace("defi_plus_tard", S.id + "|" + genre); res("later"); };
+      $("dsn-go").onclick = function () { trace("defi_accepte", (S ? S.id : "") + "|" + genre); res("go"); };
+      $("dsn-later").onclick = function () { if (S) S.refus = (S.refus || 0) + 1; trace("defi_plus_tard", (S ? S.id : "") + "|" + genre); res("later"); };
     }).then(function (r) { return (!S || mon !== S.jeton) ? "stop" : r; });
   }
 
@@ -3393,7 +3393,35 @@ try{
   css();
   setInterval(function () { try { poser(); } catch (e) {} }, 600);
 
-  window.DiisooSeance = { version: 1, demarrer: demarrer, miniBilan: miniBilan };
+  /* v7 : défi oral dans les leçons libres (onglet Mots, secteurs, thèmes wolof) : tous les 5 mots réussis et à la fin du thème.
+     Même défi que dans la séance guidée : écran d'arrêt, 5 questions orales, jamais imposé. Groupe A seulement. */
+  function defiLecon(key, ens, fintheme) {
+    try {
+      if (S) return false;
+      if (groupeTest() !== "A") return false;
+      monter();
+      var th = themeCourant(key); if (!th || !th.mots.length) return false;
+      var mots = th.mots.filter(function (m) { return ens.indexOf(m.en) >= 0; });
+      if (fintheme || mots.length < 3) {
+        var pool = th.mots.slice().sort(function () { return Math.random() - 0.5; });
+        mots = pool.slice(0, Math.min(5, pool.length));
+      }
+      mots = mots.slice(0, 5);
+      if (mots.length < 3) return false;
+      S = { key: key, court: false, id: th.id, mots: th.mots, jeton: 1, bons: 0, qbons: 0, revoir: [], quiz: [], pct: 0, h: null, test: "A", refus: 0 };
+      var mon = S.jeton;
+      ov.classList.remove("hidden");
+      trace("defi_lecon_propose", key + "|" + th.id + "|" + (fintheme ? "fin" : "5mots"));
+      porte("mots", mon).then(function (p) {
+        if (p === "stop" || !S || mon !== S.jeton) return;
+        if (p !== "go") { window.__defiRefus = (window.__defiRefus || 0) + 1; fin(); return; }
+        trace("testoral_debut", S.id + "|lecon");
+        testEclair(mots, mon, 0).then(function (r) { if (r === "stop" || !S || mon !== S.jeton) return; fin(); });
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+  window.DiisooSeance = { version: 1, demarrer: demarrer, miniBilan: miniBilan, defi: defiLecon, taille: function (k) { var t = themeCourant(k); return t ? t.mots.length : 0; } };
 })();
 
 }catch(e){console.error("Diisoo : erreur dans diisoo-seance.js",e);}
