@@ -972,12 +972,21 @@ try{
     ["Can you give me a discount?", "Can you give me a better price, please?"],
     ["Where is the nearest bank?", "The bank is next to the market, on the left."]
   ];
+  var FR = ["Pourquoi veux-tu étudier au Canada ?", "Comment t'appelles-tu et d'où viens-tu ?", "Que fais-tu comme travail ?", "Pourquoi veux-tu visiter la France ?", "Combien de temps vas-tu rester ?", "Qui paiera ton voyage ?", "As-tu de la famille dans le pays que tu veux visiter ?", "Quel est le but de ta visite ?", "Où vas-tu loger ?", "As-tu un billet retour ?", "As-tu un emploi dans ton pays ?", "Es-tu marié(e) ?", "Pourquoi devrais-tu recevoir cette bourse ?", "Qu'est-ce que tu vas étudier ?", "Pourquoi as-tu choisi cette université ?", "Comment vas-tu payer tes études ?", "Quels sont tes projets après tes études ?", "As-tu déjà voyagé à l'étranger ?", "Parle-moi de ton travail.", "Comment est ton anglais ?", "Pourquoi veux-tu apprendre l'anglais ?", "Peux-tu décrire ta famille ?", "Que fais-tu pendant ton temps libre ?", "Parle-moi de ta ville natale.", "Quel est ton plat préféré ?", "À quelle heure te lèves-tu ?", "Peux-tu présenter ton entreprise ?", "Combien ça coûte ?", "Peux-tu me faire une réduction ?", "Où est la banque la plus proche ?"];
+  /* Les 5 premières questions sont des questions de départ très simples, avec la traduction. Ensuite, une question par jour. */
+  var FACILE = [
+    ["What is your name?", "My name is Awa.", "Comment t'appelles-tu ?"],
+    ["Where are you from?", "I am from Senegal.", "D'où viens-tu ?"],
+    ["How are you today?", "I am fine, thank you.", "Comment vas-tu aujourd'hui ?"],
+    ["Do you like football?", "Yes, I like football.", "Aimes-tu le football ?"],
+    ["What do you eat in the morning?", "I eat bread and coffee.", "Que manges-tu le matin ?"]
+  ];
   function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function noter(n, d) { try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", n, d || ""); } catch (e) {} }
   function jour(dec) { var d = new Date(); d.setDate(d.getDate() + (dec || 0)); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function idx() { var d = new Date(); var n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 86400000); return ((n % Q.length) + Q.length) % Q.length; }
-  function etat() { var e; try { e = JSON.parse(lire("diisoo_qj") || "{}"); } catch (x) { e = {}; } return { last: e.last || "", serie: e.serie || 0 }; }
+  function etat() { var e; try { e = JSON.parse(lire("diisoo_qj") || "{}"); } catch (x) { e = {}; } return { last: e.last || "", serie: e.serie || 0, tot: e.tot || 0 }; }
   function serieActive() { var e = etat(); return (e.last === jour(0) || e.last === jour(-1)) ? e.serie : 0; }
   function faitAujourdhui() { return etat().last === jour(0); }
 
@@ -1001,11 +1010,12 @@ try{
   function parler(t) { try { if (typeof speak === "function") return speak(t, "en-US", 0.9); } catch (e) {} }
   function ouvrir() {
     if (document.getElementById("dqo")) return;
-    var i = idx(), qq = Q[i];
+    var e0 = etat(), facile = e0.tot < 5, i = idx(), qq = facile ? FACILE[e0.tot] : Q[i], trad = facile ? qq[2] : FR[i];
     var o = document.createElement("div"); o.id = "dqo";
     o.innerHTML =
-      '<div class="k">Question du jour · ' + (i + 1) + '/' + Q.length + '</div>' +
+      '<div class="k">Question du jour' + (facile ? ' · pour démarrer' : '') + '</div>' +
       '<div class="q">' + qq[0] + '</div>' +
+      (facile ? '<div class="r" style="min-height:0;color:#C9BFA8">🇫🇷 ' + trad + '</div>' : '<button class="b3" id="dqo-tr" type="button">🇫🇷 Voir la traduction</button>') +
       '<button class="b2" id="dqo-ec" type="button">🔊 Écouter la question</button>' +
       '<button class="m" id="dqo-mic" type="button" aria-label="Parler">🎙️</button>' +
       '<div class="r" id="dqo-r">Touche le micro et réponds en anglais.</div>' +
@@ -1015,6 +1025,8 @@ try{
       '<button class="b3" id="dqo-x" type="button">Fermer</button>';
     document.body.appendChild(o);
     var r = document.getElementById("dqo-r"), mic = document.getElementById("dqo-mic"), fin = document.getElementById("dqo-fin");
+    var btr = document.getElementById("dqo-tr");
+    if (btr) btr.onclick = function () { noter("qj_traduction"); btr.outerHTML = '<div class="r" style="min-height:0;color:#C9BFA8">🇫🇷 ' + trad + '</div>'; };
     document.getElementById("dqo-ec").onclick = function () { parler(qq[0]); };
     document.getElementById("dqo-mod").onclick = function () { parler(qq[1]); };
     document.getElementById("dqo-x").onclick = function () { o.remove(); majCarte(); };
@@ -1036,9 +1048,9 @@ try{
         if (res && (res.unsupported || (res.error && !t))) { r.textContent = "Micro bloqué. Autorise-le dans le navigateur, puis réessaie."; return; }
         if (!t) { r.innerHTML = '<span class="or">Je n\'ai rien entendu.</span> Rapproche le téléphone et réessaie.'; return; }
         var n = t.split(/\s+/).length;
-        if (n < 3) { r.innerHTML = '<span class="or">Essaie une phrase plus longue.</span><br>« ' + t.replace(/</g, "&lt;") + ' »'; return; }
+        if (n < (facile ? 2 : 3)) { r.innerHTML = '<span class="or">Essaie une phrase plus longue.</span><br>« ' + t.replace(/</g, "&lt;") + ' »'; return; }
         var e = etat(), s = e.serie;
-        if (e.last !== jour(0)) { s = (e.last === jour(-1)) ? e.serie + 1 : 1; ecrire("diisoo_qj", JSON.stringify({ last: jour(0), serie: s })); }
+        if (e.last !== jour(0)) { s = (e.last === jour(-1)) ? e.serie + 1 : 1; ecrire("diisoo_qj", JSON.stringify({ last: jour(0), serie: s, tot: e.tot + 1 })); }
         r.innerHTML = '<span class="ok">Bravo ! Série : ' + s + ' jour' + (s > 1 ? 's' : '') + '</span><br>« ' + t.replace(/</g, "&lt;") + ' »';
         fin.style.display = "flex"; noter("qj_reponse", String(s)); majCarte();
       }).catch(function () { enCours = false; mic.classList.remove("on"); r.textContent = "Réessaie dans un instant."; });
