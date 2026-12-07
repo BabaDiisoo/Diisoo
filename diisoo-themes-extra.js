@@ -113,7 +113,7 @@
         { en: "Can I send you our catalogue?", fr: "Puis-je vous envoyer notre catalogue ?", wo: "Mën naa la yónnee sunu katalog ?" }
       ],
       dialogue: [
-        { who: "A", en: "Nice to meet you. What does your company do?", fr: "Enchanté. Que fait votre entreprise ?", wo: "Neex na ma xam la. Lu sa liggéeyukaay def ?" },
+        { who: "A", en: "Nice to meet you. What does your company do?", fr: "Enchanté. Que fait votre entreprise ?", wo: "Neex na ma xam leen. Lu sa liggéeyukaay def ?" },
         { who: "B", en: "We sell and export local products from Senegal.", fr: "Nous vendons et exportons des produits locaux du Sénégal.", wo: "Ñu ngi jaay te di yónnee yëfi réew mi ci Senegaal." },
         { who: "A", en: "How long have you been in business?", fr: "Depuis quand êtes-vous en activité ?", wo: "Ñaata at ngeen am ci liggéey bi ?" },
         { who: "B", en: "Since 2022. We have clients in Dakar and Thiès.", fr: "Depuis 2022. Nous avons des clients à Dakar et à Thiès.", wo: "Li dale 2022. Am nanu kiliyaŋ ci Ndakaaru ak Cees." },

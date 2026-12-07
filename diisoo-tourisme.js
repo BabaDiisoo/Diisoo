@@ -24,14 +24,14 @@
         ["My name is Awa", "Je m'appelle Awa", "Maa ngi tudd Awa"],
         ["Where are you from?", "D'où venez-vous ?", "Fan nga jóge ?"],
         ["I am from France", "Je viens de France", "Maa ngi jóge Faraas"],
-        ["Nice to meet you", "Enchanté", "Neex na ma xam la"],
+        ["Nice to meet you", "Enchanté", "Neex na ma xam leen"],
         ["Is it your first visit?", "C'est votre première visite ?", "Ndax yoon wu jëkk la ?"],
         ["Enjoy your stay", "Bon séjour", "Jàmm ak jàmm ci sa fanaan"]
       ]),
       dialogue: D([
         ["A", "Welcome to Senegal. How are you?", "Bienvenue au Sénégal. Comment allez-vous ?", "Dalal ak jàmm ci Senegaal. Naka nga def ?"],
         ["B", "I am fine, thank you. My name is Anna.", "Je vais bien, merci. Je m'appelle Anna.", "Maa ngi fi, jërëjëf. Maa ngi tudd Anna."],
-        ["A", "Nice to meet you, Anna. Where are you from?", "Enchanté, Anna. D'où venez-vous ?", "Neex na ma xam la, Anna. Fan nga jóge ?"],
+        ["A", "Nice to meet you, Anna. Where are you from?", "Enchanté, Anna. D'où venez-vous ?", "Neex na ma xam leen, Anna. Fan nga jóge ?"],
         ["B", "I am from Germany. It is my first visit.", "Je viens d'Allemagne. C'est ma première visite.", "Maa ngi jóge Almaañ. Yoon wu jëkk la."],
         ["A", "Very good. I will show you the city.", "Très bien. Je vais vous montrer la ville.", "Baax na. Dinaa la won dëkk bi."],
         ["B", "Thank you, you are very kind.", "Merci, vous êtes très gentil.", "Jërëjëf, jàmm nga ci lool."]
