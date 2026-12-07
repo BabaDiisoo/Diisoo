@@ -15,6 +15,7 @@
     if (vu) return; vu = true;
     noter("commencer");
     if (lire()) return;
+    try { if (localStorage.getItem("diisoo_ab_entree2") === "A") return; } catch (e) {} /* groupe A : l'écran de choix (diisoo-premiere-entree.js) décide du premier contenu */
     ecrire();
     var essais = 0, t = setInterval(function () {
       essais++;
