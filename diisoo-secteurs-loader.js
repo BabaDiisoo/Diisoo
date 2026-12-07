@@ -114,6 +114,7 @@
     "diisoo-access.js", "diisoo-suivi.js",
     "diisoo-entree.js",
     "diisoo-accueil3.js",
+    "diisoo-premiere-entree.js",
     "diisoo-accueil4.js",
     "diisoo-fin1.js",
     "diisoo-wolof-plus.js",
