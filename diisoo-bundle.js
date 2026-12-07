@@ -14671,7 +14671,7 @@ try{
       "background:linear-gradient(135deg,#F3A94E,#E1693F);color:#241505;font-weight:800;font-size:15px}" +
       "#dsn{position:fixed;inset:0;z-index:95;background:#0B0F1C;color:#F6F1E7;display:flex;flex-direction:column;padding:68px 18px 18px;overflow-y:auto}" +
       "#dsn.hidden{display:none}" +
-      "#dsn .dsn-top{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+      "#dsn .dsn-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:52px}" +
       "#dsn .dsn-x{min-height:44px;min-width:44px;border-radius:14px;background:#141A2B;border:1px solid #1E2740;color:#C9BFA8;font-size:13px;padding:0 14px}" +
       "#dsn .dsn-bar{flex:1;height:8px;border-radius:99px;background:#1E2740;overflow:hidden}#dsn .dsn-bar i{display:block;height:100%;background:linear-gradient(90deg,#F3A94E,#E1693F);width:0;transition:width .4s}" +
       "#dsn .dsn-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:10px 0}" +
@@ -14749,7 +14749,7 @@ try{
 
   function carte(w, i, essai, mon) {
     var n = S.mots.length;
-    maj(Math.round(i / (n + S.quiz.length) * 100));
+    maj(Math.max(S.court ? 12 : 0, Math.round(i / (n + S.quiz.length) * 100)));
     ov.innerHTML = entete() +
       '<div class="dsn-c"><div class="dsn-lab">Mot ' + (i + 1) + ' sur ' + n + '</div>' +
       (S.key !== "general" && w.wo ? '<div class="dsn-wo">🇸🇳 ' + esc(w.wo) + '</div>' : "") +
@@ -14775,10 +14775,12 @@ try{
       if (passer) return "suite";
       if (r.indispo) { S.micOff = true; if (msg) msg.textContent = "Micro indisponible : on écoute seulement"; return pause(900).then(function () { return "suite"; }); }
       var heard = norm(r.text), bon = heard && voixJuste(heard, norm(w.en));
-      if (bon) {
+      /* première leçon : les deux premiers mots comptent dès la tentative (le premier succès compte plus que l'exactitude) */
+      var osé = !bon && heard && S.court && i < 2;
+      if (bon || osé) {
         S.bons++; note(w, true);
         if (orb) { orb.textContent = "✅"; orb.className = "dsn-orb ok"; }
-        var ok = ""; try { ok = encourageMsg(); } catch (e) { ok = "Bravo !"; }
+        var ok = ""; try { ok = osé ? "Bravo, tu as osé parler !" : encourageMsg(); } catch (e) { ok = "Bravo !"; }
         if (msg) msg.textContent = ok;
         return pause(1100).then(function () { return "suite"; });
       }
@@ -14788,7 +14790,7 @@ try{
         return pause(900).then(function () { return carte(w, i, 1, mon); });
       }
       note(w, false); S.revoir.push(w);
-      if (msg) msg.textContent = "Pas grave, on le reverra. Réponse : " + w.en;
+      if (msg) msg.textContent = "Pas grave, on le reverra. Ça se dit : " + w.en;
       return pause(1300).then(function () { return "suite"; });
     });
   }
@@ -15081,8 +15083,9 @@ try{
     ov.classList.remove("hidden");
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Séance guidée</div><div class="dsn-big">' + esc(th.titre) + '</div>' +
       '<div class="dsn-fr">' + th.mots.length + ' mots · ' + S.quiz.length + ' questions · environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min</div>' +
-      '<div class="dsn-fr">Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.</div></div>' +
-      '<div class="dsn-row"><button class="dsn-b p" type="button" id="dsn-go">▶️ Commencer</button></div>';
+      '<div class="dsn-fr">Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.</div>' +
+      (court ? '<div class="dsn-fr" style="color:#F3A94E">Ton téléphone va demander le micro : touche « Autoriser ».</div>' : "") + '</div>' +
+      '<div class="dsn-row"><button class="dsn-b p" type="button" id="dsn-go">' + (court ? "▶️ C\'est parti" : "▶️ Commencer") + '</button></div>';
     liens();
     /* Le toucher « Commencer » autorise le son et le micro du navigateur */
     $("dsn-go").onclick = function () {
@@ -17414,7 +17417,7 @@ try{
   st.textContent =
     "#screen-onboarding > div:first-child{display:none!important}" +
     "#diisoo-essai{margin-bottom:4px}#diisoo-essai>p:nth-child(2),#diisoo-essai>p:last-child,#diisoo-essai>button:nth-of-type(n+2){display:none!important}" +
-    "#screen-onboarding > p.text-center{display:none!important}" +
+    "#screen-onboarding > p.text-center{display:none!important}#screen-onboarding label[for=\"user-firstname\"]{display:none!important}" +
     "#btn-google{background:transparent!important;border:0!important;box-shadow:none!important;color:#A69C86!important;font-size:12px!important;padding:4px!important;text-decoration:underline}" +
     "#btn-google svg{display:none!important}";
   (document.head || document.documentElement).appendChild(st);
@@ -17577,11 +17580,11 @@ try{
   var st = document.createElement("style");
   st.textContent =
     "#dpe{position:fixed;inset:0;z-index:99990;background:linear-gradient(180deg,#0B0F1C,#1B1426);color:#F6F1E7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center}" +
-    "#dpe h2{font-size:26px;font-weight:900;line-height:1.2;margin:0}#dpe p{font-size:14px;color:#C9BFA8;margin:0 0 6px}" +
+    "#dpe h2{font-size:24px;font-weight:900;line-height:1.2;margin:0;text-wrap:balance}#dpe p{font-size:14px;color:#C9BFA8;margin:0 0 6px}" +
     "#dpe button{width:100%;max-width:320px;min-height:60px;border-radius:18px;border:1px solid #2A3454;background:#141A2B;color:#F6F1E7;font-size:18px;font-weight:800}" +
     "#dpe button.s{background:linear-gradient(135deg,#E1693F,#F3A94E);color:#1a1208;border:0}" +
     "#dpe .m{min-height:48px;font-size:15px;font-weight:700;background:transparent;border:1px dashed #2A3454;color:#C9BFA8}" +
-    "#dpe .l{min-height:40px;border:0;background:none;font-size:13px;color:#A69C86;font-weight:600}";
+    "#dpe .w{min-height:0;width:auto;max-width:320px;padding:8px 16px;border-radius:999px;border:1px solid #2F7D55;background:#0F2A1D;color:#5FC98F;font-size:16px;font-weight:800}#dpe .w small{display:block;font-size:12px;font-weight:600;color:#A8D5BC}#dpe .l{min-height:40px;border:0;background:none;font-size:13px;color:#A69C86;font-weight:600}";
   document.head.appendChild(st);
 
   function fermer() { var o = $("dpe"); if (o) o.remove(); }
@@ -17612,11 +17615,12 @@ try{
     var sug = suggestion();
     var o = document.createElement("div"); o.id = "dpe";
     var C = [["anglais", "🇬🇧 Anglais"], ["wolof", "🇸🇳 Wolof"], ["business", "💼 Business"], ["examen", "✈️ Examens"]];
-    o.innerHTML = '<h2>Que veux-tu apprendre ?</h2><p>Choisis, on commence tout de suite. 1 minute.</p>' +
+    o.innerHTML = '<button type="button" class="w" id="dpe-wo">🔊 Dalal ak jàmm <small>Bienvenue · Welcome</small></button><h2>Que veux-tu apprendre ?</h2><p>Choisis, on commence tout de suite. Environ 2 minutes.</p>' +
       C.map(function (c) { return '<button type="button" data-c="' + c[0] + '"' + (c[0] === sug ? ' class="s"' : "") + ">" + c[1] + "</button>"; }).join("") +
       '<button type="button" class="m" id="dpe-mic">🎙️ Ou dis-le à voix haute</button><button type="button" class="l" id="dpe-later">Plus tard</button>';
     document.body.appendChild(o);
     Array.prototype.forEach.call(o.querySelectorAll("button[data-c]"), function (b) { b.onclick = function () { aller(b.getAttribute("data-c")); }; });
+    $("dpe-wo").onclick = function () { trace("entree2_wolof_ecoute"); try { speak("Dalal ak jàmm", "wo"); } catch (e) {} };
     $("dpe-mic").onclick = function () { trace("entree2_choix", "micro"); ecrire("diisoo_entree2_vu", "1"); fermer(); try { window.DiisooVoixGuide.ouvrir(); } catch (e) {} };
     $("dpe-later").onclick = function () { trace("entree2_choix", "plus_tard"); ecrire("diisoo_entree2_vu", "1"); fermer(); };
     trace("entree2_vu", sug);

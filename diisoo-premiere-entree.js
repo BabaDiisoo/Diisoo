@@ -38,11 +38,11 @@
   var st = document.createElement("style");
   st.textContent =
     "#dpe{position:fixed;inset:0;z-index:99990;background:linear-gradient(180deg,#0B0F1C,#1B1426);color:#F6F1E7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center}" +
-    "#dpe h2{font-size:26px;font-weight:900;line-height:1.2;margin:0}#dpe p{font-size:14px;color:#C9BFA8;margin:0 0 6px}" +
+    "#dpe h2{font-size:24px;font-weight:900;line-height:1.2;margin:0;text-wrap:balance}#dpe p{font-size:14px;color:#C9BFA8;margin:0 0 6px}" +
     "#dpe button{width:100%;max-width:320px;min-height:60px;border-radius:18px;border:1px solid #2A3454;background:#141A2B;color:#F6F1E7;font-size:18px;font-weight:800}" +
     "#dpe button.s{background:linear-gradient(135deg,#E1693F,#F3A94E);color:#1a1208;border:0}" +
     "#dpe .m{min-height:48px;font-size:15px;font-weight:700;background:transparent;border:1px dashed #2A3454;color:#C9BFA8}" +
-    "#dpe .l{min-height:40px;border:0;background:none;font-size:13px;color:#A69C86;font-weight:600}";
+    "#dpe .w{min-height:0;width:auto;max-width:320px;padding:8px 16px;border-radius:999px;border:1px solid #2F7D55;background:#0F2A1D;color:#5FC98F;font-size:16px;font-weight:800}#dpe .w small{display:block;font-size:12px;font-weight:600;color:#A8D5BC}#dpe .l{min-height:40px;border:0;background:none;font-size:13px;color:#A69C86;font-weight:600}";
   document.head.appendChild(st);
 
   function fermer() { var o = $("dpe"); if (o) o.remove(); }
@@ -73,11 +73,12 @@
     var sug = suggestion();
     var o = document.createElement("div"); o.id = "dpe";
     var C = [["anglais", "🇬🇧 Anglais"], ["wolof", "🇸🇳 Wolof"], ["business", "💼 Business"], ["examen", "✈️ Examens"]];
-    o.innerHTML = '<h2>Que veux-tu apprendre ?</h2><p>Choisis, on commence tout de suite. 1 minute.</p>' +
+    o.innerHTML = '<button type="button" class="w" id="dpe-wo">🔊 Dalal ak jàmm <small>Bienvenue · Welcome</small></button><h2>Que veux-tu apprendre ?</h2><p>Choisis, on commence tout de suite. Environ 2 minutes.</p>' +
       C.map(function (c) { return '<button type="button" data-c="' + c[0] + '"' + (c[0] === sug ? ' class="s"' : "") + ">" + c[1] + "</button>"; }).join("") +
       '<button type="button" class="m" id="dpe-mic">🎙️ Ou dis-le à voix haute</button><button type="button" class="l" id="dpe-later">Plus tard</button>';
     document.body.appendChild(o);
     Array.prototype.forEach.call(o.querySelectorAll("button[data-c]"), function (b) { b.onclick = function () { aller(b.getAttribute("data-c")); }; });
+    $("dpe-wo").onclick = function () { trace("entree2_wolof_ecoute"); try { speak("Dalal ak jàmm", "wo"); } catch (e) {} };
     $("dpe-mic").onclick = function () { trace("entree2_choix", "micro"); ecrire("diisoo_entree2_vu", "1"); fermer(); try { window.DiisooVoixGuide.ouvrir(); } catch (e) {} };
     $("dpe-later").onclick = function () { trace("entree2_choix", "plus_tard"); ecrire("diisoo_entree2_vu", "1"); fermer(); };
     trace("entree2_vu", sug);

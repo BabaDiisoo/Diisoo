@@ -11,7 +11,7 @@
   st.textContent =
     "#screen-onboarding > div:first-child{display:none!important}" +
     "#diisoo-essai{margin-bottom:4px}#diisoo-essai>p:nth-child(2),#diisoo-essai>p:last-child,#diisoo-essai>button:nth-of-type(n+2){display:none!important}" +
-    "#screen-onboarding > p.text-center{display:none!important}" +
+    "#screen-onboarding > p.text-center{display:none!important}#screen-onboarding label[for=\"user-firstname\"]{display:none!important}" +
     "#btn-google{background:transparent!important;border:0!important;box-shadow:none!important;color:#A69C86!important;font-size:12px!important;padding:4px!important;text-decoration:underline}" +
     "#btn-google svg{display:none!important}";
   (document.head || document.documentElement).appendChild(st);

@@ -40,7 +40,7 @@
       "background:linear-gradient(135deg,#F3A94E,#E1693F);color:#241505;font-weight:800;font-size:15px}" +
       "#dsn{position:fixed;inset:0;z-index:95;background:#0B0F1C;color:#F6F1E7;display:flex;flex-direction:column;padding:68px 18px 18px;overflow-y:auto}" +
       "#dsn.hidden{display:none}" +
-      "#dsn .dsn-top{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+      "#dsn .dsn-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:52px}" +
       "#dsn .dsn-x{min-height:44px;min-width:44px;border-radius:14px;background:#141A2B;border:1px solid #1E2740;color:#C9BFA8;font-size:13px;padding:0 14px}" +
       "#dsn .dsn-bar{flex:1;height:8px;border-radius:99px;background:#1E2740;overflow:hidden}#dsn .dsn-bar i{display:block;height:100%;background:linear-gradient(90deg,#F3A94E,#E1693F);width:0;transition:width .4s}" +
       "#dsn .dsn-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:10px 0}" +
@@ -118,7 +118,7 @@
 
   function carte(w, i, essai, mon) {
     var n = S.mots.length;
-    maj(Math.round(i / (n + S.quiz.length) * 100));
+    maj(Math.max(S.court ? 12 : 0, Math.round(i / (n + S.quiz.length) * 100)));
     ov.innerHTML = entete() +
       '<div class="dsn-c"><div class="dsn-lab">Mot ' + (i + 1) + ' sur ' + n + '</div>' +
       (S.key !== "general" && w.wo ? '<div class="dsn-wo">🇸🇳 ' + esc(w.wo) + '</div>' : "") +
@@ -144,10 +144,12 @@
       if (passer) return "suite";
       if (r.indispo) { S.micOff = true; if (msg) msg.textContent = "Micro indisponible : on écoute seulement"; return pause(900).then(function () { return "suite"; }); }
       var heard = norm(r.text), bon = heard && voixJuste(heard, norm(w.en));
-      if (bon) {
+      /* première leçon : les deux premiers mots comptent dès la tentative (le premier succès compte plus que l'exactitude) */
+      var osé = !bon && heard && S.court && i < 2;
+      if (bon || osé) {
         S.bons++; note(w, true);
         if (orb) { orb.textContent = "✅"; orb.className = "dsn-orb ok"; }
-        var ok = ""; try { ok = encourageMsg(); } catch (e) { ok = "Bravo !"; }
+        var ok = ""; try { ok = osé ? "Bravo, tu as osé parler !" : encourageMsg(); } catch (e) { ok = "Bravo !"; }
         if (msg) msg.textContent = ok;
         return pause(1100).then(function () { return "suite"; });
       }
@@ -157,7 +159,7 @@
         return pause(900).then(function () { return carte(w, i, 1, mon); });
       }
       note(w, false); S.revoir.push(w);
-      if (msg) msg.textContent = "Pas grave, on le reverra. Réponse : " + w.en;
+      if (msg) msg.textContent = "Pas grave, on le reverra. Ça se dit : " + w.en;
       return pause(1300).then(function () { return "suite"; });
     });
   }
@@ -450,8 +452,9 @@
     ov.classList.remove("hidden");
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Séance guidée</div><div class="dsn-big">' + esc(th.titre) + '</div>' +
       '<div class="dsn-fr">' + th.mots.length + ' mots · ' + S.quiz.length + ' questions · environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min</div>' +
-      '<div class="dsn-fr">Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.</div></div>' +
-      '<div class="dsn-row"><button class="dsn-b p" type="button" id="dsn-go">▶️ Commencer</button></div>';
+      '<div class="dsn-fr">Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.</div>' +
+      (court ? '<div class="dsn-fr" style="color:#F3A94E">Ton téléphone va demander le micro : touche « Autoriser ».</div>' : "") + '</div>' +
+      '<div class="dsn-row"><button class="dsn-b p" type="button" id="dsn-go">' + (court ? "▶️ C\'est parti" : "▶️ Commencer") + '</button></div>';
     liens();
     /* Le toucher « Commencer » autorise le son et le micro du navigateur */
     $("dsn-go").onclick = function () {
