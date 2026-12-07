@@ -26,7 +26,7 @@
     return "anglais";
   }
   /* Nouvel arrivant = aucun profil au chargement. Mémorisé pour survivre à un rechargement avant le choix. Les apprenants qui reviennent n'ont jamais ce repère. */
-  if (!lire("diisoo_profile") && !lire("diisoo_entree2_vu")) ecrire("diisoo_entree2_nouveau", "1");
+  if (!lire("diisoo_profile") && !lire("diisoo_entree2_vu")) { ecrire("diisoo_entree2_nouveau", "1"); ecrire("diisoo_entree2_t", String(Date.now())); }
   function dejaCommence() {
     if (lire("diisoo_entree2_nouveau") !== "1") return true;
     if ($("dcont")) return true;
@@ -84,6 +84,34 @@
     trace("entree2_vu", sug);
   }
 
+  /* Accueil épuré : tant que la première leçon n'est pas faite (3 jours au plus), pas de révision fantôme, de ligue, de niveau ni de compte à rebours Premium. */
+  function epure() {
+    if (lire("diisoo_entree2_nouveau") !== "1" || lire("diisoo_premiere_faite")) return false;
+    var t = parseInt(lire("diisoo_entree2_t") || "0", 10);
+    return !t || Date.now() - t < 3 * 864e5;
+  }
+  var stE = document.createElement("style");
+  stE.textContent = ".dii-ep{display:none!important}";
+  document.head.appendChild(stE);
+  function appliquerEpure() {
+    var d = $("screen-dashboard"); if (!d) return;
+    var on = epure();
+    Array.prototype.forEach.call(d.children, function (c) {
+      var t = (c.innerText || "").replace(/\s+/g, " ").trim();
+      var cible = c.id === "daily-goal" || /^Aujourd.hui/.test(t) || /(^|\s)Niv\. ?\d/.test(t) && /jour/.test(t) && c.children.length < 8 && !c.querySelector("#dstart");
+      if (cible) c.classList[on ? "add" : "remove"]("dii-ep");
+    });
+    Array.prototype.forEach.call(d.querySelectorAll("div"), function (b) {
+      if (b.classList.contains("dii-ep") && !on) { b.classList.remove("dii-ep"); return; }
+      var t = (b.innerText || "").replace(/\s+/g, " ").trim();
+      if (/^Aujourd.hui\b/.test(t) && /petites t/.test(t) && t.indexOf("Business") < 0 && t.indexOf("Examens") < 0 && t.length < 160) b.classList[on ? "add" : "remove"]("dii-ep");
+    });
+    Array.prototype.forEach.call(d.querySelectorAll("button, a, div"), function (b) {
+      var t = (b.innerText || "").replace(/\s+/g, " ").trim();
+      if (/^⭐? ?Gratuit encore \d+ jours/.test(t) && t.length < 90) b.classList[on ? "add" : "remove"]("dii-ep");
+    });
+  }
+  setInterval(function () { try { appliquerEpure(); } catch (e) {} }, 600);
   var g = groupe(), essais = 0, fait = false;
   var t = setInterval(function () {
     essais++;

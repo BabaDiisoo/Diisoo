@@ -3114,6 +3114,7 @@ try{
     }, 600);
   }
   function bilanPremier(n, key) {
+    try { localStorage.setItem("diisoo_premiere_faite", "1"); } catch (e) {} /* fin de la première leçon : l'accueil complet s'ouvre */
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">🎉</div><div class="dsn-big">Bravo !</div>' +
       '<div class="dsn-msg">' + n + ' mots appris. Ta série commence : 🔥 1 jour.</div>' +
       '<div class="dsn-fr">Reviens demain pour 5 nouveaux mots.</div>' +
