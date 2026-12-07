@@ -56,7 +56,7 @@
       try { if (f === "correct" && /^(gen|biz):/.test(String(k))) { var o = lireJ(); o.n++; ecrireJ(o); } } catch (e) {}
       return r;
     };
-    window.bumpStat.__su = 1;
+    window.bumpStat.__su = 1; try { for (var kk in bs) if (/^__/.test(kk) && !(kk in window.bumpStat)) window.bumpStat[kk] = bs[kk]; } catch (e) {} 
   }
   function serie() {
     try { var s = (typeof store !== "undefined" && store.get) ? store.get("diisoo_streak") : null; return (s && s.count) || 0; } catch (e) { return 0; }

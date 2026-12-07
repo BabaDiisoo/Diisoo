@@ -70,7 +70,7 @@
           try { if (champ === "correct" && /^gen:/.test(String(key))) motReussi(String(key)); } catch (e) {}
           return r;
         };
-        window.bumpStat.__am = 1;
+        window.bumpStat.__am = 1; try { for (var kk in bs) if (/^__/.test(kk) && !(kk in window.bumpStat)) window.bumpStat[kk] = bs[kk]; } catch (e) {} 
       }
       var sg = window.setGeneralTheme;
       if (typeof sg === "function" && !sg.__am) {

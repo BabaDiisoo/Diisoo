@@ -43,9 +43,10 @@
     if (propose) return;
     var j = lireJ(); if (j.n >= MAX_JOUR) return;
     if (!actif() || typeof window.openRevision !== "function") return;
+    var sn = document.getElementById("dsn"); if (sn && !sn.classList.contains("hidden")) return; /* jamais par-dessus une séance guidée */
     propose = true; j.n++; ecrireJ(j); noter("etape5_propose");
     carte = document.createElement("div"); carte.id = "dii-etape5";
-    carte.innerHTML = '<p class="d-t">🎯 5 phrases réussies, bravo !</p><p class="d-s">Défi de révision d\'environ 1 minute pour bien les retenir. Tu peux le faire plus tard.</p><div class="d-b"><button type="button" class="d-later">Plus tard</button><button type="button" class="d-go">Lancer le défi</button></div>';
+    carte.innerHTML = '<p class="d-t">🎯 5 phrases réussies, bravo !</p><p class="d-s">Révision d\'environ 1 minute pour bien les retenir. Tu peux le faire plus tard.</p><div class="d-b"><button type="button" class="d-later">Plus tard</button><button type="button" class="d-go">Lancer la révision</button></div>';
     carte.querySelector(".d-later").onclick = function () { noter("etape5_plus_tard"); fermer(); };
     carte.querySelector(".d-go").onclick = function () { noter("etape5_lance"); fermer(); try { window.openRevision(); } catch (e) {} };
     document.body.appendChild(carte); figer();
@@ -64,7 +65,7 @@
       try { if (store === "diisoo_word_stats" && champ === "correct") compter(String(cle)); } catch (e) {}
       return r;
     };
-    g.__etape5 = 1; window.bumpStat = g; return true;
+    g.__etape5 = 1; try { for (var kk in f) if (/^__/.test(kk) && !(kk in g)) g[kk] = f[kk]; } catch (e) {} window.bumpStat = g; return true;
   }
   var essais = 0, iv = setInterval(function () { essais++; if (brancher() || essais > 60) clearInterval(iv); }, 500);
   /* la bumpStat peut être rebranchée par d'autres scripts : on revérifie de temps en temps */

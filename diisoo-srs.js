@@ -41,7 +41,7 @@
       try { if (store === "diisoo_word_stats" && (champ === "correct" || champ === "wrong")) noter(cle, champ === "correct"); } catch (e) {}
       return r;
     };
-    g.__srs = 1; window.bumpStat = g; return true;
+    g.__srs = 1; try { for (var kk in f) if (/^__/.test(kk) && !(kk in g)) g[kk] = f[kk]; } catch (e) {} window.bumpStat = g; return true;
   }
   var n = 0, t = setInterval(function () { n++; if (brancher() || n > 60) clearInterval(t); }, 500);
   brancher();

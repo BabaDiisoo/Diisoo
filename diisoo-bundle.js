@@ -14859,7 +14859,7 @@ try{
       return new Promise(function (res) {
         var h;
         try {
-          h = startListening(langRep, 8000, false, function (t) {
+          h = startListening(langRep, 6000, false, function (t) {
             if (!S || mon !== S.jeton) return;
             var el = $("dsn-heard"); if (el) el.textContent = "« " + t + " »";
             try { if (voixJuste(norm(t), norm(Q.bonne))) h.stop(); } catch (e) {}
@@ -14917,14 +14917,17 @@ try{
       '<div class="dsn-lab" style="margin-top:14px">🔔 Je te rappelle demain à quelle heure ?</div>' +
       '<div class="dsn-row" style="margin-top:8px"><button class="dsn-b" type="button" data-h="06:30" id="dsn-h1">🌅 6h30</button><button class="dsn-b" type="button" data-h="12:30" id="dsn-h2">☀️ 12h30</button><button class="dsn-b" type="button" data-h="20:30" id="dsn-h3">🌙 20h30</button></div>' +
       '<div class="dsn-msg" id="dsn-hmsg"></div>' +
-      '<div class="dsn-lab" style="margin-top:14px">Maintenant, tu veux quoi ?</div></div>' +
+      '</div>' +
       '<div class="dsn-row" style="flex-direction:column">' +
-      '<button class="dsn-b p" type="button" id="dsn-p-ex">✈️ Examens &amp; Mobilité académique</button>' +
+      '<button class="dsn-b p" type="button" id="dsn-p-en">📚 Continuer l\'anglais</button>' +
+      '<button class="dsn-b" type="button" id="dsn-more-btn">Voir d\'autres choix</button>' +
+      '<div id="dsn-more" style="display:none;flex-direction:column;gap:8px;width:100%">' +
+      '<button class="dsn-b" type="button" id="dsn-p-ex">✈️ Examens &amp; Mobilité académique</button>' +
       '<button class="dsn-b" type="button" id="dsn-p-bz">💼 Business et métiers</button>' +
-      '<button class="dsn-b" type="button" id="dsn-p-wo">🇸🇳 Wolof ↔ Anglais</button>' +
-      '<button class="dsn-b" type="button" id="dsn-p-en">📚 Continuer l\'anglais</button>' +
+      '<button class="dsn-b" type="button" id="dsn-p-wo">🇸🇳 Wolof ↔ Anglais</button></div>' +
       '<button class="dsn-b" type="button" id="dsn-end">Plus tard</button></div>';
     liens();
+    $("dsn-more-btn").onclick = function () { var m = $("dsn-more"); if (m) m.style.display = "flex"; this.style.display = "none"; };
     ["dsn-h1", "dsn-h2", "dsn-h3"].forEach(function (id) {
       var bt = $(id); if (!bt) return;
       bt.onclick = function () {
@@ -15056,7 +15059,7 @@ try{
   function porte(genre, mon) {
     var quiz = genre === "quiz";
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">🎯</div><div class="dsn-big">' + (quiz ? "Défi : réponds à voix haute" : "Défi éclair") + '</div>' +
-      '<div class="dsn-msg">' + (quiz ? "On te pose 5 questions, tu réponds à l\'oral. 1 minute." : "5 questions à l\'oral sur les mots que tu viens de voir. 1 minute.") + '</div></div>' +
+      '<div class="dsn-msg">' + (quiz ? "On te pose 5 questions, tu réponds à l\'oral." : "5 questions à l\'oral sur les mots que tu viens de voir.") + '</div></div>' +
       '<div class="dsn-row" style="flex-direction:column"><button class="dsn-b p" type="button" id="dsn-go">🎙️ Je relève le défi</button><button class="dsn-b" type="button" id="dsn-later">Plus tard</button></div>';
     liens();
     trace("defi_propose", S.id + "|" + genre);
@@ -15092,7 +15095,8 @@ try{
       (function boucle(i) {
         if (!S || mon !== S.jeton) return;
         if (i >= S.mots.length) {
-          if (S.test === "A" && !S.micOff && (S.refus || 0) < 2) { porte("quiz", mon).then(function (p) { if (p === "stop" || !S || mon !== S.jeton) return; if (p !== "go") S.sansOral = true; suiteQuiz(0); }); }
+          if (S.court) { S.sansOral = true; suiteQuiz(0); }
+          else if (S.test === "A" && !S.micOff && (S.refus || 0) < 2) { porte("quiz", mon).then(function (p) { if (p === "stop" || !S || mon !== S.jeton) return; if (p !== "go") S.sansOral = true; suiteQuiz(0); }); }
           else { S.sansOral = true; suiteQuiz(0); }
           return;
         }
