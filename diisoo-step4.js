@@ -177,6 +177,7 @@
   function init() {
     if (enWebViewIOS()) { try { if (!sessionStorage.getItem("dii4_safari")) { sessionStorage.setItem("dii4_safari", "1"); modaleSafari(); } } catch (e) { modaleSafari(); } return; }
     if (standalone() || !(iOS || android)) return;
+    if (/musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "")) return;  /* navigateur intégré : l'installation y est impossible, le bouton ne ferait que tromper */
     setTimeout(function () {
       var deja = [].some.call(document.querySelectorAll("button"), function (b) { return /Installer Diisoo/.test(b.textContent); });
       if (deja) return;

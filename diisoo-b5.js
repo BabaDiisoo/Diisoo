@@ -849,11 +849,11 @@ try{
   function montrer() {
     if (document.getElementById("dii-inapp") || occupe()) return false;
     var d = document.createElement("div"); d.id = "dii-inapp";
-    d.style.cssText = "position:fixed;left:10px;right:10px;bottom:12px;z-index:9000;max-width:520px;margin:0 auto;background:#141A2B;border:1px solid #F3A94E;border-radius:18px;padding:14px;color:#F6F1E7;box-shadow:0 8px 30px rgba(0,0,0,.55);font-family:inherit";
-    d.innerHTML = '<div style="font-weight:800;font-size:15px">📲 Garde ta progression et le son</div>' +
-      '<div style="font-size:13px;color:#C9BFA8;margin:6px 0 10px;line-height:1.4">Dans ' + NOM + ', l\'app peut oublier ta progression et couper le son. Touche <b>⋯</b> ou <b>↗</b>, puis <b>' + (IOS ? "« Ouvrir dans Safari »" : "« Ouvrir dans le navigateur »") + '</b>.</div>' +
+    d.style.cssText = "position:fixed;left:10px;right:10px;top:10px;z-index:9000;max-width:520px;margin:0 auto;background:#141A2B;border:1px solid #F3A94E;border-radius:18px;padding:14px;color:#F6F1E7;box-shadow:0 8px 30px rgba(0,0,0,.55);font-family:inherit";
+    d.innerHTML = '<div style="font-weight:800;font-size:15px">✅ Rien à installer, c\'est prêt</div>' +
+      '<div style="font-size:13px;color:#C9BFA8;margin:6px 0 10px;line-height:1.4">Tu peux commencer ici, tout de suite. Pour garder ta progression : touche <b>⋯</b> ou <b>↗</b>, puis <b>' + (IOS ? "« Ouvrir dans Safari »" : "« Ouvrir dans le navigateur »") + '</b>.</div>' +
       '<div style="display:flex;gap:8px"><button type="button" id="dii-inapp-c" style="flex:1;min-height:46px;border:0;border-radius:14px;background:linear-gradient(135deg,#F3A94E,#E1693F);color:#1a0f00;font-weight:800;font-size:14px">📋 Copier le lien</button>' +
-      '<button type="button" id="dii-inapp-x" style="min-height:46px;padding:0 16px;border-radius:14px;background:#0B0F1C;border:1px solid #1E2740;color:#C9BFA8;font-size:13px">Plus tard</button></div>';
+      '<button type="button" id="dii-inapp-x" style="min-height:46px;padding:0 16px;border-radius:14px;background:#0B0F1C;border:1px solid #1E2740;color:#C9BFA8;font-size:13px">Compris</button></div>';
     document.body.appendChild(d); note("inapp_vu");
     document.getElementById("dii-inapp-x").onclick = function () { d.remove(); note("inapp_plus_tard"); };
     document.getElementById("dii-inapp-c").onclick = function () {
