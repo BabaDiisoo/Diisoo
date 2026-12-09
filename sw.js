@@ -1,4 +1,4 @@
-const VERSION = "diisoo-cache-v304";
+const VERSION = "diisoo-cache-v305";
 const SHELL = [
   "./",
   "./index.html",

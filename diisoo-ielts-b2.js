@@ -39,6 +39,11 @@
     }
     return String(rep) === String(x.answer);
   }
+  var NOMS = { mcq: "QCM", tfng: "Vrai/Faux/Non donné", ynng: "Oui/Non/Non donné", gap: "Compléter", short: "Réponse courte", matching: "Association", headings: "Titres", endings: "Fins de phrases", person: "Qui dit quoi", paragraph: "Quel paragraphe", who: "Qui fait quoi" };
+  function faibles() {
+    var agg = {}; lire().slice(-6).forEach(function (h) { var f = h.f || {}; Object.keys(f).forEach(function (k) { agg[k] = agg[k] || [0, 0]; agg[k][0] += f[k][0]; agg[k][1] += f[k][1]; }); });
+    return Object.keys(agg).filter(function (k) { return agg[k][1] >= 3 && agg[k][0] / agg[k][1] < 0.7; }).sort(function (a, b) { return agg[a][0] / agg[a][1] - agg[b][0] / agg[b][1]; }).slice(0, 2).map(function (k) { return NOMS[k] || k; });
+  }
   function lire() { try { return JSON.parse(localStorage.getItem(HK) || "[]"); } catch (e) { return []; } }
   function ecrire(h) { try { localStorage.setItem(HK, JSON.stringify(h.slice(-20))); } catch (e) {} }
   function noter(d) { try { window.DiisooSuivi && window.DiisooSuivi.noter && window.DiisooSuivi.noter("action", "ielts_b2_fin", d); } catch (e) {} }
@@ -167,14 +172,13 @@
       var s = 0; p.questions.forEach(function (x) { var ok = juste(x, T.rep[x.n]); if (ok) { s++; sc++; } bits += ok ? "1" : "0"; var f = x.format; fam[f] = fam[f] || [0, 0]; fam[f][1]++; if (ok) fam[f][0]++; });
       par.push([p.titre, s, p.questions.length]);
     });
-    var h = lire(); h.push({ s: T.sec, m: MODE, n: T.niv, sc: sc, t: Date.now() }); ecrire(h);
+    var h = lire(); h.push({ s: T.sec, m: MODE, n: T.niv, sc: sc, f: fam, t: Date.now() }); ecrire(h);
     noter(T.niv + "|" + T.sec + "|" + MODE + "|" + sc + "|" + bits);
     w.appendChild(el("div", "ieb-sc", sc + " / 40"));
     var pc = Math.round(sc / 40 * 100);
     w.appendChild(el("p", "", pc + " % de bonnes réponses. " + (pc >= 75 ? "Très bon niveau pour cette épreuve : passe à un texte plus difficile." : pc >= 50 ? "Bonne base. Reprends les types de questions où tu perds des points." : "C'est un point de départ, pas un échec. Refais l'épreuve en mode entraînement, avec les explications.")));
     var tb = el("div", "ieb-txt"); par.forEach(function (x) { tb.appendChild(el("p", "", esc(x[0]) + " : <b>" + x[1] + " / " + x[2] + "</b>")); }); w.appendChild(tb);
-    var noms = { mcq: "QCM", tfng: "Vrai/Faux/Non donné", ynng: "Oui/Non/Non donné", gap: "Compléter", short: "Réponse courte", matching: "Association", headings: "Titres", endings: "Fins de phrases", person: "Qui dit quoi", paragraph: "Quel paragraphe", who: "Qui fait quoi" };
-    var faibles = Object.keys(fam).filter(function (k) { return fam[k][1] >= 3 && fam[k][0] / fam[k][1] < 0.6; }).map(function (k) { return noms[k] || k; });
+    var faibles = Object.keys(fam).filter(function (k) { return fam[k][1] >= 3 && fam[k][0] / fam[k][1] < 0.6; }).map(function (k) { return NOMS[k] || k; });
     if (faibles.length) w.appendChild(el("p", "ie-note", "À travailler en priorité : " + faibles.join(", ") + "."));
     var ac = el("a", "ie-p", "💬 Être accompagné par un formateur"); ac.href = accompagner(T.sec, sc, pc); ac.target = "_blank"; ac.rel = "noopener";
     ac.style.cssText = "display:block;text-align:center;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;margin:10px 0;background:#F0A34F;color:#1a1208";
@@ -233,9 +237,10 @@
   function planEcrire(p) { try { localStorage.setItem(PK, JSON.stringify(p)); } catch (e) {} }
   function semaineEnCours(p) { return Math.min(p.n, Math.max(1, Math.floor((Date.now() - p.t) / 604800000) + 1)); }
   function jours(k, n) {
+    var fb = faibles();
     var tx = ((k - 1) % 3) + 1, pt = ((k - 1) % 4) + 1;
     if (k === n) return [["Lundi", "Écoute : refais les 4 parties en entraînement et corrige-toi"], ["Mardi", "Lecture : refais les 3 textes en entraînement"], ["Mercredi", "Écriture : Task 2 en 40 minutes, puis compare avec le modèle"], ["Jeudi", "Examen blanc Écoute (chrono, une seule écoute)"], ["Vendredi", "Examen blanc Lecture (chrono)"]];
-    return [["Lundi", "Lecture : texte " + tx + " en entraînement (15 min)"], ["Mardi", "Écoute : partie " + pt + " en entraînement (15 min)"], ["Mercredi", "Écriture : " + (k % 2 ? "Task 1, décris le graphique" : "Task 2, plan puis 5 phrases") + " (15 min)"], ["Jeudi", "Reprends les erreurs de lundi et mardi avec leurs preuves (15 min)"], ["Vendredi", "Un mini-défi : 10 questions que tu as ratées (15 min)"]];
+    return [["Lundi", "Lecture : texte " + tx + " en entraînement (15 min)"], ["Mardi", "Écoute : partie " + pt + " en entraînement (15 min)"], ["Mercredi", "Écriture : " + (k % 2 ? "Task 1, décris le graphique" : "Task 2, plan puis 5 phrases") + " (15 min)"], ["Jeudi", "Reprends les erreurs de lundi et mardi avec leurs preuves (15 min)"], ["Vendredi", fb.length ? "Entraîne-toi sur tes points faibles : " + fb.join(" et ") + " (15 min)" : "Un mini-défi : 10 questions que tu as ratées (15 min)"]];
   }
   function planVue(n) {
     var u = UI(); if (!u) return; css(); fermerTout();
@@ -244,6 +249,7 @@
     var cur = semaineEnCours(p);
     u.vider(); u.entete("Mon plan · " + n + " semaines", menu); var w = u.racine();
     w.appendChild(el("p", "", "15 minutes par jour, 5 jours par semaine. Le week-end, tu te reposes : c'est prévu. Tu es en <b>semaine " + cur + " sur " + n + "</b>."));
+    var fbs = faibles(); if (fbs.length) w.appendChild(el("p", "ie-note", "Tes points faibles, d'après tes derniers tests : " + fbs.join(", ") + ". Le vendredi de chaque semaine les travaille."));
     for (var k = 1; k <= n; k++) {
       var c = el("div", "ieb-txt"); c.style.cssText += k === cur ? ";border:2px solid #F0A34F" : "";
       c.appendChild(el("p", "", "<b>Semaine " + k + (k === n ? " · examen blanc" : "") + (k === cur ? " · tu es ici" : "") + "</b>"));
