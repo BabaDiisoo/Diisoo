@@ -312,6 +312,9 @@
     var ie6 = document.createElement("script");
     ie6.src = "diisoo-ielts-p6.js";
     (document.head || document.documentElement).appendChild(ie6);
+    var ieb = document.createElement("script");
+    ieb.src = "diisoo-ielts-b2.js?v=20261209a";
+    (document.head || document.documentElement).appendChild(ieb);
     var tf = document.createElement("script");
     tf.src = "diisoo-toefl.js";
     (document.head || document.documentElement).appendChild(tf);

@@ -77,6 +77,7 @@ const SHELL = [
   "./diisoo-ielts-p4.js",
   "./diisoo-ielts-p5.js",
   "./diisoo-ielts-p6.js",
+  "./diisoo-ielts-b2.js",
   "./diisoo-toefl.js",
   "./toefl-data.json",
   "./diisoo-toeic.js",
