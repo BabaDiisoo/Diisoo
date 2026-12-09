@@ -72,6 +72,7 @@
     carte("Écoute · 40 questions", "4 parties, environ 30 minutes", function () { demarrer("listening"); });
     carte("Lecture · 40 questions", "3 textes, 60 minutes", function () { demarrer("reading"); });
     carte("Écriture · 2 tâches", "Task 1 (graphique) et Task 2 (essai)", ecriture);
+    var pl = planLire(); carte("Mon plan de révision", pl ? "Semaine " + semaineEnCours(pl) + " sur " + pl.n : "4, 8 ou 12 semaines, 15 minutes par jour", pl ? function () { planVue(pl.n); } : planChoix);
     var h = lire();
     if (h.length) {
       var d = h[h.length - 1];
@@ -171,6 +172,7 @@
     var ac = el("a", "ie-p", "💬 Être accompagné par un formateur"); ac.href = accompagner(T.sec, sc, pc); ac.target = "_blank"; ac.rel = "noopener";
     ac.style.cssText = "display:block;text-align:center;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;margin:10px 0;background:#F0A34F;color:#1a1208";
     w.appendChild(ac);
+    var pb = el("button", "", "📅 Voir mon plan de révision"); pb.type = "button"; pb.style.cssText = "width:100%;padding:14px;border-radius:12px;font-weight:800;margin:6px 0;border:1px solid #F0A34F;color:#F0A34F;background:transparent"; pb.onclick = planChoix; w.appendChild(pb);
     w.appendChild(el("p", "ie-note", "Touche le bouton pour écrire à ABC-GLOBAL sur WhatsApp. Le message est déjà prêt, tu peux le modifier avant d'envoyer."));
     w.appendChild(el("h2", "", "Correction"));
     parts(T.sec).forEach(function (p) {
@@ -215,6 +217,41 @@
     var pl = el("details", "ieb-txt", "<summary><b>Plan conseillé</b></summary><ul>" + t.plan.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"); w.appendChild(pl);
     if (t.criteres) w.appendChild(el("details", "ieb-txt", "<summary><b>Les 4 critères de correction</b></summary><ul>" + t.criteres.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"));
     if (t.modele) w.appendChild(el("details", "ieb-txt", "<summary><b>Réponse modèle (après ton essai)</b></summary>" + t.modele.split("\n\n").map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("")));
+  }
+
+
+  /* ---------- Mon plan (4, 8 ou 12 semaines, 15 minutes par jour) ---------- */
+  var PK = "diisoo_ieb_plan";
+  function planLire() { try { return JSON.parse(localStorage.getItem(PK) || "null"); } catch (e) { return null; } }
+  function planEcrire(p) { try { localStorage.setItem(PK, JSON.stringify(p)); } catch (e) {} }
+  function semaineEnCours(p) { return Math.min(p.n, Math.max(1, Math.floor((Date.now() - p.t) / 604800000) + 1)); }
+  function jours(k, n) {
+    var tx = ((k - 1) % 3) + 1, pt = ((k - 1) % 4) + 1;
+    if (k === n) return [["Lundi", "Écoute : refais les 4 parties en entraînement et corrige-toi"], ["Mardi", "Lecture : refais les 3 textes en entraînement"], ["Mercredi", "Écriture : Task 2 en 40 minutes, puis compare avec le modèle"], ["Jeudi", "Examen blanc Écoute (chrono, une seule écoute)"], ["Vendredi", "Examen blanc Lecture (chrono)"]];
+    return [["Lundi", "Lecture : texte " + tx + " en entraînement (15 min)"], ["Mardi", "Écoute : partie " + pt + " en entraînement (15 min)"], ["Mercredi", "Écriture : " + (k % 2 ? "Task 1, décris le graphique" : "Task 2, plan puis 5 phrases") + " (15 min)"], ["Jeudi", "Reprends les erreurs de lundi et mardi avec leurs preuves (15 min)"], ["Vendredi", "Un mini-défi : 10 questions que tu as ratées (15 min)"]];
+  }
+  function planVue(n) {
+    var u = UI(); if (!u) return; css(); fermerTout();
+    var p = planLire();
+    if (!p || p.n !== n) { p = { n: n, t: Date.now() }; planEcrire(p); }
+    var cur = semaineEnCours(p);
+    u.vider(); u.entete("Mon plan · " + n + " semaines", menu); var w = u.racine();
+    w.appendChild(el("p", "", "15 minutes par jour, 5 jours par semaine. Le week-end, tu te reposes : c'est prévu. Tu es en <b>semaine " + cur + " sur " + n + "</b>."));
+    for (var k = 1; k <= n; k++) {
+      var c = el("div", "ieb-txt"); c.style.cssText += k === cur ? ";border:2px solid #F0A34F" : "";
+      c.appendChild(el("p", "", "<b>Semaine " + k + (k === n ? " · examen blanc" : "") + (k === cur ? " · tu es ici" : "") + "</b>"));
+      jours(k, n).forEach(function (j) { c.appendChild(el("p", "", "<b>" + j[0] + " :</b> " + esc(j[1]))); });
+      w.appendChild(c);
+    }
+    w.appendChild(el("div", "ie-note", "Si tu rates un jour, ce n'est pas grave : reprends le lendemain, ne rattrape pas. Mieux vaut 15 minutes régulières qu'une longue séance. Ce plan est un cadre d'entraînement Diisoo, pas une garantie de score."));
+    var ch = el("button", "", "Changer de durée"); ch.type = "button"; ch.style.cssText = "width:100%;padding:12px;border-radius:12px;margin:8px 0"; ch.onclick = planChoix; w.appendChild(ch);
+  }
+  function planChoix() {
+    var u = UI(); if (!u) return; css(); u.vider(); u.entete("Mon plan", menu); var w = u.racine();
+    w.appendChild(el("p", "", "Combien de temps avant ton examen ? Choisis une durée : le plan s'adapte, avec 15 minutes par jour."));
+    [[4, "4 semaines", "Révision rapide"], [8, "8 semaines", "Le plus équilibré"], [12, "12 semaines", "Progression en douceur"]].forEach(function (x) {
+      w.appendChild(u.bouton("", '<div class="ie-n">' + x[1] + '</div><div class="ie-s">' + x[2] + "</div>", function () { planVue(x[0]); }));
+    });
   }
 
   window.DiisooIeltsB2 = { ouvrir: function () { if (window.DiisooIelts) { window.DiisooIelts.ouvrir(); setTimeout(menu, 50); } }, menu: menu, version: 1 };
