@@ -143,6 +143,14 @@
     nav.appendChild(fin); w.appendChild(nav);
     try { w.scrollTop = 0; } catch (e) {}
   }
+
+  /* ---------- Être accompagné (WhatsApp, message prérempli, rien ne part sans appui) ---------- */
+  function accompagner(sec, sc, pc) {
+    var nom = ""; try { var p = JSON.parse(localStorage.getItem("diisoo_profile") || "{}"); nom = p.first_name || ""; } catch (e) {}
+    var ep = sec === "listening" ? "Écoute" : "Lecture";
+    var msg = "Bonjour, je suis " + (nom || "un apprenant Diisoo") + ". Je prépare l'IELTS Academic. Je viens de faire le test B2 sur diisoo.sn : " + ep + " " + sc + "/40 (" + pc + " %). Je voudrais être accompagné(e). Pouvez-vous me proposer un plan et un tarif ?";
+    return "https://wa.me/221772882109?text=" + encodeURIComponent(msg);
+  }
   function terminer() {
     if (T.fin) return; T.fin = true; fermerTout();
     var u = UI(); u.vider(); var w = u.racine(); u.entete("Résultat", menu);
@@ -160,6 +168,10 @@
     var noms = { mcq: "QCM", tfng: "Vrai/Faux/Non donné", ynng: "Oui/Non/Non donné", gap: "Compléter", short: "Réponse courte", matching: "Association", headings: "Titres", endings: "Fins de phrases", person: "Qui dit quoi", paragraph: "Quel paragraphe", who: "Qui fait quoi" };
     var faibles = Object.keys(fam).filter(function (k) { return fam[k][1] >= 3 && fam[k][0] / fam[k][1] < 0.6; }).map(function (k) { return noms[k] || k; });
     if (faibles.length) w.appendChild(el("p", "ie-note", "À travailler en priorité : " + faibles.join(", ") + "."));
+    var ac = el("a", "ie-p", "💬 Être accompagné par un formateur"); ac.href = accompagner(T.sec, sc, pc); ac.target = "_blank"; ac.rel = "noopener";
+    ac.style.cssText = "display:block;text-align:center;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;margin:10px 0;background:#F0A34F;color:#1a1208";
+    w.appendChild(ac);
+    w.appendChild(el("p", "ie-note", "Touche le bouton pour écrire à ABC-GLOBAL sur WhatsApp. Le message est déjà prêt, tu peux le modifier avant d'envoyer."));
     w.appendChild(el("h2", "", "Correction"));
     parts(T.sec).forEach(function (p) {
       p.questions.forEach(function (x) {
