@@ -17,6 +17,11 @@
     if (DATA) return Promise.resolve(DATA);
     return fetch("toeic-data.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { DATA = d; return d; });
   }
+  var PLEIN = null;
+  function chargerPlein() {
+    if (PLEIN) return Promise.resolve(PLEIN);
+    return fetch("toeic-full-test-01.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { PLEIN = d; return d; }, function () { return null; });
+  }
   function hist() { try { return JSON.parse(localStorage.getItem(LS) || "[]") || []; } catch (e) { return []; } }
   function items(k, d) {
     var nom = PARTS.filter(function (p) { return p[0] === k; })[0][1];
@@ -49,8 +54,9 @@
     w.appendChild(ui.bouton("ie-p", "Commencer l'entraînement", accueil));
   }
   function part(p) {
-    charger().then(function (d) {
-      K.lancer(p[1], items(p[0], d), { retour: accueil }, function (R) {
+    Promise.all([charger(), chargerPlein()]).then(function (r) {
+      var d = r[0], pl = r[1];
+      K.lancer(p[1], items(p[0], d).concat(pl && pl[p[0]] ? items(p[0], pl) : []), { retour: accueil }, function (R) {
         ui.vider(); ui.entete("Résultat", accueil); var w = ui.racine(), pc = R.tot ? Math.round(R.ok / R.tot * 100) : 0;
         w.appendChild(el("h2", "", R.ok + " / " + R.tot + " · " + pc + " %"));
         w.appendChild(el("p", "", pc >= 70 ? "Très bien. Passe à la partie suivante." : "Refais cette partie et relis les corrections."));
@@ -63,6 +69,11 @@
     w.appendChild(el("div", "ie-warn", "Format réduit au tiers (environ 70 questions) avec le temps proportionnel. Chaque partie s'arrête toute seule. Un seul audio, pas de pause. Résultat = estimation."));
     [["Listening + Reading", ["L", "R"]], ["Listening seul · 14 min", ["L"]], ["Reading seul · 25 min", ["R"]]].forEach(function (c) {
       w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { blanc(c[0], c[1]); }));
+    });
+    w.appendChild(el("h2", "", "Parties complètes, au format réel"));
+    w.appendChild(el("p", "ie-note", "Le nombre de questions de chaque partie est celui du vrai test. Contenu créé par Diisoo. Temps proportionnel au test officiel (Listening 45 min, Reading 75 min pour 100 questions)."));
+    [["Part 5 + Part 6 · 46 questions · 35 min", ["p5", "p6"], 35, "R"], ["Part 2 · 25 questions · 11 min", ["p2"], 11, "L"]].forEach(function (c) {
+      w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { blancPlein(c[0], c[1], c[2], c[3]); }));
     });
   }
   function blanc(titre, secs) {
@@ -80,6 +91,13 @@
       }
       suite();
     }, function () { ui.racine().appendChild(el("div", "ie-warn", "Contenu indisponible. Vérifie ta connexion.")); });
+  }
+  function blancPlein(titre, ks, min, sec) {
+    chargerPlein().then(function (d) {
+      if (!d) { ui.racine().appendChild(el("div", "ie-warn", "Contenu indisponible. Vérifie ta connexion.")); return; }
+      var its = []; ks.forEach(function (k) { its = its.concat(items(k, d)); });
+      K.lancer("TOEIC · " + titre, its, { examen: true, minutes: min, retour: menuBlanc }, function (R) { var r = {}; r[sec] = R; bilan(titre, r); });
+    });
   }
   function bilan(titre, res) {
     ui.vider(); ui.entete("Bilan de l'examen blanc", accueil); var w = ui.racine(), ok = 0, tot = 0;
