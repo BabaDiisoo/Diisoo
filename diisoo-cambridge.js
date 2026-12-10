@@ -5,7 +5,7 @@
   var DATA = null, ui = null, K = null;
   var NIV = {
     a2: { nom: "Cambridge A2 Key", tuile: /Cambridge A2/, cle: "cambridge_a2", rw: 30, li: 12, ls: "diisoo_camb_a2_blancs",
-      rwDesc: "Reading & Writing · 1 h · 7 parties · 32 questions + 2 textes", liDesc: "Listening · 30 min · 5 parties · 25 questions", spDesc: "Speaking · 8 à 10 min à deux · 2 parties",
+      rwDesc: "Reading & Writing · 1 h · 7 parties · 32 questions (30 de lecture + 2 d'écriture)", liDesc: "Listening · 30 min · 5 parties · 25 questions", spDesc: "Speaking · 8 à 10 min à deux · 2 parties",
       R: [["r1", "Part 1 · Panneaux et messages", "Choisis ce que dit le texte"], ["r2", "Part 2 · Association", "Relie des personnes à des textes"], ["r3", "Part 3 · Texte long", "Questions à choix multiple"], ["r4", "Part 4 · Texte à trous (choix)", "Choisis le bon mot"], ["r5", "Part 5 · Texte à trous (libre)", "Écris le mot qui manque"]],
       W: ["Part 6 et 7 · Écriture", "E-mail court (25 mots) et histoire en images (35 mots)"],
       L: [["l1", "Part 1 · Mini-dialogues", "Choix multiple"], ["l2", "Part 2 · Notes à compléter", "Écris les mots entendus"], ["l3", "Part 3 · Dialogue", "Choix multiple"], ["l4", "Part 5 · Association", "Qui a fait quoi"]] },
@@ -36,6 +36,19 @@
     var I = window.DiisooIelts, T = window.DiisooToefl; if (!I || !T) return;
     I.ouvrir(); T.init(); ui = I.ui; K = T; accueil(niv);
   }
+  function choix() {
+    var I = window.DiisooIelts, T = window.DiisooToefl; if (!I || !T) return;
+    I.ouvrir(); T.init(); ui = I.ui; K = T;
+    ui.vider(); ui.entete("Cambridge English : ton niveau", function () { window.DiisooIelts.fermer(); });
+    var w = ui.racine();
+    w.appendChild(el("p", "", "Deux examens Cambridge, un seul parcours. Choisis ton niveau. Tu pourras changer à tout moment."));
+    ["a2", "b1"].forEach(function (n) {
+      var N = NIV[n], h = hist(N), d = h.length ? h[h.length - 1] : null;
+      w.appendChild(ui.bouton("ie-p", '<span class="ie-n">' + (n === "a2" ? "📘 " : "📗 ") + N.nom + '</span><div class="ie-s">' + (n === "a2" ? "Niveau A2 · débutant, bon point de départ" : "Niveau B1 · intermédiaire, pour études et travail") + (d ? " · dernier examen blanc : " + d.p + " %" : "") + "</div>", function () { accueil(n); }));
+    });
+    w.appendChild(el("div", "ie-note", "Tu hésites ? Commence par A2 : si les exercices te paraissent trop faciles, passe au B1. Estimation Diisoo, pas une note Cambridge."));
+    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.ui.accueil(); }));
+  }
   function accueil(niv) {
     var N = NIV[niv]; ui.vider(); ui.entete(N.nom + " : ton parcours", function () { window.DiisooIelts.fermer(); });
     var w = ui.racine(), h = hist(N);
@@ -52,6 +65,7 @@
     w.appendChild(el("p", "ie-n", "Étape 3 · Te tester"));
     w.appendChild(ui.bouton("", '<span class="ie-n">⏱ Examen blanc (format réduit)</span><div class="ie-s">Reading & Writing ' + N.rw + " min · Listening " + N.li + " min · une seule écoute</div>", function () { menuBlanc(niv); }));
     if (h.length) { var d = h[h.length - 1]; w.appendChild(el("div", "ie-note", "Dernier examen blanc : " + ui.esc(d.t) + " · " + d.p + " % · niveau estimé " + K.niveau(d.p))); }
+    w.appendChild(ui.bouton("ie-x", niv === "a2" ? "Passer au niveau B1 Preliminary" : "Passer au niveau A2 Key", function () { accueil(niv === "a2" ? "b1" : "a2"); }));
     w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.ui.accueil(); }));
   }
   function format(niv) {
@@ -109,17 +123,20 @@
     var h = hist(N); h.push({ t: titre, p: g, d: Date.now() }); try { localStorage.setItem(N.ls, JSON.stringify(h.slice(-20))); } catch (e) {}
     w.appendChild(ui.bouton("ie-p", "Retour au parcours", function () { accueil(niv); }));
   }
-  window.DiisooCambridge = { ouvrir: ouvrir };
+  window.DiisooCambridge = { ouvrir: ouvrir, choix: choix };
   function brancher() {
     var h = document.getElementById("xh-hub"); if (!h || h.getAttribute("data-cb")) return;
-    var found = 0;
+    var ta = null, tb = null;
     Array.prototype.forEach.call(h.querySelectorAll(".xh-g button"), function (t) {
-      ["a2", "b1"].forEach(function (n) {
-        if (NIV[n].tuile.test(t.textContent)) { found++; t.addEventListener("click", function (ev) { ev.stopImmediatePropagation(); ev.preventDefault(); ouvrir(n); }, true); }
-      });
+      if (!ta && NIV.a2.tuile.test(t.textContent)) ta = t; else if (!tb && NIV.b1.tuile.test(t.textContent)) tb = t;
     });
-    if (found) h.setAttribute("data-cb", "1");
+    if (!ta) return;
+    h.setAttribute("data-cb", "1");
+    var nm = ta.querySelector(".xh-n"); if (nm) nm.innerHTML = "Cambridge<small>A2 Key · B1 Preliminary</small>";
+    var ic = ta.querySelector(".xh-i"); if (ic) ic.textContent = "📘";
+    ta.addEventListener("click", function (ev) { ev.stopImmediatePropagation(); ev.preventDefault(); choix(); }, true);
+    if (tb && tb.parentNode) tb.parentNode.removeChild(tb);
   }
   try { new MutationObserver(brancher).observe(document.documentElement, { childList: true, subtree: true }); brancher(); } catch (e) {}
-  try { var q = new URLSearchParams(location.search).get("cambridge"); if (q === "a2" || q === "b1") setTimeout(function () { ouvrir(q); }, 1000); } catch (e) {}
+  try { var q = new URLSearchParams(location.search).get("cambridge"); if (q === "a2" || q === "b1") setTimeout(function () { ouvrir(q); }, 1000); else if (q === "1") setTimeout(choix, 1000); } catch (e) {}
 })();
