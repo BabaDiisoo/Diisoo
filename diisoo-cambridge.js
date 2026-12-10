@@ -15,6 +15,14 @@
       W: ["Writing · 2 parties", "E-mail (100 mots) et article ou histoire (100 mots)"],
       L: [["l1", "Part 1 · Mini-dialogues", "Choix multiple"], ["l2", "Part 2 · Dialogue ou interview", "Idée générale"], ["l3", "Part 3 · Notes à compléter", "Écris les mots entendus"], ["l4", "Part 4 · Interview", "Détails et opinions"]] }
   };
+  NIV.a2.P = { rw: 60, li: 30, Wn: "Part 6 et 7 · Écriture",
+    R: [["r1", "Part 1 · Messages courts"], ["r2", "Part 2 · Association"], ["r3", "Part 3 · Texte long"], ["r4", "Part 4 · Texte à trous (choix)"], ["r5", "Part 5 · Texte à trous (libre)"]],
+    L: [["l1", "Part 1 · Mini-dialogues"], ["l2", "Part 2 · Notes à compléter"], ["l3", "Part 3 · Dialogue"], ["l4", "Part 4 · Idée générale"], ["l5", "Part 5 · Association"]] };
+  var PLEIN = null;
+  function chargerPlein() {
+    if (PLEIN) return Promise.resolve(PLEIN);
+    return fetch("cambridge-a2-full-01.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { PLEIN = d; return d; });
+  }
   function el(t, c, h) { return ui.el(t, c, h); }
   function charger() {
     if (DATA) return Promise.resolve(DATA);
@@ -63,6 +71,7 @@
     N.L.forEach(function (p) { w.appendChild(ui.bouton("", '<span class="ie-n">' + p[1] + '</span><div class="ie-s">' + p[2] + "</div>", function () { partie(niv, p[0], p[1]); })); });
     w.appendChild(ui.bouton("", '<span class="ie-n">🎤 Speaking</span><div class="ie-s">' + N.spDesc + " · entraînement oral avec analyse de ta voix</div>", function () { window.DiisooIelts.fermer(); try { window.DiisooExams2.ouvrir(N.cle); } catch (e) {} }));
     w.appendChild(el("p", "ie-n", "Étape 3 · Te tester"));
+    if (N.P) w.appendChild(ui.bouton("", '<span class="ie-n">📋 Test complet modèle</span><div class="ie-s">Au nombre de questions officiel · Reading & Writing ' + N.P.rw + " min · Listening " + N.P.li + " min</div>", function () { menuPlein(niv); }));
     w.appendChild(ui.bouton("", '<span class="ie-n">⏱ Examen blanc (format réduit)</span><div class="ie-s">Reading & Writing ' + N.rw + " min · Listening " + N.li + " min · une seule écoute</div>", function () { menuBlanc(niv); }));
     if (h.length) { var d = h[h.length - 1]; w.appendChild(el("div", "ie-note", "Dernier examen blanc : " + ui.esc(d.t) + " · " + d.p + " % · niveau estimé " + K.niveau(d.p))); }
     w.appendChild(ui.bouton("ie-x", niv === "a2" ? "Passer au niveau B1 Preliminary" : "Passer au niveau A2 Key", function () { accueil(niv === "a2" ? "b1" : "a2"); }));
@@ -91,16 +100,23 @@
       w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { blanc(niv, c[1], c[0]); }));
     });
   }
-  function blanc(niv, secs, titre) {
-    var N = NIV[niv];
-    charger().then(function (d) {
+  function menuPlein(niv) {
+    var N = NIV[niv]; ui.vider(); ui.entete("Test complet " + N.nom, function () { accueil(niv); }); var w = ui.racine();
+    w.appendChild(el("div", "ie-warn", "Test complet au nombre de questions officiel : Reading & Writing " + N.P.rw + " min (30 questions de lecture et 2 d'écriture), Listening " + N.P.li + " min (25 questions). Ici, chaque audio n'est joué qu'une fois, alors que l'examen officiel le joue deux fois. Résultat = estimation Diisoo, pas une note Cambridge."));
+    [["Reading & Writing + Listening", ["RW", "L"]], ["Reading & Writing seul · " + N.P.rw + " min", ["RW"]], ["Listening seul · " + N.P.li + " min", ["L"]]].forEach(function (c) {
+      w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { blanc(niv, c[1], "Test complet · " + c[0], true); }));
+    });
+  }
+  function blanc(niv, secs, titre, plein) {
+    var N = NIV[niv], P = plein ? N.P : N;
+    (plein ? chargerPlein() : charger()).then(function (d) {
       var res = {}, i = 0;
       function suite() {
         if (i >= secs.length) return bilan(niv, titre, res);
         var s = secs[i++], its = [];
-        if (s === "RW") { N.R.forEach(function (p) { its = its.concat(items(niv, p[0], d, p[1])); }); its = its.concat(items(niv, "w", d, N.W[0]).slice(0, 2)); }
-        else N.L.forEach(function (p) { its = its.concat(items(niv, p[0], d, p[1])); });
-        K.lancer(N.nom + " · " + (s === "RW" ? "Reading & Writing" : "Listening"), its, { examen: true, minutes: s === "RW" ? N.rw : N.li, retour: function () { menuBlanc(niv); } }, function (R, force) {
+        if (s === "RW") { P.R.forEach(function (p) { its = its.concat(items(niv, p[0], d, p[1])); }); its = its.concat(items(niv, "w", d, plein ? P.Wn : N.W[0]).slice(0, 2)); }
+        else P.L.forEach(function (p) { its = its.concat(items(niv, p[0], d, p[1])); });
+        K.lancer(N.nom + " · " + (s === "RW" ? "Reading & Writing" : "Listening") + (plein ? " · complet" : ""), its, { examen: true, minutes: s === "RW" ? P.rw : P.li, retour: function () { (plein ? menuPlein : menuBlanc)(niv); } }, function (R, force) {
           res[s] = R;
           if (i < secs.length) { ui.vider(); ui.entete("Partie suivante", function () {}); ui.racine().appendChild(el("p", "", (force ? "Temps écoulé. " : "") + "Partie terminée. Respire, la suite arrive.")); ui.racine().appendChild(ui.bouton("ie-p", "Continuer", suite)); }
           else suite();

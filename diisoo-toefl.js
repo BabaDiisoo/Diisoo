@@ -141,7 +141,7 @@
       });
       w.appendChild(box);
       var go = ui.bouton("ie-p", opt.examen ? (k + 1 >= items.length ? "Terminer" : "Suivant →") : "Corriger", function () {
-        champs.forEach(function (c) { R.tot++; var ok = c.inp.value.trim().toLowerCase() === c.reste; if (ok) R.ok++; c._ok = ok; });
+        champs.forEach(function (c) { R.tot++; var ok = c.inp.value.trim().toLowerCase() === String(c.reste).toLowerCase(); if (ok) R.ok++; c._ok = ok; });
         if (opt.examen) { arreterVoix(); return suivant(); }
         go.remove(); arreterVoix();
         champs.forEach(function (c) { c.inp.disabled = true; c.inp.style.borderBottomColor = c._ok ? "#5FC98F" : "#F0906B"; if (!c._ok) c.inp.value = c.reste; c.inp.style.color = c._ok ? "#5FC98F" : "#F0906B"; });

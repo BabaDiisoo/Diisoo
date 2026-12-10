@@ -86,6 +86,7 @@ const SHELL = [
   "./toeic-full-test-01.json",
   "./diisoo-cambridge.js",
   "./cambridge-data.json",
+  "./cambridge-a2-full-01.json",
   "./diisoo-duolingo.js",
   "./duolingo-data.json",
   "./duolingo-full-test-01.json",
