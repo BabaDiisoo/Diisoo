@@ -2,7 +2,7 @@
    Contenu original (aucune question officielle copiée). Les résultats sont des estimations, pas un score ETS. */
 (function () {
   "use strict";
-  var LS = "diisoo_toefl_blancs", DATA = null, T = null, ui = null, minuteur = null;
+  var LS = "diisoo_toefl_blancs", T_entree = null, DATA = null, T = null, ui = null, minuteur = null;
   function U() { return (window.DiisooIelts && window.DiisooIelts.ui) || null; }
   function el(t, c, h) { return ui.el(t, c, h); }
   function arreterVoix() { try { window.Diisoo.voix.arreter(); } catch (e) {} }
@@ -222,12 +222,15 @@
     accueil();
   }
   function retourIelts() { try { window.DiisooIelts.ui.accueil(); } catch (e) {} }
+  function entreeNiv(ex) { try { var d = JSON.parse(localStorage.getItem("diisoo_entree_" + ex) || "null"); if (d && d.n) return "Ton niveau estimé : " + d.n + ". Refaire le test"; } catch (e) {} return "5 minutes · connais ton niveau de départ"; }
   function accueil() {
     stopT(); arreterVoix(); ui.vider(); ui.entete("TOEFL iBT : ton parcours", function () { window.DiisooIelts.fermer(); });
     var w = ui.racine(), h = hist();
     w.appendChild(el("p", "", "Le TOEFL iBT mesure ton anglais académique pour étudier à l'étranger. Suis les 3 étapes."));
     w.appendChild(el("p", "ie-n", "Étape 1 · Comprendre le test"));
     w.appendChild(ui.bouton("ie-p", "Voir le format officiel 2026", formatEcran));
+    w.appendChild(ui.bouton("", '<span class="ie-n">🧭 Test d\'entrée · 12 questions</span><div class="ie-s">' + entreeNiv("toefl") + "</div>", function () { T.entree("toefl", accueil); }));
+
     w.appendChild(el("p", "ie-n", "Étape 2 · S'entraîner par partie"));
     [["📖 Reading", "reading"], ["🎧 Listening", "listening"], ["✍️ Writing", "writing"]].forEach(function (c) {
       w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + '</span><div class="ie-s">' + FORMAT[c[1]].taches.join(" · ") + "</div>", function () { menuSection(c[1]); }));
@@ -315,7 +318,45 @@
     var h = hist(); h.push({ t: titre, p: g, d: Date.now() }); try { localStorage.setItem(LS, JSON.stringify(h.slice(-20))); } catch (e) {}
     w.appendChild(ui.bouton("ie-p", "Retour au parcours TOEFL", accueil));
   }
-  T = { ouvrir: ouvrir, lancer: lancer, init: function () { ui = U(); }, mel: mel, mmss: mmss, niveau: niveau, nbMots: nbMots }; window.DiisooToefl = T;
+
+  /* ---------- test d'entrée commun (TOEFL, TOEIC, Duolingo) ---------- */
+  var ENT_Q = [
+    ["She ___ to school every day.", ["goes", "go", "going"], 0],
+    ["Can I have ___ apple, please?", ["a", "an", "the"], 1],
+    ["A place where you buy medicine is a ___.", ["library", "pharmacy", "bakery", "station"], 1],
+    ["When can you visit the library?", ["On Saturday morning", "On Sunday afternoon", "On a public holiday", "Every day at night"], 0, "Notice: The library is closed on Sundays and public holidays. Opening hours: Monday to Saturday, 9 a.m. to 6 p.m."],
+    ["If I ___ more time, I would learn another language.", ["will have", "have", "had", "having"], 2],
+    ["The meeting was ___ because the manager was ill.", ["cancelling", "to cancel", "cancel", "cancelled"], 3],
+    ["Prices have ___ sharply this year, so food is more expensive.", ["lifted", "arisen", "risen", "raised"], 2],
+    ["Why is Maya writing to Sam?", ["She wants to sell her cat", "She wants Sam to look after her cat", "She wants to visit the vet", "She needs some food for the weekend"], 1, "Dear Sam, I'm writing to ask whether you could look after my cat next weekend. I'll be away for work from Friday evening until Sunday night, and I'll leave food and the vet's number on the kitchen table. Thanks, Maya"],
+    ["Had I known about the delay, I ___ earlier.", ["will leave", "would leave", "had left", "would have left"], 3],
+    ["The report, ___ was published last week, has caused a debate.", ["which", "what", "who", "where"], 0],
+    ["The company decided to ___ the launch until the market improved.", ["prevent", "predict", "postpone", "persuade"], 2],
+    ["What does the writer suggest about the fee?", ["It has stopped customers from shopping", "It is too small to change people's behaviour", "It has made plastic cheaper", "It is higher than expected"], 1, "Although the new tax was meant to reduce plastic use, sales of plastic bags have barely fallen. Shops now charge a small fee, yet most customers simply pay it without thinking."]
+  ];
+  var ENT_CONSEIL = {
+    toefl: { A2: "Commence par Reading : « Complete the Words » et « Read in Daily Life », puis « Listen and Choose a Response ». Vise d'abord des textes courts.", B1: "Fais Reading et Listening partie par partie, avant l'examen blanc. Ajoute Writing une fois par semaine.", B2: "Passe au « Test complet modèle » : Reading, puis Listening. Chronomètre-toi ensuite en examen blanc." },
+    toeic: { A2: "Commence par la Part 5 (grammaire) et la Part 2 (questions et réponses courtes). Ce sont les plus rapides à améliorer.", B1: "Fais la Part 5 et la Part 6 au format réel, puis les Parties 3 et 4 (écoute).", B2: "Passe aux parties complètes, au format réel : Part 5 + 6, puis Part 2. Chronomètre-toi." },
+    duolingo: { A2: "Commence par « Read and Select » et « Listen and Type ». Ils construisent ton vocabulaire et ton oreille.", B1: "Fais « Read and Complete », « Interactive Reading » et « Write About the Photo ».", B2: "Passe au « Test complet modèle » et à l'entraînement oral." }
+  };
+  T_entree = function (exam, retour) {
+    var items = ENT_Q.map(function (q) {
+      var o = q[1].slice(), b = q[2], good = o[b], k = (ENT_Q.indexOf(q) * 7 + 3) % o.length;
+      if (k) { o = o.slice(-k).concat(o.slice(0, o.length - k)); b = o.indexOf(good); }
+      return { kind: "mcq", tache: "Test d'entrée", titre: q[3] ? "Lis le texte" : undefined, texte: q[3], qs: [{ p: q[0], o: o, b: b }] };
+    });
+    lancer("Test d'entrée · 12 questions", items, { retour: retour }, function (R) {
+      var ok = R.ok, niv = ok >= 9 ? "B2" : ok >= 5 ? "B1" : "A2";
+      try { localStorage.setItem("diisoo_entree_" + exam, JSON.stringify({ n: niv, ok: ok, d: Date.now() })); } catch (e) {}
+      ui.vider(); ui.entete("Ton niveau de départ", retour); var w = ui.racine();
+      w.appendChild(el("h2", "", "Niveau estimé : " + niv + " · " + ok + " / 12"));
+      w.appendChild(el("div", "ie-note", ENT_CONSEIL[exam][niv]));
+      w.appendChild(el("p", "", niv === "A2" ? "C'est un point de départ, pas un jugement. Avec 15 minutes par jour, un niveau A2 monte en quelques semaines." : "Bon point de départ. Refais ce test dans quelques semaines pour mesurer ton progrès."));
+      w.appendChild(el("div", "ie-warn", "Estimation Diisoo sur 12 questions de grammaire, de vocabulaire et de lecture. Ce n'est pas un score officiel, et l'écoute et l'oral ne sont pas mesurés ici."));
+      w.appendChild(ui.bouton("ie-p", "Commencer l'entraînement", retour));
+    });
+  };
+  T = { entree: T_entree, ouvrir: ouvrir, lancer: lancer, init: function () { ui = U(); }, mel: mel, mmss: mmss, niveau: niveau, nbMots: nbMots, entreeNiv: entreeNiv }; window.DiisooToefl = T;
 
   /* ---------- tuile TOEFL du hub Examens ---------- */
   function brancher() {

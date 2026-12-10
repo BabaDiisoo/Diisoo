@@ -37,6 +37,7 @@
     w.appendChild(el("p", "", "Le TOEIC mesure ton anglais au travail. Suis les 3 étapes."));
     w.appendChild(el("p", "ie-n", "Étape 1 · Comprendre le test"));
     w.appendChild(ui.bouton("ie-p", "Voir le format officiel", formatEcran));
+    w.appendChild(ui.bouton("", '<span class="ie-n">🧭 Test d\'entrée · 12 questions</span><div class="ie-s">' + K.entreeNiv("toeic") + "</div>", function () { K.entree("toeic", accueil); }));
     w.appendChild(el("p", "ie-n", "Étape 2 · S'entraîner par partie"));
     PARTS.forEach(function (p) { w.appendChild(ui.bouton("", '<span class="ie-n">' + (p[3] === "L" ? "🎧 " : "📖 ") + p[1] + '</span><div class="ie-s">' + p[2] + "</div>", function () { part(p); })); });
     w.appendChild(ui.bouton("", '<span class="ie-n">🎤 Speaking & Writing</span><div class="ie-s">Entraînement oral avec analyse de ta voix</div>', function () { window.DiisooIelts.fermer(); try { window.DiisooExams2.ouvrir("toeic"); } catch (e) {} }));

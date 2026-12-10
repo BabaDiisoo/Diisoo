@@ -81,6 +81,7 @@
     w.appendChild(el("p", "", "Test sur ordinateur ou téléphone, environ 1 heure, qui s'adapte à ton niveau. Suis les 3 étapes."));
     w.appendChild(el("p", "ie-n", "Étape 1 · Comprendre le test"));
     w.appendChild(ui.bouton("ie-p", "Voir le format officiel", format));
+    w.appendChild(ui.bouton("", '<span class="ie-n">🧭 Test d\'entrée · 12 questions</span><div class="ie-s">' + K.entreeNiv("duolingo") + "</div>", function () { K.entree("duolingo", accueil); }));
     w.appendChild(el("p", "ie-n", "Étape 2 · S'entraîner par type de question"));
     TYPES.forEach(function (t) { w.appendChild(ui.bouton("", '<span class="ie-n">' + t[3] + " " + t[1] + '</span><div class="ie-s">' + t[2] + "</div>", function () { type(t); })); });
     w.appendChild(ui.bouton("", '<span class="ie-n">🎤 Speak About the Photo, Read Then Speak</span><div class="ie-s">Entraînement oral avec analyse de ta voix</div>', function () { window.DiisooIelts.fermer(); try { window.DiisooExams2.ouvrir("duolingo"); } catch (e) {} }));
