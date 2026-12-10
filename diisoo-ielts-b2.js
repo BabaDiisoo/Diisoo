@@ -66,6 +66,7 @@
 
   /* ---------- menu ---------- */
   function menu() {
+    try { var nv0 = localStorage.getItem("diisoo_ieb_niv"); if (nv0 === "b1" || nv0 === "b2") NIV = nv0; } catch (e) {}
     var u = UI(); if (!u) return; css(); fermerTout(); T.fin = false;
     u.vider(); u.entete("Test Academic", function () { window.DiisooIelts.ouvrir(); });
     var w = u.racine();

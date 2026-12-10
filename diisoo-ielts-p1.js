@@ -216,6 +216,12 @@
       w.appendChild(el("p", "", "<b>Point fort :</b> " + (NOM_SKILL[lignes[0].k] || lignes[0].k) + "<br><b>À travailler en priorité :</b> " + (NOM_SKILL[lignes[lignes.length - 1].k] || lignes[lignes.length - 1].k)));
     }
     w.appendChild(el("div", "ie-note", "Ce test couvre la grammaire, le vocabulaire et la lecture. L'écoute, l'écriture et l'oral seront évalués dans les prochaines phases."));
+    var conseil = /^(B2|C1)/.test(String(d.niveau || "")) ? "b2" : "b1";
+    try { localStorage.setItem("diisoo_ieb_niv", conseil); } catch (e) {}
+    if (window.DiisooIeltsB2 && window.DiisooIeltsB2.menu) {
+      w.appendChild(el("div", "ie-note", "Pour le test complet Academic, commence par le niveau " + conseil.toUpperCase() + ". Tu pourras changer de niveau dans le test."));
+      w.appendChild(bouton("ie-p", "Passer le test complet · niveau " + conseil.toUpperCase(), function () { window.DiisooIeltsB2.menu(); }));
+    }
     var etat = lire();
     if (etat.exams && etat.exams.length) w.appendChild(bouton("ie-p", "Voir mes examens", function () { catalogue(etat.exams); }));
     else w.appendChild(bouton("ie-p", "Choisir mon objectif", objectifs));
