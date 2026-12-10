@@ -86,6 +86,7 @@
     w.appendChild(ui.bouton("", '<span class="ie-n">🎤 Speak About the Photo, Read Then Speak</span><div class="ie-s">Entraînement oral avec analyse de ta voix</div>', function () { window.DiisooIelts.fermer(); try { window.DiisooExams2.ouvrir("duolingo"); } catch (e) {} }));
     w.appendChild(el("p", "ie-n", "Étape 3 · Te tester"));
     w.appendChild(ui.bouton("", '<span class="ie-n">⏱ Test blanc (format réduit)</span><div class="ie-s">15 minutes · lecture, écoute, écriture · une seule écoute</div>', blanc));
+    w.appendChild(ui.bouton("", '<span class="ie-n">📋 Test complet modèle</span><div class="ie-s">Au nombre de questions de la structure officielle · sans chrono · 8 types de questions</div>', complet));
     if (h.length) { var d = h[h.length - 1]; w.appendChild(el("div", "ie-note", "Dernier test blanc : " + d.p + " % · niveau estimé " + K.niveau(d.p))); }
     w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.ui.accueil(); }));
   }
@@ -103,6 +104,26 @@
         if (R.tot) { w.appendChild(el("h2", "", R.ok + " / " + R.tot + " · " + pc + " %")); w.appendChild(el("p", "", pc >= 70 ? "Très bien. Passe au type suivant." : "Refais cet exercice et relis les corrections.")); }
         else w.appendChild(el("p", "", "Terminé. Relis ton texte et compare avec la consigne."));
         w.appendChild(ui.bouton("ie-p", "Continuer", accueil));
+      });
+    }, function () { ui.racine().appendChild(el("div", "ie-warn", "Contenu indisponible. Vérifie ta connexion.")); });
+  }
+  var PLEIN = null;
+  function chargerPlein() {
+    if (PLEIN) return Promise.resolve(PLEIN);
+    return fetch("duolingo-full-test-01.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { PLEIN = d; return d; });
+  }
+  function complet() {
+    chargerPlein().then(function (d) {
+      var its = [].concat(items("rac", d, "Read and Complete"), items("sel", d, "Read and Select"), items("fib", d, "Fill in the Blanks"), items("dict", d, "Listen and Type"),
+        items("ir", d, "Interactive Reading"), items("il", d, "Interactive Listening"), items("wph", d, "Write About the Photo"), items("iw", d, "Interactive Writing"));
+      K.lancer("Duolingo · test complet modèle", its, { examen: true, retour: accueil }, function (R) {
+        ui.vider(); ui.entete("Bilan du test complet", accueil); var w = ui.racine(), o = R.ok, t = R.tot;
+        (R.ecr || []).forEach(function (e) { o += e.sc; t += e.tot; });
+        var g = t ? Math.round(o / t * 100) : 0;
+        w.appendChild(el("h2", "", "Estimation : niveau " + K.niveau(g) + " · " + g + " %"));
+        w.appendChild(el("div", "ie-note", "Estimation Diisoo sur des questions d'entraînement, au nombre de questions de la structure officielle. Ce n'est pas un score Duolingo. Le vrai test est adaptatif et chronométré par question. L'écriture est vérifiée automatiquement, pas notée par un examinateur."));
+        var h = hist(); h.push({ p: g, d: Date.now() }); try { localStorage.setItem(LS, JSON.stringify(h.slice(-20))); } catch (e) {}
+        w.appendChild(ui.bouton("ie-p", "Retour au parcours", accueil));
       });
     }, function () { ui.racine().appendChild(el("div", "ie-warn", "Contenu indisponible. Vérifie ta connexion.")); });
   }
