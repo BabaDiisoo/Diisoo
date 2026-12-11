@@ -73,7 +73,7 @@
     });
     w.appendChild(el("h2", "", "Parties complètes, au format réel"));
     w.appendChild(el("p", "ie-note", "Le nombre de questions de chaque partie est celui du vrai test. Contenu créé par Diisoo. Temps proportionnel au test officiel (Listening 45 min, Reading 75 min pour 100 questions)."));
-    [["Part 5 + Part 6 · 46 questions · 35 min", ["p5", "p6"], 35, "R"], ["Part 2 · 25 questions · 11 min", ["p2"], 11, "L"], ["Part 3 + Part 4 · 69 questions · 31 min", ["p3", "p4"], 31, "L"], ["Listening complet (Parts 2, 3, 4) · 94 questions · 42 min", ["p2", "p3", "p4"], 42, "L"]].forEach(function (c) {
+    [["Part 5 + Part 6 · 46 questions · 35 min", ["p5", "p6"], 35, "R"], ["Part 2 · 25 questions · 11 min", ["p2"], 11, "L"], ["Part 3 + Part 4 · 69 questions · 31 min", ["p3", "p4"], 31, "L"], ["Listening complet (Parts 2, 3, 4) · 94 questions · 42 min", ["p2", "p3", "p4"], 42, "L"], ["Part 7 · 54 questions · 41 min", ["p7"], 41, "R"], ["Reading complet (Parts 5, 6, 7) · 100 questions · 75 min", ["p5", "p6", "p7"], 75, "R"]].forEach(function (c) {
       w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { blancPlein(c[0], c[1], c[2], c[3]); }));
     });
   }
