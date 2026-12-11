@@ -18,10 +18,13 @@
   NIV.a2.P = { rw: 60, li: 30, Wn: "Part 6 et 7 · Écriture",
     R: [["r1", "Part 1 · Messages courts"], ["r2", "Part 2 · Association"], ["r3", "Part 3 · Texte long"], ["r4", "Part 4 · Texte à trous (choix)"], ["r5", "Part 5 · Texte à trous (libre)"]],
     L: [["l1", "Part 1 · Mini-dialogues"], ["l2", "Part 2 · Notes à compléter"], ["l3", "Part 3 · Dialogue"], ["l4", "Part 4 · Idée générale"], ["l5", "Part 5 · Association"]] };
-  var PLEIN = null;
-  function chargerPlein() {
-    if (PLEIN) return Promise.resolve(PLEIN);
-    return fetch("cambridge-a2-full-01.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { PLEIN = d; return d; });
+  NIV.b1.P = { rw: 90, li: 30, Wn: "Writing · 2 parties",
+    R: [["r1", "Part 1 · Messages courts"], ["r2", "Part 2 · Association"], ["r3", "Part 3 · Article"], ["r4", "Part 4 · Phrases manquantes"], ["r5", "Part 5 · Texte à trous (choix)"], ["r6", "Part 6 · Texte à trous (libre)"]],
+    L: [["l1", "Part 1 · Mini-dialogues"], ["l2", "Part 2 · Dialogue ou interview"], ["l3", "Part 3 · Notes à compléter"], ["l4", "Part 4 · Oui ou non"]] };
+  var PLEIN = {};
+  function chargerPlein(niv) {
+    if (PLEIN[niv]) return Promise.resolve(PLEIN[niv]);
+    return fetch("cambridge-" + niv + "-full-01.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { PLEIN[niv] = d; return d; });
   }
   function el(t, c, h) { return ui.el(t, c, h); }
   function charger() {
@@ -102,14 +105,14 @@
   }
   function menuPlein(niv) {
     var N = NIV[niv]; ui.vider(); ui.entete("Test complet " + N.nom, function () { accueil(niv); }); var w = ui.racine();
-    w.appendChild(el("div", "ie-warn", "Test complet au nombre de questions officiel : Reading & Writing " + N.P.rw + " min (30 questions de lecture et 2 d'écriture), Listening " + N.P.li + " min (25 questions). Ici, chaque audio n'est joué qu'une fois, alors que l'examen officiel le joue deux fois. Résultat = estimation Diisoo, pas une note Cambridge."));
+    w.appendChild(el("div", "ie-warn", "Test complet au nombre de questions officiel : Reading & Writing " + N.P.rw + " min (" + (niv === "a2" ? "30 questions de lecture et 2 d'écriture" : "32 questions de lecture et 2 tâches d'écriture") + "), Listening " + N.P.li + " min (25 questions). Ici, chaque audio n'est joué qu'une fois, alors que l'examen officiel le joue deux fois. Résultat = estimation Diisoo, pas une note Cambridge."));
     [["Reading & Writing + Listening", ["RW", "L"]], ["Reading & Writing seul · " + N.P.rw + " min", ["RW"]], ["Listening seul · " + N.P.li + " min", ["L"]]].forEach(function (c) {
       w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { blanc(niv, c[1], "Test complet · " + c[0], true); }));
     });
   }
   function blanc(niv, secs, titre, plein) {
     var N = NIV[niv], P = plein ? N.P : N;
-    (plein ? chargerPlein() : charger()).then(function (d) {
+    (plein ? chargerPlein(niv) : charger()).then(function (d) {
       var res = {}, i = 0;
       function suite() {
         if (i >= secs.length) return bilan(niv, titre, res);
