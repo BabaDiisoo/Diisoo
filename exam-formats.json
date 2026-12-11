@@ -6215,5 +6215,57 @@
     }
    ]
   }
+ },
+ "ielts_format": {
+  "verifie_le": "2026-12-11",
+  "source": "https://takeielts.britishcouncil.org/take-ielts/ielts-test-format",
+  "note": "Données publiées par le British Council. Les nombres de mots d'écriture, les types de questions et la répartition du temps entre les deux tâches d'écriture ne figurent pas sur cette page : Diisoo ne les affirme pas ici.",
+  "duree_totale": "2 h 45",
+  "epreuves": [
+   {
+    "id": "listening",
+    "icone": "🎧",
+    "nom": "Écoute (Listening)",
+    "duree": "30 min",
+    "questions": "40 questions",
+    "academic": "4 parties : 2 monologues et 2 conversations",
+    "general": "Identique à l'Academic",
+    "commun": true
+   },
+   {
+    "id": "reading",
+    "icone": "📖",
+    "nom": "Lecture (Reading)",
+    "duree": "60 min",
+    "questions": "40 questions",
+    "academic": "3 textes tirés de sources académiques",
+    "general": "5 à 6 textes courts de la vie de tous les jours",
+    "commun": false
+   },
+   {
+    "id": "writing",
+    "icone": "✍️",
+    "nom": "Écriture (Writing)",
+    "duree": "60 min",
+    "questions": "2 tâches",
+    "academic": "Un rapport de type académique et un essai formel",
+    "general": "Une lettre et un essai formel",
+    "commun": false
+   },
+   {
+    "id": "speaking",
+    "icone": "🎤",
+    "nom": "Oral (Speaking)",
+    "duree": "11 à 14 min",
+    "questions": "3 parties",
+    "academic": "Présentation, exposé seul, discussion sur un sujet donné",
+    "general": "Identique à l'Academic",
+    "commun": true
+   }
+  ],
+  "choix": {
+   "academic": "Études supérieures, certaines inscriptions professionnelles",
+   "general": "Migration, travail, formation"
+  }
  }
 }

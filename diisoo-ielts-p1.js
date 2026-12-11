@@ -99,21 +99,50 @@
     vider(); entete("IELTS : ton parcours");
     var etat = lire(), I = window.DiisooIelts || {};
     function carte(titre, sous, fn, primaire) { return bouton(primaire ? "ie-p" : "", '<div class="ie-n">' + titre + '</div><div class="ie-s"' + (primaire ? ' style="color:#fff;opacity:.92"' : "") + ">" + sous + "</div>", fn); }
-    function section(t) { var h = el("h2", "", t); h.style.cssText = "margin:10px 0 2px;font-size:15px;opacity:.85"; w.appendChild(h); }
-    w.appendChild(el("p", "", etat.niveau ? "Ton niveau estimé : " + esc(etat.niveau) + ". Continue avec l'entraînement." : "Tu débutes ? Commence par l'étape 1, puis suis les étapes dans l'ordre."));
-    section("Étape 1 · Commencer ici");
+    function section(t, lab) { var h = el("h2", "", t); if (lab) h.setAttribute("data-xo-label", lab); h.style.cssText = "margin:10px 0 2px;font-size:15px;opacity:.85"; w.appendChild(h); }
+    w.appendChild(el("p", "", etat.niveau ? "Ton niveau estimé : " + esc(etat.niveau) + ". Va directement à la partie 2 pour t'entraîner." : "Tu débutes ? Suis les 3 parties dans l'ordre : comprendre, s'entraîner, te tester."));
+    section("Étape 1 · Méthode : comprendre et préparer", "Méthode");
     w.appendChild(carte("Test de positionnement", "12 questions, environ 5 minutes" + (etat.niveau ? ". Refaire le test" : ""), positionnement, !etat.niveau));
     w.appendChild(carte("Choisir mon objectif", "Études, travail, visa : quel examen te faut-il ?", objectifs));
+    w.appendChild(carte("Format officiel", "Durée, questions et parties de chaque épreuve", formatOfficiel));
     w.appendChild(carte("Voir les 7 examens", "Academic, General Training, UKVI, Life Skills", catalogue));
-    section("Étape 2 · S'entraîner");
+    section("Étape 2 · Académique : s'entraîner", "Académique : s'entraîner");
     if (I.entrainement) w.appendChild(carte("Écoute et Lecture", "Exercices corrigés avec explications", function () { I.entrainement(); }, !!etat.niveau));
     if (I.ecriture) w.appendChild(carte("Écriture (Writing)", "Task 1 et Task 2, retour automatique", function () { I.ecriture(); }));
     w.appendChild(carte("Oral (Speaking)", "Parle avec ta voix, correction après chaque réponse", function () {
       fermer(); try { window.DiisooExams2.ouvrir("ielts"); } catch (e) { console.warn("IELTS oral", e); }
     }));
-    if (I.blanc) { section("Étape 3 · Te tester"); w.appendChild(carte("Examens blancs", "Simulations chronométrées, résultat et corrections", function () { I.blanc(); })); }
-    if (I.lifeskills) { section("Pour un visa familial : Life Skills"); w.appendChild(carte("Life Skills A1, A2, B1", "Test distinct : écoute et oral", function () { I.lifeskills(); })); }
+    if (I.blanc) { section("Étape 3 · Académique : te tester", "Académique : te tester"); w.appendChild(carte("Examens blancs", "Simulations chronométrées, résultat et corrections", function () { I.blanc(); })); }
+    if (I.lifeskills) { section("À part · Visa familial : Life Skills", "Life Skills (visa)"); w.appendChild(carte("Life Skills A1, A2, B1", "Test distinct : écoute et oral, sans lien avec l'Academic", function () { I.lifeskills(); })); }
+    w.appendChild(el("div", "ie-note", "Tu prépares le General Training ? L'écoute, l'oral et l'essai (Task 2) sont les mêmes que pour l'Academic. La lecture et la lettre ou le rapport (Task 1) changent : voir « Format officiel »."));
     w.appendChild(el("div", "ie-note", "Diisoo est un outil d'entraînement. Il ne délivre aucun score officiel IELTS. Les contenus sont créés par Diisoo : ce ne sont pas les sujets officiels."));
+  }
+
+  /* ---------- format officiel (registre exam-formats.json, clé ielts_format) ---------- */
+  var FORMAT_SECOURS = { duree_totale: "2 h 45", epreuves: [
+    { icone: "🎧", nom: "Écoute (Listening)", duree: "30 min", questions: "40 questions", academic: "4 parties : 2 monologues et 2 conversations", general: "Identique à l'Academic", commun: true },
+    { icone: "📖", nom: "Lecture (Reading)", duree: "60 min", questions: "40 questions", academic: "3 textes tirés de sources académiques", general: "5 à 6 textes courts de la vie de tous les jours", commun: false },
+    { icone: "✍️", nom: "Écriture (Writing)", duree: "60 min", questions: "2 tâches", academic: "Un rapport de type académique et un essai formel", general: "Une lettre et un essai formel", commun: false },
+    { icone: "🎤", nom: "Oral (Speaking)", duree: "11 à 14 min", questions: "3 parties", academic: "Présentation, exposé seul, discussion sur un sujet donné", general: "Identique à l'Academic", commun: true }
+  ] };
+  function formatOfficiel() {
+    vider(); entete("Format officiel de l'IELTS", accueil);
+    fetch("exam-formats.json").then(function (r) { return r.json(); }).then(function (j) { return j.ielts_format || FORMAT_SECOURS; }, function () { return FORMAT_SECOURS; }).then(function (F) {
+      w.appendChild(el("p", "", "Durée totale : " + esc(F.duree_totale) + ". Quatre épreuves. L'écoute et l'oral sont identiques en Academic et en General Training."));
+      F.epreuves.forEach(function (e) {
+        var b = el("div", "", "");
+        b.style.cssText = "border:1px solid rgba(166,156,134,.35);border-radius:14px;padding:10px 12px;margin:8px 0";
+        b.innerHTML = '<div class="ie-n">' + e.icone + " " + esc(e.nom) + '</div><div class="ie-s">' + esc(e.duree) + " · " + esc(e.questions) + "</div>" +
+          (e.commun ? '<div style="margin-top:6px;font-size:14px">Academic et General Training : ' + esc(e.academic) + "</div>" :
+            '<div style="margin-top:6px;font-size:14px"><b>Academic :</b> ' + esc(e.academic) + '</div><div style="font-size:14px"><b>General Training :</b> ' + esc(e.general) + "</div>");
+        w.appendChild(b);
+      });
+      var ch = F.choix || { academic: "Études supérieures, certaines inscriptions professionnelles", general: "Migration, travail, formation" };
+      w.appendChild(el("p", "", "<b>Lequel choisir ?</b> Academic : " + esc(ch.academic) + ". General Training : " + esc(ch.general) + ". Demande toujours l'exigence exacte à l'organisme qui te l'impose."));
+      w.appendChild(el("div", "ie-note", "Source : British Council (page du format du test), vérifiée le " + esc(F.verifie_le || "2026-12-11") + ". Diisoo ne délivre aucun score officiel."));
+      w.appendChild(bouton("", "Voir les 7 examens", catalogue));
+      w.appendChild(bouton("ie-p", "Retour au parcours", accueil));
+    });
   }
 
   /* ---------- catalogue (R4, R6) ---------- */

@@ -56,7 +56,7 @@
   function injecter() {
     var u = UI(); if (!u) return;
     var w = u.racine && u.racine(); if (!w || document.getElementById("ieb-entry")) return;
-    var h2 = null; Array.prototype.forEach.call(w.querySelectorAll("h2"), function (h) { if (!h2 && /Te tester/.test(h.textContent)) h2 = h; });
+    var h2 = null; Array.prototype.forEach.call(w.querySelectorAll("h2"), function (h) { if (!h2 && /te tester/i.test(h.textContent)) h2 = h; });
     if (!h2) return;
     var b = u.bouton("", '<div class="ie-n">Test complet Academic B1 et B2</div><div class="ie-s">Écoute 40 + Lecture 40 + Écriture, au format officiel</div>', function () { menu(); });
     b.id = "ieb-entry";

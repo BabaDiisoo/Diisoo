@@ -52,14 +52,14 @@
     var top = w.querySelector(".ie-top"), h2 = top && top.querySelector("h2");
     if (!h2 || !/parcours/i.test(h2.textContent)) return;
     var enfants = Array.prototype.slice.call(w.children);
-    var tuiles = [], pied = [], notes = [], niveau = "", etape = 1, vu = {};
+    var tuiles = [], pied = [], notes = [], niveau = "", etape = 1, vu = {}, lab = {};
     enfants.forEach(function (c) {
       if (c === top) return;
       var t = texte(c), m;
       if (c.tagName === "BUTTON" && c.classList.contains("ie-x")) { pied.push(c); return; }
       if (c.tagName === "BUTTON") { tuiles.push({ b: c, etape: etape }); return; }
-      if ((m = /^Étape\s*(\d)/i.exec(t)) && c.tagName !== "BUTTON") { etape = +m[1]; vu[etape] = 1; c.style.display = "none"; return; }
-      if (/visa familial|life skills/i.test(t) && (c.tagName === "H2" || c.classList.contains("ie-n"))) { etape = 4; vu[4] = 1; c.style.display = "none"; return; }
+      if ((m = /^Étape\s*(\d)/i.exec(t)) && c.tagName !== "BUTTON") { etape = +m[1]; vu[etape] = 1; if (c.getAttribute && c.getAttribute("data-xo-label")) lab[etape] = c.getAttribute("data-xo-label"); c.style.display = "none"; return; }
+      if (/visa familial|life skills/i.test(t) && (c.tagName === "H2" || c.classList.contains("ie-n"))) { etape = 4; vu[4] = 1; if (c.getAttribute && c.getAttribute("data-xo-label")) lab[4] = c.getAttribute("data-xo-label"); c.style.display = "none"; return; }
       if (c.classList.contains("ie-note") || c.classList.contains("ie-warn")) { if (t.length < 25) c.style.display = "none"; else notes.push(c); return; }
       if (c.tagName === "P" || c.tagName === "H2") {
         var mn = /niveau estim[ée]\s*:?\s*([A-Za-z0-9+ ]{1,12})/i.exec(t); if (mn) niveau = mn[1].replace(/[.\s]+$/, "");
@@ -75,9 +75,9 @@
     if (niveau) { var chip = document.createElement("div"); chip.className = "xo-chip"; chip.textContent = "Niveau estimé : " + niveau; w.appendChild(chip); }
 
     var leg = document.createElement("div"); leg.className = "xo-leg";
-    [[1, "Commencer"], [2, "S'entraîner"], [3, "Te tester"]].forEach(function (e) {
-      if (!vu[e[0]] && e[0] !== 2) return;
-      var s = document.createElement("span"); s.innerHTML = '<b style="background:' + COUL[e[0]] + '">' + e[0] + "</b>" + e[1]; leg.appendChild(s);
+    [[1, "Commencer"], [2, "S'entraîner"], [3, "Te tester"], [4, "Visa familial"]].forEach(function (e) {
+      if (e[0] === 4 ? !vu[4] : (!vu[e[0]] && e[0] !== 2)) return;
+      var s = document.createElement("span"); s.innerHTML = '<b style="background:' + COUL[e[0]] + '">' + e[0] + "</b>" + (lab[e[0]] || e[1]); leg.appendChild(s);
     });
     if (leg.children.length) w.appendChild(leg);
 
