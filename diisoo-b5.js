@@ -1755,6 +1755,10 @@ try{
         p2: [{ scene: sc, consigne: "Talk about the photo: where are the people, what are they doing, and why do you think they are there?" }],
         p3: ["You and a friend are talking about " + tl + ". Talk about two ideas and say which one is best."],
         p4: q2.slice(0, 2).concat(["How has " + tl + " changed in your country?", "Do you think " + tl + " is important for young people? Why?"]) });
+      add("cambridge_b2", { p1: q1.concat(["Tell me about your experience with " + tl + "."]).slice(0, 6),
+        p2: [{ scene: sc, consigne: "Compare this situation with another one that you can imagine related to " + tl + ". Say why people might choose each one, and which you prefer." }],
+        p3: ["You and a friend are discussing " + tl + ". Talk about the advantages and disadvantages of three different ideas, then decide which one is best."],
+        p4: q2.slice(0, 2).concat(["How has " + tl + " changed in your country?", "Do you think " + tl + " will be more important in the future? Why?"]) });
       var h = Math.ceil(sens.length / 2), ra1 = sens.slice(0, h).join(" "), ra2 = sens.slice(h).join(" "), sc2 = { office: "tech", tech: "office", shop: "market", market: "shop", cafe: "kitchen", kitchen: "cafe", family: "kitchen", beach: "family", gym: "classroom", classroom: "gym", bus: "airport", airport: "bus" }[sc] || "cafe";
       if (sens.length >= 4 && ra1.split(/\s+/).length >= 8 && ra2.split(/\s+/).length >= 8) add("toeic", {
         readaloud: [ra1, ra2], describe: [{ scene: sc }, { scene: sc2 }],
@@ -2471,6 +2475,7 @@ try{
     ["toeic", ["toeic", "toeik", "toique", "toik", "toeick"]],
     ["cambridge_a2", ["cambridge a2", "key", "a2"]],
     ["cambridge_b1", ["cambridge b1", "preliminary", "b1"]],
+    ["cambridge_b2", ["cambridge b2", "b2 first", "first certificate"]],
     ["duolingo", ["duolingo", "duo lingo"]],
     ["pte", ["pte", "pete", "pearson"]],
     ["business", ["simulateur", "entretien", "interview", "professionnel", "professional"]]

@@ -1,4 +1,4 @@
-const VERSION = "diisoo-cache-v319";
+const VERSION = "diisoo-cache-v320";
 const SHELL = [
   "./",
   "./index.html",
@@ -88,6 +88,7 @@ const SHELL = [
   "./cambridge-data.json",
   "./cambridge-a2-full-01.json",
   "./cambridge-b1-full-01.json",
+  "./cambridge-b2-full-01.json",
   "./diisoo-duolingo.js",
   "./duolingo-data.json",
   "./duolingo-full-test-01.json",

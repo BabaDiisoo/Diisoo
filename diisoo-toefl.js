@@ -132,16 +132,17 @@
       it.texte.split(/(\[\[[^\]]+\]\])/).forEach(function (part) {
         var m = part.match(/^\[\[([^\]]+)\]\]$/);
         if (!m) { box.appendChild(document.createTextNode(part)); return; }
-        var mot = m[1], cut = it.complet ? 0 : Math.ceil(mot.length / 2), pre = mot.slice(0, cut), reste = mot.slice(cut);
-        var sp = el("span"); sp.style.whiteSpace = "nowrap"; sp.appendChild(document.createTextNode(pre));
-        var inp = document.createElement("input"); inp.type = "text"; inp.size = Math.max(2, reste.length); inp.maxLength = reste.length + 3;
+        var alts = m[1].split("|"), mot = alts[0], cut = it.complet ? 0 : Math.ceil(mot.length / 2), pre = mot.slice(0, cut), reste = mot.slice(cut);
+        var longueur = reste.length; alts.forEach(function (x) { if (x.length - cut > longueur) longueur = x.length - cut; });
+        var sp = el("span"); sp.style.whiteSpace = it.complet && longueur > 12 ? "normal" : "nowrap"; sp.appendChild(document.createTextNode(pre));
+        var inp = document.createElement("input"); inp.type = "text"; inp.size = Math.max(2, longueur); inp.maxLength = longueur + 3;
         inp.autocapitalize = "off"; inp.autocomplete = "off"; inp.spellcheck = false;
-        inp.style.cssText = "background:#0B0F1C;color:#F6F1E7;border:0;border-bottom:2px solid #E1693F;font:inherit;width:" + (reste.length + 1) + "ch;text-align:left;padding:0 2px";
-        sp.appendChild(inp); box.appendChild(sp); champs.push({ inp: inp, reste: reste, mot: mot });
+        inp.style.cssText = "background:#0B0F1C;color:#F6F1E7;border:0;border-bottom:2px solid #E1693F;font:inherit;width:" + (longueur + 1) + "ch;max-width:100%;text-align:left;padding:0 2px";
+        sp.appendChild(inp); box.appendChild(sp); champs.push({ inp: inp, reste: reste, mot: mot, alts: alts.map(function (x) { return x.slice(cut); }) });
       });
       w.appendChild(box);
       var go = ui.bouton("ie-p", opt.examen ? (k + 1 >= items.length ? "Terminer" : "Suivant →") : "Corriger", function () {
-        champs.forEach(function (c) { R.tot++; var ok = c.inp.value.trim().toLowerCase() === String(c.reste).toLowerCase(); if (ok) R.ok++; c._ok = ok; });
+        champs.forEach(function (c) { R.tot++; var v = c.inp.value.trim().toLowerCase().replace(/\s+/g, " "); var ok = (c.alts || [c.reste]).some(function (x) { return v === String(x).toLowerCase().replace(/\s+/g, " "); }); if (ok) R.ok++; c._ok = ok; });
         if (opt.examen) { arreterVoix(); return suivant(); }
         go.remove(); arreterVoix();
         champs.forEach(function (c) { c.inp.disabled = true; c.inp.style.borderBottomColor = c._ok ? "#5FC98F" : "#F0906B"; if (!c._ok) c.inp.value = c.reste; c.inp.style.color = c._ok ? "#5FC98F" : "#F0906B"; });
@@ -335,6 +336,7 @@
     ["What does the writer suggest about the fee?", ["It has stopped customers from shopping", "It is too small to change people's behaviour", "It has made plastic cheaper", "It is higher than expected"], 1, "Although the new tax was meant to reduce plastic use, sales of plastic bags have barely fallen. Shops now charge a small fee, yet most customers simply pay it without thinking."]
   ];
   var ENT_CONSEIL = {
+    cambridge: { A2: "Choisis Cambridge A2 Key : commence par Reading Parts 1 à 3 et Listening Parts 1 à 3, puis fais le test complet.", B1: "Choisis Cambridge B1 Preliminary : fais Reading et Listening partie par partie, puis le test complet.", B2: "Choisis Cambridge B2 First : commence par Reading and Use of English Parts 1 à 4, puis passe au test complet." },
     toefl: { A2: "Commence par Reading : « Complete the Words » et « Read in Daily Life », puis « Listen and Choose a Response ». Vise d'abord des textes courts.", B1: "Fais Reading et Listening partie par partie, avant l'examen blanc. Ajoute Writing une fois par semaine.", B2: "Passe au « Test complet modèle » : Reading, puis Listening. Chronomètre-toi ensuite en examen blanc." },
     toeic: { A2: "Commence par la Part 5 (grammaire) et la Part 2 (questions et réponses courtes). Ce sont les plus rapides à améliorer.", B1: "Fais la Part 5 et la Part 6 au format réel, puis les Parties 3 et 4 (écoute).", B2: "Passe aux parties complètes, au format réel : Part 5 + 6, puis Part 2. Chronomètre-toi." },
     duolingo: { A2: "Commence par « Read and Select » et « Listen and Type ». Ils construisent ton vocabulaire et ton oreille.", B1: "Fais « Read and Complete », « Interactive Reading » et « Write About the Photo ».", B2: "Passe au « Test complet modèle » et à l'entraînement oral." }

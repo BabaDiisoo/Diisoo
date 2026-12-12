@@ -1051,6 +1051,173 @@
    ],
    "remplace_ancien": true
   },
+  "cambridge_b2": {
+   "groupe": "Cambridge",
+   "bouton": "B2 First",
+   "nom": "Cambridge B2 First · Speaking",
+   "court": "Cambridge B2 First",
+   "format": "B2 First",
+   "verifie_le": "2026-12-12",
+   "confiance": "4 parties d'après Cambridge English (page officielle consultée le 12 décembre 2026). L'examen se passe à deux candidats avec deux examinateurs : Diisoo l'adapte pour un candidat seul.",
+   "sources": [
+    "https://www.cambridgeenglish.org/exams-and-tests/first/exam-format"
+   ],
+   "resume": "4 parties : entretien, tour de parole d'une minute sur des photos, tâche de discussion avec décision, discussion. Version pour un seul candidat.",
+   "taches": [
+    {
+     "id": "p1",
+     "type": "question",
+     "titre": "Partie 1 · Entretien",
+     "nb": 6,
+     "prep_s": 0,
+     "rep_s": 20,
+     "banque": "p1",
+     "consigne": "L'examinateur pose une question personnelle. Réponds en une ou deux phrases."
+    },
+    {
+     "id": "p2",
+     "type": "describe",
+     "titre": "Partie 2 · Une photo",
+     "nb": 1,
+     "prep_s": 0,
+     "rep_s": 60,
+     "banque": "p2",
+     "consigne": "Parle pendant environ une minute : compare cette situation avec celle qui est décrite, dis pourquoi les gens pourraient choisir l'une ou l'autre, et ce que tu préfères."
+    },
+    {
+     "id": "p3",
+     "type": "prompt",
+     "titre": "Partie 3 · Tâche de discussion",
+     "nb": 1,
+     "prep_s": 15,
+     "rep_s": 150,
+     "banque": "p3",
+     "lue": true,
+     "consigne": "Lis la situation et les idées proposées, puis parle seul comme si tu discutais avec un ami : donne ton avis sur chaque idée, puis décide quelles sont les meilleures."
+    },
+    {
+     "id": "p4",
+     "type": "question",
+     "titre": "Partie 4 · Discussion",
+     "nb": 4,
+     "prep_s": 0,
+     "rep_s": 40,
+     "banque": "p4",
+     "consigne": "Donne ton avis avec une raison et un exemple."
+    }
+   ],
+   "tests": [
+    {
+     "id": "b2-1",
+     "titre": "Travail et études",
+     "p1": [
+      "Where are you from, and what do you do?",
+      "What do you enjoy most about your work or studies?",
+      "Tell me about a skill you would like to learn.",
+      "How do you usually spend your weekends?",
+      "What was the last thing you bought online?",
+      "Do you prefer working alone or with other people? Why?"
+     ],
+     "p2": [
+      {
+       "scene": "office",
+       "consigne": "Compare this situation with working from home. Say why people might choose each one, and which you would prefer."
+      }
+     ],
+     "p3": [
+      "A company wants to help its staff learn English. Here are some ideas: online lessons, a weekly class at the office, a language trip abroad, a speaking club at lunchtime, free books and apps. Talk about each idea, then decide which two would be most useful."
+     ],
+     "p4": [
+      "Do you think people are happier when they enjoy their job?",
+      "How important is it to go to university to find a good job?",
+      "Some people change career several times. What are the advantages and disadvantages?",
+      "How can companies make their staff feel valued?"
+     ]
+    },
+    {
+     "id": "b2-2",
+     "titre": "Technologie et société",
+     "p1": [
+      "What kind of technology do you use every day?",
+      "Tell me about a time when technology did not work as you expected.",
+      "How do you keep in touch with friends who live far away?",
+      "What would you like to be able to do with your phone that you cannot do now?",
+      "Do you prefer reading on paper or on a screen? Why?",
+      "What do you do to relax after a busy day?"
+     ],
+     "p2": [
+      {
+       "scene": "tech",
+       "consigne": "Compare this situation with studying in a library. Say what the advantages of each might be, and which you prefer."
+      }
+     ],
+     "p3": [
+      "A school wants to reduce the time students spend on their phones. Here are some ideas: a ban in class, lessons about online safety, phone-free breaks, an app that limits use, discussions with parents. Talk about each idea, then decide which would work best."
+     ],
+     "p4": [
+      "Do you think children should have smartphones? At what age?",
+      "How has technology changed the way people work?",
+      "Some people say we depend too much on technology. What do you think?",
+      "What problems can social media cause for young people?"
+     ]
+    },
+    {
+     "id": "b2-3",
+     "titre": "Environnement et voyages",
+     "p1": [
+      "Tell me about a trip that you remember well.",
+      "What is the best place to visit in your region?",
+      "Do you prefer to plan a holiday carefully or decide at the last minute?",
+      "How do you usually travel to work or school?",
+      "What do you do to help the environment?",
+      "Which season do you like best, and why?"
+     ],
+     "p2": [
+      {
+       "scene": "beach",
+       "consigne": "Compare these two kinds of holiday: relaxing at the beach and visiting a big city. Say what people might enjoy about each one, and which you prefer."
+      }
+     ],
+     "p3": [
+      "A town wants to attract more visitors without harming the environment. Here are some ideas: bicycle tours, a festival of local food, a new museum, guided nature walks, a better train service. Talk about each idea, then decide which two are best."
+     ],
+     "p4": [
+      "Is it better to travel in your own country or abroad?",
+      "What can tourists do to protect the places they visit?",
+      "Do you think air travel should be more expensive to protect the environment?",
+      "How has tourism changed the place where you live?"
+     ]
+    },
+    {
+     "id": "b2-4",
+     "titre": "Santé et mode de vie",
+     "p1": [
+      "How do you stay fit?",
+      "What kind of food do you enjoy cooking?",
+      "Tell me about a sport you have tried.",
+      "Do you usually get up early or late? Why?",
+      "What do you do when you feel tired?",
+      "Is there something you would like to do to be healthier?"
+     ],
+     "p2": [
+      {
+       "scene": "gym",
+       "consigne": "Compare these two ways of keeping fit: exercising in a gym and exercising outdoors. Say what people might like about each one, and which you prefer."
+      }
+     ],
+     "p3": [
+      "A college wants to help students feel less stressed before exams. Here are some ideas: free sports sessions, quiet study rooms, a short meditation class, healthy food in the café, shorter lessons before exams. Talk about each idea, then decide which two would help most."
+     ],
+     "p4": [
+      "Why do some people find it hard to stay healthy?",
+      "Do you think schools should teach students how to cook?",
+      "How important is it to get enough sleep?",
+      "What can people do to deal with stress?"
+     ]
+    }
+   ],
+   "remplace_ancien": true
+  },
   "duolingo": {
    "nom": "Duolingo English Test · Speaking",
    "court": "Duolingo",

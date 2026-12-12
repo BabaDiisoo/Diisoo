@@ -28,6 +28,7 @@
     ["toeic", ["toeic", "toeik", "toique", "toik", "toeick"]],
     ["cambridge_a2", ["cambridge a2", "key", "a2"]],
     ["cambridge_b1", ["cambridge b1", "preliminary", "b1"]],
+    ["cambridge_b2", ["cambridge b2", "b2 first", "first certificate"]],
     ["duolingo", ["duolingo", "duo lingo"]],
     ["pte", ["pte", "pete", "pearson"]],
     ["business", ["simulateur", "entretien", "interview", "professionnel", "professional"]]
