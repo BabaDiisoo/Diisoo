@@ -261,6 +261,13 @@
     (document.head || document.documentElement).appendChild(wo);
   } catch (e) {}
 
+  /* Ecran unique des themes (Anglais, Wolof, Business) : fichier autonome. Interrupteur : ?parcours=0 */
+  try {
+    var pc = document.createElement("script");
+    pc.src = "diisoo-parcours.js?v=20261213a";
+    (document.head || document.documentElement).appendChild(pc);
+  } catch (e) {}
+
   /* Ecran Business en 3 zones : fichier autonome. Interrupteur : ?ecranb=0 */
   try {
     var bz = document.createElement("script");

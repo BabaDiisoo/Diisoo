@@ -100,6 +100,7 @@ const SHELL = [
   "./pte-data.json",
   "./diisoo-direct.js",
   "./diisoo-orga.js",
+  "./diisoo-parcours.js",
   "./diisoo-wamic.js",
   "./diisoo-aide-wolof.js",
   "./diisoo-biz.js",

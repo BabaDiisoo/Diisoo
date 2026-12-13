@@ -2578,7 +2578,7 @@ function renderGeneralQuiz() {
     box.innerHTML = "";
     const prog = document.createElement("p");
     prog.className = "text-[11px] text-[#8C8064] text-center";
-    prog.textContent = "Question " + (generalQuizIndex + 1) + " sur " + quiz.length;
+    prog.textContent = "Question"; prog.style.cssText = "border-bottom:4px solid #F3A94E;padding-bottom:3px;margin:0 auto;width:" + Math.round(100 * (generalQuizIndex + 1) / quiz.length) + "%;min-width:64px;text-align:center";
     box.appendChild(prog);
     const q = document.createElement("p");
     q.className = "text-sm font-bold text-[#F6F1E7] text-center";

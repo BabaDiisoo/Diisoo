@@ -120,7 +120,7 @@
     var n = S.mots.length;
     maj(Math.max(S.court ? 12 : 0, Math.round(i / (n + S.quiz.length) * 100)));
     ov.innerHTML = entete() +
-      '<div class="dsn-c"><div class="dsn-lab">Mot ' + (i + 1) + ' sur ' + n + '</div>' +
+      '<div class="dsn-c"><div class="dsn-lab">Mot</div>' + jauge(i + 1, n) +
       (S.key !== "general" && w.wo ? '<div class="dsn-wo">🇸🇳 ' + esc(w.wo) + '</div>' : "") +
       '<div class="dsn-big">' + esc(w.en) + '</div><div class="dsn-fr">' + esc(w.fr || "") + '</div>' +
       (S.key === "general" && w.wo ? '<div class="dsn-fr" style="color:#5FC98F">🗣️ ' + esc(w.wo) + '</div>' : "") +
@@ -181,7 +181,7 @@
   function questionQCM(k, mon) {
     var Q = S.quiz[k], n = S.mots.length;
     maj(Math.round((n + k) / (n + S.quiz.length) * 100));
-    ov.innerHTML = entete() + '<div class="dsn-c" style="justify-content:flex-start;padding-top:28px"><div class="dsn-lab">Mini-quiz ' + (k + 1) + ' sur ' + S.quiz.length + '</div>' +
+    ov.innerHTML = entete() + '<div class="dsn-c" style="justify-content:flex-start;padding-top:28px"><div class="dsn-lab">Mini-quiz</div>' + jauge(k + 1, S.quiz.length) +
       '<div class="dsn-big" style="font-size:24px">' + esc(Q.q) + '</div><div style="width:100%" id="dsn-opts"></div><div class="dsn-msg" id="dsn-msg"></div></div>';
     liens();
     return new Promise(function (res) {
@@ -209,7 +209,7 @@
     var langRep = S.key === "general" ? "fr-FR" : "en-US";
     var parle = S.key === "general" ? Q.q : (w.fr ? "Comment dit-on « " + w.fr + " » en anglais ?" : Q.q);
     maj(Math.round((n + k) / (n + S.quiz.length) * 100));
-    ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Question ' + (k + 1) + ' sur ' + S.quiz.length + '</div>' +
+    ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Question</div>' + jauge(k + 1, S.quiz.length) +
       '<div class="dsn-big" style="font-size:24px">' + esc(Q.q) + '</div>' +
       '<div class="dsn-orb" id="dsn-orb" role="img" aria-label="Micro">🔊</div><div class="dsn-msg" id="dsn-msg">Écoute la question...</div><div id="dsn-heard" class="dsn-fr"></div></div>' +
       '<div class="dsn-row"><button class="dsn-b" type="button" id="dsn-choix">Choisir parmi des réponses</button><button class="dsn-b" type="button" id="dsn-said">✅ Je l\'ai dit</button></div>';
@@ -522,11 +522,21 @@
   }
 
   /* ---------- déroulé ---------- */
-  function demarrer(key, max) {
+  /* v8 : la progression est montrée par une barre, jamais par un nombre de mots */
+  function jauge(i, n) { return '<div role="img" aria-label="Progression" style="width:160px;height:5px;border-radius:5px;background:#2A3450;margin:4px auto 8px;overflow:hidden"><div style="height:5px;background:#F3A94E;width:' + Math.round(100 * i / Math.max(1, n)) + '%"></div></div>'; }
+  function motsSuite(key, th, n) {
+    var s = {}; try { s = getWordStats() || {}; } catch (e) {}
+    var pre = key === "general" ? "gen:" + th.id + ":" : key === "business" ? "biz:" + th.id + ":" : "wo:";
+    var neufs = th.mots.filter(function (w) { return !s[pre + w.en]; }), vus = th.mots.filter(function (w) { return !!s[pre + w.en]; });
+    return neufs.concat(vus).slice(0, n);
+  }
+  function demarrer(key, max, suite) {
     monter();
     var th = themeCourant(key);
     if (!th || !th.mots.length) { try { toast("Ouvre d'abord un thème"); } catch (e) {} return; }
-    if (max > 0 && th.mots.length > max) th = { id: th.id, titre: th.titre, mots: th.mots.slice(0, max) }; /* v2 : premiere seance courte */
+    /* v8 : « Continuer ma leçon » prend 8 mots, ceux pas encore travaillés d'abord */
+    if (suite) th = { id: th.id, titre: th.titre, mots: motsSuite(key, th, 8) };
+    else if (max > 0 && th.mots.length > max) th = { id: th.id, titre: th.titre, mots: th.mots.slice(0, max) }; /* v2 : premiere seance courte */
     var court = max > 0;
     if (S) fin();
     S = { key: key, court: court, id: th.id, mots: th.mots, jeton: 1, bons: 0, qbons: 0, revoir: [], quiz: [], pct: 0, h: null, test: groupeTest() };
@@ -538,7 +548,7 @@
     var dus = court ? [] : motsDus(key, th);
     ov.classList.remove("hidden");
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Séance guidée</div><div class="dsn-big">' + esc(th.titre) + '</div>' +
-      '<div class="dsn-fr">' + th.mots.length + ' mots · ' + S.quiz.length + ' questions · environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min</div>' +
+      '<div class="dsn-fr">' + 'environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min</div>' +
       '<div class="dsn-fr">Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.</div>' +
       (dus.length ? '<div class="dsn-fr" style="color:#5FC98F">🧠 D\'abord ' + dus.length + (dus.length > 1 ? ' mots' : ' mot') + ' à revoir</div>' : "") +
       (court ? '<div class="dsn-fr" style="color:#F3A94E">Ton téléphone va demander le micro : touche « Autoriser ».</div>' : "") + '</div>' +

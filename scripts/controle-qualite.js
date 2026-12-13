@@ -70,8 +70,8 @@ async function ecrans() {
   const etape = async (nom, fn) => { const avant = erreurs.length; try { await fn(); } catch (e) { erreurs.push(nom + " : " + String(e.message).split("\n")[0].slice(0, 120)); } await p.waitForTimeout(1200); log(`- ${nom} : ${erreurs.length > avant ? "❌ " + erreurs.slice(avant).join(" | ") : "ok"}`); };
   log("### Écrans");
   await etape("Accueil", async () => { await neuve(); });
-  await etape("Wolof (niveau, carte)", async () => { await neuve(); await p.evaluate(() => openWolofModule()); await p.waitForTimeout(800); await p.locator('#screen-wolof button:has-text("Débutant")').first().click(); await p.waitForTimeout(1200); await p.locator("#wolof-tabs button").first().click(); await p.waitForSelector("#lexicon-container .fx-nav", { timeout: 8000 }); });
-  await etape("Business (niveau, carte)", async () => { await neuve(); await p.evaluate(() => openBusinessModule()); await p.waitForTimeout(800); await p.locator('#screen-business button:has-text("Débutant")').first().click(); await p.waitForTimeout(1500); await p.locator("#biz-grid button").first().click(); await p.waitForTimeout(2500); await p.waitForSelector("#business-content .fx-nav", { timeout: 8000 }); });
+  await etape("Wolof (niveau, carte)", async () => { await neuve(); await p.evaluate(() => openWolofModule()); await p.locator("#screen-wolof .dp-t").first().click({ timeout: 8000 }); await p.waitForSelector("#lexicon-container [data-practice]", { timeout: 8000 }); });
+  await etape("Business (niveau, carte)", async () => { await neuve(); await p.evaluate(() => openBusinessModule()); await p.locator("#screen-business .dp-t").first().click({ timeout: 8000 }); await p.waitForSelector("#business-content [data-practice]", { timeout: 8000 }); });
   await etape("Examens & Mobilité académique", async () => { await neuve(); await p.evaluate(() => startTestSimulation()); await p.waitForSelector("#screen-test-simulation button", { timeout: 8000 }); });
   await b.close(); srv.close();
   if (erreurs.length) echec = true;
