@@ -36,7 +36,7 @@
     if (nom === "ctw") d.ctw.forEach(function (x) { L.push({ kind: "ctw", tache: "Complete the Words", titre: x.titre, texte: x.texte }); });
     if (nom === "rdl") pass(d.rdl, "Read in Daily Life");
     if (nom === "ap") pass(d.ap, "Read an Academic Passage");
-    if (nom === "lcr") mel(d.lcr).forEach(function (x) { L.push({ kind: "mcq", tache: "Listen and Choose a Response", audio: x.t, qs: [{ p: "Choose the best response.", o: x.o, b: x.b }] }); });
+    if (nom === "lcr") mel(d.lcr).forEach(function (x) { L.push({ kind: "mcq", tache: "Listen and Choose a Response", audio: x.t, qs: [{ p: "Choose the best response.", o: x.o, b: x.b, e: x.e }] }); });
     if (nom === "conv") pass(d.conv, "Listen to a Conversation");
     if (nom === "ann") pass(d.ann, "Listen to an Announcement");
     if (nom === "talk") pass(d.talk, "Listen to an Academic Talk");

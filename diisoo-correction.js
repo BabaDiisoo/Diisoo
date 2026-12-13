@@ -177,8 +177,9 @@
         if (p) ligne(b, "Phrase à relire :", "« " + p + " »");
         var pg = it.rep[i] != null ? piege(source, q.o[it.rep[i]], q.o[q.b]) : "";
         if (pg && t[0] !== "reponse" && t[0] !== "not") ligne(b, "", pg);
-        ligne(b, "Méthode :", t[3]);
       }
+      if (q.e) ligne(b, "Explication :", q.e);
+      if (!juste) ligne(b, "Méthode :", t[3]);
       w.appendChild(b);
     });
     var f = faibles();
