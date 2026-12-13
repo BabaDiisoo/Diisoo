@@ -2979,6 +2979,7 @@ try{
     return dit.then(function () { return (S && mon === S.jeton) && dire(w.en, "en-US"); }).then(function () {
       if ((!S || mon !== S.jeton)) return "stop";
       var orb = $("dsn-orb"), msg = $("dsn-msg");
+      if (S.muet) { if (orb) orb.textContent = "👂"; if (msg) msg.textContent = "Écoute, puis répète dans ta tête"; return pause(1800).then(function () { return (S && mon === S.jeton) ? { muet: true } : "stop"; }); }
       if (orb) { orb.textContent = "🎙️"; orb.className = "dsn-orb on"; }
       if (msg) msg.textContent = "À toi : répète en anglais";
       return ecouterMot(w.en, mon);
@@ -2986,7 +2987,7 @@ try{
       if (r === "stop" || (!S || mon !== S.jeton)) return "stop";
       var orb = $("dsn-orb"), msg = $("dsn-msg");
       if (reecouter) return carte(w, i, 1, mon);
-      if (passer) return "suite";
+      if (passer || r.muet) return "suite";
       if (r.indispo) { S.micOff = true; if (msg) msg.textContent = "Micro indisponible : on écoute seulement"; return pause(900).then(function () { return "suite"; }); }
       var heard = norm(r.text), bon = heard && voixJuste(heard, norm(w.en));
       /* première leçon : les deux premiers mots comptent dès la tentative (le premier succès compte plus que l'exactitude) */
@@ -3127,7 +3128,7 @@ try{
   function bilanPremier(n, key) {
     try { localStorage.setItem("diisoo_premiere_faite", "1"); } catch (e) {} /* fin de la première leçon : l'accueil complet s'ouvre */
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">🎉</div><div class="dsn-big">Bravo !</div>' +
-      '<div class="dsn-msg">' + n + ' mots appris. Ta série commence : 🔥 1 jour.</div>' +
+      '<div class="dsn-msg">' + n + (S.muet ? ' mots découverts' : ' mots appris') + '. Ta série commence : 🔥 1 jour.</div>' +
       '<div class="dsn-fr">Reviens demain pour 5 nouveaux mots.</div>' +
       '<div class="dsn-lab" style="margin-top:14px">🔔 Je te rappelle demain à quelle heure ?</div>' +
       '<div class="dsn-row" style="margin-top:8px"><button class="dsn-b" type="button" data-h="06:30" id="dsn-h1">🌅 6h30</button><button class="dsn-b" type="button" data-h="12:30" id="dsn-h2">☀️ 12h30</button><button class="dsn-b" type="button" data-h="20:30" id="dsn-h3">🌙 20h30</button></div>' +
@@ -3161,7 +3162,7 @@ try{
     try { if (typeof speak === "function") speak("Bravo", "en-US"); } catch (e) {}
   }
   function bilan() {
-    var n = S.mots.length, total = n + S.quiz.length, bons = S.bons + S.qbons;
+    var n = S.mots.length, total = (S.muet ? 0 : n) + S.quiz.length, bons = S.bons + S.qbons;
     var pct = total ? Math.round(bons / total * 100) : 0;
     var etoiles = pct >= 85 ? "⭐⭐⭐" : pct >= 60 ? "⭐⭐" : "⭐";
     var phrase = pct >= 85 ? "Excellent ! Tu maîtrises ce thème." : pct >= 60 ? "Très bien ! Encore un peu et c'est parfait." : "Bon début ! Refais la séance pour progresser.";
@@ -3169,7 +3170,7 @@ try{
     maj(100);
     if (S.court) { bilanPremier(n, key); return; }
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">' + etoiles + '</div><div class="dsn-big">' + pct + ' %</div>' +
-      '<div class="dsn-msg">' + phrase + '</div><div class="dsn-fr">' + S.bons + ' mots répétés sur ' + n + ' · ' + S.qbons + ' bonnes réponses au quiz</div>' +
+      '<div class="dsn-msg">' + phrase + '</div><div class="dsn-fr">' + (S.muet ? n + ' mots écoutés' : S.bons + ' mots répétés sur ' + n) + ' · ' + S.qbons + ' bonnes réponses au quiz</div>' +
       (S.revoir.length ? '<div class="dsn-fr">À revoir : ' + esc(S.revoir.map(function (w) { return w.en; }).join(", ")) + '</div>' : "") + '</div>' +
       '<div class="dsn-row" style="flex-direction:column">' +
       (suivantExiste(key) ? '<button class="dsn-b p" type="button" id="dsn-next">➡️ Thème suivant</button>' : "") +
@@ -3386,9 +3387,11 @@ try{
       '<div class="dsn-fr">Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.</div>' +
       (dus.length ? '<div class="dsn-fr" style="color:#5FC98F">🧠 D\'abord ' + dus.length + (dus.length > 1 ? ' mots' : ' mot') + ' à revoir</div>' : "") +
       (court ? '<div class="dsn-fr" style="color:#F3A94E">Ton téléphone va demander le micro : touche « Autoriser ».</div>' : "") + '</div>' +
-      '<div class="dsn-row"><button class="dsn-b p" type="button" id="dsn-go">' + (court ? "▶️ C\'est parti" : "▶️ Commencer") + '</button></div>';
+      '<div class="dsn-row" style="flex-direction:column"><button class="dsn-b p" type="button" id="dsn-go">' + (court ? "▶️ C\'est parti" : "▶️ Commencer") + '</button>' +
+      '<button class="dsn-b" type="button" id="dsn-muet">🤫 Je ne peux pas parler maintenant</button></div>';
     liens();
     /* Le toucher « Commencer » autorise le son et le micro du navigateur */
+    $("dsn-muet").onclick = function () { S.muet = true; S.micOff = true; S.sansOral = true; trace("seance_sans_parler", S.id); $("dsn-go").onclick(); };
     $("dsn-go").onclick = function () {
       revoirAvant(dus, 0, mon).then(function (r0) { if (r0 !== "stop") boucle(0); });
       function boucle(i) {
