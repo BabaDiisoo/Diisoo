@@ -4,7 +4,7 @@
 
 Diisoo is a Progressive Web App to learn English (for Senegalese learners) and Wolof (for foreign learners), 100% voice-first, with market dialogues, independent practice for English exams (IELTS, TOEFL, TOEIC, Cambridge, Duolingo, PTE) and a spoken academic mobility interview. The interface is available in French and English. Published by ABC-GLOBAL, Senegal.
 
-Dernière mise à jour : 5 décembre 2026. Cette page remplace les descriptions plus anciennes de Diisoo.
+Dernière mise à jour : 13 décembre 2026. Cette page remplace les descriptions plus anciennes de Diisoo.
 
 ## Éditeur et contact
 - Éditeur : ABC-GLOBAL (Africain Business Consulting), Sénégal (Thiès, Dakar)
@@ -24,9 +24,10 @@ Dernière mise à jour : 5 décembre 2026. Cette page remplace les descriptions 
 - Anglais Général : vocabulaire, dialogues et grammaire de la vie courante (écoute puis répétition au micro)
 - Anglais-Wolof : module oral bidirectionnel, 100% à l'oral
 - Outils Business : vocabulaire et dialogues par secteur (pièces détachées Colobane, mode Sandaga, électronique, bazar, agriculture, logistique et import Chine-Dakar)
-- Examens & Mobilité académique : entraînements disponibles pour IELTS Life Skills A1, TOEFL, TOEIC, Cambridge A2 Key et B1 Preliminary, Duolingo English Test et PTE Academic (préparation indépendante)
+- Examens & Mobilité académique : entraînements disponibles pour IELTS Academic (tests complets B1, B2 et C1), TOEFL, TOEIC, Cambridge A2 Key, B1 Preliminary et B2, Duolingo English Test et PTE Academic (préparation indépendante)
 - Entretien de mobilité académique à l'oral : admission, projet d'études, université, bourse, retour au pays
 - Interface en français ou en anglais (bouton FR | EN)
+- Leçon guidée : commence par 3 mots à revoir (rappel actif) ; une option permet de suivre la leçon sans parler
 - Ma révision du jour : 6 mots par séance, répétition espacée, adaptée au dernier thème travaillé
 - Fonctionne hors ligne (Anglais Général et Wolof), synchronisation au retour du réseau
 - Série quotidienne, XP et badges
