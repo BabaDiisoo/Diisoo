@@ -14967,7 +14967,7 @@ try{
     maj(100);
     if (S.court) { bilanPremier(n, key); return; }
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">' + etoiles + '</div><div class="dsn-big">' + pct + ' %</div>' +
-      '<div class="dsn-msg">' + phrase + '</div><div class="dsn-fr">' + (S.muet ? n + ' mots écoutés' : S.bons + ' mots répétés sur ' + n) + ' · ' + S.qbons + ' bonnes réponses au quiz</div>' +
+      '<div class="dsn-msg">' + phrase + '</div><div class="dsn-fr">' + (S.muet ? n + ' mots écoutés' : S.bons + ' mots répétés') + ' · ' + S.qbons + ' bonnes réponses au quiz</div>' +
       (S.revoir.length ? '<div class="dsn-fr">À revoir : ' + esc(S.revoir.map(function (w) { return w.en; }).join(", ")) + '</div>' : "") + '</div>' +
       '<div class="dsn-row" style="flex-direction:column">' +
       (suivantExiste(key) ? '<button class="dsn-b p" type="button" id="dsn-next">➡️ Thème suivant</button>' : "") +
