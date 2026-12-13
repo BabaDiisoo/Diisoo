@@ -116,9 +116,9 @@ const SHELL = [
   "./diisoo-pilier3-business.js",
   "./diisoo-pilier4-ielts.js",
   "./wolof_extraction_v1.json",
-  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
-  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm",
-  "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js",
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0",
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm",
+  "https://cdn.jsdelivr.net/npm/@gradio/client@2.9.0/dist/index.min.js",
   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
 ];
 const EXCLUS = ["version.json", "supabase.co", "supabase.in", "query.wikidata.org", "hf.space", "huggingface.co", "gradio.live", "paytech.sn", "soynade"];
@@ -126,7 +126,7 @@ const EXCLUS = ["version.json", "supabase.co", "supabase.in", "query.wikidata.or
 /* Préchargement par petits lots (au lieu de 155 téléchargements simultanés). Sur iPhone, lots de 6 et sans le bundle
    unique (1,1 Mo, simple secours) ni les bibliothèques externes : Safari manque de mémoire et ferme la page sinon. */
 const IOS_SW = /iPhone|iPad|iPod/.test(self.navigator.userAgent || "");
-const INUTILES_IOS = ["./diisoo-bundle.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm", "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js", "./wolof_extraction_v1.json"];
+const INUTILES_IOS = ["./diisoo-bundle.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm", "https://cdn.jsdelivr.net/npm/@gradio/client@2.9.0/dist/index.min.js", "./wolof_extraction_v1.json"];
 function liste() {
   return IOS_SW ? SHELL.filter((u) => !INUTILES_IOS.includes(u)) : SHELL;
 }

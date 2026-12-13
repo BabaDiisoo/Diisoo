@@ -1,0 +1,13 @@
+# Fichiers de travail a ne pas publier sur diisoo.sn
+exclude:
+  - "sql-*.sql"
+  - "*.py"
+  - "test-diisoo.js"
+  - "test-robustesse.js"
+  - "coach-test.html"
+  - "scripts"
+  - "github"
+  - "regenerer-wolof.mjs"
+  - "veille-formats.mjs"
+  - "extract_wolof.js"
+  - "diisoo-playstore-visuels.zip"

@@ -44,7 +44,7 @@ genererOolel = async function (texte) {
 };
 /* v190 : l'anglais ne passe plus par OpenAI. Voix preenregistrees Kokoro d'abord (diisoo-voix-en.js), sinon voix du telephone. */
 genererAnglais = async function () { throw new Error("anglais : voix preenregistree uniquement"); };
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm";
 const CONFIG = {
   SUPABASE_URL: "https://jkwtyoefqvafnlqkhium.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable__lzrlmMaJdFC_kav6DkfEA_UbH6DiTC"
@@ -612,7 +612,7 @@ function chunkWolofText(texte, max) {
 }
 const DOSSIER_AUDIO = { wo: "audio/wolof/", en: "audio/en/" };
 const DELAI_SECOURS = 3e3;
-const CLIENT_URL = "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
+const CLIENT_URL = "https://cdn.jsdelivr.net/npm/@gradio/client@2.9.0/dist/index.min.js";
 const SPACE_OOLEL = "soynade-research/Oolel-Voices-Demo";
 const ENDPOINT_OOLEL = "/generate_tts_audio";
 async function hashTexte(t) {

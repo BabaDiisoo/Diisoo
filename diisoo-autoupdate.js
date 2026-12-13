@@ -98,7 +98,7 @@
     /* Confidentialité : les nouveaux enregistrements ne portent plus de numéro ni d'e-mail dans leur nom. */
     if (typeof uploadTestAudio !== "function") return;
     window.uploadTestAudio = async function (blob) {
-        if (!db || !blob || blob.size === 0) return null;
+        if (!db || !blob || blob.size === 0 || blob.size > 1500000 || (blob.type && !/^audio\//.test(blob.type))) return null;
         try {
             var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2);
             var path = "r/" + id + "." + recExt();

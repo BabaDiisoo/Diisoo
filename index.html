@@ -6887,7 +6887,7 @@ async function cloudPull() {
             if (Array.isArray(o)) { o.forEach(x => marche(x, d + 1)); return; }
             if (typeof o.wo === "string") {
                 const cle = o.wo0 || o.wo.trim();
-                if (carte[cle] && o.wo !== carte[cle]) { o.wo0 = cle; o.wo = carte[cle]; n++; }
+                if (carte[cle] && o.wo !== carte[cle]) { o.wo0 = cle; o.wo = String(carte[cle]).replace(/[<>"`]/g, ""); n++; }
                 else if (!carte[cle] && o.wo0) { o.wo = o.wo0; delete o.wo0; n++; }
             }
             Object.keys(o).forEach(k => { if (o[k] && typeof o[k] === "object") marche(o[k], d + 1); });
