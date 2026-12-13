@@ -47,7 +47,7 @@ with q as (
  ('reading','B1','Environment','rd-b1-tfng','tfng',4,'The council will review the plan next year.','["True","False","Not Given"]',false),
  ('listening','A2','Travel and Tourism','ls-a2-reservation','qcm',1,'How many nights does the guest want?','["One","Two","Three","Four"]',false),
  ('listening','A2','Travel and Tourism','ls-a2-reservation','qcm',2,'How much is the room per night?','["50 euros","60 euros","70 euros","80 euros"]',false),
- ('listening','A2','Travel and Tourism','ls-a2-reservation','qcm',3,'What is included in the price?','["Parking","Dinner","Breakfast","A taxi"]',false),
+ ('listening','A2','Travel and Tourism','ls-a2-reservation','qcm',3,'What is included in the price?','["Lunch","Dinner","Breakfast","A taxi"]',false),
  ('listening','A2','Travel and Tourism','ls-a2-reservation','qcm',4,'How will the guest pay?','["Cash","By card","By phone","Later"]',false),
  ('listening','B1','Education','ls-b1-annonce','qcm',1,'When will the library open during exam week?','["6:00","7:00","8:00","9:00"]',false),
  ('listening','B1','Education','ls-b1-annonce','qcm',2,'How must group study rooms be booked?','["At the desk","By phone","Online, a day before","On the day"]',false),
