@@ -95,6 +95,30 @@
     sc.insertBefore(top, th); top.appendChild(th); top.appendChild(more);
   }
 
+  /* ---- activités visibles : mêmes places que sur Wolof et Business ---- */
+  var ACTS = [["#dsn-btn-general", "\u25B6\uFE0F S\u00E9ance guid\u00E9e", "ga-g1"], ["#dcv-btn-general", "\uD83D\uDCAC Parle \u00E0 l'IA", "ga-g2"], ["#dsn-mb-general", "\uD83C\uDFAF Mini-bilan", ""], ["#mp-btn", "\uD83E\uDD1D Mission", ""]];
+  function activites(sc) {
+    var top = sc.querySelector(":scope>.ga-top"); if (!top) return;
+    var a = sc.querySelector(":scope>.ga-acts");
+    var la = ACTS.filter(function (x) { return q(x[0], sc); }), sig = la.map(function (x) { return x[0]; }).join();
+    if (a && a.getAttribute("data-sig") === sig) return;
+    if (!a) { a = document.createElement("div"); a.className = "ga-acts"; top.insertAdjacentElement("afterend", a); }
+    a.setAttribute("data-sig", sig); a.innerHTML = "";
+    la.forEach(function (x) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = x[1]; if (x[2]) b.className = x[2];
+      b.onclick = function () { var o = q(x[0], sc); if (o) o.click(); };
+      a.appendChild(b);
+    });
+  }
+  var stA = document.createElement("style");
+  stA.textContent = S + " .ga-acts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%}" +
+    S + " .ga-acts>button:not([class]){min-height:36px!important;}" +
+    S + " .ga-acts>button{min-height:44px;margin:0!important;border-radius:12px;font-size:12.5px;font-weight:800;line-height:1.15;padding:6px 8px;background:#141A2B;border:1px solid #2A3454;color:#F6F1E7}" +
+    S + " .ga-acts>.ga-g1{background:linear-gradient(135deg,#F59E5B,#D9622B);color:#fff;border:0}" +
+    S + " .ga-acts>.ga-g2{background:#10301F;color:#7BE3A8;border:1px solid #2FA56A}" +
+    "#screen-general:not(:has(#general-content" + VIS + " .fx-nav)) .ga-acts{display:none!important}";
+  document.head.appendChild(stA);
+
   /* ---- tiroir : actionne les boutons d'origine (cachés) ---- */
   function proxy(parent, orig, fermer, libre) {
     if (!orig) return;
@@ -198,6 +222,7 @@
     try { var jb = document.querySelector("#jdr-zone>button"); if (jb && jb.offsetParent && /Jeu de r/.test(txt(jb)) && !jb.parentNode.dataset.jdrAuto) { jb.parentNode.dataset.jdrAuto = "1"; jb.click(); } } catch (e) {}
     try { boutonDialogue(); } catch (e) {}
     try { modeEtape(sc); } catch (e) {}
+    setTimeout(function () { try { activites(sc); } catch (e) {} }, 0);
     entete(sc, box); document.body.classList.add("ga-on"); try { var tp = sc.querySelector(".ga-top"), bk = document.getElementById("dnav-back"); if (tp && bk) { var r = tp.getBoundingClientRect(); if (r.height) bk.style.setProperty("top", Math.max(4, Math.round(r.top + (r.height - 40) / 2)) + "px", "important"); } } catch (e) {}
     var kids = sc.children;
     for (var i = kids.length - 1; i >= 0; i--) if (kids[i].tagName === "BUTTON" && /Accueil/.test(txt(kids[i]))) { kids[i].classList.add("ga-cache"); break; }

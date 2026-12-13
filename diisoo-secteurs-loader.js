@@ -152,7 +152,7 @@
   /* Accueil unique des examens (grille de tuiles, sans defilement) : fichier autonome. Interrupteur : ?examen2=0 */
   try {
     var xa = document.createElement("script");
-    xa.src = "diisoo-examen-accueil.js?v=20261213a";
+    xa.src = "diisoo-examen-accueil.js?v=20261213c";
     (document.head || document.documentElement).appendChild(xa);
   } catch (e) {}
 
@@ -250,14 +250,14 @@
   /* Ecran Anglais general range pour tenir sans defilement : fichier autonome. Interrupteur : ?ecran2=0 */
   try {
     var ge = document.createElement("script");
-    ge.src = "diisoo-general-ecran.js?v=20261129c";
+    ge.src = "diisoo-general-ecran.js?v=20261213b";
     (document.head || document.documentElement).appendChild(ge);
   } catch (e) {}
 
   /* Ecran Anglais Wolof en 3 zones : fichier autonome. Interrupteur : ?ecranw=0 */
   try {
     var wo = document.createElement("script");
-    wo.src = "diisoo-wolof-ecran.js?v=20261202g";
+    wo.src = "diisoo-wolof-ecran.js?v=20261213b";
     (document.head || document.documentElement).appendChild(wo);
   } catch (e) {}
 
@@ -271,7 +271,7 @@
   /* Ecran Business en 3 zones : fichier autonome. Interrupteur : ?ecranb=0 */
   try {
     var bz = document.createElement("script");
-    bz.src = "diisoo-business-ecran.js?v=20261202g";
+    bz.src = "diisoo-business-ecran.js?v=20261213b";
     (document.head || document.documentElement).appendChild(bz);
   } catch (e) {}
 
