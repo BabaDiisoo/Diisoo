@@ -261,6 +261,13 @@
     (document.head || document.documentElement).appendChild(wo);
   } catch (e) {}
 
+  /* Themes renforces (anglais, francais) : fichier autonome */
+  try {
+    var mp = document.createElement("script");
+    mp.src = "diisoo-mots-plus.js?v=20261213a";
+    (document.head || document.documentElement).appendChild(mp);
+  } catch (e) {}
+
   /* Ecran unique des themes (Anglais, Wolof, Business) : fichier autonome. Interrupteur : ?parcours=0 */
   try {
     var pc = document.createElement("script");
