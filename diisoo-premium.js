@@ -46,9 +46,25 @@
     return d;
   }
   function offre(id) { try { return PREMIUM_CONFIG.offres.filter(function (x) { return x.id === id; })[0]; } catch (e) { return null; } }
+  function enLigne() { try { return typeof paiementOuvert === "function" && paiementOuvert(); } catch (e) { return false; } }
+  function email() { try { return compteAcces || ""; } catch (e) { return ""; } }
   function payer(id) {
-    try { if (typeof payerOffre === "function") return payerOffre(id); } catch (e) {}
-    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent("Bonjour, je veux l'offre " + id + "."), "_blank", "noopener");
+    if (enLigne()) { try { return payerOffre(id); } catch (e) {} }
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent("Bonjour, je veux l'offre " + id + "." + (email() ? " Mon compte Google : " + email() : "")), "_blank", "noopener");
+  }
+  /* Compte Google : obligatoire pour recevoir un acces paye. */
+  function compte() {
+    var c = el("");
+    c.style.marginTop = "0";
+    if (email()) {
+      c.innerHTML = '<div style="font-size:11px;color:#A69C86;line-height:1.5">Ton compte Google (les accès payés y sont liés) :</div><div class="dp-mail" style="font-size:13px;font-weight:700;color:#F6F1E7;word-break:break-all"></div>';
+      c.querySelector(".dp-mail").textContent = email();
+    } else {
+      c.innerHTML = '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin-bottom:8px">Pour payer ou retrouver un accès déjà payé, connecte-toi avec Google.</div>' +
+        '<button type="button" class="dp-g" style="display:block;width:100%;min-height:46px;border:0;border-radius:12px;background:#fff;color:#1f1f1f;font-size:14px;font-weight:800">Se connecter avec Google</button>';
+      c.querySelector(".dp-g").onclick = function () { try { connexionGoogle(); } catch (e) {} };
+    }
+    return c;
   }
   var BTN = "display:block;width:100%;min-height:46px;border:0;border-radius:12px;font-size:14px;font-weight:800;color:#1a1206;background:linear-gradient(90deg,#F3A94E,#E2703E)";
   var SOUS = "font-size:11px;color:#A69C86;line-height:1.5;margin-top:6px;text-align:center";
@@ -61,6 +77,7 @@
     enCours = true;
     try {
       box.innerHTML = "";
+      box.appendChild(compte());
             var g = el('<div style="font-size:14px;font-weight:800;color:#F6F1E7">🆓 Gratuit pour toujours</div>' +
         '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin-top:4px">Leçons d\'anglais et de wolof, tourisme, coach vocal, 3 tests d\'examen, entraînement oral, objectifs, parrainage.</div>', "border-color:#25D366;margin-top:0");
       box.appendChild(g);
@@ -69,7 +86,7 @@
         '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin:4px 0 8px">Tout est débloqué : simulateur IELTS complet, tests de format réel (TOEFL, TOEIC, Cambridge, Duolingo, PTE), niveaux Intermédiaire et Avancé. Pas de renouvellement automatique.</div>' +
         '<div class="dp-seg" style="display:flex;gap:6px"></div>' +
         '<button type="button" class="dp-pay" style="margin-top:10px;' + BTN + '"></button>' +
-        '<div style="' + SOUS + '">Wave, Orange Money, Visa ou Mastercard, d\'où que tu sois. Activation immédiate sur ton numéro.</div>');
+        '<div style="' + SOUS + '">' + (enLigne() ? "Wave ou Orange Money. Accès activé sur ton compte Google." : "Tu écris sur WhatsApp, tu paies par Wave ou Orange Money, et l\'accès est activé sur ton compte Google.") + '</div>');
       var seg = plus.querySelector(".dp-seg"), pay = plus.querySelector(".dp-pay");
       function maj() {
         var d = DUREES.filter(function (x) { return x.id === choix; })[0];
@@ -78,7 +95,7 @@
           b.style.borderColor = on ? "#F3A94E" : "#1E2740";
           b.style.background = on ? "#2A2113" : "#0B0F1C";
         });
-        pay.textContent = "💳 Payer " + d.prix;
+        pay.textContent = (enLigne() ? "💳 Payer " : "💬 Commander ") + d.prix;
       }
       DUREES.forEach(function (d) {
         var b = document.createElement("button");
@@ -95,7 +112,7 @@
             var c = offre("commercants");
       var pc = el('<div style="display:flex;justify-content:space-between;gap:8px"><div style="font-size:14px;font-weight:800;color:#F6F1E7">🧰 Pack Commerçants</div><div style="font-size:12px;font-weight:700;color:#F0906B;white-space:nowrap">' + (c && c.prix || "5 000 FCFA") + '</div></div>' +
         '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin:4px 0 8px">Anglais de tous les secteurs : pièces détachées, mode, électronique, import Chine. Achat unique, accès à vie.</div>' +
-        '<button type="button" class="dp-pc" style="' + BTN + '">💳 Payer ' + (c && c.prix || "5 000 FCFA") + '</button>');
+        '<button type="button" class="dp-pc" style="' + BTN + '">' + (enLigne() ? "💳 Payer " : "💬 Commander ") + (c && c.prix || "5 000 FCFA") + '</button>');
       pc.querySelector(".dp-pc").onclick = function () { payer("commercants"); };
       box.appendChild(pc);
 
@@ -113,7 +130,7 @@
       f.className = "dp-t";
       f.style.cssText = "font-size:11px;color:#8C8064;line-height:1.5;margin:10px 2px 0;text-align:center";
       f.textContent = ETRANGER;
-      box.appendChild(f);
+      if (enLigne()) box.appendChild(f);
     } catch (e) {}
     enCours = false;
   }

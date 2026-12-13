@@ -1718,11 +1718,16 @@ majHeureServeur();
 window.addEventListener("online", majHeureServeur);
 function enPeriodeTest() { return maintenant() < FIN_TEST.getTime(); }
 function lireAcces() { const a = store.get("diisoo_acces"); return a && typeof a === "object" ? a : { premium: false, commercants: false }; }
+/* Les acces payants sont lies au compte Google (fonction mes_acces), plus au numero WhatsApp que n'importe qui peut taper. */
+let compteAcces = "";
 async function majStatutAcces() {
-    const p = getProfile();
-    if (!db || !p || !p.phone) return lireAcces();
+    if (!db) return lireAcces();
     try {
-        const r = await db.rpc("statut_acces", { p_whatsapp: p.phone });
+        const s = await db.auth.getSession();
+        const u = s && s.data && s.data.session && s.data.session.user;
+        compteAcces = (u && u.email) || "";
+        if (!u) { if (navigator.onLine !== false) store.set("diisoo_acces", { premium: false, commercants: false }); return lireAcces(); }
+        const r = await db.rpc("mes_acces");
         if (r && !r.error && r.data && typeof r.data === "object") store.set("diisoo_acces", { premium: !!r.data.premium, commercants: !!r.data.commercants });
     } catch (e) {}
     return lireAcces();
