@@ -182,6 +182,7 @@
     rang.appendChild(ecouter); rang.appendChild(dire); boite.appendChild(rang); boite.appendChild(res);
     dire.resultat = res;
   }
+  window.DiisooParler = parler;
   window.practiceReponse = async function (btn) {
     var res = btn.resultat, phrase = btn.dataset.phrase;
     function dit(texte, couleur) { res.textContent = texte; res.style.color = couleur || ""; }
