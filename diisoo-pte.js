@@ -10,7 +10,8 @@
     ["mmr", "Multiple Choice, Multiple Answers", "Plusieurs bonnes réponses (lecture)", "📖", "R"],
     ["ro", "Re-order Paragraphs", "Remets les phrases dans l'ordre", "📖", "R"],
     ["rfib", "Reading: Fill in the Blanks", "Texte à trous avec banque de mots", "📖", "R"],
-    ["sst", "Summarize Spoken Text", "Écoute et résume en 30 mots ou plus", "🎧", "L"],
+    ["rmcs", "Multiple Choice, Single Answer", "Une seule bonne réponse (lecture)", "📖", "R"],
+    ["sst", "Summarize Spoken Text", "Écoute et résume en 50 à 70 mots", "🎧", "L"],
     ["mml", "Multiple Choice, Multiple Answers", "Plusieurs bonnes réponses (écoute)", "🎧", "L"],
     ["lfib", "Listening: Fill in the Blanks", "Écris les mots entendus", "🎧", "L"],
     ["hcs", "Highlight Correct Summary", "Choisis le meilleur résumé", "🎧", "L"],
@@ -127,12 +128,13 @@
     });
   }
   function items(k, d, nom) {
-    if (k === "swt") { var a = libres(d.swt, nom, true); a[0].x.min = 15; a[0].x.tps = 10; return a; }
+    if (k === "swt") return libres(d.swt, nom, true).map(function (it) { it.x.min = 15; it.x.tps = 10; return it; });
+    if (k === "rmcs") return d.rmcs.map(function (x) { return { kind: "mcq", tache: nom, texte: x.texte, qs: x.q }; });
     if (k === "essay") return libres(d.essay, nom);
     if (k === "rwfib" || k === "rfib") return d[k].map(function (x) { return { kind: "mcq", tache: nom, texte: x.texte, qs: x.q }; });
     if (k === "mmr") return d.mmr.map(function (x) { return itemMulti(x, nom, false); });
     if (k === "ro") return d.ro.map(function (x) { return itemOrdre(x, nom); });
-    if (k === "sst") return d.sst.map(function (x) { x.kw = rx(x.kw) || { test: function () { return true; } }; return itemSst(x, nom); });
+    if (k === "sst") return d.sst.map(function (x) { return itemSst({ t: x.t, min: x.min, kw: rx(x.kw) || { test: function () { return true; } } }, nom); });
     if (k === "mml") return d.mml.map(function (x) { return itemMulti(x, nom, true); });
     if (k === "lfib") return d.lfib.map(function (x) { return { kind: "ctw", complet: true, tache: nom, texte: x.texte, audio: x.t }; });
     if (k === "hcs" || k === "mcs" || k === "smw") return d[k].map(function (x) { return { kind: "mcq", tache: nom, audio: x.t, qs: x.q }; });
@@ -155,7 +157,7 @@
     });
     w.appendChild(ui.bouton("", '<span class="ie-n">🎤 Speaking</span><div class="ie-s">Read Aloud, Repeat Sentence, Describe Image, Re-tell Lecture · analyse de ta voix</div>', function () { window.DiisooIelts.fermer(); try { window.DiisooExams2.ouvrir("pte"); } catch (e) {} }));
     w.appendChild(el("p", "ie-n", "Étape 3 · Te tester"));
-    w.appendChild(ui.bouton("", '<span class="ie-n">⏱ Examen blanc (format réduit)</span><div class="ie-s">Writing 25 min · Reading 8 min · Listening 12 min · une seule écoute</div>', menuBlanc));
+    w.appendChild(ui.bouton("", '<span class="ie-n">⏱ Examen blanc (Writing, Reading, Listening)</span><div class="ie-s">Writing 40 min · Reading 27 min · Listening 35 min · une seule écoute</div>', menuBlanc));
     if (h.length) { var d = h[h.length - 1]; w.appendChild(el("div", "ie-note", "Dernier examen blanc : " + d.p + " % · niveau estimé " + K.niveau(d.p))); }
     w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.ui.accueil(); }));
   }
@@ -180,18 +182,19 @@
   }
   function menuBlanc() {
     ui.vider(); ui.entete("Examen blanc PTE", accueil); var w = ui.racine();
-    w.appendChild(el("div", "ie-warn", "Format réduit avec temps proportionnel. Chaque partie s'arrête toute seule. Un seul audio, pas de pause. Résultat = estimation."));
-    [["Complet : Writing + Reading + Listening", ["W", "R", "L"]], ["Writing seul · 25 min", ["W"]], ["Reading seul · 8 min", ["R"]], ["Listening seul · 12 min", ["L"]]].forEach(function (c) { w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { blanc(c[1]); })); });
+    w.appendChild(el("div", "ie-warn", "Nombre d'exercices proche du vrai test. Les exercices changent à chaque essai. Le Speaking s'entraîne à part. Chaque partie s'arrête toute seule. Un seul audio, pas de pause. Résultat = estimation."));
+    [["Complet : Writing + Reading + Listening", ["W", "R", "L"]], ["Writing seul · 40 min", ["W"]], ["Reading seul · 27 min", ["R"]], ["Listening seul · 35 min", ["L"]]].forEach(function (c) { w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { blanc(c[1]); })); });
   }
-  var MIN = { W: 25, R: 8, L: 12 }, NOMS = { W: "Writing", R: "Reading", L: "Listening" };
+  /* Nombre d'exercices par type : fourchettes du guide officiel Pearson. */
+  var NB = { swt: 2, essay: 1, rwfib: 5, mmr: 2, ro: 3, rfib: 4, rmcs: 2, sst: 1, mml: 2, lfib: 2, hcs: 2, mcs: 2, smw: 2, hiw: 3, wfd: 4 };
+  var MIN = { W: 40, R: 27, L: 35 }, NOMS = { W: "Writing", R: "Reading", L: "Listening" };
   function blanc(secs) {
     charger().then(function (d) {
       var res = {}, i = 0;
       function suite() {
         if (i >= secs.length) return bilan(res);
         var s = secs[i++], its = [];
-        TYPES.forEach(function (t) { if (t[4] === s) its = its.concat(items(t[0], d, t[1])); });
-        its = its.filter(function (it, n) { return s !== "L" || n % 1 === 0; });
+        TYPES.forEach(function (t) { if (t[4] === s) its = its.concat(K.mel(items(t[0], d, t[1])).slice(0, NB[t[0]])); });
         K.lancer("PTE · " + NOMS[s], its, { examen: true, minutes: MIN[s], retour: menuBlanc }, function (R, force) {
           res[s] = R;
           if (i < secs.length) { ui.vider(); ui.entete("Partie suivante", function () {}); ui.racine().appendChild(el("p", "", (force ? "Temps écoulé. " : "") + "Partie terminée. Respire, la suite arrive.")); ui.racine().appendChild(ui.bouton("ie-p", "Continuer", suite)); } else suite();
