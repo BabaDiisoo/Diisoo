@@ -14753,7 +14753,7 @@ try{
     try {
       if (S.key === "general") bumpStat("diisoo_word_stats", "gen:" + S.id + ":" + w.en, bon ? "correct" : "wrong");
       else if (S.key === "business") bumpStat("diisoo_word_stats", "biz:" + S.id + ":" + w.en, bon ? "correct" : "wrong");
-      else bumpWordStat(w.en, bon ? "correct" : "wrong");
+      else { bumpWordStat(w.en, bon ? "correct" : "wrong"); if (window.DiisooSRS) DiisooSRS.noter("wo:" + w.en, bon); }
       if (bon) { addXP(3); bumpDailyGoal(1); }
     } catch (e) {}
   }
@@ -15081,6 +15081,87 @@ try{
     }).then(function (r) { return (!S || mon !== S.jeton) ? "stop" : r; });
   }
 
+  /* ---------- v7 : la leçon commence par 3 mots à revoir (rappel actif : on les dit avant de les entendre) ---------- */
+  var PREFIXE = { general: "gen:", business: "biz:" };
+  function motsDus(key, th) {
+    try {
+      if (!window.DiisooSRS) return [];
+      var pre = PREFIXE[key] || "wo:", index = {}, deja = {}, pris = {};
+      if (key === "business") {
+        Object.keys(CHINA_TRADE_WOLOF).forEach(function (id) {
+          CHINA_TRADE_WOLOF[id].vocab.forEach(function (v) { index["biz:" + id + ":" + v.en] = v; });
+        });
+      } else revPool(null).forEach(function (it) { index[it.cle] = it; });
+      th.mots.forEach(function (w) { deja[String(w.en).toLowerCase()] = 1; });
+      return DiisooSRS.dues(undefined, function (k) { return k.indexOf(pre) === 0 && !!index[k]; }).map(function (k) { return { cle: k, w: index[k] }; }).filter(function (x) {
+        var e = String(x.w.en).toLowerCase(); if (deja[e] || pris[e]) return false; pris[e] = 1; return true;
+      }).slice(0, 3);
+    } catch (e) { return []; }
+  }
+  function noterRevision(it, bon) {
+    try {
+      var av = DiisooSRS.lire()[it.cle];
+      trace("revision_mot", "niveau" + ((av && av.m) || 0) + "|" + (bon ? "ok" : "rate"));
+      if (S.key === "wolof") { bumpWordStat(it.w.en, bon ? "correct" : "wrong"); DiisooSRS.noter(it.cle, bon); }
+      else bumpStat("diisoo_word_stats", it.cle, bon ? "correct" : "wrong");
+      if (bon) { addXP(3); bumpDailyGoal(1); }
+    } catch (e) {}
+  }
+  function revoirAvant(liste, k, mon) {
+    if (!S || mon !== S.jeton) return Promise.resolve("stop");
+    if (k >= liste.length) return Promise.resolve("suite");
+    var it = liste[k], w = it.w, wolof = S.key === "wolof" && w.wo;
+    ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">À revoir ' + (k + 1) + ' sur ' + liste.length + '</div>' +
+      '<div class="dsn-fr">Tu te souviens ? Dis-le en anglais</div><div class="dsn-big">' + esc(wolof ? w.wo : w.fr) + '</div>' +
+      (wolof ? '<div class="dsn-fr">' + esc(w.fr || "") + '</div>' : "") +
+      '<div class="dsn-orb" id="dsn-orb" role="img" aria-label="Micro">🔊</div><div class="dsn-msg" id="dsn-msg">Écoute...</div><div id="dsn-heard" class="dsn-fr"></div></div>' +
+      '<div class="dsn-row" id="dsn-rv"><button class="dsn-b" type="button" id="dsn-skip">Passer</button><button class="dsn-b" type="button" id="dsn-voir">👀 Voir la réponse</button></div>';
+    liens();
+    var etat = "", finAttente = null;
+    function choisir(e) { return function () { etat = e; try { S.h && S.h.stop(); stopAllAudio(); } catch (x) {} if (finAttente) finAttente(); }; }
+    $("dsn-skip").onclick = choisir("passer"); $("dsn-voir").onclick = choisir("voir");
+    function suivant() { return revoirAvant(liste, k + 1, mon); }
+    function reponse(texte, delai) {
+      var orb = $("dsn-orb"), msg = $("dsn-msg");
+      if (msg) msg.textContent = texte;
+      if (orb) orb.className = "dsn-orb";
+      return dire(w.en, "en-US").then(function () { return pause(delai); });
+    }
+    return dire(wolof ? w.wo : w.fr, wolof ? "wo" : "fr-FR").then(function () {
+      if (!S || mon !== S.jeton) return "stop";
+      if (etat) return { text: "" };
+      var orb = $("dsn-orb"), msg = $("dsn-msg");
+      if (S.micOff) { if (msg) msg.textContent = "Dis-le dans ta tête, puis vérifie."; return new Promise(function (res) { finAttente = function () { res({ text: "" }); }; }); }
+      if (orb) { orb.textContent = "🎙️"; orb.className = "dsn-orb on"; }
+      if (msg) msg.textContent = "À toi";
+      return ecouterMot(w.en, mon);
+    }).then(function (r) {
+      if (r === "stop" || !S || mon !== S.jeton) return "stop";
+      if (etat === "passer") return suivant();
+      if (r.indispo) S.micOff = true;
+      var heard = norm(r.text || ""), bon = !etat && heard && voixJuste(heard, norm(w.en)), orb = $("dsn-orb");
+      if (bon) {
+        noterRevision(it, true);
+        if (orb) orb.textContent = "✅";
+        return reponse("Tu t'en souviens : " + w.en, 700).then(suivant);
+      }
+      if (etat === "voir" && S.micOff) {
+        /* sans micro : la personne dit elle-même si elle le savait */
+        var barre = $("dsn-rv"), msg = $("dsn-msg");
+        if (msg) msg.textContent = "Réponse : " + w.en;
+        if (barre) barre.innerHTML = '<button class="dsn-b" type="button" id="dsn-non">Je ne savais pas</button><button class="dsn-b p" type="button" id="dsn-oui">✅ Je le savais</button>';
+        dire(w.en, "en-US");
+        return new Promise(function (res) {
+          $("dsn-non").onclick = function () { noterRevision(it, false); res(); };
+          $("dsn-oui").onclick = function () { noterRevision(it, true); res(); };
+        }).then(suivant);
+      }
+      if (etat === "voir" || heard) noterRevision(it, false); /* micro silencieux : on montre sans pénaliser */
+      if (orb) orb.textContent = "💪";
+      return reponse("Ça se dit : " + w.en, 1100).then(suivant);
+    });
+  }
+
   /* ---------- déroulé ---------- */
   function demarrer(key, max) {
     monter();
@@ -15095,16 +15176,19 @@ try{
     var Qs = []; try { Qs = questions(); } catch (e) {}
     if (!S || mon !== S.jeton) return; /* v3 : la seance a pu etre fermee pendant la preparation du quiz */
     S.quiz = Qs;
+    var dus = court ? [] : motsDus(key, th);
     ov.classList.remove("hidden");
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Séance guidée</div><div class="dsn-big">' + esc(th.titre) + '</div>' +
       '<div class="dsn-fr">' + th.mots.length + ' mots · ' + S.quiz.length + ' questions · environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min</div>' +
       '<div class="dsn-fr">Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.</div>' +
+      (dus.length ? '<div class="dsn-fr" style="color:#5FC98F">🧠 D\'abord ' + dus.length + (dus.length > 1 ? ' mots' : ' mot') + ' à revoir</div>' : "") +
       (court ? '<div class="dsn-fr" style="color:#F3A94E">Ton téléphone va demander le micro : touche « Autoriser ».</div>' : "") + '</div>' +
       '<div class="dsn-row"><button class="dsn-b p" type="button" id="dsn-go">' + (court ? "▶️ C\'est parti" : "▶️ Commencer") + '</button></div>';
     liens();
     /* Le toucher « Commencer » autorise le son et le micro du navigateur */
     $("dsn-go").onclick = function () {
-      (function boucle(i) {
+      revoirAvant(dus, 0, mon).then(function (r0) { if (r0 !== "stop") boucle(0); });
+      function boucle(i) {
         if (!S || mon !== S.jeton) return;
         if (i >= S.mots.length) {
           if (S.court) { S.sansOral = true; suiteQuiz(0); }
@@ -15128,7 +15212,7 @@ try{
             });
           } else boucle(i + 1);
         });
-      })(0);
+      }
     };
     function suiteQuiz(k) {
       if (!S || mon !== S.jeton) return;
