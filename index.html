@@ -1698,7 +1698,25 @@ setTimeout(majCompteurParrainage, 2500);
 /* ===== Accès payants : statut du numéro WhatsApp (table acces_premium, fonction statut_acces) =====
    Avant le 1er janvier 2027 tout reste gratuit. Ensuite aAcces("premium") / aAcces("commercants") décideront du verrouillage. */
 const FIN_TEST = new Date("2027-01-01T00:00:00");
-function enPeriodeTest() { return new Date() < FIN_TEST; }
+/* Date fiable : heure de notre serveur si on est en ligne, sinon la plus tardive deja vue. Reculer la date du telephone ne rouvre pas la periode gratuite. */
+let ecartServeur = null;
+function maintenant() {
+    let t = ecartServeur === null ? Date.now() : Date.now() + ecartServeur;
+    const vu = Number(store.get("diisoo_heure")) || 0;
+    if (ecartServeur === null && vu > t) return vu;
+    if (t > vu + 3600000 || (ecartServeur !== null && vu > t + 3600000)) store.set("diisoo_heure", t);
+    return t;
+}
+async function majHeureServeur() {
+    try {
+        const r = await fetch("version.json?h=" + Date.now(), { method: "HEAD", cache: "no-store" });
+        const d = r.ok && Date.parse(r.headers.get("date"));
+        if (d) { ecartServeur = d - Date.now(); maintenant(); }
+    } catch (e) {}
+}
+majHeureServeur();
+window.addEventListener("online", majHeureServeur);
+function enPeriodeTest() { return maintenant() < FIN_TEST.getTime(); }
 function lireAcces() { const a = store.get("diisoo_acces"); return a && typeof a === "object" ? a : { premium: false, commercants: false }; }
 async function majStatutAcces() {
     const p = getProfile();
