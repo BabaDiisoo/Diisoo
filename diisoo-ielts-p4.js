@@ -140,7 +140,8 @@
       a.c.forEach(function (x) {
         w.appendChild(el("div", "ie-row", "<span><b>" + esc(x[0]) + "</b><br><span class='ie-s'>" + esc(x[2]) + "</span></span><span class='" + (x[1] ? "ie-ok" : "ie-ko") + "'>" + (x[1] ? "✔" : "à revoir") + "</span>"));
       });
-      (o.corrections || []).forEach(function (c) { w.appendChild(el("div", "ie-ctx", "<b>" + esc(c.avant) + "</b> → <b>" + esc(c.apres) + "</b><br>" + esc(c.note || ""))); });
+      var avance = false; try { if (window.DiisooCorrection) { window.DiisooCorrection.ecrit(w, texte, { consigne: s.q, min: T.min, type: k === "t2" ? "essay" : "letter", formel: s.formel }); avance = true; } } catch (e) {}
+      if (!avance) (o.corrections || []).forEach(function (c) { w.appendChild(el("div", "ie-ctx", "<b>" + esc(c.avant) + "</b> → <b>" + esc(c.apres) + "</b><br>" + esc(c.note || ""))); });
       w.appendChild(el("div", "ie-note", "Ce retour ne lit pas le sens de ton texte. Montre-le à ton professeur pour un avis complet."));
       w.appendChild(bouton("ie-p", "Améliorer mon texte", function () { ecrire(k, i); }));
       w.appendChild(bouton("", "Autre sujet", function () { sujets(k); }));

@@ -113,6 +113,7 @@
         if (c.opt.examen) return c.suivant();
         go.remove(); ta.disabled = true;
         w.appendChild(el("div", "ie-ctx", "<b>Contrôle automatique</b> (pas une note officielle)<br>" + ver.map(function (z) { return (z[1] ? '<span class="ie-ok">✓</span> ' : '<span class="ie-ko">✗</span> ') + ui.esc(z[0]); }).join("<br>")));
+        try { window.DiisooCorrection.ecrit(w, ta.value, { consigne: x.t, min: x.min, type: "libre" }); } catch (e) {}
         w.appendChild(el("div", "ie-ctx", "<b>Texte :</b> " + ui.esc(x.t))); c.btnSuite(c.suivant);
       });
     } };

@@ -103,7 +103,7 @@
       });
       var go = ui.bouton("ie-p", opt.examen ? (k + 1 >= items.length ? "Terminer" : "Suivant →") : "Corriger", function () {
         it.qs.forEach(function (q, qi) { R.tot++; if (rep[qi] === q.b) R.ok++; });
-        if (opt.examen) { arreterVoix(); return suivant(); }
+        if (opt.examen) { (R.revue = R.revue || []).push({ titre: it.tache, texte: it.texte, audio: it.audio, qs: it.qs, rep: rep.slice() }); arreterVoix(); return suivant(); }
         arreterVoix(); go.remove();
         var boxes = w.querySelectorAll("div[style]");
         it.qs.forEach(function (q, qi) {
@@ -114,6 +114,7 @@
           });
         });
         if (it.audio) w.appendChild(el("div", "ie-ctx", "<b>Texte :</b> " + ui.esc(it.audio)));
+        try { window.DiisooCorrection.qcm(w, { texte: it.texte, audio: it.audio, qs: it.qs, rep: rep }); } catch (e) {}
         btnSuite(suivant);
       });
       w.appendChild(go);
@@ -197,7 +198,9 @@
         else if (email) { ver.push(["Formule d'appel (Dear…)", /\b(dear|hello|hi)\b/i.test(t)]); ver.push(["Formule de fin (Sincerely, Best regards…)", /(sincerely|regards|thank you|thanks|yours)/i.test(t)]); ver.push(["Demande claire (please / could / would)", /\b(please|could you|would you|i would like|i am writing)\b/i.test(t)]); }
         else { ver.push(["Opinion claire (I think / I believe / In my opinion)", /\b(i think|i believe|in my opinion|i agree|i disagree|i would argue)\b/i.test(t)]); ver.push(["Raison ou exemple (because / for example)", /\b(because|for example|for instance|since)\b/i.test(t)]); ver.push(["Lien avec un autre étudiant (Anna / Tom… said)", /\b(however|also|agree with|disagree with|unlike|as .* said|mentioned)\b/i.test(t)]); }
         var sc = ver.filter(function (z) { return z[1]; }).length; R.ecr.push({ n: n, sc: sc, tot: ver.length });
-        if (opt.examen) return suivant();
+        var oc = { consigne: libre || email ? x.s : x.a + " " + x.b, points: x.pts || [], min: min, type: email ? "email" : libre ? "libre" : "discussion" };
+        if (opt.examen) { (R.revue = R.revue || []).push({ ecrit: t, opts: oc, titre: it.tache }); return suivant(); }
+        setTimeout(function () { try { window.DiisooCorrection.ecrit(w, t, oc); } catch (e) {} }, 0);
         go.remove(); ta.disabled = true;
         w.appendChild(el("div", "ie-ctx", "<b>Contrôle automatique</b> (pas une note officielle)<br>" + ver.map(function (z) { return (z[1] ? '<span class="ie-ok">✓</span> ' : '<span class="ie-ko">✗</span> ') + ui.esc(z[0]); }).join("<br>")));
         w.appendChild(el("p", "ie-note", "Relis ton texte : grammaire, précision, organisation. Un enseignant peut le corriger avec toi."));
@@ -275,6 +278,7 @@
     ui.vider(); ui.entete("Résultat", retour); var w = ui.racine();
     if (R.tot) { var p = Math.round(R.ok / R.tot * 100); w.appendChild(el("h2", "", R.ok + " / " + R.tot + " · " + p + " %")); w.appendChild(el("p", "", p >= 70 ? "Très bien. Passe à la tâche suivante." : "Refais cette tâche et lis bien les corrections.")); }
     else w.appendChild(el("p", "", "Terminé. Relis tes textes."));
+    revue(w, R);
     w.appendChild(ui.bouton("ie-p", "Continuer", retour));
   }
   function menuBlanc() {
@@ -317,7 +321,22 @@
     w.appendChild(el("h2", "", "Estimation globale : niveau " + niveau(g)));
     w.appendChild(el("div", "ie-note", "Estimation Diisoo à partir de questions d'entraînement. Ce n'est pas un score TOEFL officiel. Le Writing libre est vérifié automatiquement (longueur, structure), pas noté par un examinateur. Le Speaking s'entraîne à part."));
     var h = hist(); h.push({ t: titre, p: g, d: Date.now() }); try { localStorage.setItem(LS, JSON.stringify(h.slice(-20))); } catch (e) {}
+    ["reading", "listening", "writing"].forEach(function (k) { if (res[k]) revue(w, res[k]); });
     w.appendChild(ui.bouton("ie-p", "Retour au parcours TOEFL", accueil));
+  }
+  function revue(w, R) {
+    var C = window.DiisooCorrection; if (!C || !R.revue || !R.revue.length) return;
+    R.revue.forEach(function (x, i) {
+      var d = el("details", ""), s = el("summary", "", "Correction " + (i + 1) + " · " + ui.esc(x.titre || "")), fait = false;
+      s.style.cssText = "min-height:44px;cursor:pointer"; d.appendChild(s);
+      d.addEventListener("toggle", function () {
+        if (!d.open || fait) return; fait = true;
+        if (x.ecrit != null) return void C.ecrit(d, x.ecrit, x.opts);
+        if (x.texte || x.audio) d.appendChild(el("div", "ie-ctx", ui.esc(x.texte || x.audio).replace(/\n/g, "<br>")));
+        C.qcm(d, x);
+      });
+      w.appendChild(d);
+    });
   }
 
   /* ---------- test d'entrée commun (TOEFL, TOEIC, Duolingo) ---------- */

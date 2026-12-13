@@ -202,7 +202,7 @@
       function terminer() {
         if (fait) return; fait = true; stop();
         var n = O.nbMots(ta.value), a = O.analyse("t2", ta.value, false), bons = a.c.filter(function (x) { return x[1]; }).length;
-        M.res.push({ k: "writing", titre: "Writing Task 2", bons: bons, total: a.c.length, taux: Math.round(bons * 100 / a.c.length), mots: n, crit: a.c }); suite();
+        M.res.push({ k: "writing", titre: "Writing Task 2", bons: bons, total: a.c.length, taux: Math.round(bons * 100 / a.c.length), mots: n, crit: a.c, txt: ta.value, sujet: suj.q, min: T.min }); suite();
       }
       w.appendChild(bouton("ie-p", "Terminer cette partie", function () { if (O.nbMots(ta.value) < 1 || window.confirm("Envoyer ta rédaction ?")) terminer(); }));
       minuteur(T.minutes * 60, terminer);
@@ -228,6 +228,12 @@
       var faibles = tous.filter(function (r) { return r.taux < 50; }).map(function (r) { return NOM[r.k]; });
       if (forts.length) w.appendChild(el("div", "ie-note", "Points forts : " + forts.join(", ")));
       if (faibles.length) w.appendChild(el("div", "ie-note", "À travailler en priorité : " + faibles.join(", ") + ". Reprends l'entraînement de cette compétence dans le menu IELTS."));
+      tous.forEach(function (r) {
+        if (r.k !== "writing" || !r.txt || !window.DiisooCorrection) return;
+        var d = el("details", "", ""), fait = false; d.appendChild(el("summary", "", "Correction de ta rédaction"));
+        d.addEventListener("toggle", function () { if (d.open && !fait) { fait = true; window.DiisooCorrection.ecrit(d, r.txt, { consigne: r.sujet, min: r.min, type: "essay" }); } });
+        w.appendChild(d);
+      });
       obj.forEach(function (r) {
         var ko = (r.det || []).filter(function (x) { return !x.ok; });
         if (!ko.length) return;
