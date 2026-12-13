@@ -1081,6 +1081,7 @@ function prononciationWolof(texte) {
 async function _speak(text, lang, rate, key, keepSeq) {
     stopAllAudio(keepSeq);
     text = (text || "").trim().slice(0, 500);
+    if (/^fr/i.test(lang || "")) return lireFrancais(text, key);
     if (lang === "wo" && window.voixHumaine) {
         const url = await window.voixHumaine.url(text);
         if (url) {
@@ -1115,6 +1116,35 @@ async function _speak(text, lang, rate, key, keepSeq) {
     return ok;
 }
 function speak(text, lang, rate, key) { return _speak(text, lang, rate, key, false); }
+
+/* Français : voix française du téléphone (jamais la voix anglaise). Sans voix, on continue en silence : le texte reste à l'écran. */
+function lireFrancais(text, key) {
+    return new Promise(resolve => {
+        const synth = window.speechSynthesis;
+        const myToken = audioToken;
+        let garde = null, fini = false;
+        const finir = (ok) => {
+            if (fini) return;
+            fini = true; clearTimeout(garde);
+            if (myToken === audioToken) { pendingResolve = null; audioBusy = false; if (key) heardKeys.add(key); refreshPracticeButtons(); }
+            resolve(ok && myToken === audioToken);
+        };
+        if (!text || !synth) return finir(false);
+        try {
+            synth.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "fr-FR";
+            const v = synth.getVoices().find(x => /^fr/i.test(x.lang));
+            if (v) u.voice = v;
+            u.onend = () => finir(true);
+            u.onerror = () => finir(false);
+            audioBusy = true; refreshPracticeButtons();
+            pendingResolve = () => { try { synth.cancel(); } catch (e) {} finir(false); };
+            garde = setTimeout(() => finir(true), 3000 + text.length * 100);
+            synth.speak(u);
+        } catch (e) { finir(false); }
+    });
+}
 
 /* Fichier audio (ex. MP3 wolof). Résout true (fini), false (interrompu), null (erreur de lecture). */
 function playAudioFile(url, key, keepSeq) {
