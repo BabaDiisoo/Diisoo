@@ -15432,6 +15432,16 @@ try{
 
   /* ---------- v2 : enregistrement vocal envoye a Gemini (comprend les accents, marche partout) ---------- */
   var MAXREC = 15000;
+  /* retire le silence avant et après la parole (marge de 0,25 s) ; garde tout si la voix est très faible */
+  function rogner(b, sr) {
+    var max = 0, i, d = 0, f = b.length - 1;
+    for (i = 0; i < b.length; i++) if (Math.abs(b[i]) > max) max = Math.abs(b[i]);
+    var seuil = max * 0.04; if (max < 0.02) return b;
+    while (d < f && Math.abs(b[d]) < seuil) d++;
+    while (f > d && Math.abs(b[f]) < seuil) f--;
+    var m = Math.round(sr * 0.25);
+    return b.subarray(Math.max(0, d - m), Math.min(b.length, f + m + 1));
+  }
   function aWav(buf, sr) {
     var n = buf.length, v = new DataView(new ArrayBuffer(44 + n * 2));
     function ec(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
@@ -15447,10 +15457,10 @@ try{
       var AC = window.AudioContext || window.webkitAudioContext, c = new AC();
       return new Promise(function (ok, ko) { c.decodeAudioData(ab, ok, function (e) { try { c.close(); } catch (x) {} ko(e); }); }).then(function (au) {
         try { c.close(); } catch (e) {}
-        var len = Math.max(1, Math.ceil(au.duration * 16000)), oc = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, len, 16000);
+        var len = Math.max(1, Math.ceil(au.duration * 12000)), oc = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, len, 12000);
         var src = oc.createBufferSource(); src.buffer = au; src.connect(oc.destination); src.start(0);
         return new Promise(function (ok2, ko2) { var r = oc.startRendering(); if (r && r.then) r.then(ok2, ko2); else oc.oncomplete = function (e) { ok2(e.renderedBuffer); }; });
-      }).then(function (rb) { return { wav: aWav(rb.getChannelData(0), 16000), duree: rb.duration }; });
+      }).then(function (rb) { return { wav: aWav(rogner(rb.getChannelData(0), 12000), 12000), duree: rb.duration }; });
     });
   }
   function vocalDispo() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && (window.AudioContext || window.webkitAudioContext) && !window.__convSansVocal); }
@@ -15482,7 +15492,7 @@ try{
           iv = setInterval(function () { var s = Math.floor((Date.now() - t0) / 1000), e = $("dcv-t"); if (e) e.textContent = Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); if (Date.now() - t0 > MAXREC) arreter(false); }, 250);
         }).catch(function () { sortir({ texte: "", indispo: true }); });
       }
-      bt.addEventListener("pointerdown", function (ev) { ev.preventDefault(); tenu = true; try { bt.setPointerCapture(ev.pointerId); } catch (e) {} demarrerRec(ev); });
+      bt.addEventListener("pointerdown", function (ev) { ev.preventDefault(); tenu = true; try { stopAllAudio(); } catch (e) {} /* la personne prend la parole : la voix se tait */ try { bt.setPointerCapture(ev.pointerId); } catch (e) {} demarrerRec(ev); });
       bt.addEventListener("pointermove", function (ev) { if (rec && ev.clientX - debut < -90) { var h = $("dcv-heard"); if (h) h.textContent = "🗑️ Annulé"; arreter(true); } });
       bt.addEventListener("pointerup", function () { tenu = false; if (rec) arreter(false); });
       bt.addEventListener("pointercancel", function () { tenu = false; if (rec) arreter(true); });
@@ -15502,19 +15512,19 @@ try{
     if (!S || mon !== S.jeton) return Promise.resolve();
     var dernierIA = S.hist.length ? S.hist[S.hist.length - 1].content : "";
     var pct = Math.round(i / TOURS * 100);
-    ov.innerHTML = entete(pct) + '<div class="zone"><div class="ia">' + esc(dernierIA) + '</div><div id="dcv-fix"></div><div class="moi" id="dcv-heard" style="visibility:hidden"></div></div>' +
+    ov.innerHTML = entete(pct) + '<div class="zone"><div class="ia">' + esc(dernierIA) + '</div><div id="dcv-fix">' + (S.retour || "") + '</div><div class="moi" id="dcv-heard" style="visibility:hidden"></div></div>' +
       '<div class="orb" id="dcv-orb">🔊</div><div class="msg" id="dcv-msg">Écoute...</div><div id="dcv-rec"></div>' +
       '<div class="row" style="margin-top:10px"><button class="b" type="button" id="dcv-skip">Passer</button></div>';
     liens();
     var passer = false;
     $("dcv-skip").onclick = function () { passer = true; try { S.h && S.h.stop(); } catch (e) {} };
-    return dire(dernierIA).then(function () {
+    var vocal = vocalDispo(), voix = dire(dernierIA); S.vocal = vocal;
+    return (vocal ? Promise.resolve() : voix).then(function () {
       if (!S || mon !== S.jeton) return null;
       var o = $("dcv-orb"), m = $("dcv-msg"), hh = $("dcv-heard");
       if (o) { o.textContent = "🎙️"; o.className = "orb on"; }
       if (m) m.textContent = "À toi : réponds en anglais";
       if (hh) hh.style.visibility = "visible";
-      var vocal = vocalDispo(); S.vocal = vocal;
       return vocal ? enregistrer(mon) : ecouter(mon);
     }).then(function (r) {
       if (!S || mon !== S.jeton || !r) return null;
@@ -15534,14 +15544,11 @@ try{
         S.hist.push({ role: "user", content: r.texte });
         S.hist.push({ role: "assistant", content: d.reply });
         if (d.fix && d.fix.trim().toLowerCase() !== r.texte.trim().toLowerCase()) S.fixes.push({ avant: r.texte, apres: d.fix, tip: d.tip || "" });
-        var z = $("dcv-fix");
-        if (z && d.fix && d.fix.trim().toLowerCase() !== r.texte.trim().toLowerCase()) z.innerHTML = '<div class="fix"><b>Mieux :</b> ' + esc(d.fix) + (d.tip ? '<div class="tip">💡 ' + esc(d.tip) + '</div>' : '') + '</div>';
-        else if (z) z.innerHTML = '<div class="fix"><b>✅ Très bien !</b></div>';
-        return pause(d.fix ? 2600 : 1200).then(function () {
-          if (!S || mon !== S.jeton) return null;
-          if (i + 1 >= TOURS) return bilan();
-          return jouer(i + 1, mon);
-        });
+        S.retour = d.fix && d.fix.trim().toLowerCase() !== r.texte.trim().toLowerCase()
+          ? '<div class="fix">Tu as dit : « ' + esc(r.texte) + ' »<br><b>Mieux :</b> ' + esc(d.fix) + (d.tip ? '<div class="tip">💡 ' + esc(d.tip) + '</div>' : '') + '</div>'
+          : '<div class="fix"><b>✅ Très bien !</b></div>';
+        if (i + 1 >= TOURS) return bilan();
+        return jouer(i + 1, mon);
       });
     });
   }
