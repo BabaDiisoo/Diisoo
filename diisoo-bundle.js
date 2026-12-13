@@ -15858,7 +15858,7 @@ try{
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
 
   var EX = [
-    ["ielts", "🇬🇧", "IELTS", "Life Skills A1"], ["toefl", "🎓", "TOEFL", "Écoute + micro"],
+    ["ielts", "🇬🇧", "IELTS", ""], ["toefl", "🎓", "TOEFL", "Écoute + micro"],
     ["toeic", "💼", "TOEIC", "Speaking"], ["duolingo", "🦉", "Duolingo", "English Test"],
     ["cambridge_a2", "📘", "Cambridge A2", "Key"], ["cambridge_b1", "📗", "Cambridge B1", "Preliminary"],
     ["pte", "🧪", "PTE", "Academic"], ["business", "🎯", "Business", "Simulation pro"]
