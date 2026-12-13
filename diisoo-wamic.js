@@ -5,7 +5,7 @@
    - chrono visible, vibration, couleur verte, meme libelle partout */
 (function () {
   "use strict";
-  var RX = /^\s*practice(GeneralWord|BusinessPhrase|Word)\(/;
+  var RX = /^\s*practice(GeneralWord|BusinessPhrase|Word|Reponse)\(/;
   var holdBtn = null, startX = 0, t0 = 0, timer = null, cancelled = false, pill = null;
 
   /* CSS */

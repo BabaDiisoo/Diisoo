@@ -5613,7 +5613,7 @@ window.__micHandle = null; window.__micReleased = false;
         const b = ev.target.closest && ev.target.closest("[data-practice]");
         if (!b || b.disabled || holdBtn) return;
         const code = b.getAttribute("onclick");
-        if (!code || !/^\s*practice(GeneralWord|BusinessPhrase|Word)\(/.test(code)) return;
+        if (!code || !/^\s*practice(GeneralWord|BusinessPhrase|Word|Reponse)\(/.test(code)) return;
         ev.preventDefault();
         holdBtn = b;
         window.__micReleased = false; window.__micHandle = null;
@@ -5625,7 +5625,7 @@ window.__micHandle = null; window.__micReleased = false;
     /* Le clic tactile/souris est absorbé (déjà traité à l'appui) ; le clavier (detail 0) reste possible. */
     document.addEventListener("click", (ev) => {
         const b = ev.target.closest && ev.target.closest("[data-practice]");
-        if (b && ev.detail > 0 && /^\s*practice(GeneralWord|BusinessPhrase|Word)\(/.test(b.getAttribute("onclick") || "")) { ev.stopPropagation(); ev.preventDefault(); }
+        if (b && ev.detail > 0 && /^\s*practice(GeneralWord|BusinessPhrase|Word|Reponse)\(/.test(b.getAttribute("onclick") || "")) { ev.stopPropagation(); ev.preventDefault(); }
     }, { capture: true });
     document.addEventListener("contextmenu", (ev) => {
         if (ev.target.closest && ev.target.closest("[data-practice]")) ev.preventDefault();

@@ -164,6 +164,41 @@
   function ligne(b, gras, txt, couleur) { var p = el("div", "", "margin-top:4px"); if (gras) p.appendChild(el("b", gras + " ", couleur ? "color:" + couleur : "")); p.appendChild(g.document.createTextNode(txt || "")); b.appendChild(p); }
 
   /* items : { texte, audio, qs:[{p,o,b}], rep:[indice choisi] } */
+  /* Meme bouton « Maintiens pour parler » que dans les leçons, pour répéter la bonne réponse. */
+  function parler(boite, phrase) {
+    phrase = String(phrase || "").trim();
+    if (phrase.split(/\s+/).length < 3 || /\d/.test(phrase) || typeof window.startListening !== "function") return;
+    var rang = el("div"), ecouter = el("button", "🔊 Écouter"), dire = el("button", "🎤 Maintiens pour parler"), res = el("div");
+    var style = "min-height:44px;padding:0 14px;border-radius:999px;border:0;font-size:12px;font-weight:700;margin:8px 8px 0 0;";
+    ecouter.type = dire.type = "button";
+    ecouter.style.cssText = style + "background:#1E2740;color:#E9EDEF";
+    dire.style.cssText = style;
+    ecouter.onclick = function () { try { window.speak(phrase, "en-US", 0.9); } catch (e) {} };
+    dire.setAttribute("onclick", "practiceReponse(this)");
+    dire.setAttribute("data-practice", "rep:" + phrase);
+    dire.setAttribute("data-gate", "0");
+    dire.dataset.phrase = phrase;
+    res.style.cssText = "font-size:13px;margin-top:6px";
+    rang.appendChild(ecouter); rang.appendChild(dire); boite.appendChild(rang); boite.appendChild(res);
+    dire.resultat = res;
+  }
+  window.practiceReponse = async function (btn) {
+    var res = btn.resultat, phrase = btn.dataset.phrase;
+    function dit(texte, couleur) { res.textContent = texte; res.style.color = couleur || ""; }
+    dit("🎤 Parle... relâche pour valider", "#F0906B");
+    try { window.stopAllAudio(); } catch (e) {}
+    var h = window.startListening("en-US", 15000, true);
+    window.__micHandle = h; if (window.__micReleased) h.stop();
+    var r = await h.promise;
+    if (r.error === "not-allowed" || r.error === "service-not-allowed") return dit("Micro bloqué. Autorise le micro dans le navigateur.");
+    if (r.unsupported) return dit("La reconnaissance vocale n'est pas disponible sur ce navigateur. Utilise Chrome.");
+    if (!r.text) return dit("Rien entendu. Garde le bouton enfoncé pendant que tu parles.");
+    var entendu = window.normalize(r.text), cible = window.normalize(phrase);
+    if (window.voixJuste(entendu, cible)) dit("✅ Bien dit ! J'ai entendu : « " + entendu + " »", "#5FC98F");
+    else dit("J'ai entendu : « " + entendu + " ». Réessaie.", "#F3A94E");
+    try { res.insertAdjacentHTML("beforeend", window.voixHeatmap(entendu, cible)); } catch (e) {}
+  };
+
   function qcm(w, it) {
     var source = it.texte || it.audio || "";
     it.qs.forEach(function (q, i) {
@@ -180,6 +215,7 @@
       }
       if (q.e) ligne(b, "Explication :", q.e);
       if (!juste) ligne(b, "Méthode :", t[3]);
+      parler(b, q.o[q.b]);
       w.appendChild(b);
     });
     var f = faibles();

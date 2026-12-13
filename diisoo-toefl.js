@@ -13,10 +13,10 @@
     if (DATA) return Promise.resolve(DATA);
     return fetch("toefl-data.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { DATA = d; return d; });
   }
-  var PLEIN = null;
-  function chargerPlein() {
-    if (PLEIN) return Promise.resolve(PLEIN);
-    return fetch("toefl-full-test-01.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { PLEIN = d; return d; });
+  var PLEIN = {};
+  function chargerPlein(n) {
+    if (PLEIN[n]) return Promise.resolve(PLEIN[n]);
+    return fetch("toefl-full-test-0" + n + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { PLEIN[n] = d; return d; });
   }
   function nbMots(s) { var m = String(s || "").trim().match(/\S+/g); return m ? m.length : 0; }
   function mmss(s) { s = Math.max(0, s); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
@@ -48,7 +48,7 @@
   function section(nom, d) {
     if (nom === "reading") return [].concat(serie("ctw", d), serie("rdl", d), serie("ap", d));
     if (nom === "listening") return [].concat(serie("lcr", d), serie("conv", d), serie("ann", d), serie("talk", d));
-    return [].concat(serie("bas", d).slice(0, 5), serie("email", d).slice(0, 1), serie("disc", d).slice(0, 1));
+    return [].concat(mel(serie("bas", d)).slice(0, 10), mel(serie("email", d)).slice(0, 1), mel(serie("disc", d)).slice(0, 1));
   }
 
   /* ---------- exécuteur ---------- */
@@ -287,14 +287,16 @@
     [["Examen complet (Reading + Listening + Writing)", ["reading", "listening", "writing"]], ["Reading seul · 30 min", ["reading"]], ["Listening seul · 29 min", ["listening"]], ["Writing seul · 23 min", ["writing"]]].forEach(function (c) {
       w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { demarrerBlanc(c[0], c[1]); }));
     });
-    w.appendChild(el("h2", "", "Test complet modèle"));
-    w.appendChild(el("p", "ie-note", "Un test écrit au format officiel : Reading 50 items, Listening 47 items. Contenu créé par Diisoo."));
-    [["Reading · 50 items · 30 min", ["reading"]], ["Listening · 47 items · 29 min", ["listening"]], ["Reading + Listening", ["reading", "listening"]]].forEach(function (c) {
-      w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { demarrerBlanc("Test complet modèle · " + c[0], c[1], true); }));
+    [1, 2].forEach(function (n) {
+      w.appendChild(el("h2", "", "Test complet modèle " + n));
+      w.appendChild(el("p", "ie-note", "Un test écrit au format officiel : Reading 50 items, Listening 47 items. Contenu créé par Diisoo."));
+      [["Reading · 50 items · 30 min", ["reading"]], ["Listening · 47 items · 29 min", ["listening"]], ["Reading + Listening", ["reading", "listening"]]].forEach(function (c) {
+        w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { demarrerBlanc("Test complet modèle " + n + " · " + c[0], c[1], n); }));
+      });
     });
   }
   function demarrerBlanc(titre, parts, plein) {
-    (plein ? chargerPlein() : charger()).then(function (d) {
+    (plein ? chargerPlein(plein) : charger()).then(function (d) {
       var res = { reading: null, listening: null, writing: null }, i = 0;
       function suite() {
         if (i >= parts.length) return bilan(titre, res);
