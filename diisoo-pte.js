@@ -153,9 +153,9 @@
     w.appendChild(el("p", "ie-n", "Étape 2 · S'entraîner par type de question"));
     [["W", "✍️ Writing"], ["R", "📖 Reading"], ["L", "🎧 Listening"]].forEach(function (g) {
       w.appendChild(el("p", "ie-note", g[1]));
-      TYPES.filter(function (t) { return t[4] === g[0]; }).forEach(function (t) { w.appendChild(ui.bouton("", '<span class="ie-n">' + t[1] + '</span><div class="ie-s">' + t[2] + "</div>", function () { type(t); })); });
+      TYPES.filter(function (t) { return t[4] === g[0]; }).forEach(function (t) { var b = ui.bouton("", '<span class="ie-n">' + t[1] + '</span><div class="ie-s">' + t[2] + "</div>", function () { type(t); }); b.setAttribute("data-g", { R: "Lecture", L: "Écoute", W: "Écriture" }[t[4]]); w.appendChild(b); });
     });
-    w.appendChild(ui.bouton("", '<span class="ie-n">🎤 Speaking</span><div class="ie-s">Read Aloud, Repeat Sentence, Describe Image, Re-tell Lecture · analyse de ta voix</div>', function () { window.DiisooIelts.fermer(); try { window.DiisooExams2.ouvrir("pte"); } catch (e) {} }));
+    w.appendChild(ui.bouton("", '<span class="ie-n">🎤 Speaking</span><div class="ie-s">Read Aloud, Repeat Sentence, Describe Image, Re-tell Lecture · analyse de ta voix</div>', function () { window.DiisooIelts.fermer(); try { window.DiisooExams2.ouvrir("pte"); } catch (e) {} })).setAttribute("data-g", "Oral");
     w.appendChild(el("p", "ie-n", "Étape 3 · Te tester"));
     w.appendChild(ui.bouton("", '<span class="ie-n">⏱ Examen blanc (Writing, Reading, Listening)</span><div class="ie-s">Writing 40 min · Reading 27 min · Listening 35 min · une seule écoute</div>', menuBlanc));
     if (h.length) { var d = h[h.length - 1]; w.appendChild(el("div", "ie-note", "Dernier examen blanc : " + d.p + " % · niveau estimé " + K.niveau(d.p))); }

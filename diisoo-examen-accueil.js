@@ -17,13 +17,16 @@
     "#ie-ov .xo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
     "#ie-ov .xo-grid>button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3px;min-height:78px;padding:10px 10px 10px 12px;border-left:4px solid var(--xc,#2A3454)}" +
     "#ie-ov .xo-grid>button.ie-p{border:0;border-left:0}" +
-    "#ie-ov .xo-grid.xo-dense{grid-template-columns:1fr 1fr 1fr;gap:6px}" +
-    "#ie-ov .xo-dense>button{min-height:62px;padding:8px 6px 8px 8px}" +
-    "#ie-ov .xo-dense>button.xo-hero{min-height:60px;padding:8px 12px}" +
-    "#ie-ov .xo-dense .xo-i{font-size:18px}" +
+    "#ie-ov .xo-grid>.xo-g{grid-column:1/-1;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#F0906B;margin-top:4px}" +
+    "#ie-ov .xo-grid.xo-dense{grid-template-columns:1fr 1fr 1fr;gap:5px}" +
+    "#ie-ov .xo-dense>button{min-height:42px;padding:5px 6px 5px 7px;border-radius:12px;justify-content:center}" +
+    "#ie-ov .xo-grid.xo-dense>button.xo-hero{min-height:44px;padding:5px 12px}" +
+    "#ie-ov .xo-dense .xo-i{display:none}" +
+    "#ie-ov .xo-dense>button.xo-hero .xo-i{display:inline;font-size:16px}" +
     "#ie-ov .xo-dense .xo-t{font-size:11.5px}" +
     "#ie-ov .xo-dense .xo-s{display:none}" +
-    "#ie-ov .xo-dense>button.xo-hero .xo-s{display:block}" +
+    "#ie-ov .xo-dense>.xo-g{margin-top:1px;font-size:10.5px}" +
+    "#ie-ov .ie-w.xo:has(.xo-dense){gap:5px}" +
     "#ie-ov .xo-i{font-size:22px;line-height:1}" +
     "#ie-ov .xo-t{font-size:14px;font-weight:800;line-height:1.15;color:#F6F1E7}" +
     "#ie-ov .xo-s{font-size:11.5px;color:#A69C86;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}" +
@@ -84,7 +87,13 @@
     var grille = document.createElement("div"); grille.className = "xo-grid" + (tuiles.length > 8 ? " xo-dense" : "");
     var hero = tuiles.filter(function (x) { return x.b.classList.contains("ie-p"); })[0];
     var ordre = hero ? [hero].concat(tuiles.filter(function (x) { return x !== hero; })) : tuiles;
+    /* rangement methodique : commencer, puis Lecture, Ecoute, Ecriture, Oral, puis se tester */
+    var rangs = { "Lecture": 1, "Écoute": 2, "Écriture": 3, "Oral": 4 }, parComp = ordre.some(function (x) { return x.b.getAttribute("data-g"); }), courant = "";
+    function groupe(x) { if (x === hero) return ""; var g = x.b.getAttribute("data-g"); if (g) return g; return x.etape === 3 ? "Te tester" : x.etape === 1 ? "" : "S'entraîner"; }
+    function rang(x) { var g = groupe(x); return x === hero ? -1 : g === "" ? 0 : rangs[g] || (g === "Te tester" ? 9 : 5); }
+    if (parComp) { ordre = ordre.slice().sort(function (a, b) { return rang(a) - rang(b); }); if (leg.parentNode) leg.parentNode.removeChild(leg); }
     ordre.forEach(function (x) {
+      if (parComp && groupe(x) && groupe(x) !== courant) { courant = groupe(x); var tg = document.createElement("div"); tg.className = "xo-g"; tg.textContent = courant; grille.appendChild(tg); }
       var b = x.b, nEl = b.querySelector(".ie-n"), sEl = b.querySelector(".ie-s");
       var titre = texte(nEl) || texte(b), sous = texte(sEl);
       var ic = EMOJI_DEBUT.test(titre) ? "" : icone(titre);
@@ -99,7 +108,9 @@
       else { b.appendChild(tx); tx.style.display = "contents"; b.style.setProperty("--xc", COUL[x.etape] || "#2A3454"); }
       grille.appendChild(b);
     });
-    w.insertBefore(grille, w.querySelector(".xo-leg") ? w.querySelector(".xo-leg").nextSibling : marq.nextSibling);
+    /* une competence avec une seule tuile prend toute la largeur */
+    Array.prototype.forEach.call(grille.querySelectorAll(".xo-g"), function (g) { var t = g.nextElementSibling; if (t && (!t.nextElementSibling || t.nextElementSibling.className === "xo-g")) t.style.gridColumn = "1 / -1"; });
+    w.insertBefore(grille, w.querySelector(".xo-leg") ? w.querySelector(".xo-leg").nextSibling : (w.querySelector(".xo-chip") || top).nextSibling);
     notes.forEach(function (n) { w.appendChild(n); });
     pied.forEach(function (p) { w.appendChild(p); });
   }

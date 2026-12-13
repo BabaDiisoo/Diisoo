@@ -13413,6 +13413,8 @@ try{
     "#dii-fmt .fm-sc .d{flex:1;font-size:13px;color:#C9BFA8;line-height:1.4}#dii-fmt .fm-sc .d b{display:block;font-size:16px;color:#F6F1E7;margin-bottom:2px}" +
     "#dii-fmt .fm-hr{font-size:12px;color:#8C8064;text-align:center;margin:4px 0}" +
     "#dii-fmt .fm-tl{margin:8px 0}#dii-fmt .fm-tl div{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #1b2542;font-size:14px;font-weight:700}#dii-fmt .fm-tl em{margin-left:auto;font-style:normal;font-size:11px;color:#8C8064;font-weight:700}" +
+    "#dii-fmt .fm-tl.fm-2{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}#dii-fmt .fm-tl.fm-2>div{font-size:11.5px;padding:4px 0;gap:4px}#dii-fmt .fm-tl.fm-2 em{font-size:10px;white-space:nowrap}" +
+    "#dii-fmt .fm-grid.fm-num{grid-template-columns:repeat(6,1fr);gap:5px;margin:4px 0}#dii-fmt .fm-num .fm-tc{min-height:42px;padding:4px 0;border-radius:10px;text-align:center}#dii-fmt .fm-grid.fm-num .fm-tc{display:block}#dii-fmt .fm-grid.fm-num .fm-tc b{display:block;width:auto;height:auto;line-height:34px;border:0;background:none;font-size:15px}#dii-fmt .fm-grid.fm-num .fm-tc small{display:none}" +
     "#dii-fmt .fm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}" +
     "#dii-fmt .fm-tc{border:1.5px solid #2a3558;border-radius:16px;background:#121a30;color:#F6F1E7;padding:12px 10px;text-align:left;min-height:84px}#dii-fmt .fm-tc b{display:block;font-size:22px;color:#F3A94E}#dii-fmt .fm-tc small{font-size:12px;color:#A69C86;line-height:1.3}#dii-fmt .fm-tc.l{opacity:.6}" +
     "#dii-fmt .fm-st{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}" +
@@ -13609,11 +13611,15 @@ try{
       br.onclick = function () { lancer(cle, rp.ti, rp.k); };
       box.appendChild(br);
     }
-    var grille = el("div", "fm-grid");
+    /* beaucoup de tests : grille de numeros, tout est visible sans faire defiler */
+    var dense = ex.tests.length > 8;
+    if (dense) { tl.classList.add("fm-2"); box.appendChild(el("div", "fm-hr", "Choisis un test : chaque numéro est un thème différent")); }
+    var grille = el("div", "fm-grid" + (dense ? " fm-num" : ""));
     ex.tests.forEach(function (t, i) {
       var verrou = i >= (ex.gratuits || 1) && !libre;
       var b = el("button", "fm-tc" + (verrou ? " l" : "")); b.type = "button";
       b.innerHTML = "<b>" + (verrou ? "⭐ " : "") + (i + 1) + "</b><small>" + esc(t.titre) + "</small>";
+      b.title = t.titre; b.setAttribute("aria-label", "Test " + (i + 1) + " : " + t.titre);
       b.onclick = function () {
         if (verrou) { try { toast("Ce test est réservé aux abonnés Diisoo Plus."); openPremium(); } catch (e) {} return; }
         lancer(cle, i);
@@ -13892,7 +13898,7 @@ try{
     }
     function decrire(e) {
       e.visible = "";
-      { var b = cadre(e.titre, e.prog); puce(b, courte(e.tache.consigne)); support(b, e); bouton(b, "🎙️ Commencer à parler", function () { parler(e); }); }
+      { var b = cadre(e.titre, e.prog); puce(b, courte(e.tache.consigne)); support(b, e); bouton(b, "🎙️ Commencer à parler", function () { parler(e); }); bouton(b, "🔊 Écouter la consigne", function () { try { speak("Look at the picture and describe what you see.", "en-US", 0.9); } catch (x) {} }, "s"); }
     }
 
     function resultat(e, res, dur) {
@@ -15885,12 +15891,9 @@ try{
       big.querySelector(".xh-n").innerHTML = "Entretien consulaire<small>Simulation réservée aux clients de l'agence</small>";
     }
     var g = document.createElement("div"); g.className = "xh-g";
-    /* Débutant : 2 examens visibles (IELTS, TOEFL), les 6 autres derrière « Voir tous les examens » */
-    var plus = [];
-    EX.forEach(function (e, k) { var bt = btn(e[0] === "business" ? "xh-biz" : "", e[1], e[2], e[3], function () { ouv(e[0]); }); if (k >= 2) { bt.style.display = "none"; plus.push(bt); } g.appendChild(bt); });
+    /* Tous les examens sont visibles d'un coup : rien a derouler */
+    EX.forEach(function (e) { g.appendChild(btn(e[0] === "business" ? "xh-biz" : "", e[1], e[2], e[3], function () { ouv(e[0]); })); });
     h.appendChild(g);
-    var vt = btn("xh-more", "➕", "Voir tous les examens", "TOEIC, Duolingo, Cambridge, PTE, Business", function () { plus.forEach(function (x) { x.style.display = "flex"; }); vt.style.display = "none"; });
-    vt.style.minHeight = "48px"; h.appendChild(vt);
     var l = document.createElement("div"); l.className = "xh-l"; l.textContent = "S'entraîner avant"; h.appendChild(l);
     var g2 = document.createElement("div"); g2.className = "xh-g";
     g2.appendChild(btn("", "🗣️", "Parle", "Seul, avec correction", function () { ouv("parle"); }));

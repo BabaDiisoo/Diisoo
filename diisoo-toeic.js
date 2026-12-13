@@ -39,8 +39,8 @@
     w.appendChild(ui.bouton("ie-p", "Voir le format officiel", formatEcran));
     w.appendChild(ui.bouton("", '<span class="ie-n">🧭 Test d\'entrée · 12 questions</span><div class="ie-s">' + K.entreeNiv("toeic") + "</div>", function () { K.entree("toeic", accueil); }));
     w.appendChild(el("p", "ie-n", "Étape 2 · S'entraîner par partie"));
-    PARTS.forEach(function (p) { w.appendChild(ui.bouton("", '<span class="ie-n">' + (p[3] === "L" ? "🎧 " : "📖 ") + p[1] + '</span><div class="ie-s">' + p[2] + "</div>", function () { part(p); })); });
-    w.appendChild(ui.bouton("", '<span class="ie-n">🎤 Speaking & Writing</span><div class="ie-s">Entraînement oral avec analyse de ta voix</div>', function () { window.DiisooIelts.fermer(); try { window.DiisooExams2.ouvrir("toeic"); } catch (e) {} }));
+    PARTS.forEach(function (p) { var b = ui.bouton("", '<span class="ie-n">' + (p[3] === "L" ? "🎧 " : "📖 ") + p[1] + '</span><div class="ie-s">' + p[2] + "</div>", function () { part(p); }); b.setAttribute("data-g", p[3] === "L" ? "Écoute" : "Lecture"); w.appendChild(b); });
+    w.appendChild(ui.bouton("", '<span class="ie-n">🎤 Speaking & Writing</span><div class="ie-s">Entraînement oral avec analyse de ta voix</div>', function () { window.DiisooIelts.fermer(); try { window.DiisooExams2.ouvrir("toeic"); } catch (e) {} })).setAttribute("data-g", "Oral");
     w.appendChild(el("p", "ie-n", "Étape 3 · Te tester"));
     w.appendChild(ui.bouton("", '<span class="ie-n">⏱ Examen blanc (format réduit au tiers)</span><div class="ie-s">Listening 14 min · Reading 25 min · une seule écoute</div>', menuBlanc));
     if (h.length) { var d = h[h.length - 1]; w.appendChild(el("div", "ie-note", "Dernier examen blanc : " + ui.esc(d.t) + " · " + d.p + " % · niveau estimé " + K.niveau(d.p))); }
@@ -83,7 +83,8 @@
       function suite() {
         if (i >= secs.length) return bilan(titre, res);
         var s = secs[i++], its = [];
-        PARTS.forEach(function (p) { if (p[3] === s) its = its.concat(items(p[0], d)); });
+        var NB = { p1: 6, p2: 10, p3: 3, p4: 3, p5: 12, p6: 2, p7: 4 }; /* format reduit : meme taille quand la banque grandit */
+        PARTS.forEach(function (p) { if (p[3] === s) its = its.concat(K.mel(items(p[0], d)).slice(0, NB[p[0]])); });
         K.lancer("TOEIC · " + (s === "L" ? "Listening" : "Reading"), its, { examen: true, minutes: s === "L" ? 14 : 25, retour: menuBlanc }, function (R, force) {
           res[s] = R;
           if (i < secs.length) { ui.vider(); ui.entete("Partie suivante", function () {}); ui.racine().appendChild(el("p", "", (force ? "Temps écoulé. " : "") + "Partie terminée. Respire, la suite arrive.")); ui.racine().appendChild(ui.bouton("ie-p", "Continuer", suite)); }

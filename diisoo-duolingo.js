@@ -83,8 +83,8 @@
     w.appendChild(ui.bouton("ie-p", "Voir le format officiel", format));
     w.appendChild(ui.bouton("", '<span class="ie-n">🧭 Test d\'entrée · 12 questions</span><div class="ie-s">' + K.entreeNiv("duolingo") + "</div>", function () { K.entree("duolingo", accueil); }));
     w.appendChild(el("p", "ie-n", "Étape 2 · S'entraîner par type de question"));
-    TYPES.forEach(function (t) { w.appendChild(ui.bouton("", '<span class="ie-n">' + t[3] + " " + t[1] + '</span><div class="ie-s">' + t[2] + "</div>", function () { type(t); })); });
-    w.appendChild(ui.bouton("", '<span class="ie-n">🎤 Speak About the Photo, Read Then Speak</span><div class="ie-s">Entraînement oral avec analyse de ta voix</div>', function () { window.DiisooIelts.fermer(); try { window.DiisooExams2.ouvrir("duolingo"); } catch (e) {} }));
+    TYPES.forEach(function (t) { var b = ui.bouton("", '<span class="ie-n">' + t[3] + " " + t[1] + '</span><div class="ie-s">' + t[2] + "</div>", function () { type(t); }); b.setAttribute("data-g", t[3] === "📖" ? "Lecture" : t[3] === "🎧" ? "Écoute" : "Écriture"); w.appendChild(b); });
+    w.appendChild(ui.bouton("", '<span class="ie-n">🎤 Speak About the Photo, Read Then Speak</span><div class="ie-s">Entraînement oral avec analyse de ta voix</div>', function () { window.DiisooIelts.fermer(); try { window.DiisooExams2.ouvrir("duolingo"); } catch (e) {} })).setAttribute("data-g", "Oral");
     w.appendChild(el("p", "ie-n", "Étape 3 · Te tester"));
     w.appendChild(ui.bouton("", '<span class="ie-n">⏱ Test blanc (format réduit)</span><div class="ie-s">15 minutes · lecture, écoute, écriture · une seule écoute</div>', blanc));
     w.appendChild(ui.bouton("", '<span class="ie-n">📋 Test complet modèle</span><div class="ie-s">Au nombre de questions de la structure officielle · sans chrono · 8 types de questions</div>', complet));
@@ -131,7 +131,7 @@
   function blanc() {
     charger().then(function (d) {
       var its = [].concat(items("rac", d, "Read and Complete").slice(0, 1), items("sel", d, "Read and Select").slice(0, 2), items("dict", d, "Listen and Type").slice(0, 4),
-        items("fib", d, "Fill in the Blanks"), items("ir", d, "Interactive Reading"), items("il", d, "Interactive Listening"), items("wph", d, "Write About the Photo").slice(0, 1), items("iw", d, "Interactive Writing").slice(0, 1));
+        items("fib", d, "Fill in the Blanks").slice(0, 1), items("ir", d, "Interactive Reading").slice(0, 1), items("il", { il: d.il.slice(0, 4), sum: d.sum }, "Interactive Listening"), items("wph", d, "Write About the Photo").slice(0, 1), items("iw", d, "Interactive Writing").slice(0, 1));
       K.lancer("Duolingo · test blanc", its, { examen: true, minutes: 15, retour: accueil }, function (R, force) {
         ui.vider(); ui.entete("Bilan du test blanc", accueil); var w = ui.racine(), o = R.ok, t = R.tot;
         (R.ecr || []).forEach(function (e) { o += e.sc; t += e.tot; });

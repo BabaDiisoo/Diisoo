@@ -163,6 +163,8 @@
     });
   }
   var LIB = { RW: "Reading & Writing", R: "Reading and Use of English", W: "Writing", L: "Listening" };
+  /* format reduit : 4 questions courtes par partie 1, meme quand la banque d'entrainement grandit */
+  function reduit(its, k, plein) { return !plein && (k === "r1" || k === "l1") ? K.mel(its).slice(0, 4) : its; }
   function blanc(niv, secs, titre, plein) {
     var N = NIV[niv], P = plein ? N.P : N;
     (plein ? chargerPlein(niv) : charger()).then(function (d) {
@@ -170,10 +172,10 @@
       function suite() {
         if (i >= secs.length) return bilan(niv, titre, res);
         var s = secs[i++], its = [];
-        if (s === "RW") { P.R.forEach(function (p) { its = its.concat(items(niv, p[0], d, p[1])); }); its = its.concat(items(niv, "w", d, plein ? P.Wn : N.W[0]).slice(0, 2)); }
-        else if (s === "R") P.R.forEach(function (p) { its = its.concat(items(niv, p[0], d, p[1])); });
+        if (s === "RW") { P.R.forEach(function (p) { its = its.concat(reduit(items(niv, p[0], d, p[1]), p[0], plein)); }); its = its.concat(items(niv, "w", d, plein ? P.Wn : N.W[0]).slice(0, 2)); }
+        else if (s === "R") P.R.forEach(function (p) { its = its.concat(reduit(items(niv, p[0], d, p[1]), p[0], plein)); });
         else if (s === "W") its = items(niv, "w", d, P.Wn).slice(0, 2);
-        else P.L.forEach(function (p) { its = its.concat(items(niv, p[0], d, p[1])); });
+        else P.L.forEach(function (p) { its = its.concat(reduit(items(niv, p[0], d, p[1]), p[0], plein)); });
         var mn = s === "L" ? P.li : s === "W" ? P.wr : P.rw;
         K.lancer(N.nom + " · " + LIB[s] + (plein ? " · complet" : ""), its, { examen: true, minutes: mn, retour: function () { (plein ? menuPlein : menuBlanc)(niv); } }, function (R, force) {
           res[s] = R;

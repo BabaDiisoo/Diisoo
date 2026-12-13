@@ -1393,12 +1393,13 @@
    "nom": "PTE Academic · Speaking",
    "court": "PTE",
    "format": "Academic",
-   "verifie_le": "2026-11-02",
+   "verifie_le": "2026-12-13",
    "confiance": "Tâches, temps de préparation et durées d'après la page officielle de Pearson. Cette version est plus courte que le vrai examen (moins d'items par tâche).",
    "sources": [
-    "https://www.pearsonpte.com/articles/part-1-english-speaking-and-writing-test-introduction.html"
+    "https://www.pearsonpte.com/articles/part-1-english-speaking-and-writing-test-introduction.html",
+    "https://www.pearsonpte.com/content/dam/ELL/pte/pearsonpte/articles/Test-Tips-NewSpeakingQuestions.pdf"
    ],
-   "resume": "6 tâches : présentation, lecture à voix haute, répétition de phrases, description de graphiques, résumé d'un cours, réponses courtes. Version courte.",
+   "resume": "8 tâches : présentation, lecture à voix haute, répétition de phrases, description de graphiques, résumé d'un cours, résumé d'une discussion, réaction à une situation, réponses courtes. Version courte.",
    "taches": [
     {
      "id": "intro",
@@ -1449,6 +1450,26 @@
      "rep_s": 40,
      "banque": "retell",
      "consigne": "Écoute le court cours une seule fois. Tu as 10 secondes, puis 40 secondes pour le résumer avec tes mots."
+    },
+    {
+     "id": "sgd",
+     "type": "retell",
+     "titre": "Résumer une discussion",
+     "nb": 1,
+     "prep_s": 10,
+     "rep_s": 120,
+     "banque": "sgd",
+     "consigne": "Écoute la discussion entre trois personnes. Tu as 10 secondes, puis 2 minutes pour la résumer."
+    },
+    {
+     "id": "rts",
+     "type": "question",
+     "titre": "Réagir à une situation",
+     "nb": 2,
+     "prep_s": 10,
+     "rep_s": 40,
+     "banque": "rts",
+     "consigne": "Écoute et lis la situation, puis réponds comme dans la vraie vie pendant 40 secondes."
     },
     {
      "id": "asq",
@@ -1616,6 +1637,22 @@
         "february"
        ]
       }
+     ],
+     "sgd": [
+      {
+       "t": "Sophie: Our library closes at six, but many students work during the day. Tom: Opening later would help, but we would have to pay staff for more hours. Lucy: What if we open late only twice a week? Sophie: Good idea. Let's test it for one month. Tom: And we can count how many people come.",
+       "cles": [
+        "library|bibliothèque",
+        "late|later|hours",
+        "cost|pay|staff",
+        "twice a week|two days",
+        "month|test"
+       ]
+      }
+     ],
+     "rts": [
+      "You borrowed a book from your classmate and you spilled water on it. Your classmate needs it tomorrow. What would you say to your classmate?",
+      "You cannot attend an important class because you have a doctor's appointment. Speak to your teacher and ask for help to catch up."
      ]
     },
     {
@@ -1779,6 +1816,22 @@
         "candle"
        ]
       }
+     ],
+     "sgd": [
+      {
+       "t": "Tom: The cafeteria throws away a lot of food every Friday. Lucy: Maybe because many students go home early. Sophie: We could cook smaller amounts that day. Tom: Or sell the extra meals at half price. Lucy: Let's ask the manager for the figures first, then decide.",
+       "cles": [
+        "food|waste",
+        "friday",
+        "smaller|less",
+        "half price|cheap",
+        "manager|figures|data"
+       ]
+      }
+     ],
+     "rts": [
+      "Your neighbour plays loud music late at night and you have an exam in the morning. Talk to your neighbour politely.",
+      "You ordered a laptop online, but the wrong model arrived. Call the shop and explain what you want."
      ]
     },
     {
@@ -1939,6 +1992,22 @@
         "inexpensive"
        ]
       }
+     ],
+     "sgd": [
+      {
+       "t": "Lucy: For our project, should we do a survey or interviews? Tom: A survey is faster and we can reach more people. Sophie: Yes, but interviews give us detailed answers. Lucy: We could start with a short survey, then interview five people. Tom: Agreed. I will write the questions tonight.",
+       "cles": [
+        "survey",
+        "interview",
+        "faster|more people",
+        "detail",
+        "question|tonight"
+       ]
+      }
+     ],
+     "rts": [
+      "A new colleague does not know how to use the office printer. Explain that you can help and when.",
+      "Your friend wants to stop studying English because it feels too difficult. Encourage your friend."
      ]
     },
     {
@@ -2095,6 +2164,22 @@
         "chemist"
        ]
       }
+     ],
+     "sgd": [
+      {
+       "t": "Sophie: The company wants us to work from home on Mondays. Tom: I save two hours of travel, so I like it. Lucy: I find it hard to concentrate at home with my children. Sophie: Perhaps it should be optional. Tom: That's fair. We can suggest it at the next meeting.",
+       "cles": [
+        "home",
+        "monday",
+        "travel|time",
+        "concentrate|children",
+        "optional|meeting"
+       ]
+      }
+     ],
+     "rts": [
+      "You will arrive thirty minutes late to a team meeting because of traffic. Call your manager.",
+      "You would like to change your shift at work next Saturday. Ask a colleague to swap with you."
      ]
     }
    ],
