@@ -2428,7 +2428,7 @@ try{
 /* diisoo-premiere-entree.js v1 : première entrée directe pour tout nouvel arrivant.
  * Un écran, une question : « Que veux-tu apprendre ? » avec 4 gros boutons (Anglais, Wolof, Business, Examens) et un micro facultatif.
  * Anglais et Wolof ouvrent tout de suite une séance guidée de 5 mots. La provenance (?source, ?objectif, page d'origine) met en avant le bon bouton.
- * Essai comparatif : la moitié des nouveaux appareils voit cet écran (groupe A). ?entree2=1 force A, ?entree2=0 force B. Jamais montré à qui a déjà commencé. */
+ * Montré à tous les nouveaux appareils. ?entree2=0 le masque. Jamais montré à qui a déjà commencé. */
 (function () {
   "use strict";
   if (window.__premiereEntree) return; window.__premiereEntree = true;
@@ -2441,9 +2441,7 @@ try{
   function groupe() {
     var m = /[?&]entree2=([01])/.exec(Q);
     if (m) { var f = m[1] === "1" ? "A" : "B"; ecrire("diisoo_ab_entree2", f); return f; }
-    var g = lire("diisoo_ab_entree2");
-    if (g !== "A" && g !== "B") { g = Math.random() < 0.5 ? "A" : "B"; ecrire("diisoo_ab_entree2", g); }
-    return g;
+    return "A"; /* essai terminé : tout nouvel arrivant voit « Que veux-tu apprendre ? » (?entree2=0 pour le masquer) */
   }
   function suggestion() {
     var t = (Q + " " + (document.referrer || "")).toLowerCase();
