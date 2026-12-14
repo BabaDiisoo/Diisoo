@@ -15,6 +15,8 @@
     if (vu) return; vu = true;
     noter("commencer");
     if (lire()) return;
+    /* nouveau venu : l'écran « Que veux-tu apprendre ? » (diisoo-premiere-entree.js) décide seul du premier contenu */
+    try { if (localStorage.getItem("diisoo_entree2_nouveau") === "1" && !/[?&]entree2=0/.test(location.search)) return; } catch (e) {}
     try { if (localStorage.getItem("diisoo_ab_entree2") === "A") return; } catch (e) {} /* groupe A : l'écran de choix (diisoo-premiere-entree.js) décide du premier contenu */
     ecrire();
     var essais = 0, t = setInterval(function () {
