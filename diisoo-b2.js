@@ -29,7 +29,7 @@ try{
     "#exam-tests .et-suite{width:100%;min-height:62px;margin-bottom:12px;padding:10px 14px;border-radius:18px;border:0;" +
     "background:#25D366;color:#fff;font-size:16px;font-weight:800;text-align:left}" +
     "#exam-tests .et-suite small{display:block;font-size:12px;font-weight:600;opacity:.9;margin-top:2px}" +
-    "#exam-tests .et-grille{grid-template-columns:repeat(5,1fr)}" +
+    "#exam-tests .et-grille{grid-template-columns:repeat(3,1fr)}#exam-tests .et-t small{display:block;font-size:11px;line-height:1.2;font-weight:700;padding:4px 3px 2px}" +
     "#exam-tests .et-t{position:relative;min-height:56px;border-radius:14px;background:#141A2B;border:1px solid #1E2740;" +
     "color:#F6F1E7;font-size:17px;font-weight:800}" +
     "#exam-tests .et-t.fait{background:#12351F;border-color:#25D366}" +
@@ -115,7 +115,7 @@ try{
       var b = document.createElement("button");
       b.type = "button";
       b.className = "et-t" + (seen[t.topic] ? " fait" : "") + (verrou ? " prem" : "");
-      b.innerHTML = (i + 1) + (seen[t.topic] ? "<i>✅</i>" : (verrou ? "<i>⭐</i>" : ""));
+      b.innerHTML = "<small>" + String(t.topic || "").replace(/</g, "&lt;") + "</small>" + (i + 1) + (seen[t.topic] ? "<i>✅</i>" : (verrou ? "<i>⭐</i>" : ""));
       b.setAttribute("aria-label", "Test " + (i + 1) + " : " + t.topic);
       b.onclick = function () { lancerTest(i); };
       grille.appendChild(b);
