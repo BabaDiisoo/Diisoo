@@ -13952,7 +13952,31 @@ try{
       { var b = cadre(e.titre, e.prog); puce(b, courte(e.tache.consigne)); support(b, e); bouton(b, "🎙️ Commencer à parler", function () { parler(e); }); bouton(b, "🔊 Écouter la consigne", function () { try { speak("Look at the picture and describe what you see.", "en-US", 0.9); } catch (x) {} }, "s"); }
     }
 
+    /* correction par l'IA (gardee sur le telephone et sur le serveur) ; sans reponse en 7 s : correction par mots cles */
+    function corrigerIA(e, texte, fini) {
+      var liste = test[e.tache.banque || e.tache.type] || [], qid = test.id + "|" + e.tache.banque + "|" + liste.indexOf(e.item);
+      var cle = qid + "|" + mots(texte).join(" "), garde = {}, clos = false;
+      try { garde = JSON.parse(localStorage.getItem("diisoo_corr") || "{}"); } catch (x) {}
+      if (garde[cle]) return fini(garde[cle]);
+      var rendre = function (c) { if (clos) return; clos = true; fini(c); };
+      var appel = null;
+      try { if (navigator.onLine !== false && typeof db !== "undefined" && db.functions) appel = db.functions.invoke("corriger", { body: { qid: qid, texte: texte.slice(0, 200) } }); } catch (x) {}
+      if (!appel) return fini(null);
+      setTimeout(function () { rendre(null); }, 7000);
+      appel.then(function (r) {
+        var c = r && r.data;
+        if (!c || !/^(juste|presque|non)$/.test(c.verdict)) return rendre(null);
+        try { var k = Object.keys(garde); if (k.length > 150) delete garde[k[0]]; garde[cle] = c; localStorage.setItem("diisoo_corr", JSON.stringify(garde)); } catch (x) {}
+        rendre(c);
+      }, function () { rendre(null); });
+    }
+
     function resultat(e, res, dur) {
+      if (e.item && e.item.attendu && !("ia" in res) && (res.text || "").trim()) {
+        var att = cadre(e.titre, (e.k + 1) / etapes.length), mI = e.mon;
+        att.appendChild(el("div", "fm-ico on", "⏳")); att.appendChild(el("div", "fm-state", "Correction…"));
+        return corrigerIA(e, res.text.trim(), function (c) { if (mI !== jeton) return; res.ia = c; resultat(e, res, dur); });
+      }
       var ty = e.tache.type, k = e.k, box = cadre(e.titre, (k + 1) / etapes.length);
       var texte = (res.text || "").trim(), cible = texteDe(e);
       var suite = function (nSug, manuel) {
@@ -14038,8 +14062,11 @@ try{
         var dit2 = " " + mots(texte).join(" ") + " ";
         if (!juste && [e.item.modele].concat(e.item.autres || []).some(function (p) { var m = mots(p).join(" "); return m && dit2.indexOf(" " + m + " ") > -1; })) { juste = true; manque = []; }
         var presque = !juste && manque.length < e.item.attendu.length;
+        var ia = res.ia;
+        if (ia) { juste = ia.verdict === "juste"; presque = ia.verdict === "presque"; }
         bilan.adapte.push(juste ? 1 : presque ? 0.5 : 0);
-        carte(juste ? "✓" : presque ? "≈" : "✗", juste ? "" : "o", juste ? "L'essentiel y est" : presque ? "Presque !" : "Pas tout à fait", juste ? "Compare quand même avec l'exemple." : (e.item.fr && manque.length === 1 ? "Pense à « " + manque[0].split("|")[0] + " »." : "Regarde les exemples ci-dessous."));
+        carte(juste ? "✓" : presque ? "≈" : "✗", juste ? "" : "o", juste ? (ia ? "Bravo !" : "L'essentiel y est") : presque ? "Presque !" : "Pas tout à fait", ia && ia.message ? ia.message : juste ? "Compare quand même avec l'exemple." : (e.item.fr && manque.length === 1 ? "Pense à « " + manque[0].split("|")[0] + " »." : "Regarde les exemples ci-dessous."));
+        if (ia && ia.correction && mots(ia.correction).join(" ") !== mots(texte).join(" ")) { var co = el("div", "fm-sug"); co.appendChild(el("b", null, "Ta phrase corrigée")); co.appendChild(el("div", null, ia.correction)); box.appendChild(co); }
         son(juste ? "juste" : "reessaie");
       } else {
       bilan.oraux.push({ mots: n, obj: objectif });
