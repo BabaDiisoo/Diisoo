@@ -2617,7 +2617,9 @@ try{
     "#biz-grid .bz-n{display:block;font-size:11px;font-weight:400;color:#A69C86;margin-top:2px}" +
     "body:has(#screen-business:not(.hidden)) [role=main]{min-height:0!important;padding:60px 14px 10px!important;justify-content:flex-start!important}" +
     "body:has(#bizback-sec) #screen-business>div.text-center{display:none!important}" +
-    "body:has(#bizstep) #screen-business>div.text-center,body:has(#bizstep) #fx-biz-btn,body:has(#bizback-sec) #fx-biz-btn,body:has(#bizback-sec) #bizback-lvl,body:has(#bizback-sec) #secteurs-zone{display:none!important}" +
+    "body:has(#bizstep) #screen-business>div.text-center,body:has(#bizstep) #fx-biz-btn,body:has(#bizback-sec) #fx-biz-btn,body:has(#bizback-sec) #bizback-lvl,body:has(#bizback-sec):not(:has(#secteurs-vue:not(.hidden))) #secteurs-zone{display:none!important}" +
+    /* liste des marches : pas de secteur choisi, donc ni seance guidee ni conversation */
+    "body:has(#secteurs-vue:not(.hidden)) #dsn-btn-business,body:has(#secteurs-vue:not(.hidden)) #dcv-btn-business,body:has(#bizback-sec) #secteurs-retour{display:none!important}" +
     "body:has(#bizback-sec) #screen-business:not(.hidden){display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-content:flex-start;margin:0!important}" +
     "body:has(#bizback-sec) #screen-business>*{flex:0 0 100%;margin:0!important}" +
     "body:has(#bizback-sec) #dsn-btn-business,body:has(#bizback-sec) #dcv-btn-business{flex:1 1 calc(50% - 4px)!important;min-width:0;padding:6px 8px!important;font-size:13px!important;line-height:1.15!important;min-height:44px;width:auto!important}" +
