@@ -21,6 +21,16 @@
     G + " button.es-dabord>*," + Z + " button.es-dabord>*{display:none!important}" +
     G + " button.es-dabord::after," + Z + " button.es-dabord::after{content:\"1. Écoute d'abord\";font-size:15px;font-weight:900;line-height:1.2}" +
     G + " .grid.grid-cols-2.es-grille{grid-template-columns:1fr 1fr!important}" +
+    /* Anglais : même carte que Wolof et Business (centrée, boutons dans la carte) */
+    G + " #general-content [data-dii-lecon]{text-align:center!important;padding:18px 16px!important}" +
+    G + " #general-content [data-dii-lecon]>*{text-align:center!important;justify-content:center!important}" +
+    G + " #general-content [data-dii-lecon]>.grid.grid-cols-2{position:static!important;margin-top:12px!important;gap:10px!important}" +
+    G + " #general-content [data-dii-lecon]>.flex,#screen-wolof#screen-wolof#screen-wolof #lexicon-container .fx-nav+div>.flex{flex-direction:column!important;align-items:center!important;gap:4px}" +
+    G + " #general-content [data-dii-lecon]>.flex *,#screen-wolof#screen-wolof#screen-wolof #lexicon-container .fx-nav+div>.flex *{text-align:center!important}" +
+    G + "::after{display:none!important}" +
+    G + " #general-content .fx-em::before{display:block!important;font-size:34px!important}" +
+    G + " #general-content [data-dii-lecon] .text-lg," + G + " #general-content [data-dii-lecon] .font-bold.text-base{font-size:28px!important;line-height:1.15}" +
+    Z + " #business-content .bz-card .voc-wo," + Z + " #business-content .bz-card p{text-align:center!important;justify-content:center!important}" +
     "html body.bz-on #dii-aide-bulle{top:2px!important;transform:scale(.82);transform-origin:top right}";
   css += "html body #screen-general .ga-reg{display:none!important}" +
     "#screen-wolof:not(:has(#lexicon-container:not(.lvl-hide) .fx-nav))>.es-plus,#screen-business:not(:has(#business-content:not(.lvl-hide) .fx-nav))>.es-plus,#screen-general:not(:has(#general-content:not(.hidden):not(.lvl-hide) .fx-nav))>.es-plus{display:none!important}" +
