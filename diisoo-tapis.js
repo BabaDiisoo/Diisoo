@@ -1,5 +1,5 @@
 /* diisoo-tapis.js : accueil « tapis rouge » du nouveau venu. Un écran à la fois :
- * la bienvenue, puis les quatre parties présentées une par une. Ni prénom ni compte à l'entrée.
+ * la bienvenue, puis une seule page avec les quatre parties. Voix wolof de l'application. Ni prénom ni compte à l'entrée.
  * Jamais montré à qui a déjà commencé. Interrupteur : ?entree2=0 */
 (function () {
   "use strict";
@@ -11,36 +11,45 @@
   ecrire("diisoo_entree2_nouveau", "1"); ecrire("diisoo_entree2_t", String(Date.now()));
 
   var P = [
-    { c: "anglais", i: "🇬🇧", n: "Anglais", t: "Parler anglais dans la vie de tous les jours." },
-    { c: "wolof", i: "🇸🇳", n: "Wolof et anglais", t: "Apprendre à l'oral, avec ta voix." },
-    { c: "business", i: "💼", n: "Business", t: "Vendre et négocier en anglais." },
-    { c: "examen", i: "✈️", n: "Examens", t: "IELTS, TOEFL, TOEIC : préparer ton départ." }
+    { c: "anglais", i: "🇬🇧", n: "Anglais", t: "La vie de tous les jours" },
+    { c: "wolof", i: "🇸🇳", n: "Wolof", t: "Avec ta voix" },
+    { c: "business", i: "💼", n: "Business", t: "Vendre et négocier" },
+    { c: "examen", i: "✈️", n: "Examens", t: "IELTS, TOEFL, TOEIC" }
   ];
   var o, choisi = false;
+  var CHOIX = "Tànnal : àngale, wolof, njaay, wala examen."; // phrase wolof déjà validée
   function trace(n, d) { try { if (window.DiisooSuivi) DiisooSuivi.noter("action", n, d || ""); } catch (e) {} }
   function el(html) { o.innerHTML = html; }
   function clic(id, fn) { var b = document.getElementById(id); if (b) b.onclick = fn; }
+  // les phrases se jouent l'une après l'autre ; un choix ou un nouvel appui arrête la suite
+  var tour = 0;
+  function dire(liste) {
+    var moi = ++tour;
+    liste.reduce(function (avant, t) {
+      return avant.then(function () { if (moi === tour && typeof window.speak === "function") return window.speak(t, "wo"); });
+    }, Promise.resolve()).catch(function () {});
+  }
 
   function bienvenue() {
     el('<div class="c"><img src="icon-192.png" alt="Diisoo"><h2>Dalal ak jàmm</h2><p>Bienvenue sur Diisoo</p></div>' +
       '<div class="b"><button type="button" class="p" id="tp-entrer">🔊 Entrer</button>' +
       '<button type="button" class="l" id="tp-compte">J\'ai déjà un compte</button></div>');
-    clic("tp-entrer", function () { try { window.speak("Dalal ak jàmm", "wo"); } catch (e) {} partie(0); });
+    clic("tp-entrer", function () { parties(); dire(["Dalal ak jàmm", CHOIX]); });
     clic("tp-compte", function () { fermer(); });
   }
-  function partie(k) {
-    var x = P[k], dernier = k === P.length - 1;
-    el('<div class="d">' + P.map(function (_, j) { return '<i' + (j === k ? ' class="on"' : "") + "></i>"; }).join("") + "</div>" +
-      '<div class="c"><span aria-hidden="true">' + x.i + "</span><h2>" + x.n + "</h2><p>" + x.t + "</p></div>" +
-      '<div class="b"><button type="button" class="p" id="tp-ici">Commencer ici</button>' +
-      '<button type="button" class="s" id="tp-suite">' + (dernier ? "↺ Revoir" : "Suivant →") + "</button></div>");
-    clic("tp-suite", function () { partie(dernier ? 0 : k + 1); });
-    clic("tp-ici", function () { choisir(x.c); });
+  function parties() {
+    el('<h2>Que veux-tu apprendre ?</h2>' +
+      '<div class="g">' + P.map(function (x) {
+        return '<button type="button" data-c="' + x.c + '"><span aria-hidden="true">' + x.i + "</span><b>" + x.n + "</b><small>" + x.t + "</small></button>";
+      }).join("") + "</div>" +
+      '<div class="b"><button type="button" class="s" id="tp-redire">🔊 Réécouter</button></div>');
+    clic("tp-redire", function () { dire([CHOIX]); });
+    Array.prototype.forEach.call(o.querySelectorAll("button[data-c]"), function (b) { b.onclick = function () { choisir(b.getAttribute("data-c"), b); }; });
   }
   function fermer() { if (o) o.remove(); o = null; }
-  function choisir(c) {
-    if (choisi) return; choisi = true;
-    var b = document.getElementById("tp-ici"); if (b) { b.textContent = "Un instant…"; b.disabled = true; }
+  function choisir(c, b) {
+    if (choisi) return; choisi = true; tour++;
+    if (b) { b.classList.add("on"); var t2 = b.querySelector("small"); if (t2) t2.textContent = "Un instant…"; }
     var n = 0, t = setInterval(function () {
       n++;
       var pret = typeof window.terminerInscription === "function" && window.DiisooEntree2 && window.DiisooVoixGuide;
@@ -58,9 +67,11 @@
     var st = document.createElement("style");
     st.textContent =
       "#dtp{position:fixed;inset:0;z-index:99995;background:linear-gradient(180deg,#0B0F1C,#1B1426);color:#F6F1E7;display:flex;flex-direction:column;align-items:center;padding:24px 22px calc(24px + env(safe-area-inset-bottom));text-align:center}" +
-      "#dtp .d{display:flex;gap:8px}#dtp .d i{width:9px;height:9px;border-radius:50%;background:#2A3454}#dtp .d i.on{width:26px;border-radius:9px;background:#F3A94E}" +
+      "#dtp .g{flex:1;width:100%;max-width:340px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(150px,190px);align-content:center;gap:12px;padding:16px 0}" +
+      "#dtp .g button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#141A2B;border:2px solid #2A3454;color:#F6F1E7;padding:10px 6px}" +
+      "#dtp .g button.on{border-color:#F3A94E}#dtp .g b{font-size:20px}#dtp .g small{font-size:13px;font-weight:600;color:#C9BFA8;line-height:1.3}" +
       "#dtp .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}" +
-      "#dtp img{width:104px;height:104px;border-radius:24px}#dtp span{font-size:96px;line-height:1.1}" +
+      "#dtp img{width:104px;height:104px;border-radius:24px}#dtp span{font-size:54px;line-height:1.1}" +
       "#dtp h2{font-size:32px;font-weight:900;margin:0;line-height:1.15}#dtp p{font-size:18px;color:#C9BFA8;margin:0;max-width:300px;line-height:1.4}" +
       "#dtp .b{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px}" +
       "#dtp button{min-height:60px;border-radius:18px;font-size:19px;font-weight:800;border:0}" +
