@@ -628,7 +628,7 @@
       { var b = cadre(e.titre, e.prog); puce(b, courte(e.tache.consigne)); support(b, e); bouton(b, "🎙️ Commencer à parler", function () { parler(e); }); bouton(b, "🔊 Écouter la consigne", function () { try { speak("Look at the picture and describe what you see.", "en-US", 0.9); } catch (x) {} }, "s"); }
     }
 
-    /* correction par l'IA (gardee sur le telephone et sur le serveur) ; sans reponse en 7 s : correction par mots cles */
+    /* correction par l'IA (gardee sur le telephone et sur le serveur) ; sans reponse en 9 s : correction par mots cles */
     function corrigerIA(e, texte, fini) {
       var liste = test[e.tache.banque || e.tache.type] || [], qid = test.id + "|" + e.tache.banque + "|" + liste.indexOf(e.item);
       var cle = qid + "|" + mots(texte).join(" "), garde = {}, clos = false;
@@ -638,7 +638,7 @@
       var appel = null;
       try { if (navigator.onLine !== false && typeof db !== "undefined" && db.functions) appel = db.functions.invoke("corriger", { body: { qid: qid, texte: texte.slice(0, 200) } }); } catch (x) {}
       if (!appel) return fini(null);
-      setTimeout(function () { rendre(null); }, 7000);
+      setTimeout(function () { rendre(null); }, 9000);
       appel.then(function (r) {
         var c = r && r.data;
         if (!c || !/^(juste|presque|non)$/.test(c.verdict)) return rendre(null);

@@ -1,5 +1,5 @@
 // Fonction Supabase "corriger" : corrige une reponse orale (texte transcrit) et garde la correction.
-// Secrets : GEMINI_API_KEY (deja utilise par dynamic-processor), GEMINI_MODEL (facultatif).
+// Secrets : GEMINI_API_KEY (deja utilise par dynamic-processor), GROQ_API_KEY (relais), GEMINI_MODEL et GROQ_MODEL (facultatifs).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Content-Type": "application/json" };
@@ -21,8 +21,7 @@ async function questions() {
   return q;
 }
 
-async function gemini(x: any, reponse: string) {
-  const sys = `You correct a short SPOKEN answer by a Senegalese beginner (IELTS Life Skills A1). The text comes from speech recognition: ignore punctuation and capitals, be tolerant about proper names.
+const consigne = (x: any) => `You correct a short SPOKEN answer by a Senegalese beginner (IELTS Life Skills A1). The text comes from speech recognition: ignore punctuation and capitals, be tolerant about proper names.
 Task for the learner: ${x.partie === "o1bq" ? "ask this question to a partner: " + x.q : "answer this question: " + x.q}
 One possible good answer: ${x.modele}
 ${x.ecoute ? "The learner listened to this recording and must answer according to it: " + x.ecoute : ""}
@@ -30,17 +29,39 @@ Accept ANY wording that does the task with understandable A1 English. The learne
 Reply ONLY in JSON: {"verdict":"juste" (does the task, no important grammar error) | "presque" (does the task, one important error) | "non" (does not do the task),
 "message":"one short encouraging sentence IN FRENCH explaining, max 20 words",
 "correction":"the learner's sentence in correct English, or empty if already correct"}`;
+
+function lire(texte: string, ia: string) {
+  const d = JSON.parse(texte.replace(/^```json|```$/g, "").trim());
+  if (!["juste", "presque", "non"].includes(d.verdict)) throw new Error("verdict");
+  return { verdict: d.verdict, message: String(d.message || "").slice(0, 200), correction: String(d.correction || "").slice(0, 200), ia };
+}
+
+async function gemini(x: any, reponse: string) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${Deno.env.get("GEMINI_MODEL") || "gemini-flash-lite-latest"}:generateContent`, {
-    method: "POST", signal: AbortSignal.timeout(7000),
+    method: "POST", signal: AbortSignal.timeout(4000),
     headers: { "Content-Type": "application/json", "x-goog-api-key": Deno.env.get("GEMINI_API_KEY")! },
-    body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: "user", parts: [{ text: "Learner said: " + JSON.stringify(reponse) }] }],
+    body: JSON.stringify({ systemInstruction: { parts: [{ text: consigne(x) }] }, contents: [{ role: "user", parts: [{ text: "Learner said: " + JSON.stringify(reponse) }] }],
       generationConfig: { responseMimeType: "application/json", temperature: 0.1, maxOutputTokens: 200 } }),
   });
   if (!r.ok) throw new Error("gemini_" + r.status);
-  const d = JSON.parse((await r.json()).candidates[0].content.parts[0].text.replace(/^```json|```$/g, "").trim());
-  if (!["juste", "presque", "non"].includes(d.verdict)) throw new Error("verdict");
-  return { verdict: d.verdict, message: String(d.message || "").slice(0, 200), correction: String(d.correction || "").slice(0, 200) };
+  return lire((await r.json()).candidates[0].content.parts[0].text, "gemini");
 }
+
+// Relais si Gemini echoue (quota, panne, lenteur) : meme consigne, chez Groq.
+async function groq(x: any, reponse: string) {
+  const cle = Deno.env.get("GROQ_API_KEY"); if (!cle) throw new Error("groq_sans_cle");
+  const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST", signal: AbortSignal.timeout(3000),
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cle },
+    body: JSON.stringify({ model: Deno.env.get("GROQ_MODEL") || "openai/gpt-oss-20b", temperature: 0.1, max_completion_tokens: 600, reasoning_effort: "low",
+      response_format: { type: "json_object" },
+      messages: [{ role: "system", content: consigne(x) }, { role: "user", content: "Learner said: " + JSON.stringify(reponse) }] }),
+  });
+  if (!r.ok) throw new Error("groq_" + r.status);
+  return lire((await r.json()).choices[0].message.content, "groq");
+}
+
+const corrigerIA = (x: any, reponse: string) => gemini(x, reponse).catch((e) => { console.log("relais groq", String(e.message || e).slice(0, 60)); return groq(x, reponse); });
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -62,7 +83,7 @@ Deno.serve(async (req) => {
     const qui = (await sha((req.headers.get("x-forwarded-for") || "?").split(",")[0].trim() + new Date().toISOString().slice(0, 10))).slice(0, 24);
     const { data: ok } = await db.rpc("diisoo_corriger_quota", { p_qui: qui, p_max: 150, p_total: 900 });
     if (ok !== true) return rep({ erreur: "quota" });
-    const c = await gemini(x, reponse);
+    const c = await corrigerIA(x, reponse);
     if (!perso) await db.from("diisoo_corrections").upsert({ cle, qid, reponse, ...c }, { onConflict: "cle", ignoreDuplicates: true });
     return rep(c);
   } catch (e) {

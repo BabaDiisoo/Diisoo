@@ -6,6 +6,7 @@ create table if not exists public.diisoo_corrections (
   verdict text not null check (verdict in ('juste','presque','non')),
   message text not null default '',
   correction text not null default '',
+  ia text not null default '',
   utilisations integer not null default 1,
   cree_le timestamptz not null default now()
 );
