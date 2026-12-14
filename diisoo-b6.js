@@ -2502,6 +2502,7 @@ try{
     });
   }
 
+  window.DiisooEntree2 = { aller: aller };
   function montrer() {
     if ($("dpe")) return;
     var sug = suggestion();
