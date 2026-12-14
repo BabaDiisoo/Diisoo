@@ -3,6 +3,7 @@
   const dejaInstallee = () =>
     window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   if (dejaInstallee()) return;
+  let invite = null;
 
   const lire = () => { try { return localStorage.getItem("diisoo_app_installee") === "1"; } catch (e) { return false; } };
   const noter = (v) => { try { v ? localStorage.setItem("diisoo_app_installee", "1") : localStorage.removeItem("diisoo_app_installee"); } catch (e) {} };
@@ -34,9 +35,22 @@
   }
 
   // le navigateur propose l'installation : l'application n'est donc pas (ou plus) installee
-  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installee = false; noter(false); });
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); invite = e; installee = false; noter(false); });
   window.addEventListener("appinstalled", () => { installee = true; noter(true); regler(); });
 
+  // fin de la première leçon (diisoo-seance.js) : le même geste, en un toucher quand le téléphone le permet
+  window.DiisooInstallerApp = {
+    possible: () => !installee && navigator.onLine !== false,
+    voix: () => { // consigne wolof déjà validée ; sur iPhone les gestes sont différents
+      if (!invite) return;
+      try { new Audio("aide-installation/installer.mp3").play().catch(() => {}); } catch (e) {}
+    },
+    lancer: () => {
+      if (!invite) { location.href = "installer.html?de=app"; return; }
+      const e = invite; invite = null;
+      try { e.prompt(); e.userChoice.catch(() => {}); } catch (x) { location.href = "installer.html?de=app"; }
+    }
+  };
   function poser() {
     document.body.appendChild(b);
     regler();

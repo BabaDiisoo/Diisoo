@@ -15060,6 +15060,9 @@ try{
       '<div class="dsn-msg" id="dsn-hmsg"></div>' +
       '</div>' +
       '<div class="dsn-row" id="dsn-sans-rang" style="flex-direction:column"><button class="dsn-b" type="button" id="dsn-sans">Sans rappel, continuer</button></div>' +
+      '<div class="dsn-row" id="dsn-inst" style="flex-direction:column;display:none">' +
+      '<button class="dsn-b p" type="button" id="dsn-installer" style="min-height:68px;font-size:19px">📲 Installer Diisoo</button>' +
+      '<button class="dsn-b" type="button" id="dsn-inst-non" style="background:none;border:0;font-size:14px">Plus tard</button></div>' +
       '<div class="dsn-row" id="dsn-suite" style="flex-direction:column;display:none">' +
       '<button class="dsn-b p" type="button" id="dsn-p-en">📚 Continuer l\'anglais</button>' +
       '<button class="dsn-b" type="button" id="dsn-more-btn">Voir d\'autres choix</button>' +
@@ -15069,7 +15072,10 @@ try{
       '<button class="dsn-b" type="button" id="dsn-p-wo">🇸🇳 Wolof ↔ Anglais</button></div>' +
       '<button class="dsn-b" type="button" id="dsn-end">Plus tard</button></div>';
     liens();
-    var suite = function () { var s = $("dsn-suite"), r = $("dsn-sans-rang"), h = $("dsn-rappel"); if (s) s.style.display = "flex"; if (r) r.style.display = "none"; if (h) h.style.display = "none"; };
+    var aInstaller = !!(window.DiisooInstallerApp && window.DiisooInstallerApp.possible());
+    var suite = function () { var s = $(aInstaller ? "dsn-inst" : "dsn-suite"), r = $("dsn-sans-rang"), h = $("dsn-rappel"); if (s) s.style.display = "flex"; if (r) r.style.display = "none"; if (h) h.style.display = "none"; if (aInstaller) window.DiisooInstallerApp.voix(); };
+    $("dsn-installer").onclick = function () { window.DiisooInstallerApp.lancer(); };
+    $("dsn-inst-non").onclick = function () { aInstaller = false; var b = $("dsn-inst"), c = $("dsn-suite"); if (b) b.style.display = "none"; if (c) c.style.display = "flex"; };
     $("dsn-sans").onclick = suite;
     $("dsn-more-btn").onclick = function () { var m = $("dsn-more"); if (m) m.style.display = "flex"; this.style.display = "none"; };
     ["dsn-h1", "dsn-h2", "dsn-h3"].forEach(function (id) {
