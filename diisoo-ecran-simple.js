@@ -16,8 +16,8 @@
   /* premiere etape evidente tant que le micro est verrouille */
   /* identifiants répétés : passer devant les styles des écrans existants */
   var G = "#screen-general#screen-general#screen-general#screen-general#screen-general", Z = G.replace(/general/g, "business");
-  var D = G + " button.es-dabord," + Z + " button.es-dabord";
-  css += D + "{background:linear-gradient(135deg,#F0A34F,#E1693F)!important;border:2px solid #FFD9A8!important;color:#1a1208!important;opacity:1!important;font-size:0!important}" +
+  var D = G + " button.es-dabord.es-dabord," + Z + " button.es-dabord.es-dabord";
+  css += D + "{background:linear-gradient(135deg,#4C8DFF,#2456D6)!important;border:3px solid #FFD54A!important;color:#fff!important;opacity:1!important;font-size:0!important}" +
     G + " button.es-dabord>*," + Z + " button.es-dabord>*{display:none!important}" +
     G + " button.es-dabord::after," + Z + " button.es-dabord::after{content:\"1. Écoute d'abord\";font-size:15px;font-weight:900;line-height:1.2}" +
     G + " .grid.grid-cols-2.es-grille{grid-template-columns:1fr 1fr!important}" +
@@ -31,6 +31,14 @@
     G + " #general-content .fx-em::before{display:block!important;font-size:34px!important}" +
     G + " #general-content [data-dii-lecon] .text-lg," + G + " #general-content [data-dii-lecon] .font-bold.text-base{font-size:28px!important;line-height:1.15}" +
     Z + " #business-content .bz-card .voc-wo," + Z + " #business-content .bz-card p{text-align:center!important;justify-content:center!important}" +
+    /* boutons d'écoute : anglais en bleu, wolof en violet (le micro reste vert) */
+    (function () {
+      var W = G.replace(/general/g, "wolof");
+      var en = [G + " button[data-practice^='gen-l:']", W + " button[data-practice='w-en']", Z + " button[data-practice^='biz-en:']"].join(",");
+      var wo = [W + " button[data-practice='w-wo']", Z + " button[data-practice^='biz-wo:']"].join(",");
+      var base = "{color:#fff!important;border:2px solid rgba(255,255,255,.28)!important;opacity:1!important;box-shadow:0 6px 16px rgba(0,0,0,.35)!important;font-weight:800!important;filter:none!important;";
+      return en + base + "background:linear-gradient(135deg,#4C8DFF,#2456D6)!important}" + wo + base + "background:linear-gradient(135deg,#A66BFF,#6D35D9)!important}";
+    })() +
     "html body.bz-on #dii-aide-bulle{top:2px!important;transform:scale(.82);transform-origin:top right}";
   css += "html body #screen-general .ga-reg{display:none!important}" +
     "#screen-wolof:not(:has(#lexicon-container:not(.lvl-hide) .fx-nav))>.es-plus,#screen-business:not(:has(#business-content:not(.lvl-hide) .fx-nav))>.es-plus,#screen-general:not(:has(#general-content:not(.hidden):not(.lvl-hide) .fx-nav))>.es-plus{display:none!important}" +
