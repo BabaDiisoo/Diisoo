@@ -116,6 +116,21 @@
     } catch (e) {}
   }
 
+  /* micro refusé ou absent : on le dit clairement et la personne choisit (rien ne change sans son toucher) */
+  function microBloque(absent, mon) {
+    return new Promise(function (res) {
+      var orb = $("dsn-orb"), msg = $("dsn-msg"), skip = $("dsn-skip");
+      var rang = skip && skip.parentNode; if (!rang) { res("suite"); return; }
+      if (orb) { orb.textContent = "🔇"; orb.className = "dsn-orb"; }
+      if (msg) msg.textContent = absent ? "Ce navigateur ne permet pas le micro." : "Micro bloqué. Autorise-le (cadenas à côté de l'adresse), puis réessaie.";
+      rang.style.flexDirection = "column";
+      rang.innerHTML = (absent ? "" : '<button class="dsn-b p" type="button" id="dsn-micro-oui">🎙️ Réessayer le micro</button>') +
+        '<button class="dsn-b' + (absent ? " p" : "") + '" type="button" id="dsn-micro-non">Continuer sans parler</button>';
+      var ok = function (v) { return function () { res((!S || mon !== S.jeton) ? "stop" : v); }; };
+      if (!absent) $("dsn-micro-oui").onclick = ok("encore");
+      $("dsn-micro-non").onclick = function () { if (S) { S.muet = true; S.sansOral = true; } trace("seance_sans_parler", S && S.id); ok("suite")(); };
+    });
+  }
   function carte(w, i, essai, mon) {
     var n = S.mots.length;
     maj(Math.max(S.court ? 12 : 0, Math.round(i / (n + S.quiz.length) * 100)));
@@ -143,7 +158,7 @@
       var orb = $("dsn-orb"), msg = $("dsn-msg");
       if (reecouter) return carte(w, i, 1, mon);
       if (passer || r.muet) return "suite";
-      if (r.indispo) { S.micOff = true; if (msg) msg.textContent = "Micro indisponible : on écoute seulement"; return pause(900).then(function () { return "suite"; }); }
+      if (r.indispo) { S.micOff = true; return microBloque(r.unsupported, mon).then(function (choix) { return choix === "encore" ? carte(w, i, 1, mon) : choix; }); }
       var heard = norm(r.text), bon = heard && voixJuste(heard, norm(w.en));
       /* première leçon : les deux premiers mots comptent dès la tentative (le premier succès compte plus que l'exactitude) */
       var osé = !bon && heard && S.court && i < 2;
@@ -289,7 +304,8 @@
       '<div class="dsn-row" style="margin-top:8px"><button class="dsn-b" type="button" data-h="06:30" id="dsn-h1">🌅 6h30</button><button class="dsn-b" type="button" data-h="12:30" id="dsn-h2">☀️ 12h30</button><button class="dsn-b" type="button" data-h="20:30" id="dsn-h3">🌙 20h30</button></div>' +
       '<div class="dsn-msg" id="dsn-hmsg"></div>' +
       '</div>' +
-      '<div class="dsn-row" style="flex-direction:column">' +
+      '<div class="dsn-row" id="dsn-sans-rang" style="flex-direction:column"><button class="dsn-b" type="button" id="dsn-sans">Sans rappel, continuer</button></div>' +
+      '<div class="dsn-row" id="dsn-suite" style="flex-direction:column;display:none">' +
       '<button class="dsn-b p" type="button" id="dsn-p-en">📚 Continuer l\'anglais</button>' +
       '<button class="dsn-b" type="button" id="dsn-more-btn">Voir d\'autres choix</button>' +
       '<div id="dsn-more" style="display:none;flex-direction:column;gap:8px;width:100%">' +
@@ -298,11 +314,13 @@
       '<button class="dsn-b" type="button" id="dsn-p-wo">🇸🇳 Wolof ↔ Anglais</button></div>' +
       '<button class="dsn-b" type="button" id="dsn-end">Plus tard</button></div>';
     liens();
+    var suite = function () { var s = $("dsn-suite"), r = $("dsn-sans-rang"); if (s) s.style.display = "flex"; if (r) r.style.display = "none"; };
+    $("dsn-sans").onclick = suite;
     $("dsn-more-btn").onclick = function () { var m = $("dsn-more"); if (m) m.style.display = "flex"; this.style.display = "none"; };
     ["dsn-h1", "dsn-h2", "dsn-h3"].forEach(function (id) {
       var bt = $(id); if (!bt) return;
       bt.onclick = function () {
-        var h = bt.getAttribute("data-h");
+        var h = bt.getAttribute("data-h"); suite();
         try { var o = JSON.parse(localStorage.getItem("diisoo_obj") || "null") || {}; o.heure = h; if (!o.debut) o.debut = new Date().toISOString().slice(0, 10); localStorage.setItem("diisoo_obj", JSON.stringify(o)); } catch (e) {}
         var m = $("dsn-hmsg"); if (m) m.textContent = "⏳ Un instant…";
         var fini = function (bon) { var mm = $("dsn-hmsg"); if (mm) mm.textContent = bon ? "✅ C'est noté : rappel à " + h.replace(":", "h") : "Autorise les notifications pour recevoir le rappel."; };

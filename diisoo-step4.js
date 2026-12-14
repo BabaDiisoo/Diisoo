@@ -178,7 +178,9 @@
     if (enWebViewIOS()) { try { if (!sessionStorage.getItem("dii4_safari")) { sessionStorage.setItem("dii4_safari", "1"); modaleSafari(); } } catch (e) { modaleSafari(); } return; }
     if (standalone() || !(iOS || android)) return;
     if (/musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "")) return;  /* navigateur intégré : l'installation y est impossible, le bouton ne ferait que tromper */
-    setTimeout(function () {
+    var pret = function () { try { if (localStorage.getItem("diisoo_premiere_faite") === "1") return true; var s = JSON.parse(localStorage.getItem("diisoo_streak") || "null"); return !!(s && s.count > 0); } catch (e) { return false; } };
+    setTimeout(function poser() {
+      if (!pret() || document.querySelector("#dsn:not(.hidden)")) { setTimeout(poser, 5000); return; }
       var deja = [].some.call(document.querySelectorAll("button"), function (b) { return /Installer Diisoo/.test(b.textContent); });
       if (deja) return;
       var b = el("button", "", "📲 Installer Diisoo"); b.type = "button";

@@ -4,8 +4,13 @@ let bouton = null;
 const dejaInstallee = () =>
   window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 
+const aPratique = () => { try { if (localStorage.getItem("diisoo_premiere_faite") === "1") return true; var s = JSON.parse(localStorage.getItem("diisoo_streak") || "null"); return !!(s && s.count > 0); } catch (e) { return false; } };
+let attente = null;
+
 function creer(texte, action) {
   if (bouton || dejaInstallee()) return;
+  /* pas avant la premiere lecon, ni pendant une lecon : on revient voir toutes les 5 secondes */
+  if (!aPratique() || document.querySelector("#dsn:not(.hidden)")) { clearTimeout(attente); attente = setTimeout(() => creer(texte, action), 5000); return; }
   bouton = document.createElement("button");
   bouton.type = "button";
   bouton.textContent = texte;
