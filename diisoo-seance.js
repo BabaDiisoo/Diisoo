@@ -41,6 +41,7 @@
       "#dsn{position:fixed;inset:0;z-index:95;background:#0B0F1C;color:#F6F1E7;display:flex;flex-direction:column;padding:68px 18px 18px;overflow-y:auto}" +
       "#dsn.hidden{display:none}" +
       "#dsn .dsn-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:52px}" +
+      "#dsn:has(#dsn-inst) .dsn-top{visibility:hidden}body:has(#dsn:not(.hidden) #dsn-inst) #dnav-back{display:none!important}" +
       "#dsn .dsn-x{min-height:44px;min-width:44px;border-radius:14px;background:#141A2B;border:1px solid #1E2740;color:#C9BFA8;font-size:13px;padding:0 14px}" +
       "#dsn .dsn-bar{flex:1;height:8px;border-radius:99px;background:#1E2740;overflow:hidden}#dsn .dsn-bar i{display:block;height:100%;background:linear-gradient(90deg,#F3A94E,#E1693F);width:0;transition:width .4s}" +
       "#dsn .dsn-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:10px 0}" +
@@ -307,6 +308,7 @@
       '</div>' +
       '<div class="dsn-row" id="dsn-sans-rang" style="flex-direction:column"><button class="dsn-b" type="button" id="dsn-sans">Sans rappel, continuer</button></div>' +
       '<div class="dsn-row" id="dsn-inst" style="flex-direction:column;display:none">' +
+      '<div style="text-align:center;font-size:16px;font-weight:700">Pour retrouver Diisoo demain</div>' +
       '<button class="dsn-b p" type="button" id="dsn-installer" style="min-height:68px;font-size:19px">📲 Installer Diisoo</button>' +
       '<button class="dsn-b" type="button" id="dsn-inst-non" style="background:none;border:0;font-size:14px">Plus tard</button></div>' +
       '<div class="dsn-row" id="dsn-suite" style="flex-direction:column;display:none">' +
