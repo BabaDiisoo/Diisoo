@@ -24,8 +24,8 @@
     sec.forEach(function (e) { e.classList.add("dl-sec"); });
     if (ex) return;
     var p = document.createElement("button");
-    p.type = "button"; p.className = "dl-plus"; p.textContent = "⋯ Plus";
-    p.onclick = function () { var on = c.classList.toggle("dl-on"); p.textContent = on ? "▴ Moins" : "⋯ Plus"; };
+    p.type = "button"; p.className = "dl-plus"; p.textContent = "Plus sur ce mot";
+    p.onclick = function () { var on = c.classList.toggle("dl-on"); p.textContent = on ? "▴ Moins" : "Plus sur ce mot"; };
     c.insertBefore(p, sec[0]);
   }
   function themes() {

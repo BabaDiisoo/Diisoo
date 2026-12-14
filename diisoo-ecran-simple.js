@@ -13,9 +13,18 @@
     css += S + " ." + p + "-acts>button:not(." + p + "-g1)," + S + " ." + p + "-ctl," + S + " .es-cache," + S + " .dii-serie," + S + ".es-mots .fx-secs{display:none!important}" +
       S + ":not(:has(." + p + "-top))>.es-plus{display:none}";
   });
+  /* premiere etape evidente tant que le micro est verrouille */
+  /* identifiants répétés : passer devant les styles des écrans existants */
+  var G = "#screen-general#screen-general#screen-general#screen-general#screen-general", Z = G.replace(/general/g, "business");
+  var D = G + " button.es-dabord," + Z + " button.es-dabord";
+  css += D + "{background:linear-gradient(135deg,#F0A34F,#E1693F)!important;border:2px solid #FFD9A8!important;color:#1a1208!important;opacity:1!important;font-size:0!important}" +
+    G + " button.es-dabord>*," + Z + " button.es-dabord>*{display:none!important}" +
+    G + " button.es-dabord::after," + Z + " button.es-dabord::after{content:\"1. Écoute d'abord\";font-size:15px;font-weight:900;line-height:1.2}" +
+    G + " .grid.grid-cols-2.es-grille{grid-template-columns:1fr 1fr!important}" +
+    "html body.bz-on #dii-aide-bulle{top:2px!important;transform:scale(.82);transform-origin:top right}";
   css += "html body #screen-general .ga-reg{display:none!important}" +
     "#screen-wolof:not(:has(#lexicon-container:not(.lvl-hide) .fx-nav))>.es-plus,#screen-business:not(:has(#business-content:not(.lvl-hide) .fx-nav))>.es-plus,#screen-general:not(:has(#general-content:not(.hidden):not(.lvl-hide) .fx-nav))>.es-plus{display:none!important}" +
-    ".es-plus{width:100%;min-height:44px;border-radius:12px;background:transparent;border:1px solid #2A3454;color:#C9BFA8;font-size:14px;font-weight:700}" +
+    ".es-plus{align-self:center;width:auto;min-height:36px;padding:0 12px;background:transparent;border:0;color:#A69C86;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}" +
     "#es-sheet{position:fixed;inset:0;z-index:10040;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}" +
     "#es-sheet .es-p{width:100%;max-height:82vh;overflow:auto;background:#141A2B;border-radius:22px 22px 0 0;padding:16px 14px 20px}" +
     "#es-sheet h3{font-size:16px;font-weight:800;color:#F6F1E7;margin:0 2px 12px}" +
@@ -24,6 +33,7 @@
     "#es-sheet button.es-x{width:100%;margin-top:10px;min-height:44px;background:transparent;border:0;color:#A69C86}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
+  var LECON = "▶️ Commencer ma leçon";
   function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
   function missions(sc) {
     return Array.prototype.filter.call(sc.querySelectorAll("button"), function (b) {
@@ -54,6 +64,19 @@
     var x = document.createElement("button"); x.type = "button"; x.className = "es-x"; x.textContent = "Fermer"; x.onclick = fermer; f.appendChild(x);
     document.body.appendChild(ov);
   }
+  function dabord(sc) {
+    var mic = null;
+    Array.prototype.forEach.call(sc.querySelectorAll("button[data-practice]"), function (b) { if (!mic && b.offsetParent && /Maintiens/.test(txt(b))) mic = b; });
+    var cible = null, grille = null;
+    if (mic && mic.disabled) {
+      var carte = mic.parentElement;
+      grille = carte.matches(".grid.grid-cols-2") ? carte : carte.querySelector(".grid.grid-cols-2");
+      if (grille) cible = Array.prototype.filter.call(grille.querySelectorAll("button"), function (b) { return /Écouter|English/.test(txt(b)); })[0] || null;
+    }
+    Array.prototype.forEach.call(sc.querySelectorAll(".es-dabord"), function (b) { if (b !== cible) b.classList.remove("es-dabord"); });
+    Array.prototype.forEach.call(sc.querySelectorAll(".es-grille"), function (g) { if (g !== grille || !cible) g.classList.remove("es-grille"); });
+    if (cible) { cible.classList.add("es-dabord"); grille.classList.add("es-grille"); }
+  }
   function ajuster() {
     var actif = false;
     ECRANS.forEach(function (e) {
@@ -61,6 +84,9 @@
       if (!sc || sc.classList.contains("hidden")) return;
       actif = true;
       var top = sc.querySelector(":scope>." + p + "-top"); if (!top) return;
+      var go = sc.querySelector("." + p + "-acts>." + p + "-g1");
+      if (go && go.textContent !== LECON) go.textContent = LECON;
+      if (p !== "wo") dabord(sc);
       missions(sc).forEach(function (b) { b.classList.add("es-cache"); });
       var on = sc.querySelector(".fx-sec.on");
       sc.classList.toggle("es-mots", !on || /Mots/.test(txt(on)));
