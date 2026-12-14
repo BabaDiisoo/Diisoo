@@ -10,24 +10,20 @@
 <meta name="theme-color" content="#0B0F1C">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0B0F1C;color:#F6F1E7;font-family:system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;padding:24px 18px;text-align:center}
-main{max-width:430px;margin:0 auto}
-img{width:84px;height:84px;border-radius:20px}
-h1{font-size:26px;margin:12px 0 6px}
-.s{color:#C9BFA8;font-size:16px;line-height:1.4;margin-bottom:20px}
-.b{display:block;width:100%;min-height:64px;border:0;border-radius:18px;background:#25D366;color:#06210F;font:800 20px system-ui,sans-serif;text-decoration:none;padding:20px 12px;margin-bottom:12px}
-.g{background:#141A2B;border:1px solid #2A3454;color:#F6F1E7;font-size:16px;min-height:52px;padding:15px 12px}
-ol{list-style:none;text-align:left;margin-bottom:16px}
-li{display:flex;align-items:center;gap:14px;background:#141A2B;border:1px solid #2A3454;border-radius:16px;padding:14px;margin-bottom:10px;font-size:17px;font-weight:700;line-height:1.3}
-li i{flex:0 0 40px;height:40px;border-radius:50%;background:#25D366;color:#06210F;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900}
-li em{margin-left:auto;font-style:normal;font-size:28px}
-.p{color:#A69C86;font-size:14px;margin:14px 0 8px}
-a.l{color:#C9BFA8;font-size:15px;display:inline-block;padding:14px}
-.ok{background:#12301F;border:2px solid #25D366;border-radius:16px;padding:14px;margin-bottom:12px;font-size:17px;font-weight:800;line-height:1.35}
-.bas{position:fixed;left:18px;right:18px;bottom:calc(14px + env(safe-area-inset-bottom));width:auto;max-width:430px;margin:0 auto;z-index:5;box-shadow:0 0 0 12px #0B0F1C}
-body{padding-bottom:120px}
-.fl{font-size:44px;line-height:1;animation:fl 1s ease-in-out infinite alternate}
+body{background:#0B0F1C;color:#F6F1E7;font-family:system-ui,-apple-system,Roboto,sans-serif;text-align:center}
+main{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:36px 18px calc(12px + env(safe-area-inset-bottom))}
+img{width:96px;height:96px;border-radius:22px;margin:0 auto}
+h1{font-size:28px;margin:16px 0 8px}
+.s{color:#C9BFA8;font-size:17px;line-height:1.4}
+#etape{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 0}
+.n{color:#A69C86;font-size:15px;font-weight:700;margin-bottom:10px}
+.i{font-size:64px;line-height:1.1;margin-bottom:12px}
+.t{font-size:22px;font-weight:800;line-height:1.35;max-width:330px}
+.fl{font-size:44px;line-height:1;margin-top:18px;animation:fl 1s ease-in-out infinite alternate}
 @keyframes fl{to{transform:translateY(10px)}}
+.b{display:block;width:100%;min-height:68px;border:0;border-radius:18px;background:#25D366;color:#06210F;font:800 21px system-ui,sans-serif;text-decoration:none;padding:22px 12px}
+.b[disabled]{opacity:.6}
+a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -35,10 +31,10 @@ body{padding-bottom:120px}
 <main>
 <img src="icon-192.png" alt="Diisoo">
 <h1 id="titre">Installe Diisoo</h1>
-<p class="s" id="sous">Gratuit, directement depuis internet. Apprends l'anglais et le wolof avec ta voix.</p>
-<div id="suite" aria-live="polite"></div>
+<p class="s" id="sous">Gratuit. Anglais et wolof avec ta voix.</p>
+<div id="etape" aria-live="polite"></div>
 <div id="zone"></div>
-<a class="l" href="./" id="sans">Continuer sans installer</a>
+<a class="l" href="./" id="sans">Essayer sans installer</a>
 </main>
 <script>
 (function () {
@@ -46,8 +42,10 @@ body{padding-bottom:120px}
   var IOS = /iphone|ipad|ipod/i.test(UA), ANDROID = /android/i.test(UA);
   var DANS = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(UA);
   var LIEN = "https://diisoo.sn/installer.html";
-  var zone = document.getElementById("zone"), sous = document.getElementById("sous"), titre = document.getElementById("titre"), invite = null;
-  function li(n, texte, icone) { return "<li><i>" + n + "</i><span>" + texte + "</span><em>" + icone + "</em></li>"; }
+  var zone = document.getElementById("zone"), etape = document.getElementById("etape"),
+      sous = document.getElementById("sous"), titre = document.getElementById("titre"),
+      sans = document.getElementById("sans"), invite = null, guide = false;
+
   function copier(apres) {
     var t = document.createElement("textarea"), ok = false;
     t.value = LIEN; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
@@ -57,75 +55,80 @@ body{padding-bottom:120px}
     if (ok) return apres(true);
     try { navigator.clipboard.writeText(LIEN).then(function () { apres(true); }, function () { apres(false); }); } catch (e) { apres(false); }
   }
-  var suite = document.getElementById("suite");
-  function dire(entete, etapes) {
-    suite.innerHTML = '<div class="ok" role="status">' + entete + "</div>" + (etapes ? "<ol>" + etapes + "</ol>" : "");
-    window.scrollTo(0, 0);
+  function voir(entete, icone, texte, fleche) {
+    etape.innerHTML = (entete ? '<p class="n">' + entete + "</p>" : "") + (icone ? '<div class="i" aria-hidden="true">' + icone + "</div>" : "") +
+      '<p class="t">' + texte + "</p>" + (fleche ? '<div class="fl" aria-hidden="true">👇</div>' : "");
   }
-  function apresCopie(ok) {
-    var nav = IOS ? "Safari" : "Chrome";
-    if (!ok) return dire("Copie ce lien à la main : diisoo.sn/installer.html", "");
-    dire("✅ Lien copié. Si " + nav + " ne s'ouvre pas tout seul :",
-      li(1, "Quitte cette application et ouvre " + nav, "🌐") + li(2, "Appuie longtemps sur la barre d'adresse, puis « Coller »", "📋") + li(3, IOS ? "Touche « Partager », puis « Sur l'écran d'accueil »" : "Valide, puis touche « Installer Diisoo »", "📲"));
-    sous.hidden = true;
-    zone.innerHTML = (IOS ? '<a class="b bas" id="chrome" href="x-safari-https://diisoo.sn/installer.html">Ouvrir dans Safari</a>' : '<a class="b bas" id="chrome" href="intent://diisoo.sn/installer.html#Intent;scheme=https;package=com.android.chrome;end">Ouvrir dans Chrome</a>') +
-      '<button class="b g" type="button" id="copier">📋 Copier encore le lien</button>';
-    brancher();
+  function bouton(texte, action) {
+    zone.innerHTML = '<button class="b" type="button" id="go">' + texte + "</button>";
+    var b = document.getElementById("go");
+    if (action) b.onclick = action; else b.disabled = true;
   }
-  function boutonCopier() {
-    return '<p class="p">Ça ne marche pas ? Copie le lien et colle-le dans ' + (IOS ? "Safari" : "Chrome") + '.</p><button class="b g" type="button" id="copier">📋 Copier le lien</button>';
-  }
-  function brancher() {
-    var b = document.getElementById("copier");
-    if (b) b.onclick = function () { copier(function (ok) { apresCopie(ok); }); };
-    var c = document.getElementById("chrome");
-    if (c) c.onclick = function () { copier(apresCopie); };
-  }
-  function installee() {
-    suite.innerHTML = "";
-    titre.textContent = "✅ Diisoo est installé";
-    sous.textContent = "Ferme cette page et touche l'icône Diisoo sur ton écran d'accueil.";
+  function installee(texte) {
+    guide = false;
+    titre.textContent = "✅ C'est fait";
+    sous.textContent = "";
+    voir("", "📱", texte || "Touche l'icône Diisoo sur ton écran d'accueil.");
     zone.innerHTML = '<a class="b" href="./">Ouvrir Diisoo</a>';
-    document.getElementById("sans").hidden = true;
+    sans.hidden = true;
   }
-  function gestesAndroid() {
-    zone.innerHTML = "<ol>" + li(1, "Touche les trois points en haut à droite", "⋮") + li(2, "Touche « Installer l'application » ou « Ajouter à l'écran d'accueil »", "📲") + li(3, "Touche « Installer »", "✅") + "</ol>";
+  // une seule etape a l'ecran, un seul bouton
+  function guider(etapes, k, entete, apres) {
+    guide = true; sous.hidden = true;
+    var e = etapes[k], fin = k === etapes.length - 1;
+    voir((entete && k === 0 ? entete + "<br>" : "") + "Étape " + (k + 1) + " sur " + etapes.length, e[0], e[1], e[2]);
+    bouton(fin ? "C'est fait" : "Suivant", function () { if (fin) apres(); else guider(etapes, k + 1, entete, apres); });
+  }
+  function installerAndroid(entete) {
+    guider([["⋮", "Touche les trois points en haut à droite"],
+            ["📲", "Touche « Installer l'application » ou « Ajouter à l'écran d'accueil »"],
+            ["✅", "Touche « Installer »"]], 0, entete, function () { installee(); });
+  }
+  function installerApple() {
+    guider([["⬆️", "Touche « Partager » en bas. Tu ne le vois pas ? Touche ⋯", true],
+            ["➕", "Touche « Sur l'écran d'accueil »"],
+            ["✅", "Touche « Ajouter »"]], 0, "", function () { installee(); });
+  }
+  function sortir() {
+    var nav = IOS ? "Safari" : ANDROID ? "Chrome" : "ton navigateur";
+    var adresse = IOS ? "x-safari-https://diisoo.sn/installer.html" : "intent://diisoo.sn/installer.html#Intent;scheme=https;package=com.android.chrome;end";
+    function aide(copie) {
+      if (document.hidden) return;
+      guider([["🌐", "Quitte cette application et ouvre " + nav],
+              copie ? ["📋", "Appuie longtemps sur la barre d'adresse, puis « Coller »"] : ["⌨️", "Tape en haut : diisoo.sn/installer.html"],
+              ["✅", "Valide"]], 0, copie ? "✅ Lien copié" : "", function () { location.reload(); });
+    }
+    function toucher() {
+      copier(function (copie) { setTimeout(function () { aide(copie); }, IOS || ANDROID ? 1500 : 0); });
+    }
+    voir("", "", "");
+    if (IOS || ANDROID) {
+      zone.innerHTML = '<a class="b" id="go" href="' + adresse + '">Ouvrir dans ' + nav + "</a>";
+      document.getElementById("go").onclick = toucher;
+    } else bouton("Copier le lien", toucher);
   }
   function afficher() {
-    if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) return installee();
-    if (DANS && ANDROID) {
-      sous.textContent = "Ici, l'installation est impossible. Ouvre d'abord Chrome.";
-      zone.innerHTML = '<a class="b bas" id="chrome" href="intent://diisoo.sn/installer.html#Intent;scheme=https;package=com.android.chrome;end">Ouvrir dans Chrome</a>' +
-        '<p class="p">Sinon : touche <b>⋯</b> en haut, puis <b>« Ouvrir dans le navigateur »</b>.</p>' + boutonCopier();
-    } else if (DANS && IOS) {
-      sous.textContent = "Ici, l'installation est impossible. Ouvre d'abord Safari.";
-      zone.innerHTML = '<a class="b bas" id="chrome" href="x-safari-https://diisoo.sn/installer.html">Ouvrir dans Safari</a>' +
-        '<p class="p">Sinon : touche <b>⋯</b> en haut, puis <b>« Ouvrir dans le navigateur »</b>.</p>' + boutonCopier();
-    } else if (DANS) {
-      zone.innerHTML = boutonCopier();
-    } else if (IOS) {
-      zone.innerHTML = "<ol>" + li(1, "Touche « Partager » en bas de Safari (parfois dans ⋯)", "⬆️") + li(2, "Touche « Sur l'écran d'accueil »", "➕") + li(3, "Touche « Ajouter »", "✅") + '</ol><div class="fl" aria-hidden="true">👇</div>';
-    } else if (invite) {
-      zone.innerHTML = '<button class="b bas" type="button" id="go">📲 Installer Diisoo</button>';
-      document.getElementById("go").onclick = function () {
-        var e = invite; invite = null; if (!e) return gestesAndroid();
-        e.prompt(); dire("👉 Dans la petite fenêtre, touche « Installer ».", "");
-        e.userChoice.then(function (r) {
-          if (r.outcome === "accepted") { dire("⏳ Installation en cours. Attends quelques secondes.", ""); zone.innerHTML = ""; }
-          else { dire("Installation annulée. Pour réessayer :", ""); gestesAndroid(); }
-        });
-      };
-    } else if (ANDROID) {
-      zone.innerHTML = '<button class="b g" type="button" disabled>⏳ Un instant…</button>';
-      setTimeout(function () { if (!invite && zone.querySelector("[disabled]")) gestesAndroid(); }, 6000);
+    if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) return installee("Diisoo est déjà installé.");
+    if (DANS) return sortir();
+    if (IOS) return bouton("📲 Installer Diisoo", installerApple);
+    if (invite) return bouton("📲 Installer Diisoo", function () {
+      var e = invite; invite = null; if (!e) return installerAndroid("");
+      e.prompt(); voir("", "👉", "Dans la petite fenêtre, touche « Installer »"); bouton("En attente…");
+      e.userChoice.then(function (r) {
+        if (r.outcome === "accepted") { voir("", "⏳", "Installation en cours. Attends un peu."); zone.innerHTML = ""; }
+        else installerAndroid("Installation annulée");
+      });
+    });
+    if (ANDROID) {
+      bouton("⏳ Un instant…");
+      setTimeout(function () { if (!invite && !guide && zone.querySelector("[disabled]")) bouton("📲 Installer Diisoo", function () { installerAndroid(""); }); }, 4000);
     } else {
-      sous.textContent = "Ouvre ce lien sur ton téléphone : diisoo.sn/installer.html";
+      voir("", "📱", "Ouvre ce lien sur ton téléphone : diisoo.sn/installer.html");
       zone.innerHTML = "";
     }
-    brancher();
   }
-  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invite = e; if (!DANS) afficher(); });
-  window.addEventListener("appinstalled", installee);
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invite = e; if (!DANS && !guide) afficher(); });
+  window.addEventListener("appinstalled", function () { installee(); });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(function () {});
   afficher();
 })();
