@@ -13741,6 +13741,7 @@ try{
       for (var i = 0; i < t.nb && i < banque.length; i++) etapes.push({ tache: t, i: i, n: Math.min(t.nb, banque.length), item: banque[i] });
     });
     var bilan = { precision: [], courtes: [], oraux: [], cles: [], corr: [], mots: [], expr: [], adapte: [] };
+    if (test.o1a) { try { db.functions.invoke("corriger", { body: {} }).then(null, function () {}); } catch (x) {} }
     pauseCb = function () {
       var kk = courant; nettoyer();
       var box = cadre("Pause", null);
@@ -13973,11 +13974,6 @@ try{
     }
 
     function resultat(e, res, dur) {
-      if (e.item && e.item.attendu && !("ia" in res) && (res.text || "").trim()) {
-        var att = cadre(e.titre, (e.k + 1) / etapes.length), mI = e.mon;
-        att.appendChild(el("div", "fm-ico on", "⏳")); att.appendChild(el("div", "fm-state", "Correction…"));
-        return corrigerIA(e, res.text.trim(), function (c) { if (mI !== jeton) return; res.ia = c; resultat(e, res, dur); });
-      }
       var ty = e.tache.type, k = e.k, box = cadre(e.titre, (k + 1) / etapes.length);
       var texte = (res.text || "").trim(), cible = texteDe(e);
       var suite = function (nSug, manuel) {
@@ -14063,12 +14059,20 @@ try{
         var dit2 = " " + mots(texte).join(" ") + " ";
         if (!juste && [e.item.modele].concat(e.item.autres || []).some(function (p) { var m = mots(p).join(" "); return m && dit2.indexOf(" " + m + " ") > -1; })) { juste = true; manque = []; }
         var presque = !juste && manque.length < e.item.attendu.length;
-        var ia = res.ia;
-        if (ia) { juste = ia.verdict === "juste"; presque = ia.verdict === "presque"; }
+        var rang = bilan.adapte.length, mien = jeton;
         bilan.adapte.push(juste ? 1 : presque ? 0.5 : 0);
-        carte(juste ? "✓" : presque ? "≈" : "✗", juste ? "" : "o", juste ? (ia ? "Bravo !" : "L'essentiel y est") : presque ? "Presque !" : "Pas tout à fait", ia && ia.message ? ia.message : juste ? "Compare quand même avec l'exemple." : (e.item.fr && manque.length === 1 ? "Pense à « " + manque[0].split("|")[0] + " »." : "Regarde les exemples ci-dessous."));
-        if (ia && ia.correction && mots(ia.correction).join(" ") !== mots(texte).join(" ")) { var co = el("div", "fm-sug"); co.appendChild(el("b", null, "Ta phrase corrigée")); co.appendChild(el("div", null, ia.correction)); box.appendChild(co); }
-        son(juste ? "juste" : "reessaie");
+        var fiche = el("div", "fm-sc"); box.appendChild(fiche);
+        var montrer = function (val, cls, titre, detail) { fiche.textContent = ""; fiche.appendChild(el("div", "c " + cls, val)); var d = el("div", "d"); d.appendChild(el("b", null, titre)); d.appendChild(document.createTextNode(detail)); fiche.appendChild(d); };
+        var verdict = function (ia) {
+          if (ia) { juste = ia.verdict === "juste"; presque = ia.verdict === "presque"; bilan.adapte[rang] = juste ? 1 : presque ? 0.5 : 0; }
+          montrer(juste ? "✓" : presque ? "≈" : "✗", juste ? "" : "o", juste ? (ia ? "Bravo !" : "L'essentiel y est") : presque ? "Presque !" : "Pas tout à fait", ia && ia.message ? ia.message : juste ? "Compare quand même avec l'exemple." : (e.item.fr && manque.length === 1 ? "Pense à « " + manque[0].split("|")[0] + " »." : "Regarde les exemples ci-dessous."));
+          if (ia && ia.correction && mots(ia.correction).join(" ") !== mots(texte).join(" ")) { var co = el("div", "fm-sug"); co.appendChild(el("b", null, "Ta phrase corrigée")); co.appendChild(el("div", null, ia.correction)); box.insertBefore(co, fiche.nextSibling); }
+          if (mien === jeton) son(juste ? "juste" : "reessaie");
+        };
+        /* phrase identique a un exemple : juste, sans appeler l'IA */
+        var connue = [e.item.modele].concat(e.item.autres || []).some(function (p) { return mots(p).join(" ") === mots(texte).join(" "); });
+        if (connue || !texte) verdict(null);
+        else { montrer("⏳", "o", "Correction…", "Regarde l'exemple en attendant."); corrigerIA(e, texte, verdict); }
       } else {
       bilan.oraux.push({ mots: n, obj: objectif });
       carte(String(n), plein ? "" : "o", plein ? "Bonne longueur" : "Développe un peu", "mots en " + Math.round(dur) + " s" + (wpm ? " · " + wpm + " mots/min" : "") + " · objectif ~" + objectif);
