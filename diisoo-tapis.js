@@ -17,7 +17,7 @@
     { c: "examen", i: "✈️", n: "Examens", t: "IELTS, TOEFL, TOEIC" }
   ];
   var o, choisi = false;
-  var CHOIX = "Tànnal : àngale, wolof, njaay, wala examen."; // phrase wolof déjà validée
+  var CHOIX = "Tànnal li nga bëgg."; // voix Oolel déjà gardée dans la base (diisoo_lecons) : aucun quota
   function trace(n, d) { try { if (window.DiisooSuivi) DiisooSuivi.noter("action", n, d || ""); } catch (e) {} }
   function el(html) { o.innerHTML = html; }
   function clic(id, fn) { var b = document.getElementById(id); if (b) b.onclick = fn; }
