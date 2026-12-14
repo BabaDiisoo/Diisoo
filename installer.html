@@ -69,6 +69,25 @@ a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
     piste = nom ? new Audio("aide-installation/" + nom + ".mp3") : null;
   }
   haut.onclick = function () { if (piste) { piste.currentTime = 0; piste.play().catch(function () {}); } };
+  // mesure anonyme : meme table et meme identifiant que l'application, aucun nom ni numero
+  function noter(nom, detail) {
+    try {
+      if (/^localhost$|^127\./.test(location.hostname) && !window.__mesureTest) return;
+      if (localStorage.getItem("diisoo_no_suivi") === "1") return;
+    } catch (e) {}
+    var a = "";
+    try { a = localStorage.getItem("diisoo_anon") || ""; } catch (e) {}
+    if (!a) { a = "a" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); try { localStorage.setItem("diisoo_anon", a); } catch (e) {} }
+    var cle = "sb_publishable__lzrlmMaJdFC_kav6DkfEA_UbH6DiTC";
+    try {
+      fetch("https://jkwtyoefqvafnlqkhium.supabase.co/rest/v1/diisoo_evenements", {
+        method: "POST", keepalive: true,
+        headers: { apikey: cle, Authorization: "Bearer " + cle, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify([{ anon: a, type: "action", nom: nom, detail: detail || null, ecran: "installer", appareil: UA.slice(0, 160), version: "i1" }])
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  var SOURCE = /musical_ly|TikTok|Bytedance/i.test(UA) ? "tiktok" : DANS ? "autre application" : /SamsungBrowser/i.test(UA) ? "samsung" : IOS ? "iphone navigateur" : ANDROID ? "android navigateur" : "ordinateur";
   function copier(apres) {
     var t = document.createElement("textarea"), ok = false;
     t.value = LIEN; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
@@ -90,6 +109,7 @@ a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
   function installee(texte) {
     guide = false;
     son("fini");
+    if (!texte || texte.indexOf("déjà") < 0) noter("installer_fini", SOURCE);
     titre.textContent = "✅ C'est fait";
     sous.textContent = "";
     voir("", "📱", texte || "Touche l'icône Diisoo sur ton écran d'accueil.");
@@ -105,6 +125,7 @@ a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
   }
   function installerAndroid(entete) {
     son("");
+    if (!entete) noter("installer_bouton", SOURCE);
     if (/SamsungBrowser/i.test(UA)) return guider([["≡", "Touche les trois traits en bas à droite", true],
             ["➕", "Touche « Ajouter la page à », puis « Écran d'accueil »"],
             ["✅", "Touche « Ajouter »"]], 0, entete, function () { installee(); });
@@ -113,6 +134,7 @@ a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
             ["✅", "Touche « Installer »"]], 0, entete, function () { installee(); });
   }
   function installerApple() {
+    noter("installer_bouton", SOURCE);
     guider([["⬆️", "Touche « Partager » en bas. Tu ne le vois pas ? Touche ⋯", true],
             ["➕", "Touche « Sur l'écran d'accueil »"],
             ["✅", "Touche « Ajouter »"]], 0, "", function () { installee(); });
@@ -131,6 +153,7 @@ a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
     var l = document.getElementById("copie");
     l.onclick = function (ev) {
       ev.preventDefault();
+      noter("installer_copier", SOURCE);
       copier(function (ok) { l.textContent = ok ? "✅ Lien copié. Colle-le dans " + (IOS ? "Safari" : "Chrome") + "." : "Tape dans le navigateur : diisoo.sn/installer.html"; });
     };
   }
@@ -141,8 +164,10 @@ a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
     if (invite) son("installer");
     if (invite) return bouton("📲 Installer Diisoo", function () {
       var e = invite; invite = null; if (!e) return installerAndroid("");
+      noter("installer_bouton", SOURCE);
       e.prompt(); voir("", "👉", "Dans la petite fenêtre, touche « Installer »"); bouton("En attente…");
       e.userChoice.then(function (r) {
+        noter("installer_reponse", r.outcome === "accepted" ? "accepte" : "refuse");
         if (r.outcome === "accepted") { voir("", "⏳", "Installation en cours. Attends un peu."); zone.innerHTML = ""; }
         else installerAndroid("Installation annulée");
       });
@@ -156,7 +181,9 @@ a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
     }
   }
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invite = e; if (!DANS && !guide) afficher(); });
-  window.addEventListener("appinstalled", function () { installee(); });
+  window.addEventListener("appinstalled", function () { noter("installer_installe", SOURCE); installee(); });
+  sans.addEventListener("click", function () { noter("installer_essayer", SOURCE); });
+  noter("installer_page", window.matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "deja installe" : SOURCE);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(function () {});
   afficher();
 })();
