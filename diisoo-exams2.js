@@ -337,6 +337,7 @@
       var verrou = i >= (ex.gratuits || 1) && !libre;
       var b = el("button", "fm-tc" + (verrou ? " l" : "")); b.type = "button";
       var num = "<b>" + (verrou ? "⭐ " : "") + (i + 1) + "</b>", nom = "<small>" + esc(t.titre) + "</small>";
+      if (t.taches) nom = "<small>🆕 " + esc(t.titre) + "</small>";
       b.innerHTML = dense ? nom + num : num + nom;
       b.title = t.titre; b.setAttribute("aria-label", "Test " + (i + 1) + " : " + t.titre);
       b.onclick = function () {
@@ -400,7 +401,7 @@
   function lancer(cle, ti, depart) {
     var ex = REG.examens[cle], test = ex.tests[ti], etapes = [];
     if (test.dyn && !depart) { try { localStorage.removeItem("diisoo_visa_session"); } catch (e) {} }
-    ex.taches.forEach(function (t) {
+    (test.taches || ex.taches).forEach(function (t) {
       var banque = test.dyn ? tirer(ex, test, t, ti, depart) : (test[t.banque || t.type] || []);
       if (t.type === "info") {
         banque.forEach(function (g) {
@@ -413,7 +414,7 @@
       }
       for (var i = 0; i < t.nb && i < banque.length; i++) etapes.push({ tache: t, i: i, n: Math.min(t.nb, banque.length), item: banque[i] });
     });
-    var bilan = { precision: [], courtes: [], oraux: [], cles: [], corr: [], mots: [], expr: [] };
+    var bilan = { precision: [], courtes: [], oraux: [], cles: [], corr: [], mots: [], expr: [], adapte: [] };
     pauseCb = function () {
       var kk = courant; nettoyer();
       var box = cadre("Pause", null);
@@ -525,13 +526,14 @@
     function parler(e) {
       var t = e.tache, ty = t.type, cible = texteDe(e), box = cadre(e.titre, e.prog);
       puce(box, courte(t.consigne));
+      if (e.item && e.item.fr) box.appendChild(el("div", "fm-q sm", e.item.fr));
       var objectif = Math.round(t.rep_s * 1.2), maj = function () {};
       if (ty === "repeat") maj = karaoke(box, cible, true, false);
       else if (ty === "readaloud") maj = karaoke(box, cible, false, true);
       else if (ty === "retell" && e.item.cles) maj = ideesLive(box, e.item.cles);
       else {
         support(box, e);
-        if (ty !== "short") maj = (e.item && e.item.cles) ? ideesLive(box, e.item.cles) : metreLive(box, objectif, t.id === "ask");
+        if (ty !== "short" && !(e.item && e.item.attendu)) maj = (e.item && e.item.cles) ? ideesLive(box, e.item.cles) : metreLive(box, objectif, t.id === "ask");
       }
       var ring = null, etat = el("div", "fm-state rec", "● Je t'écoute");
       var live = el("div", "fm-hr", "");
@@ -575,12 +577,14 @@
       if (ty !== "question" && ty !== "retell" && ty !== "prompt") return parler(e);
       var secs = DUREES[reglages().reflexion], box = cadre(e.titre, e.prog);
       puce(box, courte(e.tache.consigne));
+      if (e.item && e.item.fr) box.appendChild(el("div", "fm-q sm", e.item.fr));
       support(box, e);
       var go = function () { if (e.mon === jeton) { arret(); parler(e); } };
       if (secs) compte(box, secs, go, false);
       box.appendChild(el("div", "fm-state", secs ? "Réfléchis, puis parle" : "Prends ton temps"));
       bouton(box, "🎙️ Je suis prêt, je parle", go);
       bouton(box, "🔊 Réécouter la question", function () { try { speak(texteDe(e), "en-US", 0.95); } catch (x) {} }, "s");
+      if (e.item && (e.item.reaudio || e.item.audio)) bouton(box, "🎧 Réécouter l'enregistrement", function () { try { speak(e.item.reaudio || e.item.audio, "en-US", 0.95); } catch (x) {} }, "s");
     }
 
     /* la consigne est dite une seule fois, puis préparation éventuelle, puis réponse */
@@ -592,9 +596,11 @@
       }
       puce(box, courte(e.tache.consigne));
       box.appendChild(el("div", "fm-ico on", "🔊"));
-      box.appendChild(el("div", "fm-state", "Écoute : une seule fois"));
+      var deux = e.item && e.item.audio, etatE = el("div", "fm-state", deux ? "Écoute 1 sur 2" : "Écoute : une seule fois"); box.appendChild(etatE);
       if (e.doc) support(box, e);
-      Promise.race([Promise.resolve().then(function () { return speak(texteDe(e), "en-US", 0.95); }), attendre(40000)]).then(function () {
+      var dit = function (t) { return Promise.race([Promise.resolve().then(function () { return e.mon === jeton ? speak(t, "en-US", 0.95) : null; }), attendre(40000)]); };
+      var avant = deux ? dit(e.item.audio).then(function () { if (e.mon === jeton) etatE.textContent = "Écoute 2 sur 2"; return attendre(900); }).then(function () { return dit(e.item.audio); }).then(function () { if (e.mon === jeton) etatE.textContent = "La question"; return attendre(700); }) : Promise.resolve();
+      avant.then(function () { return dit(texteDe(e)); }).then(function () {
         if (e.mon !== jeton) return;
         if (ty === "question") e.visible = texteDe(e);
         if (ty === "retell") e.visible = "";
@@ -640,7 +646,8 @@
       };
       var conseils = function (libre) {
         if (!window.DiisooOral) return 0;
-        var a = window.DiisooOral.analyser(texte, texteDe(e), { duree: e.tache.rep_s, ask: e.tache.id === "ask", court: ty === "short", libre: libre });
+        var cadre2 = e.item && e.item.attendu;
+        var a = window.DiisooOral.analyser(texte, texteDe(e), { duree: e.tache.rep_s, ask: e.tache.id === "ask", court: cadre2 || ty === "short", libre: cadre2 || libre });
         var n = 0;
         bilan.corr.push(a.corrections.length ? 1 : 0);
         if (a.corrections.length) {
@@ -699,8 +706,16 @@
         son(ok ? "juste" : "reessaie"); suite(ok ? 0 : 1); return;
       }
       var n = mots(texte).length, objectif = Math.round(e.tache.rep_s * 1.2), plein = n >= objectif * 0.6, wpm = dur > 3 ? Math.round(n / dur * 60) : 0;
+      if (e.item && e.item.attendu) {
+        /* la reponse est jugee sur son contenu : chaque groupe d'expressions attendues doit etre present */
+        var juste = e.item.attendu.every(function (g) { return aMatch(texte, g); });
+        bilan.adapte.push(juste ? 1 : 0);
+        carte(juste ? "✓" : "✗", juste ? "" : "o", juste ? (e.item.rep && e.item.fr ? "Bonne question" : "Ta réponse convient") : "Pas tout à fait", juste ? "Tu as répondu à ce qu'on demandait." : "Compare avec le modèle, puis recommence.");
+        son(juste ? "juste" : "reessaie");
+      } else {
       bilan.oraux.push({ mots: n, obj: objectif });
       carte(String(n), plein ? "" : "o", plein ? "Bonne longueur" : "Développe un peu", "mots en " + Math.round(dur) + " s" + (wpm ? " · " + wpm + " mots/min" : "") + " · objectif ~" + objectif);
+      }
       entendu();
       if (ty === "retell" && e.item.cles) {
         var dit = texte.toLowerCase(), trouves = e.item.cles.filter(function (c) { return dit.indexOf(c.toLowerCase()) > -1; });
@@ -718,12 +733,19 @@
         box.appendChild(wr);
       }
       if (e.item && e.item.modele) {
-        var mo = el("div", "fm-sug"); mo.appendChild(el("b", null, "Réponse modèle")); mo.appendChild(el("div", null, e.item.modele));
+        var mo = el("div", "fm-sug"); mo.appendChild(el("b", null, e.item.titreModele || "Réponse modèle")); mo.appendChild(el("div", null, e.item.modele));
         var mb = el("button", "fm-b s", "🔊 Écouter le modèle"); mb.type = "button"; mb.style.minHeight = "40px"; mb.onclick = function () { try { speak(e.item.modele, "en-US", 0.9); } catch (x) {} };
         mo.appendChild(mb); box.appendChild(mo);
       }
       var nS = conseils(ty !== "question");
-      suite(nS);
+      if (e.item && e.item.rep) {
+        var pa = el("div", "fm-sug"); pa.appendChild(el("b", null, "Ton partenaire répond")); pa.appendChild(el("div", null, e.item.rep));
+        var pb = el("button", "fm-b s", "🔊 Réécouter"); pb.type = "button"; pb.style.minHeight = "40px"; pb.onclick = function () { try { speak(e.item.rep, "en-US", 0.95); } catch (x) {} };
+        pa.appendChild(pb); box.appendChild(pa);
+        var mR = jeton; setTimeout(function () { if (mR === jeton) { try { speak(e.item.rep, "en-US", 0.95); } catch (x) {} } }, 900);
+      }
+      if (e.item && (e.item.attendu || e.item.rep)) rejouer();
+      suite(nS, !!(e.item && (e.item.attendu || e.item.rep)));
     }
     function noter(e, ty, v, dur, n) {
       if (ty === "repeat" || ty === "readaloud") bilan.precision.push(v);
@@ -745,6 +767,7 @@
     if (bilan.cles.length) sk.push({ k: "cont", n: "Compréhension", v: moy(bilan.cles), c: "Avant de répondre, retiens 3 idées clés de ce que tu entends." });
     if (bilan.corr.length) sk.push({ k: "gram", n: "Grammaire", v: 1 - moy(bilan.corr), c: "Relis tes corrections et refais la phrase correctement à voix haute." });
     if (bilan.courtes.length) sk.push({ k: "vit", n: "Réponses rapides", v: moy(bilan.courtes), c: "Réponds vite, en un ou deux mots, sans chercher la phrase parfaite." });
+    if (bilan.adapte && bilan.adapte.length) sk.push({ k: "ad", n: "Réponses adaptées", v: moy(bilan.adapte), c: "Écoute bien la question et réponds exactement à ce qu'on te demande." });
     var indice = sk.length ? Math.round(moy(sk.map(function (x) { return x.v; })) * 100) : 0;
     var carte = el("div", "fm-sc"); carte.appendChild(el("div", "c " + (indice >= 70 ? "" : (indice >= 45 ? "o" : "r")), String(indice)));
     var d = el("div", "d"); d.appendChild(el("b", null, "Indice Diisoo")); d.appendChild(document.createTextNode("sur 100, mesuré à partir de tes réponses. Pas une note officielle.")); carte.appendChild(d); box.appendChild(carte);

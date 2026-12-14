@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "mis_a_jour": "2026-12-05",
+ "mis_a_jour": "2026-12-14",
  "note": "Registre des formats d'examens. Pour suivre un changement officiel, on modifie ce fichier seulement : le moteur diisoo-exams2.js lit les tâches, les durées et les banques d'items ici. Les tests sont originaux (créés pour Diisoo), construits sur le format publié de chaque examen. Aucun sujet officiel n'est copié.",
  "examens": {
   "ielts": {
@@ -105,6 +105,212 @@
       "Do you get up early or late?",
       "What do you like to eat in the morning?",
       "How do people travel to work in your town?"
+     ],
+     "taches": [
+      {
+       "id": "o1a",
+       "type": "question",
+       "titre": "Partie 1a · Parle de toi",
+       "nb": 6,
+       "prep_s": 0,
+       "rep_s": 15,
+       "banque": "o1a",
+       "consigne": "L'examinateur t'interroge. Réponds par une phrase."
+      },
+      {
+       "id": "o1bq",
+       "type": "question",
+       "titre": "Partie 1b · Tu poses la question",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o1bq",
+       "consigne": "Pose la question en anglais à ton partenaire."
+      },
+      {
+       "id": "o1br",
+       "type": "question",
+       "titre": "Partie 1b · Ton partenaire t'interroge",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o1br",
+       "consigne": "Réponds à ton partenaire par une phrase."
+      },
+      {
+       "id": "o2a",
+       "type": "question",
+       "titre": "Partie 2a · Écoute",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o2a",
+       "consigne": "Écoute, puis réponds à la question."
+      },
+      {
+       "id": "o2b",
+       "type": "question",
+       "titre": "Partie 2b · Discussion",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 25,
+       "banque": "o2b",
+       "consigne": "Discute avec ton partenaire : réponds et donne une raison."
+      }
+     ],
+     "o1a": [
+      {
+       "q": "What is your name?",
+       "modele": "My name is Awa.",
+       "attendu": [
+        "my name|i am|i'm"
+       ]
+      },
+      {
+       "q": "Where are you from?",
+       "modele": "I am from Senegal.",
+       "attendu": [
+        "from|i am|i'm"
+       ]
+      },
+      {
+       "q": "Do you work or study?",
+       "modele": "I work in a shop.",
+       "attendu": [
+        "work|study|student|job|i am|i'm"
+       ]
+      },
+      {
+       "q": "Where do you live?",
+       "modele": "I live in Thiès.",
+       "attendu": [
+        "live"
+       ]
+      },
+      {
+       "q": "What time do you get up?",
+       "modele": "I get up at seven o'clock.",
+       "attendu": [
+        "at|o'clock|get up"
+       ]
+      },
+      {
+       "q": "What do you do in the evening?",
+       "modele": "In the evening, I cook and I watch television.",
+       "attendu": [
+        "evening|i"
+       ]
+      }
+     ],
+     "o1bq": [
+      {
+       "q": "Ask your partner what time he gets up.",
+       "fr": "Demande-lui à quelle heure il se lève.",
+       "modele": "What time do you get up?",
+       "attendu": [
+        "what time",
+        "get up|wake up"
+       ],
+       "rep": "I get up at half past six.",
+       "titreModele": "La bonne question"
+      },
+      {
+       "q": "Ask your partner what he eats for breakfast.",
+       "fr": "Demande-lui ce qu'il mange au petit-déjeuner.",
+       "modele": "What do you eat for breakfast?",
+       "attendu": [
+        "what",
+        "eat|have|breakfast"
+       ],
+       "rep": "I eat bread and butter, and I drink coffee.",
+       "titreModele": "La bonne question"
+      },
+      {
+       "q": "Ask your partner how he goes to work.",
+       "fr": "Demande-lui comment il va au travail.",
+       "modele": "How do you go to work?",
+       "attendu": [
+        "how",
+        "go|get|travel"
+       ],
+       "rep": "I go to work by bus.",
+       "titreModele": "La bonne question"
+      }
+     ],
+     "o1br": [
+      {
+       "q": "What do you do in the morning?",
+       "modele": "In the morning, I wash and I have breakfast.",
+       "attendu": [
+        "i"
+       ]
+      },
+      {
+       "q": "Do you work on Saturdays?",
+       "modele": "No, I don't. I work from Monday to Friday.",
+       "attendu": [
+        "yes|no|sometimes|i"
+       ]
+      },
+      {
+       "q": "What do you do at the weekend?",
+       "modele": "At the weekend, I visit my family.",
+       "attendu": [
+        "weekend|i"
+       ]
+      }
+     ],
+     "o2a": [
+      {
+       "q": "Where does Anna want to go at the weekend?",
+       "modele": "She wants to go to the park.",
+       "attendu": [
+        "park"
+       ],
+       "audio": "Hello, my name is Anna. I live in London with my sister. Every morning I get up at seven o'clock. I have toast and tea for breakfast. Then I take the bus to work. At the weekend I want to go to the park."
+      },
+      {
+       "q": "What time does Anna get up?",
+       "modele": "She gets up at seven o'clock.",
+       "attendu": [
+        "seven|7"
+       ],
+       "reaudio": "Hello, my name is Anna. I live in London with my sister. Every morning I get up at seven o'clock. I have toast and tea for breakfast. Then I take the bus to work. At the weekend I want to go to the park."
+      },
+      {
+       "q": "How does Anna go to work?",
+       "modele": "She goes to work by bus.",
+       "attendu": [
+        "bus"
+       ],
+       "reaudio": "Hello, my name is Anna. I live in London with my sister. Every morning I get up at seven o'clock. I have toast and tea for breakfast. Then I take the bus to work. At the weekend I want to go to the park."
+      }
+     ],
+     "o2b": [
+      {
+       "q": "I like the morning because it is quiet. Do you like the morning?",
+       "modele": "Yes, I do. I like the morning because I have breakfast with my family.",
+       "attendu": [
+        "yes|no|like|love"
+       ],
+       "rep": "That is very nice."
+      },
+      {
+       "q": "In the evening I watch television. What about you?",
+       "modele": "In the evening, I cook dinner and I talk with my family.",
+       "attendu": [
+        "i"
+       ],
+       "rep": "Good idea."
+      },
+      {
+       "q": "I think Sunday is the best day. What do you think?",
+       "modele": "I agree, because I can rest on Sunday.",
+       "attendu": [
+        "think|yes|no|agree|like"
+       ],
+       "rep": "Yes, me too."
+      }
      ]
     },
     {
@@ -143,6 +349,212 @@
       "Do you like markets?",
       "What can you buy at a market?",
       "Is it good to have friendly neighbours? Why?"
+     ],
+     "taches": [
+      {
+       "id": "o1a",
+       "type": "question",
+       "titre": "Partie 1a · Parle de toi",
+       "nb": 6,
+       "prep_s": 0,
+       "rep_s": 15,
+       "banque": "o1a",
+       "consigne": "L'examinateur t'interroge. Réponds par une phrase."
+      },
+      {
+       "id": "o1bq",
+       "type": "question",
+       "titre": "Partie 1b · Tu poses la question",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o1bq",
+       "consigne": "Pose la question en anglais à ton partenaire."
+      },
+      {
+       "id": "o1br",
+       "type": "question",
+       "titre": "Partie 1b · Ton partenaire t'interroge",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o1br",
+       "consigne": "Réponds à ton partenaire par une phrase."
+      },
+      {
+       "id": "o2a",
+       "type": "question",
+       "titre": "Partie 2a · Écoute",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o2a",
+       "consigne": "Écoute, puis réponds à la question."
+      },
+      {
+       "id": "o2b",
+       "type": "question",
+       "titre": "Partie 2b · Discussion",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 25,
+       "banque": "o2b",
+       "consigne": "Discute avec ton partenaire : réponds et donne une raison."
+      }
+     ],
+     "o1a": [
+      {
+       "q": "What is your name?",
+       "modele": "My name is Awa.",
+       "attendu": [
+        "my name|i am|i'm"
+       ]
+      },
+      {
+       "q": "Where are you from?",
+       "modele": "I am from Senegal.",
+       "attendu": [
+        "from|i am|i'm"
+       ]
+      },
+      {
+       "q": "Do you work or study?",
+       "modele": "I work in a shop.",
+       "attendu": [
+        "work|study|student|job|i am|i'm"
+       ]
+      },
+      {
+       "q": "Where do you live?",
+       "modele": "I live in Thiès.",
+       "attendu": [
+        "live"
+       ]
+      },
+      {
+       "q": "Do you live in a house or a flat?",
+       "modele": "I live in a house.",
+       "attendu": [
+        "house|flat|apartment"
+       ]
+      },
+      {
+       "q": "What do you like doing in your free time?",
+       "modele": "In my free time, I like playing football.",
+       "attendu": [
+        "like|love|play|i"
+       ]
+      }
+     ],
+     "o1bq": [
+      {
+       "q": "Ask your partner where he lives.",
+       "fr": "Demande-lui où il habite.",
+       "modele": "Where do you live?",
+       "attendu": [
+        "where",
+        "live"
+       ],
+       "rep": "I live in a small house in Thiès.",
+       "titreModele": "La bonne question"
+      },
+      {
+       "q": "Ask your partner how many rooms there are in his home.",
+       "fr": "Demande-lui combien de pièces il y a chez lui.",
+       "modele": "How many rooms are there in your home?",
+       "attendu": [
+        "how many",
+        "room|rooms|bedroom|bedrooms"
+       ],
+       "rep": "There are four rooms.",
+       "titreModele": "La bonne question"
+      },
+      {
+       "q": "Ask your partner if he likes his neighbours.",
+       "fr": "Demande-lui s'il aime ses voisins.",
+       "modele": "Do you like your neighbours?",
+       "attendu": [
+        "do you",
+        "neighbour|neighbours|neighbor|neighbors"
+       ],
+       "rep": "Yes, I do. They are very kind.",
+       "titreModele": "La bonne question"
+      }
+     ],
+     "o1br": [
+      {
+       "q": "Who do you live with?",
+       "modele": "I live with my parents and my sister.",
+       "attendu": [
+        "live|with|my"
+       ]
+      },
+      {
+       "q": "Is your home big or small?",
+       "modele": "My home is small, but I like it.",
+       "attendu": [
+        "big|small"
+       ]
+      },
+      {
+       "q": "What is your favourite room?",
+       "modele": "My favourite room is the living room.",
+       "attendu": [
+        "room|kitchen|bedroom|living"
+       ]
+      }
+     ],
+     "o2a": [
+      {
+       "q": "Where do David and his brother go on Saturdays?",
+       "modele": "They go to the market.",
+       "attendu": [
+        "market"
+       ],
+       "audio": "My name is David. I live in a small flat with my brother. We have a kitchen, two bedrooms and a balcony. Our neighbours are friendly. On Saturdays we clean the flat and then we go to the market."
+      },
+      {
+       "q": "Who does David live with?",
+       "modele": "He lives with his brother.",
+       "attendu": [
+        "brother"
+       ],
+       "reaudio": "My name is David. I live in a small flat with my brother. We have a kitchen, two bedrooms and a balcony. Our neighbours are friendly. On Saturdays we clean the flat and then we go to the market."
+      },
+      {
+       "q": "How many bedrooms are there?",
+       "modele": "There are two bedrooms.",
+       "attendu": [
+        "two|2"
+       ],
+       "reaudio": "My name is David. I live in a small flat with my brother. We have a kitchen, two bedrooms and a balcony. Our neighbours are friendly. On Saturdays we clean the flat and then we go to the market."
+      }
+     ],
+     "o2b": [
+      {
+       "q": "My neighbours help me a lot. What about your neighbours?",
+       "modele": "My neighbours are very kind. They help my family.",
+       "attendu": [
+        "neighbour|neighbours|they|my"
+       ],
+       "rep": "You are lucky."
+      },
+      {
+       "q": "I think a house is better than a flat. What do you think?",
+       "modele": "I agree, because a house is bigger.",
+       "attendu": [
+        "think|yes|no|agree|house|flat"
+       ],
+       "rep": "That is a good reason."
+      },
+      {
+       "q": "At the weekend I clean my home. What do you do at home at the weekend?",
+       "modele": "At the weekend, I cook and I rest at home.",
+       "attendu": [
+        "i"
+       ],
+       "rep": "That sounds nice."
+      }
      ]
     },
     {
@@ -182,6 +594,212 @@
       "Is it important to drink water? Why?",
       "Where do you buy medicine in your town?",
       "Do you like walking in the park?"
+     ],
+     "taches": [
+      {
+       "id": "o1a",
+       "type": "question",
+       "titre": "Partie 1a · Parle de toi",
+       "nb": 6,
+       "prep_s": 0,
+       "rep_s": 15,
+       "banque": "o1a",
+       "consigne": "L'examinateur t'interroge. Réponds par une phrase."
+      },
+      {
+       "id": "o1bq",
+       "type": "question",
+       "titre": "Partie 1b · Tu poses la question",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o1bq",
+       "consigne": "Pose la question en anglais à ton partenaire."
+      },
+      {
+       "id": "o1br",
+       "type": "question",
+       "titre": "Partie 1b · Ton partenaire t'interroge",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o1br",
+       "consigne": "Réponds à ton partenaire par une phrase."
+      },
+      {
+       "id": "o2a",
+       "type": "question",
+       "titre": "Partie 2a · Écoute",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o2a",
+       "consigne": "Écoute, puis réponds à la question."
+      },
+      {
+       "id": "o2b",
+       "type": "question",
+       "titre": "Partie 2b · Discussion",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 25,
+       "banque": "o2b",
+       "consigne": "Discute avec ton partenaire : réponds et donne une raison."
+      }
+     ],
+     "o1a": [
+      {
+       "q": "What is your name?",
+       "modele": "My name is Awa.",
+       "attendu": [
+        "my name|i am|i'm"
+       ]
+      },
+      {
+       "q": "Where are you from?",
+       "modele": "I am from Senegal.",
+       "attendu": [
+        "from|i am|i'm"
+       ]
+      },
+      {
+       "q": "Do you work or study?",
+       "modele": "I work in a shop.",
+       "attendu": [
+        "work|study|student|job|i am|i'm"
+       ]
+      },
+      {
+       "q": "Where do you live?",
+       "modele": "I live in Thiès.",
+       "attendu": [
+        "live"
+       ]
+      },
+      {
+       "q": "Do you like shopping?",
+       "modele": "Yes, I do. I like shopping at the market.",
+       "attendu": [
+        "yes|no|like|love"
+       ]
+      },
+      {
+       "q": "What do you do to stay healthy?",
+       "modele": "I walk every day and I eat fruit.",
+       "attendu": [
+        "i"
+       ]
+      }
+     ],
+     "o1bq": [
+      {
+       "q": "Ask your partner where he buys his food.",
+       "fr": "Demande-lui où il achète sa nourriture.",
+       "modele": "Where do you buy your food?",
+       "attendu": [
+        "where",
+        "buy|shop|food"
+       ],
+       "rep": "I buy my food at the market.",
+       "titreModele": "La bonne question"
+      },
+      {
+       "q": "Ask your partner what fruit he likes.",
+       "fr": "Demande-lui quel fruit il aime.",
+       "modele": "What fruit do you like?",
+       "attendu": [
+        "what|which",
+        "fruit|fruits"
+       ],
+       "rep": "I like mangoes and bananas.",
+       "titreModele": "La bonne question"
+      },
+      {
+       "q": "Ask your partner if he does any sport.",
+       "fr": "Demande-lui s'il fait du sport.",
+       "modele": "Do you do any sport?",
+       "attendu": [
+        "do you",
+        "sport|sports|exercise|play"
+       ],
+       "rep": "Yes, I do. I play football on Sundays.",
+       "titreModele": "La bonne question"
+      }
+     ],
+     "o1br": [
+      {
+       "q": "How often do you go to the market?",
+       "modele": "I go to the market every week.",
+       "attendu": [
+        "every|once|twice|often|week|day|sometimes|never"
+       ]
+      },
+      {
+       "q": "What do you eat for lunch?",
+       "modele": "I eat rice and fish for lunch.",
+       "attendu": [
+        "eat|rice|lunch|i"
+       ]
+      },
+      {
+       "q": "What do you do when you are ill?",
+       "modele": "When I am ill, I go to the doctor.",
+       "attendu": [
+        "doctor|chemist|pharmacy|hospital|rest|medicine|sleep"
+       ]
+      }
+     ],
+     "o2a": [
+      {
+       "q": "Where does Sara go on Saturday morning?",
+       "modele": "She goes to the market.",
+       "attendu": [
+        "market"
+       ],
+       "audio": "My name is Sara. On Saturday morning I go to the market with my mother. We buy fish, rice and vegetables. In the afternoon I have a headache, so I go to the chemist. The medicine is five pounds."
+      },
+      {
+       "q": "What is Sara's problem?",
+       "modele": "She has a headache.",
+       "attendu": [
+        "headache|head"
+       ],
+       "reaudio": "My name is Sara. On Saturday morning I go to the market with my mother. We buy fish, rice and vegetables. In the afternoon I have a headache, so I go to the chemist. The medicine is five pounds."
+      },
+      {
+       "q": "How much is the medicine?",
+       "modele": "It is five pounds.",
+       "attendu": [
+        "five|5"
+       ],
+       "reaudio": "My name is Sara. On Saturday morning I go to the market with my mother. We buy fish, rice and vegetables. In the afternoon I have a headache, so I go to the chemist. The medicine is five pounds."
+      }
+     ],
+     "o2b": [
+      {
+       "q": "I like shopping in small shops. Where do you like shopping?",
+       "modele": "I like shopping at the market because it is cheap.",
+       "attendu": [
+        "market|shop|shops|supermarket|like"
+       ],
+       "rep": "Good choice."
+      },
+      {
+       "q": "I walk every day to stay healthy. What about you?",
+       "modele": "I play football and I drink a lot of water.",
+       "attendu": [
+        "i"
+       ],
+       "rep": "That is very good."
+      },
+      {
+       "q": "I think fruit is very good for children. What do you think?",
+       "modele": "I agree, because fruit is healthy.",
+       "attendu": [
+        "think|yes|no|agree|fruit"
+       ],
+       "rep": "Yes, you are right."
+      }
      ]
     }
    ],
