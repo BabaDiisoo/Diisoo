@@ -584,6 +584,7 @@
       var go = function () { if (e.mon === jeton) { arret(); parler(e); } };
       if (secs) compte(box, secs, go, false);
       box.appendChild(el("div", "fm-state", secs ? "Réfléchis, puis parle" : "Prends ton temps"));
+      if (e.item && e.item.attendu) box.appendChild(el("div", "fm-hr", "Ta réponse est envoyée à une IA pour être corrigée."));
       bouton(box, "🎙️ Je suis prêt, je parle", go);
       bouton(box, "🔊 Réécouter la question", function () { try { speak(texteDe(e), "en-US", 0.95); } catch (x) {} }, "s");
       if (e.item && (e.item.reaudio || e.item.audio)) bouton(box, "🎧 Réécouter l'enregistrement", function () { try { speak(e.item.reaudio || e.item.audio, "en-US", 0.95); } catch (x) {} }, "s");
