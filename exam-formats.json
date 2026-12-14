@@ -237,7 +237,7 @@
         "get up|wake up|getting up|waking up"
        ],
        "rep": "I get up at half past six.",
-       "titreModele": "La bonne question",
+       "titreModele": "Un exemple de question",
        "autres": [
         "When do you wake up?",
         "Can you tell me what time you get up?"
@@ -253,7 +253,7 @@
         "eat|have|take|breakfast"
        ],
        "rep": "I eat bread and butter, and I drink coffee.",
-       "titreModele": "La bonne question",
+       "titreModele": "Un exemple de question",
        "autres": [
         "What do you usually have for breakfast?",
         "What do you take in the morning for breakfast?"
@@ -269,7 +269,7 @@
         "go|get|travel|come|walk|take"
        ],
        "rep": "I go to work by bus.",
-       "titreModele": "La bonne question",
+       "titreModele": "Un exemple de question",
        "autres": [
         "How do you get to work?",
         "Do you go to work by bus?"
@@ -556,7 +556,7 @@
         "live|living|stay|home|house|address|town|city"
        ],
        "rep": "I live in a small house in Thiès.",
-       "titreModele": "La bonne question",
+       "titreModele": "Un exemple de question",
        "autres": [
         "Where is your home?",
         "Which town do you live in?"
@@ -572,7 +572,7 @@
         "room|rooms|bedroom|bedrooms|house|home"
        ],
        "rep": "There are four rooms.",
-       "titreModele": "La bonne question",
+       "titreModele": "Un exemple de question",
        "autres": [
         "How many rooms do you have?",
         "How many bedrooms are there in your house?"
@@ -587,7 +587,7 @@
         "neighbour|neighbours|neighbor|neighbors"
        ],
        "rep": "Yes, I do. They are very kind.",
-       "titreModele": "La bonne question",
+       "titreModele": "Un exemple de question",
        "autres": [
         "Are your neighbours friendly?",
         "What do you think of your neighbours?"
@@ -875,7 +875,7 @@
         "buy|shop|get|shopping|food|market"
        ],
        "rep": "I buy my food at the market.",
-       "titreModele": "La bonne question",
+       "titreModele": "Un exemple de question",
        "autres": [
         "Where do you do your food shopping?",
         "Which market do you go to for food?"
@@ -891,7 +891,7 @@
         "fruit|fruits|mango|mangoes|banana|bananas|orange|oranges|apple|apples"
        ],
        "rep": "I like mangoes and bananas.",
-       "titreModele": "La bonne question",
+       "titreModele": "Un exemple de question",
        "autres": [
         "Which fruit do you like best?",
         "Do you like mangoes?"
@@ -906,7 +906,7 @@
         "sport|sports|exercise|play|football|run|running|walk"
        ],
        "rep": "Yes, I do. I play football on Sundays.",
-       "titreModele": "La bonne question",
+       "titreModele": "Un exemple de question",
        "autres": [
         "Do you play football?",
         "What sport do you like?"
