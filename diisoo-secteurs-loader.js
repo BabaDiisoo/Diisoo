@@ -292,7 +292,7 @@
   /* Etape de 5 phrases : defi de revision optionnel. Fichier autonome. Interrupteur : ?etape5=0 */
   try {
     var e5 = document.createElement("script");
-    e5.src = "diisoo-etape5.js?v=20261203a";
+    e5.src = "diisoo-etape5.js?v=20261214a";
     (document.head || document.documentElement).appendChild(e5);
   } catch (e) {}
 

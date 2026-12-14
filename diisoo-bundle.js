@@ -15386,7 +15386,7 @@ try{
       return true;
     } catch (e) { return false; }
   }
-  window.DiisooSeance = { version: 1, demarrer: demarrer, miniBilan: miniBilan, defi: defiLecon, taille: function (k) { var t = themeCourant(k); return t ? t.mots.length : 0; } };
+  window.DiisooSeance = { version: 1, peutDefi: function () { return groupeTest() === "A" && (window.__defiRefus || 0) < 2; }, demarrer: demarrer, miniBilan: miniBilan, defi: defiLecon, taille: function (k) { var t = themeCourant(k); return t ? t.mots.length : 0; } };
 })();
 
 }catch(e){console.error("Diisoo : erreur dans diisoo-seance.js",e);}
@@ -16511,12 +16511,14 @@ try{
       try { tot = window.DiisooSeance && DiisooSeance.taille ? DiisooSeance.taille(key) : 0; } catch (e) {}
       if (tot > 0 && n >= tot && !vus[id].__fin) { vus[id].__fin = 1; fin = true; }
       if (n % 5 === 0 || fin) {
+        /* un seul défi à la fois : on réserve la place pour que la carte « Révision » (etape5) ne s'affiche pas en plus */
+        try { if (window.DiisooSeance && DiisooSeance.peutDefi && DiisooSeance.peutDefi()) window.__defiPrevu = Date.now(); } catch (e) {}
         var liste = derniers[id].slice(-5);
         var t0 = Date.now(), lance = false;
         var go = function () {
           if (lance) return; lance = true;
           clearInterval(suiv); document.removeEventListener("pointerdown", clic, true);
-          if ((!fin && Date.now() - dernierAff < 60000) || !window.DiisooSeance || !DiisooSeance.defi) return;
+          if (document.getElementById("dii-etape5") || (!fin && Date.now() - dernierAff < 60000) || !window.DiisooSeance || !DiisooSeance.defi) return;
           /* coupe la lecture et le micro automatiques le temps du défi, puis les relance */
           try { window.__waCancel = true; window.DiisooAuto && DiisooAuto.stop(); window.Diisoo.voix.arreter(); } catch (e) {}
           if (DiisooSeance.defi(key, liste, fin)) { dernierAff = Date.now(); var att = setInterval(function () { if (!seanceOuverte()) { clearInterval(att); try { window.__waCancel = false; window.DiisooAuto && DiisooAuto.relancer(); } catch (e) {} } }, 500); setTimeout(function () { clearInterval(att); }, 600000); } else { window.__waCancel = false; }

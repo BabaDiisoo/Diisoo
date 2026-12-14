@@ -41,6 +41,7 @@
   }
   function proposer() {
     if (propose) return;
+    if (window.__defiPrevu && Date.now() - window.__defiPrevu < 600000) return; /* le défi oral passe seul */
     var j = lireJ(); if (j.n >= MAX_JOUR) return;
     if (!actif() || typeof window.openRevision !== "function") return;
     var sn = document.getElementById("dsn"); if (sn && !sn.classList.contains("hidden")) return; /* jamais par-dessus une séance guidée */

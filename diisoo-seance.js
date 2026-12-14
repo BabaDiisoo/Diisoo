@@ -703,5 +703,5 @@
       return true;
     } catch (e) { return false; }
   }
-  window.DiisooSeance = { version: 1, demarrer: demarrer, miniBilan: miniBilan, defi: defiLecon, taille: function (k) { var t = themeCourant(k); return t ? t.mots.length : 0; } };
+  window.DiisooSeance = { version: 1, peutDefi: function () { return groupeTest() === "A" && (window.__defiRefus || 0) < 2; }, demarrer: demarrer, miniBilan: miniBilan, defi: defiLecon, taille: function (k) { var t = themeCourant(k); return t ? t.mots.length : 0; } };
 })();
