@@ -45,7 +45,7 @@ def phrases():
             for a, b in x.items(): walk(b, a)
         elif isinstance(x, list):
             for b in x: walk(b, k)
-        elif isinstance(x, str) and k in ("t", "audio", "q", "dict", "wfd", "modele", "rep"): add(x)
+        elif isinstance(x, str) and k in ("t", "audio", "q", "dict", "wfd", "modele", "rep", "autres"): add(x)
     for f in sorted(glob.glob("*-data.json")): walk(json.load(open(f, encoding="utf-8")))
     ef = json.load(open("exam-formats.json", encoding="utf-8"))
     walk(ef)

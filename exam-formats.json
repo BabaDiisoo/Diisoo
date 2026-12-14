@@ -163,42 +163,66 @@
        "q": "What is your name?",
        "modele": "My name is Awa.",
        "attendu": [
-        "my name|i am|i'm"
+        "my name|i am|i'm|call me|it's|it is"
+       ],
+       "autres": [
+        "I'm Awa.",
+        "You can call me Awa."
        ]
       },
       {
        "q": "Where are you from?",
        "modele": "I am from Senegal.",
        "attendu": [
-        "from|i am|i'm"
+        "from|i am|i'm|senegal|senegalese|dakar|born"
+       ],
+       "autres": [
+        "I come from Senegal.",
+        "I'm Senegalese."
        ]
       },
       {
        "q": "Do you work or study?",
        "modele": "I work in a shop.",
        "attendu": [
-        "work|study|student|job|i am|i'm"
+        "work|working|study|studying|student|job|i am|i'm|teacher|driver|trader|business|sell|school|university|retired"
+       ],
+       "autres": [
+        "I'm a student.",
+        "I have my own business."
        ]
       },
       {
        "q": "Where do you live?",
        "modele": "I live in Thiès.",
        "attendu": [
-        "live"
+        "live|living|stay|in|from"
+       ],
+       "autres": [
+        "I'm living in Dakar.",
+        "In Thiès, near the market."
        ]
       },
       {
        "q": "What time do you get up?",
        "modele": "I get up at seven o'clock.",
        "attendu": [
-        "at|o'clock|get up"
+        "at|o'clock|get up|wake up|around|about|half|quarter|am|a m|morning|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|1|2|3|4|5|6|7|8|9|10|11|12"
+       ],
+       "autres": [
+        "I wake up at about seven.",
+        "Around half past six."
        ]
       },
       {
        "q": "What do you do in the evening?",
        "modele": "In the evening, I cook and I watch television.",
        "attendu": [
-        "evening|i"
+        "i|we|evening|cook|watch|read|play|pray|rest|visit|study"
+       ],
+       "autres": [
+        "I usually rest and pray.",
+        "I often visit my friends."
        ]
       }
      ],
@@ -208,36 +232,48 @@
        "fr": "Demande-lui à quelle heure il se lève.",
        "modele": "What time do you get up?",
        "attendu": [
-        "what time",
-        "do you",
-        "get up|wake up"
+        "what time|when",
+        "do you|can you tell me|could you tell me|may i ask",
+        "get up|wake up|getting up|waking up"
        ],
        "rep": "I get up at half past six.",
-       "titreModele": "La bonne question"
+       "titreModele": "La bonne question",
+       "autres": [
+        "When do you wake up?",
+        "Can you tell me what time you get up?"
+       ]
       },
       {
        "q": "Ask your partner what he eats for breakfast.",
        "fr": "Demande-lui ce qu'il mange au petit-déjeuner.",
        "modele": "What do you eat for breakfast?",
        "attendu": [
-        "what",
-        "do you",
-        "eat|have|breakfast"
+        "what|can you tell me|could you tell me",
+        "do you|can you tell me|could you tell me|may i ask|do you usually",
+        "eat|have|take|breakfast"
        ],
        "rep": "I eat bread and butter, and I drink coffee.",
-       "titreModele": "La bonne question"
+       "titreModele": "La bonne question",
+       "autres": [
+        "What do you usually have for breakfast?",
+        "What do you take in the morning for breakfast?"
+       ]
       },
       {
        "q": "Ask your partner how he goes to work.",
        "fr": "Demande-lui comment il va au travail.",
        "modele": "How do you go to work?",
        "attendu": [
-        "how",
-        "do you",
-        "go|get|travel"
+        "how|do you go|do you travel|do you walk|do you take",
+        "do you|can you tell me|could you tell me|may i ask",
+        "go|get|travel|come|walk|take"
        ],
        "rep": "I go to work by bus.",
-       "titreModele": "La bonne question"
+       "titreModele": "La bonne question",
+       "autres": [
+        "How do you get to work?",
+        "Do you go to work by bus?"
+       ]
       }
      ],
      "o1br": [
@@ -245,21 +281,33 @@
        "q": "What do you do in the morning?",
        "modele": "In the morning, I wash and I have breakfast.",
        "attendu": [
-        "i"
+        "i|we|wash|eat|have|pray|get|go"
+       ],
+       "autres": [
+        "I pray, then I eat bread.",
+        "First I wash, then I go to work."
        ]
       },
       {
        "q": "Do you work on Saturdays?",
        "modele": "No, I don't. I work from Monday to Friday.",
        "attendu": [
-        "yes|no|sometimes|i"
+        "yes|no|sometimes|i|not|never|only|saturday|saturdays"
+       ],
+       "autres": [
+        "Yes, I work on Saturday morning.",
+        "Sometimes, when we are busy."
        ]
       },
       {
        "q": "What do you do at the weekend?",
        "modele": "At the weekend, I visit my family.",
        "attendu": [
-        "weekend|i"
+        "weekend|i|we|saturday|sunday|visit|rest|play|go"
+       ],
+       "autres": [
+        "On Sundays I rest at home.",
+        "I often play football with my friends."
        ]
       }
      ],
@@ -270,7 +318,11 @@
        "attendu": [
         "park"
        ],
-       "audio": "Hello, my name is Anna. I live in London with my sister. Every morning I get up at seven o'clock. I have toast and tea for breakfast. Then I take the bus to work. At the weekend I want to go to the park."
+       "audio": "Hello, my name is Anna. I live in London with my sister. Every morning I get up at seven o'clock. I have toast and tea for breakfast. Then I take the bus to work. At the weekend I want to go to the park.",
+       "autres": [
+        "To the park.",
+        "She wants to visit the park."
+       ]
       },
       {
        "q": "What time does Anna get up?",
@@ -278,7 +330,11 @@
        "attendu": [
         "seven|7"
        ],
-       "reaudio": "Hello, my name is Anna. I live in London with my sister. Every morning I get up at seven o'clock. I have toast and tea for breakfast. Then I take the bus to work. At the weekend I want to go to the park."
+       "reaudio": "Hello, my name is Anna. I live in London with my sister. Every morning I get up at seven o'clock. I have toast and tea for breakfast. Then I take the bus to work. At the weekend I want to go to the park.",
+       "autres": [
+        "At seven.",
+        "At seven in the morning."
+       ]
       },
       {
        "q": "How does Anna go to work?",
@@ -286,7 +342,11 @@
        "attendu": [
         "bus"
        ],
-       "reaudio": "Hello, my name is Anna. I live in London with my sister. Every morning I get up at seven o'clock. I have toast and tea for breakfast. Then I take the bus to work. At the weekend I want to go to the park."
+       "reaudio": "Hello, my name is Anna. I live in London with my sister. Every morning I get up at seven o'clock. I have toast and tea for breakfast. Then I take the bus to work. At the weekend I want to go to the park.",
+       "autres": [
+        "By bus.",
+        "She takes the bus."
+       ]
       }
      ],
      "o2b": [
@@ -294,25 +354,37 @@
        "q": "I like the morning because it is quiet. Do you like the morning?",
        "modele": "Yes, I do. I like the morning because I have breakfast with my family.",
        "attendu": [
-        "yes|no|like|love"
+        "yes|no|like|love|prefer|enjoy|because|morning"
        ],
-       "rep": "That is very nice."
+       "rep": "That is very nice.",
+       "autres": [
+        "Yes, because it is calm.",
+        "No, I prefer the evening."
+       ]
       },
       {
        "q": "In the evening I watch television. What about you?",
        "modele": "In the evening, I cook dinner and I talk with my family.",
        "attendu": [
-        "i"
+        "i|we|watch|cook|talk|read|play|sleep|pray|rest"
        ],
-       "rep": "Good idea."
+       "rep": "Good idea.",
+       "autres": [
+        "I don't watch television. I read.",
+        "I watch football with my brother."
+       ]
       },
       {
        "q": "I think Sunday is the best day. What do you think?",
        "modele": "I agree, because I can rest on Sunday.",
        "attendu": [
-        "think|yes|no|agree|like"
+        "think|yes|no|agree|like|prefer|because|sunday|saturday|friday"
        ],
-       "rep": "Yes, me too."
+       "rep": "Yes, me too.",
+       "autres": [
+        "I don't agree. I prefer Friday.",
+        "Yes, because everyone is at home."
+       ]
       }
      ]
     },
@@ -410,42 +482,66 @@
        "q": "What is your name?",
        "modele": "My name is Awa.",
        "attendu": [
-        "my name|i am|i'm"
+        "my name|i am|i'm|call me|it's|it is"
+       ],
+       "autres": [
+        "I'm Awa.",
+        "You can call me Awa."
        ]
       },
       {
        "q": "Where are you from?",
        "modele": "I am from Senegal.",
        "attendu": [
-        "from|i am|i'm"
+        "from|i am|i'm|senegal|senegalese|dakar|born"
+       ],
+       "autres": [
+        "I come from Senegal.",
+        "I'm Senegalese."
        ]
       },
       {
        "q": "Do you work or study?",
        "modele": "I work in a shop.",
        "attendu": [
-        "work|study|student|job|i am|i'm"
+        "work|working|study|studying|student|job|i am|i'm|teacher|driver|trader|business|sell|school|university|retired"
+       ],
+       "autres": [
+        "I'm a student.",
+        "I have my own business."
        ]
       },
       {
        "q": "Where do you live?",
        "modele": "I live in Thiès.",
        "attendu": [
-        "live"
+        "live|living|stay|in|from"
+       ],
+       "autres": [
+        "I'm living in Dakar.",
+        "In Thiès, near the market."
        ]
       },
       {
        "q": "Do you live in a house or a flat?",
        "modele": "I live in a house.",
        "attendu": [
-        "house|flat|apartment"
+        "house|flat|apartment|home|room|compound"
+       ],
+       "autres": [
+        "In a flat.",
+        "I have a room in my family's house."
        ]
       },
       {
        "q": "What do you like doing in your free time?",
        "modele": "In my free time, I like playing football.",
        "attendu": [
-        "like|love|play|i"
+        "like|love|enjoy|play|i|my|read|watch|walk|cook"
+       ],
+       "autres": [
+        "I enjoy reading.",
+        "My hobby is cooking."
        ]
       }
      ],
@@ -455,36 +551,47 @@
        "fr": "Demande-lui où il habite.",
        "modele": "Where do you live?",
        "attendu": [
-        "where",
-        "do you",
-        "live"
+        "where|which town|which city|what town|what is your address|what's your address",
+        "do you|can you tell me|could you tell me|may i ask|what is|what's",
+        "live|living|stay|home|house|address|town|city"
        ],
        "rep": "I live in a small house in Thiès.",
-       "titreModele": "La bonne question"
+       "titreModele": "La bonne question",
+       "autres": [
+        "Where is your home?",
+        "Which town do you live in?"
+       ]
       },
       {
        "q": "Ask your partner how many rooms there are in his home.",
        "fr": "Demande-lui combien de pièces il y a chez lui.",
        "modele": "How many rooms are there in your home?",
        "attendu": [
-        "how many",
-        "are there|do you|have you",
-        "room|rooms|bedroom|bedrooms"
+        "how many|number of|is your house big|is your home big",
+        "are there|do you|have you|is there|is your|does your",
+        "room|rooms|bedroom|bedrooms|house|home"
        ],
        "rep": "There are four rooms.",
-       "titreModele": "La bonne question"
+       "titreModele": "La bonne question",
+       "autres": [
+        "How many rooms do you have?",
+        "How many bedrooms are there in your house?"
+       ]
       },
       {
        "q": "Ask your partner if he likes his neighbours.",
        "fr": "Demande-lui s'il aime ses voisins.",
        "modele": "Do you like your neighbours?",
        "attendu": [
-        "do you",
-        "like",
+        "do you|are your|what do you think|how are your|are you",
         "neighbour|neighbours|neighbor|neighbors"
        ],
        "rep": "Yes, I do. They are very kind.",
-       "titreModele": "La bonne question"
+       "titreModele": "La bonne question",
+       "autres": [
+        "Are your neighbours friendly?",
+        "What do you think of your neighbours?"
+       ]
       }
      ],
      "o1br": [
@@ -492,21 +599,33 @@
        "q": "Who do you live with?",
        "modele": "I live with my parents and my sister.",
        "attendu": [
-        "live|with|my"
+        "live|with|my|alone|family|parents|wife|husband|brother|sister|myself"
+       ],
+       "autres": [
+        "With my family.",
+        "I live alone."
        ]
       },
       {
        "q": "Is your home big or small?",
        "modele": "My home is small, but I like it.",
        "attendu": [
-        "big|small"
+        "big|small|large|medium|little|nice|not very"
+       ],
+       "autres": [
+        "It's quite big.",
+        "It isn't very big, but it's nice."
        ]
       },
       {
        "q": "What is your favourite room?",
        "modele": "My favourite room is the living room.",
        "attendu": [
-        "room|kitchen|bedroom|living"
+        "room|kitchen|bedroom|living|sitting|lounge|bathroom"
+       ],
+       "autres": [
+        "I like my bedroom best.",
+        "The kitchen, because I like cooking."
        ]
       }
      ],
@@ -517,7 +636,11 @@
        "attendu": [
         "market"
        ],
-       "audio": "My name is David. I live in a small flat with my brother. We have a kitchen, two bedrooms and a balcony. Our neighbours are friendly. On Saturdays we clean the flat and then we go to the market."
+       "audio": "My name is David. I live in a small flat with my brother. We have a kitchen, two bedrooms and a balcony. Our neighbours are friendly. On Saturdays we clean the flat and then we go to the market.",
+       "autres": [
+        "To the market.",
+        "They go shopping at the market."
+       ]
       },
       {
        "q": "Who does David live with?",
@@ -525,7 +648,11 @@
        "attendu": [
         "brother"
        ],
-       "reaudio": "My name is David. I live in a small flat with my brother. We have a kitchen, two bedrooms and a balcony. Our neighbours are friendly. On Saturdays we clean the flat and then we go to the market."
+       "reaudio": "My name is David. I live in a small flat with my brother. We have a kitchen, two bedrooms and a balcony. Our neighbours are friendly. On Saturdays we clean the flat and then we go to the market.",
+       "autres": [
+        "With his brother.",
+        "David's brother lives with him."
+       ]
       },
       {
        "q": "How many bedrooms are there?",
@@ -533,7 +660,11 @@
        "attendu": [
         "two|2"
        ],
-       "reaudio": "My name is David. I live in a small flat with my brother. We have a kitchen, two bedrooms and a balcony. Our neighbours are friendly. On Saturdays we clean the flat and then we go to the market."
+       "reaudio": "My name is David. I live in a small flat with my brother. We have a kitchen, two bedrooms and a balcony. Our neighbours are friendly. On Saturdays we clean the flat and then we go to the market.",
+       "autres": [
+        "Two.",
+        "The flat has two bedrooms."
+       ]
       }
      ],
      "o2b": [
@@ -541,25 +672,37 @@
        "q": "My neighbours help me a lot. What about your neighbours?",
        "modele": "My neighbours are very kind. They help my family.",
        "attendu": [
-        "neighbour|neighbours|they|my"
+        "neighbour|neighbours|neighbor|neighbors|they|my|we|yes|no"
        ],
-       "rep": "You are lucky."
+       "rep": "You are lucky.",
+       "autres": [
+        "They are friendly and quiet.",
+        "We help each other."
+       ]
       },
       {
        "q": "I think a house is better than a flat. What do you think?",
        "modele": "I agree, because a house is bigger.",
        "attendu": [
-        "think|yes|no|agree|house|flat"
+        "think|yes|no|agree|house|flat|because|prefer|like"
        ],
-       "rep": "That is a good reason."
+       "rep": "That is a good reason.",
+       "autres": [
+        "I prefer a flat because it is easy to clean.",
+        "Yes, you have more space in a house."
+       ]
       },
       {
        "q": "At the weekend I clean my home. What do you do at home at the weekend?",
        "modele": "At the weekend, I cook and I rest at home.",
        "attendu": [
-        "i"
+        "i|we|clean|cook|wash|rest|watch|help|sleep"
        ],
-       "rep": "That sounds nice."
+       "rep": "That sounds nice.",
+       "autres": [
+        "I wash my clothes.",
+        "I help my mother in the kitchen."
+       ]
       }
      ]
     },
@@ -658,42 +801,66 @@
        "q": "What is your name?",
        "modele": "My name is Awa.",
        "attendu": [
-        "my name|i am|i'm"
+        "my name|i am|i'm|call me|it's|it is"
+       ],
+       "autres": [
+        "I'm Awa.",
+        "You can call me Awa."
        ]
       },
       {
        "q": "Where are you from?",
        "modele": "I am from Senegal.",
        "attendu": [
-        "from|i am|i'm"
+        "from|i am|i'm|senegal|senegalese|dakar|born"
+       ],
+       "autres": [
+        "I come from Senegal.",
+        "I'm Senegalese."
        ]
       },
       {
        "q": "Do you work or study?",
        "modele": "I work in a shop.",
        "attendu": [
-        "work|study|student|job|i am|i'm"
+        "work|working|study|studying|student|job|i am|i'm|teacher|driver|trader|business|sell|school|university|retired"
+       ],
+       "autres": [
+        "I'm a student.",
+        "I have my own business."
        ]
       },
       {
        "q": "Where do you live?",
        "modele": "I live in Thiès.",
        "attendu": [
-        "live"
+        "live|living|stay|in|from"
+       ],
+       "autres": [
+        "I'm living in Dakar.",
+        "In Thiès, near the market."
        ]
       },
       {
        "q": "Do you like shopping?",
        "modele": "Yes, I do. I like shopping at the market.",
        "attendu": [
-        "yes|no|like|love"
+        "yes|no|like|love|enjoy|sometimes|not really|do|don't"
+       ],
+       "autres": [
+        "Yes, very much.",
+        "Not really. It's too tiring."
        ]
       },
       {
        "q": "What do you do to stay healthy?",
        "modele": "I walk every day and I eat fruit.",
        "attendu": [
-        "i"
+        "i|walk|run|eat|drink|sleep|sport|exercise|play"
+       ],
+       "autres": [
+        "I drink a lot of water.",
+        "I do sport twice a week."
        ]
       }
      ],
@@ -703,35 +870,47 @@
        "fr": "Demande-lui où il achète sa nourriture.",
        "modele": "Where do you buy your food?",
        "attendu": [
-        "where",
-        "do you",
-        "buy|shop|get"
+        "where|which shop|which market",
+        "do you|can you tell me|could you tell me|may i ask",
+        "buy|shop|get|shopping|food|market"
        ],
        "rep": "I buy my food at the market.",
-       "titreModele": "La bonne question"
+       "titreModele": "La bonne question",
+       "autres": [
+        "Where do you do your food shopping?",
+        "Which market do you go to for food?"
+       ]
       },
       {
        "q": "Ask your partner what fruit he likes.",
        "fr": "Demande-lui quel fruit il aime.",
        "modele": "What fruit do you like?",
        "attendu": [
-        "what|which",
-        "do you",
-        "fruit|fruits"
+        "what|which|do you like|do you love",
+        "do you|can you tell me|could you tell me|may i ask",
+        "fruit|fruits|mango|mangoes|banana|bananas|orange|oranges|apple|apples"
        ],
        "rep": "I like mangoes and bananas.",
-       "titreModele": "La bonne question"
+       "titreModele": "La bonne question",
+       "autres": [
+        "Which fruit do you like best?",
+        "Do you like mangoes?"
+       ]
       },
       {
        "q": "Ask your partner if he does any sport.",
        "fr": "Demande-lui s'il fait du sport.",
        "modele": "Do you do any sport?",
        "attendu": [
-        "do you",
-        "sport|sports|exercise"
+        "do you|are you|which sport|what sport",
+        "sport|sports|exercise|play|football|run|running|walk"
        ],
        "rep": "Yes, I do. I play football on Sundays.",
-       "titreModele": "La bonne question"
+       "titreModele": "La bonne question",
+       "autres": [
+        "Do you play football?",
+        "What sport do you like?"
+       ]
       }
      ],
      "o1br": [
@@ -739,21 +918,33 @@
        "q": "How often do you go to the market?",
        "modele": "I go to the market every week.",
        "attendu": [
-        "every|once|twice|often|week|day|sometimes|never"
+        "every|once|twice|often|week|day|sometimes|never|usually|month|saturday|sunday|times"
+       ],
+       "autres": [
+        "Twice a week.",
+        "I don't go very often."
        ]
       },
       {
        "q": "What do you eat for lunch?",
        "modele": "I eat rice and fish for lunch.",
        "attendu": [
-        "eat|rice|lunch|i"
+        "eat|have|rice|lunch|i|we|fish|meat|bread|take"
+       ],
+       "autres": [
+        "We usually have rice with fish.",
+        "I eat a sandwich at work."
        ]
       },
       {
        "q": "What do you do when you are ill?",
        "modele": "When I am ill, I go to the doctor.",
        "attendu": [
-        "doctor|chemist|pharmacy|hospital|rest|medicine|sleep"
+        "doctor|chemist|pharmacy|hospital|rest|medicine|sleep|clinic|bed|water|drink"
+       ],
+       "autres": [
+        "I stay in bed and rest.",
+        "I take some medicine."
        ]
       }
      ],
@@ -764,15 +955,23 @@
        "attendu": [
         "market"
        ],
-       "audio": "My name is Sara. On Saturday morning I go to the market with my mother. We buy fish, rice and vegetables. In the afternoon I have a headache, so I go to the chemist. The medicine is five pounds."
+       "audio": "My name is Sara. On Saturday morning I go to the market with my mother. We buy fish, rice and vegetables. In the afternoon I have a headache, so I go to the chemist. The medicine is five pounds.",
+       "autres": [
+        "To the market.",
+        "She goes shopping with her mother."
+       ]
       },
       {
        "q": "What is Sara's problem?",
        "modele": "She has a headache.",
        "attendu": [
-        "headache|head"
+        "headache|head|head ache"
        ],
-       "reaudio": "My name is Sara. On Saturday morning I go to the market with my mother. We buy fish, rice and vegetables. In the afternoon I have a headache, so I go to the chemist. The medicine is five pounds."
+       "reaudio": "My name is Sara. On Saturday morning I go to the market with my mother. We buy fish, rice and vegetables. In the afternoon I have a headache, so I go to the chemist. The medicine is five pounds.",
+       "autres": [
+        "Her head hurts.",
+        "She's got a headache."
+       ]
       },
       {
        "q": "How much is the medicine?",
@@ -780,7 +979,11 @@
        "attendu": [
         "five|5"
        ],
-       "reaudio": "My name is Sara. On Saturday morning I go to the market with my mother. We buy fish, rice and vegetables. In the afternoon I have a headache, so I go to the chemist. The medicine is five pounds."
+       "reaudio": "My name is Sara. On Saturday morning I go to the market with my mother. We buy fish, rice and vegetables. In the afternoon I have a headache, so I go to the chemist. The medicine is five pounds.",
+       "autres": [
+        "Five pounds.",
+        "It costs five pounds."
+       ]
       }
      ],
      "o2b": [
@@ -788,25 +991,37 @@
        "q": "I like shopping in small shops. Where do you like shopping?",
        "modele": "I like shopping at the market because it is cheap.",
        "attendu": [
-        "market|shop|shops|supermarket|like"
+        "market|shop|shops|supermarket|like|love|prefer|go|buy"
        ],
-       "rep": "Good choice."
+       "rep": "Good choice.",
+       "autres": [
+        "I prefer the supermarket.",
+        "I go to the shop near my house."
+       ]
       },
       {
        "q": "I walk every day to stay healthy. What about you?",
        "modele": "I play football and I drink a lot of water.",
        "attendu": [
-        "i"
+        "i|we|walk|run|play|eat|drink|sleep|sport"
        ],
-       "rep": "That is very good."
+       "rep": "That is very good.",
+       "autres": [
+        "I run in the morning.",
+        "I don't do sport, but I eat well."
+       ]
       },
       {
        "q": "I think fruit is very good for children. What do you think?",
        "modele": "I agree, because fruit is healthy.",
        "attendu": [
-        "think|yes|no|agree|fruit"
+        "think|yes|no|agree|fruit|because|healthy|good"
        ],
-       "rep": "Yes, you are right."
+       "rep": "Yes, you are right.",
+       "autres": [
+        "Yes, it is good for them.",
+        "I agree. Children need vitamins."
+       ]
       }
      ]
     }

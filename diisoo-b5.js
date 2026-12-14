@@ -2197,9 +2197,11 @@ try{
       if (e.item && e.item.attendu) {
         /* la reponse est jugee sur son contenu : chaque groupe d'expressions attendues doit etre present */
         var manque = e.item.attendu.filter(function (g) { return !aMatch(texte, g); }), juste = !manque.length;
-        var dire = manque.map(function (g) { var l = g.split("|").map(function (w) { return w === "i" ? "I" : w; }); return l.length === 1 ? "« " + l[0] + " »" : "un de ces mots : " + l.slice(0, 5).join(", "); }).join(" et ");
-        bilan.adapte.push(juste ? 1 : 0);
-        carte(juste ? "✓" : "✗", juste ? "" : "o", juste ? "L'essentiel y est" : "Pas tout à fait", juste ? "Compare quand même avec le modèle." : "Il manque " + dire + ".");
+        var dit2 = " " + mots(texte).join(" ") + " ";
+        if (!juste && [e.item.modele].concat(e.item.autres || []).some(function (p) { var m = mots(p).join(" "); return m && dit2.indexOf(" " + m + " ") > -1; })) { juste = true; manque = []; }
+        var presque = !juste && manque.length < e.item.attendu.length;
+        bilan.adapte.push(juste ? 1 : presque ? 0.5 : 0);
+        carte(juste ? "✓" : presque ? "≈" : "✗", juste ? "" : "o", juste ? "L'essentiel y est" : presque ? "Presque !" : "Pas tout à fait", juste ? "Compare quand même avec l'exemple." : (e.item.fr && manque.length === 1 ? "Pense à « " + manque[0].split("|")[0] + " »." : "Regarde les exemples ci-dessous."));
         son(juste ? "juste" : "reessaie");
       } else {
       bilan.oraux.push({ mots: n, obj: objectif });
@@ -2222,11 +2224,18 @@ try{
         box.appendChild(wr);
       }
       if (e.item && e.item.modele) {
-        var mo = el("div", "fm-sug"); mo.appendChild(el("b", null, e.item.titreModele || "Réponse modèle")); mo.appendChild(el("div", null, e.item.modele));
+        var mo = el("div", "fm-sug"); mo.appendChild(el("b", null, e.item.titreModele || (e.item.autres ? "Un exemple" : "Réponse modèle"))); mo.appendChild(el("div", null, e.item.modele));
         var mb = el("button", "fm-b s", "🔊 Écouter le modèle"); mb.type = "button"; mb.style.minHeight = "40px"; mb.onclick = function () { try { speak(e.item.modele, "en-US", 0.9); } catch (x) {} };
         mo.appendChild(mb); box.appendChild(mo);
       }
       var nS = conseils(ty !== "question");
+      if (e.item && e.item.autres) {
+        var au = el("div", "fm-sug"); au.appendChild(el("b", null, "Tu peux aussi dire"));
+        e.item.autres.forEach(function (p) {
+          var x = el("button", "fm-b s", "🔊 " + p); x.type = "button"; x.style.minHeight = "40px"; x.onclick = function () { try { speak(p, "en-US", 0.95); } catch (z) {} }; au.appendChild(x);
+        });
+        box.appendChild(au);
+      }
       if (e.item && e.item.rep) {
         var pa = el("div", "fm-sug"); pa.appendChild(el("b", null, "Ton partenaire répond")); pa.appendChild(el("div", null, e.item.rep));
         var pb = el("button", "fm-b s", "🔊 Réécouter"); pb.type = "button"; pb.style.minHeight = "40px"; pb.onclick = function () { try { speak(e.item.rep, "en-US", 0.95); } catch (x) {} };
