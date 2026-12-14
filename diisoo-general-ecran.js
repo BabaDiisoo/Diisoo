@@ -116,6 +116,10 @@
     S + " .ga-acts>button{min-height:44px;margin:0!important;border-radius:12px;font-size:12.5px;font-weight:800;line-height:1.15;padding:6px 8px;background:#141A2B;border:1px solid #2A3454;color:#F6F1E7}" +
     S + " .ga-acts>.ga-g1{background:linear-gradient(135deg,#F59E5B,#D9622B);color:#fff;border:0}" +
     S + " .ga-acts>.ga-g2{background:#10301F;color:#7BE3A8;border:1px solid #2FA56A}" +
+    /* un seul grand bouton : la seance guidee ; les trois autres restent visibles, plus petits */
+    S + " .ga-acts{grid-template-columns:1fr 1fr 1fr!important;gap:6px!important}" +
+    S + " .ga-acts>.ga-g1{grid-column:1/-1;min-height:56px!important;font-size:16px}" +
+    S + " .ga-acts>button:not(.ga-g1){min-height:38px!important;font-size:11.5px;padding:4px}" +
     "#screen-general:not(:has(#general-content" + VIS + " .fx-nav)) .ga-acts{display:none!important}";
   document.head.appendChild(stA);
 

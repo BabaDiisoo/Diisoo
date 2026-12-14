@@ -250,7 +250,7 @@
   /* Ecran Anglais general range pour tenir sans defilement : fichier autonome. Interrupteur : ?ecran2=0 */
   try {
     var ge = document.createElement("script");
-    ge.src = "diisoo-general-ecran.js?v=20261213b";
+    ge.src = "diisoo-general-ecran.js?v=20261214a";
     (document.head || document.documentElement).appendChild(ge);
   } catch (e) {}
 
