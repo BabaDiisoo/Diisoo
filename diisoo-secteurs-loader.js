@@ -282,6 +282,13 @@
     (document.head || document.documentElement).appendChild(bz);
   } catch (e) {}
 
+  /* Ecran de lecon allege (Anglais, Wolof, Business) : fichier autonome. Interrupteur : ?simple=0 */
+  try {
+    var es = document.createElement("script");
+    es.src = "diisoo-ecran-simple.js?v=20261214a";
+    (document.head || document.documentElement).appendChild(es);
+  } catch (e) {}
+
   /* Etape de 5 phrases : defi de revision optionnel. Fichier autonome. Interrupteur : ?etape5=0 */
   try {
     var e5 = document.createElement("script");
