@@ -28,7 +28,9 @@
   function regler() {
     const voir = !installee && navigator.onLine !== false && surAccueil();
     b.style.display = voir ? "block" : "none";
-    document.documentElement.classList.toggle("dii-avec-installer", voir);
+    // sur le tableau de bord, un peu plus haut pour laisser libre la ligne ABC-GLOBAL
+    const tableau = document.querySelector("#screen-dashboard");
+    b.style.bottom = "calc(" + (tableau && tableau.getClientRects().length ? 42 : 14) + "px + env(safe-area-inset-bottom))";
   }
 
   // le navigateur propose l'installation : l'application n'est donc pas (ou plus) installee
@@ -36,9 +38,6 @@
   window.addEventListener("appinstalled", () => { installee = true; noter(true); regler(); });
 
   function poser() {
-    const css = document.createElement("style"); // de la place sous l'accueil pour ne rien cacher
-    css.textContent = ".dii-avec-installer #screen-onboarding, .dii-avec-installer #screen-dashboard { padding-bottom: 84px !important; }";
-    document.head.appendChild(css);
     document.body.appendChild(b);
     regler();
     setInterval(regler, 700);
