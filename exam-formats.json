@@ -9188,10 +9188,22 @@
       "Although the lecture was long, most students agreed that it was very useful."
      ],
      "question": [
-      "What is your favorite subject to study?",
-      "Some students prefer to study alone, while others prefer to study in groups. Which do you prefer, and why?",
-      "Explain why it is important for students to get enough sleep.",
-      "Tell me about a time when you worked with other people to finish a task."
+      {
+       "q": "What is your favorite subject to study?",
+       "modele": "My favourite subject is English, because it opens many doors. I can use it at work and to understand information online. I practise a little every day."
+      },
+      {
+       "q": "Some students prefer to study alone, while others prefer to study in groups. Which do you prefer, and why?",
+       "modele": "I prefer to study in groups, because we can explain things to each other. When I explain an idea, I remember it better. Before an exam, however, I also study alone."
+      },
+      {
+       "q": "Explain why it is important for students to get enough sleep.",
+       "modele": "Sleep is important because the brain organises what we have learned during the night. A tired student cannot concentrate. So sleeping well is part of studying well."
+      },
+      {
+       "q": "Tell me about a time when you worked with other people to finish a task.",
+       "modele": "Last year I worked with two friends to organise a small event. Each of us had one task, and we met every evening to check our progress. We finished on time."
+      }
      ]
     },
     {
@@ -9207,10 +9219,22 @@
       "She told me that the shop would deliver the order as soon as it was ready."
      ],
      "question": [
-      "What kind of place do you like to study in?",
-      "Do you think universities should require all students to learn a second language? Why or why not?",
-      "Explain how technology has changed the way students learn.",
-      "Tell me about a time when you had to learn something quickly."
+      {
+       "q": "What kind of place do you like to study in?",
+       "modele": "I like a quiet place with good light, such as a library. There are no interruptions there, so I can concentrate. At home it is sometimes too noisy."
+      },
+      {
+       "q": "Do you think universities should require all students to learn a second language? Why or why not?",
+       "modele": "I think they should, because a second language helps students find jobs and understand other cultures. They should be able to choose which one."
+      },
+      {
+       "q": "Explain how technology has changed the way students learn.",
+       "modele": "Students can now watch lessons online and search for information in seconds. They can also learn at their own pace. The risk is being distracted."
+      },
+      {
+       "q": "Tell me about a time when you had to learn something quickly.",
+       "modele": "When I started a new job, I had to learn the payment system in one day. I watched a colleague carefully and took notes. By the afternoon I could use it alone."
+      }
      ]
     },
     {
@@ -9226,10 +9250,22 @@
       "Learning a new language takes time, but regular practice makes it much easier."
      ],
      "question": [
-      "What time of day do you study best?",
-      "Is it better to take notes by hand or on a computer? Give your opinion.",
-      "Explain why many students join clubs or sports teams.",
-      "What do you think will happen to classrooms in twenty years?"
+      {
+       "q": "What time of day do you study best?",
+       "modele": "I study best early in the morning. My mind is fresh and the house is quiet. In the evening I am usually too tired."
+      },
+      {
+       "q": "Is it better to take notes by hand or on a computer? Give your opinion.",
+       "modele": "I think taking notes by hand is better, because you must choose the important ideas. This helps memory. A computer is faster but it is easy to copy everything."
+      },
+      {
+       "q": "Explain why many students join clubs or sports teams.",
+       "modele": "Many students join clubs to make friends and to relax after classes. They also develop teamwork and confidence, which are useful later."
+      },
+      {
+       "q": "What do you think will happen to classrooms in twenty years?",
+       "modele": "I think classrooms will use more screens and intelligent tools. Students may follow some lessons from home. However, teachers will still be essential."
+      }
      ]
     },
     {
@@ -9245,10 +9281,22 @@
       "Even though the exam was difficult, the students who prepared carefully passed it easily."
      ],
      "question": [
-      "What sport or activity do you enjoy most?",
-      "Some people exercise in the morning, and others exercise in the evening. Which do you prefer, and why?",
-      "Explain why healthy food is important for students.",
-      "Tell me about a time when you felt proud of something you did."
+      {
+       "q": "What sport or activity do you enjoy most?",
+       "modele": "I enjoy walking the most. It is free, I can do it anywhere and it helps me think. I often walk with a friend in the evening."
+      },
+      {
+       "q": "Some people exercise in the morning, and others exercise in the evening. Which do you prefer, and why?",
+       "modele": "I prefer to exercise in the morning, because it is cooler and it gives me energy for the day. In the evening I often have other things to do."
+      },
+      {
+       "q": "Explain why healthy food is important for students.",
+       "modele": "Healthy food gives students the energy they need to concentrate. It also protects them from illness. A good breakfast is especially important."
+      },
+      {
+       "q": "Tell me about a time when you felt proud of something you did.",
+       "modele": "I felt proud when I passed an exam that I had failed before. I studied every evening for two months. It showed me that effort pays off."
+      }
      ]
     },
     {
@@ -9264,10 +9312,22 @@
       "Although technology makes communication faster, some people believe that it reduces face-to-face conversations."
      ],
      "question": [
-      "How often do you use the internet?",
-      "Do you think students should be allowed to use phones in class? Why or why not?",
-      "Explain how social media can help or harm students.",
-      "What do you think will happen to books in the future?"
+      {
+       "q": "How often do you use the internet?",
+       "modele": "I use the internet every day. I use it to send messages, learn English and find information for my work."
+      },
+      {
+       "q": "Do you think students should be allowed to use phones in class? Why or why not?",
+       "modele": "I think phones should be allowed only for learning activities. They can be very useful, but they can also distract the whole class."
+      },
+      {
+       "q": "Explain how social media can help or harm students.",
+       "modele": "Social media can help students share information and study together. But it can also waste their time and hurt their confidence. The key is to set limits."
+      },
+      {
+       "q": "What do you think will happen to books in the future?",
+       "modele": "I think printed books will not disappear. Digital books are practical and cheap, but many people still enjoy holding a real book."
+      }
      ]
     },
     {
@@ -9283,10 +9343,22 @@
       "Although the road was busy, we arrived at the airport on time."
      ],
      "question": [
-      "What is your favorite way to travel, and why?",
-      "Some people prefer to travel alone, while others prefer to travel with friends. Which do you prefer, and why?",
-      "Explain why it is important to plan a trip before you leave.",
-      "Tell me about a trip that you remember well."
+      {
+       "q": "What is your favorite way to travel, and why?",
+       "modele": "My favourite way to travel is by train, because it is comfortable and I can look at the landscape. I can also read or rest during the trip."
+      },
+      {
+       "q": "Some people prefer to travel alone, while others prefer to travel with friends. Which do you prefer, and why?",
+       "modele": "I prefer to travel with friends, because we can share the costs and help each other. It is also more fun to share memories."
+      },
+      {
+       "q": "Explain why it is important to plan a trip before you leave.",
+       "modele": "Planning helps you save money and avoid problems. You can book a room, check the transport and prepare your documents. Then you can enjoy the trip."
+      },
+      {
+       "q": "Tell me about a trip that you remember well.",
+       "modele": "I remember a trip to Saint-Louis with my cousins. We walked over the old bridge, ate fresh fish and took many photos. I would love to go back."
+      }
      ]
     },
     {
@@ -9302,10 +9374,22 @@
       "Even though we live far apart, we talk to each other every weekend."
      ],
      "question": [
-      "Who is the most important person in your life, and why?",
-      "Some people prefer to live near their family, while others prefer to live far away. Which do you prefer, and why?",
-      "Explain why it is important to spend time with your family.",
-      "Tell me about a time when a friend helped you."
+      {
+       "q": "Who is the most important person in your life, and why?",
+       "modele": "The most important person in my life is my mother. She taught me to work hard and to respect others. She always supports me."
+      },
+      {
+       "q": "Some people prefer to live near their family, while others prefer to live far away. Which do you prefer, and why?",
+       "modele": "I prefer to live near my family, because we can help each other. When someone is ill, it is important to be close."
+      },
+      {
+       "q": "Explain why it is important to spend time with your family.",
+       "modele": "Spending time together keeps relationships strong. Children learn values from their parents and grandparents. It also helps everyone feel less alone."
+      },
+      {
+       "q": "Tell me about a time when a friend helped you.",
+       "modele": "Once I had no money for transport, and a friend lent me some without asking questions. I paid him back a week later. I have never forgotten it."
+      }
      ]
     },
     {
@@ -9321,10 +9405,22 @@
       "Although the shirt was cheap, it was made of good quality cotton."
      ],
      "question": [
-      "Do you prefer to save money or to spend it, and why?",
-      "Some people prefer to buy things online, while others prefer to go to a shop. Which do you prefer, and why?",
-      "Explain why it is important to make a budget.",
-      "Tell me about something that you bought and were happy with."
+      {
+       "q": "Do you prefer to save money or to spend it, and why?",
+       "modele": "I prefer to save money, because unexpected problems can happen. With savings I feel calm. But I also spend a little on things I enjoy."
+      },
+      {
+       "q": "Some people prefer to buy things online, while others prefer to go to a shop. Which do you prefer, and why?",
+       "modele": "I prefer to go to a shop, because I can see the quality and try things on. Online shopping is useful when something is not available near me."
+      },
+      {
+       "q": "Explain why it is important to make a budget.",
+       "modele": "A budget shows where your money goes. It helps you pay important things first and avoid debt. Even a simple list is enough."
+      },
+      {
+       "q": "Tell me about something that you bought and were happy with.",
+       "modele": "I bought a good phone two years ago. It was not cheap, but it still works well and I use it for my business every day."
+      }
      ]
     },
     {
@@ -9340,10 +9436,22 @@
       "If we recycle more plastic, our beaches will be cleaner."
      ],
      "question": [
-      "What is your favorite season, and why?",
-      "Some people think that the weather affects their mood. Do you agree or disagree, and why?",
-      "Explain why it is important to protect the environment.",
-      "Tell me about a time when the weather changed your plans."
+      {
+       "q": "What is your favorite season, and why?",
+       "modele": "I like the cool season best, because I can work and walk without feeling tired. The evenings are very pleasant."
+      },
+      {
+       "q": "Some people think that the weather affects their mood. Do you agree or disagree, and why?",
+       "modele": "I agree. When it is sunny and cool, I feel energetic and cheerful. When it is very hot, I lose patience more easily."
+      },
+      {
+       "q": "Explain why it is important to protect the environment.",
+       "modele": "We depend on nature for water, food and air. If we pollute it, our health and our children will suffer. Everyone can do something."
+      },
+      {
+       "q": "Tell me about a time when the weather changed your plans.",
+       "modele": "One day I planned to visit my aunt, but it rained heavily and the road was flooded. I stayed at home and called her instead."
+      }
      ]
     },
     {
@@ -9359,10 +9467,22 @@
       "Although the film was long, the audience enjoyed every minute."
      ],
      "question": [
-      "What do you like to do in your free time, and why?",
-      "Some people prefer to watch films at home, while others prefer to go to the cinema. Which do you prefer, and why?",
-      "Explain why it is important to learn about other cultures.",
-      "Tell me about a festival or event that you enjoyed."
+      {
+       "q": "What do you like to do in your free time, and why?",
+       "modele": "I like to read and listen to music, because they help me relax. They are also a good way to improve my English."
+      },
+      {
+       "q": "Some people prefer to watch films at home, while others prefer to go to the cinema. Which do you prefer, and why?",
+       "modele": "I prefer to watch films at home, because it is cheaper and I can stop when I want. The cinema is better for a special occasion."
+      },
+      {
+       "q": "Explain why it is important to learn about other cultures.",
+       "modele": "Learning about other cultures helps us understand and respect people. It prevents wrong ideas. It is also useful when we work with foreigners."
+      },
+      {
+       "q": "Tell me about a festival or event that you enjoyed.",
+       "modele": "I enjoyed a family celebration for Tabaski. We wore new clothes, prayed and shared a big meal. Seeing everyone together made me happy."
+      }
      ]
     }
    ],
@@ -9463,11 +9583,20 @@
       }
      ],
      "q15": [
-      "Imagine that an English company is doing a survey about shopping habits. How often do you go shopping for food?",
-      "Where do you usually buy your clothes, and why?"
+      {
+       "q": "Imagine that an English company is doing a survey about shopping habits. How often do you go shopping for food?",
+       "modele": "I go shopping for food twice a week, usually on Tuesday and Saturday."
+      },
+      {
+       "q": "Where do you usually buy your clothes, and why?",
+       "modele": "I usually buy my clothes at the market, because the prices are good and a tailor can adjust them."
+      }
      ],
      "q30": [
-      "What do you like or dislike about shopping online?"
+      {
+       "q": "What do you like or dislike about shopping online?",
+       "modele": "I like shopping online because it saves time. What I dislike is waiting for delivery, and sometimes the product is different from the photo."
+      }
      ],
      "info": [
       {
@@ -9509,11 +9638,20 @@
       }
      ],
      "q15": [
-      "Imagine that a radio station is conducting a survey about how people travel to work. How do you usually get to work or school?",
-      "What is the most difficult part of your daily trip?"
+      {
+       "q": "Imagine that a radio station is conducting a survey about how people travel to work. How do you usually get to work or school?",
+       "modele": "I usually go to work by bus, and it takes about thirty minutes."
+      },
+      {
+       "q": "What is the most difficult part of your daily trip?",
+       "modele": "The most difficult part is waiting for the bus in the morning, because it is often full."
+      }
      ],
      "q30": [
-      "Would you like to change the way you travel? Why or why not?"
+      {
+       "q": "Would you like to change the way you travel? Why or why not?",
+       "modele": "Yes, I would. I would like to have a motorbike, because I could leave later and avoid long waits."
+      }
      ],
      "info": [
       {
@@ -9555,11 +9693,20 @@
       }
      ],
      "q15": [
-      "Imagine that a health magazine is doing a survey about exercise. How often do you exercise during the week?",
-      "What kind of exercise do you enjoy most?"
+      {
+       "q": "Imagine that a health magazine is doing a survey about exercise. How often do you exercise during the week?",
+       "modele": "I exercise three times a week, usually for about thirty minutes."
+      },
+      {
+       "q": "What kind of exercise do you enjoy most?",
+       "modele": "I enjoy walking and playing football, because I can do them with friends and they cost nothing."
+      }
      ],
      "q30": [
-      "Do you think people today are healthier than people were in the past? Why or why not?"
+      {
+       "q": "Do you think people today are healthier than people were in the past? Why or why not?",
+       "modele": "I think people today have better medical care, but they move less than before. So they are not always healthier."
+      }
      ],
      "info": [
       {
@@ -9603,11 +9750,20 @@
       }
      ],
      "q15": [
-      "Imagine that a travel agency is conducting a survey. How often do you travel outside your city?",
-      "Do you prefer to travel by bus, by train, or by plane?"
+      {
+       "q": "Imagine that a travel agency is conducting a survey. How often do you travel outside your city?",
+       "modele": "I travel outside my town about once a month, mainly to see relatives or for business."
+      },
+      {
+       "q": "Do you prefer to travel by bus, by train, or by plane?",
+       "modele": "I prefer the bus, because it is cheap and there are many departures during the day."
+      }
      ],
      "q30": [
-      "What are the advantages of staying in a hotel instead of staying with friends or family?"
+      {
+       "q": "What are the advantages of staying in a hotel instead of staying with friends or family?",
+       "modele": "In a hotel you have privacy, you can come and go freely and you do not disturb anyone. It is also practical for work trips."
+      }
      ],
      "info": [
       {
@@ -9650,11 +9806,20 @@
       }
      ],
      "q15": [
-      "Imagine that a company is doing a survey about online shopping. How often do you buy things online?",
-      "What kind of products do you usually buy?"
+      {
+       "q": "Imagine that a company is doing a survey about online shopping. How often do you buy things online?",
+       "modele": "I buy things online about once a month."
+      },
+      {
+       "q": "What kind of products do you usually buy?",
+       "modele": "I mostly buy phone accessories, clothes and sometimes books."
+      }
      ],
      "q30": [
-      "What would make you stop buying from a company? Explain your reasons."
+      {
+       "q": "What would make you stop buying from a company? Explain your reasons.",
+       "modele": "I would stop if the company delivered bad products and did not answer my complaints. Trust is essential, and good service matters as much as the price."
+      }
      ],
      "info": [
       {
@@ -9722,12 +9887,30 @@
      "id": "a2-1",
      "titre": "Famille et loisirs",
      "p1": [
-      "What is your name?",
-      "Where do you live?",
-      "What do you usually do in the evening?",
-      "Tell me about your family.",
-      "What do you like to do at the weekend?",
-      "Tell me about your best friend."
+      {
+       "q": "What is your name?",
+       "modele": "My name is Awa."
+      },
+      {
+       "q": "Where do you live?",
+       "modele": "I live in Thiès, near the market."
+      },
+      {
+       "q": "What do you usually do in the evening?",
+       "modele": "In the evening, I cook dinner and I watch television."
+      },
+      {
+       "q": "Tell me about your family.",
+       "modele": "I have a big family. I live with my parents and my two brothers."
+      },
+      {
+       "q": "What do you like to do at the weekend?",
+       "modele": "At the weekend, I like to visit my friends."
+      },
+      {
+       "q": "Tell me about your best friend.",
+       "modele": "My best friend is Fatou. She is very kind and funny."
+      }
      ],
      "p2": [
       {
@@ -9744,12 +9927,30 @@
      "id": "a2-2",
      "titre": "Ville et achats",
      "p1": [
-      "How old are you?",
-      "What do you do during the day?",
-      "What food do you like?",
-      "Tell me about the place where you live.",
-      "How do you travel to the market?",
-      "What did you do yesterday?"
+      {
+       "q": "How old are you?",
+       "modele": "I am twenty-five years old."
+      },
+      {
+       "q": "What do you do during the day?",
+       "modele": "In the morning I work in a shop, and in the afternoon I help at home."
+      },
+      {
+       "q": "What food do you like?",
+       "modele": "I like rice and fish. I also like mangoes."
+      },
+      {
+       "q": "Tell me about the place where you live.",
+       "modele": "I live in a small house. It is quiet and near a school."
+      },
+      {
+       "q": "How do you travel to the market?",
+       "modele": "I usually go to the market on foot because it is near."
+      },
+      {
+       "q": "What did you do yesterday?",
+       "modele": "Yesterday I washed my clothes and visited my aunt."
+      }
      ],
      "p2": [
       {
@@ -9766,12 +9967,30 @@
      "id": "a2-3",
      "titre": "Nourriture et école",
      "p1": [
-      "What's your favourite food?",
-      "Do you cook at home?",
-      "What do you eat for breakfast?",
-      "Tell me about your school or your work.",
-      "What subjects do you like?",
-      "Who do you talk to every day?"
+      {
+       "q": "What's your favourite food?",
+       "modele": "My favourite food is thieboudienne."
+      },
+      {
+       "q": "Do you cook at home?",
+       "modele": "Yes, I do. I often cook lunch for my family."
+      },
+      {
+       "q": "What do you eat for breakfast?",
+       "modele": "I eat bread and butter, and I drink coffee."
+      },
+      {
+       "q": "Tell me about your school or your work.",
+       "modele": "I work in a shop. I sell clothes and I help the customers."
+      },
+      {
+       "q": "What subjects do you like?",
+       "modele": "I like English and maths because they are useful."
+      },
+      {
+       "q": "Who do you talk to every day?",
+       "modele": "I talk to my mother every day."
+      }
      ],
      "p2": [
       {
@@ -9788,12 +10007,30 @@
      "id": "a2-4",
      "titre": "Santé et voyage",
      "p1": [
-      "Where do you go on holiday?",
-      "Do you like travelling?",
-      "How do you feel today?",
-      "What do you do when you are ill?",
-      "What sport do you like?",
-      "Tell me about your last birthday."
+      {
+       "q": "Where do you go on holiday?",
+       "modele": "I go to my village to see my grandparents."
+      },
+      {
+       "q": "Do you like travelling?",
+       "modele": "Yes, I do. I like travelling because I see new places."
+      },
+      {
+       "q": "How do you feel today?",
+       "modele": "I feel fine today, thank you."
+      },
+      {
+       "q": "What do you do when you are ill?",
+       "modele": "When I am ill, I rest and I go to the doctor."
+      },
+      {
+       "q": "What sport do you like?",
+       "modele": "I like football. I watch it with my brothers."
+      },
+      {
+       "q": "Tell me about your last birthday.",
+       "modele": "On my last birthday, I ate a cake with my friends. It was a happy day."
+      }
      ],
      "p2": [
       {
@@ -9869,12 +10106,30 @@
      "id": "b1-1",
      "titre": "Voyages et loisirs",
      "p1": [
-      "What is your name and where do you come from?",
-      "Tell me about your daily routine.",
-      "What do you enjoy doing in your free time?",
-      "Tell me about a place you like to visit.",
-      "What kind of music do you listen to?",
-      "Do you prefer to stay at home or go out at the weekend?"
+      {
+       "q": "What is your name and where do you come from?",
+       "modele": "My name is Awa and I come from Thiès, in Senegal. It is a busy town near Dakar."
+      },
+      {
+       "q": "Tell me about your daily routine.",
+       "modele": "I get up at six, pray and have breakfast. Then I go to work, and in the evening I cook for my family."
+      },
+      {
+       "q": "What do you enjoy doing in your free time?",
+       "modele": "In my free time I enjoy listening to music and talking with my friends, because it helps me relax."
+      },
+      {
+       "q": "Tell me about a place you like to visit.",
+       "modele": "I like to visit Saint-Louis. The old town is beautiful and I can walk by the river."
+      },
+      {
+       "q": "What kind of music do you listen to?",
+       "modele": "I listen to Senegalese music, especially mbalax, because it makes me want to dance."
+      },
+      {
+       "q": "Do you prefer to stay at home or go out at the weekend?",
+       "modele": "I prefer to go out, because I work indoors all week and I want to see my friends."
+      }
      ],
      "p2": [
       {
@@ -9886,22 +10141,52 @@
       "Your friend wants to plan a birthday party. He can have it at home, in a restaurant, or at the beach. Talk about each idea and say which one is best."
      ],
      "p4": [
-      "Do you think it is important to take holidays? Why?",
-      "Some people like travelling to other countries. Others prefer to stay in their own country. What do you think?",
-      "How can young people find good places to spend their free time?",
-      "Is it better to spend holidays with family or with friends?"
+      {
+       "q": "Do you think it is important to take holidays? Why?",
+       "modele": "Yes, I think so. Holidays help us rest, and we can spend time with our families."
+      },
+      {
+       "q": "Some people like travelling to other countries. Others prefer to stay in their own country. What do you think?",
+       "modele": "I think travelling is very interesting because we learn about other people. But it can be expensive, so visiting your own country is a good start."
+      },
+      {
+       "q": "How can young people find good places to spend their free time?",
+       "modele": "They can ask their friends, look on the internet or visit the local youth centre. Sports clubs are also a good idea."
+      },
+      {
+       "q": "Is it better to spend holidays with family or with friends?",
+       "modele": "I think both are good, but I prefer my family, because we do not see each other very often."
+      }
      ]
     },
     {
      "id": "b1-2",
      "titre": "Études et travail",
      "p1": [
-      "Tell me about your studies or your job.",
-      "What do you like most about your town?",
-      "Who helps you most in your life?",
-      "What do you usually eat for lunch?",
-      "Tell me about something you learned recently.",
-      "What do you plan to do next weekend?"
+      {
+       "q": "Tell me about your studies or your job.",
+       "modele": "I work in a small business. I sell products and I take care of the customers, and I like it because I meet many people."
+      },
+      {
+       "q": "What do you like most about your town?",
+       "modele": "What I like most is that people are friendly. We greet each other and help when there is a problem."
+      },
+      {
+       "q": "Who helps you most in your life?",
+       "modele": "My mother helps me the most. She gives me advice and she listens when I am worried."
+      },
+      {
+       "q": "What do you usually eat for lunch?",
+       "modele": "I usually eat rice with fish and vegetables, because it is what we cook at home."
+      },
+      {
+       "q": "Tell me about something you learned recently.",
+       "modele": "Recently I learned how to use my phone to send money. It was easy after my cousin showed me."
+      },
+      {
+       "q": "What do you plan to do next weekend?",
+       "modele": "Next weekend I plan to visit my uncle and, if the weather is good, go to the beach."
+      }
      ],
      "p2": [
       {
@@ -9913,22 +10198,52 @@
       "Your cousin wants to learn English quickly. He can take evening classes, study with an app, or practice with friends. Talk about each idea and say which one is best."
      ],
      "p4": [
-      "Is it easy to learn a language? Why or why not?",
-      "Do you think people learn better in a group or alone?",
-      "How can technology help people who want to learn?",
-      "What advice would you give to someone who starts a new job?"
+      {
+       "q": "Is it easy to learn a language? Why or why not?",
+       "modele": "It is not always easy. You have to practise a little every day and you should not be afraid of making mistakes."
+      },
+      {
+       "q": "Do you think people learn better in a group or alone?",
+       "modele": "I think a group is better, because we can speak and correct each other. But I also need time alone to remember words."
+      },
+      {
+       "q": "How can technology help people who want to learn?",
+       "modele": "They can watch videos, use learning applications and record their own voice to check their pronunciation."
+      },
+      {
+       "q": "What advice would you give to someone who starts a new job?",
+       "modele": "I would say: arrive on time, listen carefully and ask questions when you do not understand."
+      }
      ]
     },
     {
      "id": "b1-3",
      "titre": "Technologie et amis",
      "p1": [
-      "Tell me about your best friend.",
-      "What do you use your phone for?",
-      "How do you keep in touch with friends who live far away?",
-      "What did you do last weekend?",
-      "Do you enjoy using computers?",
-      "What would you like to do next year?"
+      {
+       "q": "Tell me about your best friend.",
+       "modele": "My best friend is Moussa. We met at school, and he always tells me the truth."
+      },
+      {
+       "q": "What do you use your phone for?",
+       "modele": "I use my phone to call my family, send messages and learn English."
+      },
+      {
+       "q": "How do you keep in touch with friends who live far away?",
+       "modele": "I call them or I send voice messages on WhatsApp. It is cheap and quick."
+      },
+      {
+       "q": "What did you do last weekend?",
+       "modele": "Last weekend I cleaned the house on Saturday and I visited my grandmother on Sunday."
+      },
+      {
+       "q": "Do you enjoy using computers?",
+       "modele": "Yes, I do. I use one to search for information and to write documents."
+      },
+      {
+       "q": "What would you like to do next year?",
+       "modele": "Next year I would like to take an English test and find a better job."
+      }
      ],
      "p2": [
       {
@@ -9940,22 +10255,52 @@
       "Your friend wants to buy a present for his sister's birthday. He can buy a book, some jewellery, or a phone cover. Talk about each idea and say which one is best."
      ],
      "p4": [
-      "Do you think it is better to give a present or to give money? Why?",
-      "How important is it to remember friends' birthdays?",
-      "Some people spend a lot of time on their phones. What do you think about that?",
-      "What was the best present you ever received?"
+      {
+       "q": "Do you think it is better to give a present or to give money? Why?",
+       "modele": "I think a present is better because it shows you thought about the person. However, money is useful when someone needs something."
+      },
+      {
+       "q": "How important is it to remember friends' birthdays?",
+       "modele": "It is quite important, because it shows that you care. A short message is enough."
+      },
+      {
+       "q": "Some people spend a lot of time on their phones. What do you think about that?",
+       "modele": "I agree that it can be a problem. Phones are useful, but we should put them away when we are with other people."
+      },
+      {
+       "q": "What was the best present you ever received?",
+       "modele": "The best present I received was a sewing machine from my father. I still use it today."
+      }
      ]
     },
     {
      "id": "b1-4",
      "titre": "Santé et sport",
      "p1": [
-      "Tell me about the sports you like.",
-      "How often do you exercise?",
-      "What do you do to stay healthy?",
-      "Do you prefer to play sports or to watch them?",
-      "Who do you exercise with?",
-      "What do you eat before a match or a long walk?"
+      {
+       "q": "Tell me about the sports you like.",
+       "modele": "I like football and walking. I watch matches with my friends and sometimes I play."
+      },
+      {
+       "q": "How often do you exercise?",
+       "modele": "I exercise about three times a week, usually early in the morning when it is cool."
+      },
+      {
+       "q": "What do you do to stay healthy?",
+       "modele": "I walk every day, I drink a lot of water and I try to sleep enough."
+      },
+      {
+       "q": "Do you prefer to play sports or to watch them?",
+       "modele": "I prefer to play, because it is good for my body and more fun than just watching."
+      },
+      {
+       "q": "Who do you exercise with?",
+       "modele": "I usually exercise with my neighbour. We encourage each other."
+      },
+      {
+       "q": "What do you eat before a match or a long walk?",
+       "modele": "Before a long walk I eat bread or a banana, and I drink water."
+      }
      ],
      "p2": [
       {
@@ -9967,10 +10312,22 @@
       "Your cousin wants to get fit. He can join a gym, run in the park every morning, or play football with friends. Talk about each idea and say which one is best."
      ],
      "p4": [
-      "Is it important to do sport at school? Why?",
-      "What are the benefits of doing sport with other people?",
-      "Do you think healthy food is more expensive than unhealthy food?",
-      "What can people do to stay active when they have a busy life?"
+      {
+       "q": "Is it important to do sport at school? Why?",
+       "modele": "Yes, it is. Children need to move, and sport teaches them to work as a team."
+      },
+      {
+       "q": "What are the benefits of doing sport with other people?",
+       "modele": "You make friends, you feel more motivated and you learn to respect others."
+      },
+      {
+       "q": "Do you think healthy food is more expensive than unhealthy food?",
+       "modele": "Not always. Local fruit and vegetables can be cheap, while sweet drinks cost a lot."
+      },
+      {
+       "q": "What can people do to stay active when they have a busy life?",
+       "modele": "They can walk to work, take the stairs and do short exercises at home. Even ten minutes helps."
+      }
      ]
     }
    ],
@@ -10036,12 +10393,30 @@
      "id": "b2-1",
      "titre": "Travail et études",
      "p1": [
-      "Where are you from, and what do you do?",
-      "What do you enjoy most about your work or studies?",
-      "Tell me about a skill you would like to learn.",
-      "How do you usually spend your weekends?",
-      "What was the last thing you bought online?",
-      "Do you prefer working alone or with other people? Why?"
+      {
+       "q": "Where are you from, and what do you do?",
+       "modele": "I am from Thiès, in Senegal. I run a small business and I also study English in the evenings."
+      },
+      {
+       "q": "What do you enjoy most about your work or studies?",
+       "modele": "What I enjoy most is meeting different people. Every customer has a different need, so I never get bored and I learn something new."
+      },
+      {
+       "q": "Tell me about a skill you would like to learn.",
+       "modele": "I would like to learn how to cook for large groups, because I could use it for family events and maybe earn some money from it."
+      },
+      {
+       "q": "How do you usually spend your weekends?",
+       "modele": "I usually spend Saturday catching up on housework and Sunday with my family. If I have time, I meet friends in the afternoon."
+      },
+      {
+       "q": "What was the last thing you bought online?",
+       "modele": "The last thing I bought online was a pair of shoes. It was convenient, although I had to wait almost a week for the delivery."
+      },
+      {
+       "q": "Do you prefer working alone or with other people? Why?",
+       "modele": "I prefer working with other people, because we can share ideas and solve problems faster. That said, I concentrate better alone on detailed tasks."
+      }
      ],
      "p2": [
       {
@@ -10053,22 +10428,52 @@
       "A company wants to help its staff learn English. Here are some ideas: online lessons, a weekly class at the office, a language trip abroad, a speaking club at lunchtime, free books and apps. Talk about each idea, then decide which two would be most useful."
      ],
      "p4": [
-      "Do you think people are happier when they enjoy their job?",
-      "How important is it to go to university to find a good job?",
-      "Some people change career several times. What are the advantages and disadvantages?",
-      "How can companies make their staff feel valued?"
+      {
+       "q": "Do you think people are happier when they enjoy their job?",
+       "modele": "I think so, because we spend a lot of our life at work. If you enjoy what you do, you have more energy, although family and health matter just as much."
+      },
+      {
+       "q": "How important is it to go to university to find a good job?",
+       "modele": "It can help a lot, especially for professions like medicine or law. However, many people succeed through training and experience instead."
+      },
+      {
+       "q": "Some people change career several times. What are the advantages and disadvantages?",
+       "modele": "On the one hand, you discover new skills and you avoid getting bored. On the other hand, you may earn less at first and have to start again from the bottom."
+      },
+      {
+       "q": "How can companies make their staff feel valued?",
+       "modele": "They can listen to their ideas, pay them fairly and thank them for good work. Offering training also shows that the company believes in them."
+      }
      ]
     },
     {
      "id": "b2-2",
      "titre": "Technologie et société",
      "p1": [
-      "What kind of technology do you use every day?",
-      "Tell me about a time when technology did not work as you expected.",
-      "How do you keep in touch with friends who live far away?",
-      "What would you like to be able to do with your phone that you cannot do now?",
-      "Do you prefer reading on paper or on a screen? Why?",
-      "What do you do to relax after a busy day?"
+      {
+       "q": "What kind of technology do you use every day?",
+       "modele": "I use my smartphone every day to communicate, pay bills and check the news. I could hardly manage without it."
+      },
+      {
+       "q": "Tell me about a time when technology did not work as you expected.",
+       "modele": "Last week the network was down when I wanted to send money. I had to go to a shop in person, which took much longer than expected."
+      },
+      {
+       "q": "How do you keep in touch with friends who live far away?",
+       "modele": "We mostly use voice messages and video calls. It is not the same as meeting face to face, but it keeps the friendship alive."
+      },
+      {
+       "q": "What would you like to be able to do with your phone that you cannot do now?",
+       "modele": "I would like it to translate a conversation perfectly into Wolof in real time. That would help a lot of people in my community."
+      },
+      {
+       "q": "Do you prefer reading on paper or on a screen? Why?",
+       "modele": "I prefer paper, because my eyes get tired on a screen and I remember things better. Screens are practical when I travel, though."
+      },
+      {
+       "q": "What do you do to relax after a busy day?",
+       "modele": "After a busy day I take a shower, make some tea and talk with my family. It helps me forget about work."
+      }
      ],
      "p2": [
       {
@@ -10080,22 +10485,52 @@
       "A school wants to reduce the time students spend on their phones. Here are some ideas: a ban in class, lessons about online safety, phone-free breaks, an app that limits use, discussions with parents. Talk about each idea, then decide which would work best."
      ],
      "p4": [
-      "Do you think children should have smartphones? At what age?",
-      "How has technology changed the way people work?",
-      "Some people say we depend too much on technology. What do you think?",
-      "What problems can social media cause for young people?"
+      {
+       "q": "Do you think children should have smartphones? At what age?",
+       "modele": "Children can have a basic phone for safety, but I would wait until about fifteen for a smartphone, because it is easy to lose control."
+      },
+      {
+       "q": "How has technology changed the way people work?",
+       "modele": "Many tasks are now faster, and some people can work from home. At the same time, we are expected to answer messages at any hour."
+      },
+      {
+       "q": "Some people say we depend too much on technology. What do you think?",
+       "modele": "I partly agree. Technology saves time, but we sometimes forget simple skills, like remembering phone numbers or asking for directions."
+      },
+      {
+       "q": "What problems can social media cause for young people?",
+       "modele": "It can affect their sleep and confidence, because they compare themselves with others. False information is another serious problem."
+      }
      ]
     },
     {
      "id": "b2-3",
      "titre": "Environnement et voyages",
      "p1": [
-      "Tell me about a trip that you remember well.",
-      "What is the best place to visit in your region?",
-      "Do you prefer to plan a holiday carefully or decide at the last minute?",
-      "How do you usually travel to work or school?",
-      "What do you do to help the environment?",
-      "Which season do you like best, and why?"
+      {
+       "q": "Tell me about a trip that you remember well.",
+       "modele": "I remember a trip to Casamance. The landscape was very green, people welcomed us warmly and I tasted food I had never tried."
+      },
+      {
+       "q": "What is the best place to visit in your region?",
+       "modele": "I would recommend Lake Retba, near Dakar. Its pink colour is surprising and you can see how people collect salt there."
+      },
+      {
+       "q": "Do you prefer to plan a holiday carefully or decide at the last minute?",
+       "modele": "I prefer to plan carefully, because it saves money and avoids stress. Still, I like to leave one free day for surprises."
+      },
+      {
+       "q": "How do you usually travel to work or school?",
+       "modele": "I usually take public transport. It is cheap, but it can be crowded, so I leave home early."
+      },
+      {
+       "q": "What do you do to help the environment?",
+       "modele": "I try not to waste water, I reuse bags and I do not throw rubbish in the street. Small actions can make a difference."
+      },
+      {
+       "q": "Which season do you like best, and why?",
+       "modele": "I like the dry, cool season in January, because it is comfortable to walk and to work outside."
+      }
      ],
      "p2": [
       {
@@ -10107,22 +10542,52 @@
       "A town wants to attract more visitors without harming the environment. Here are some ideas: bicycle tours, a festival of local food, a new museum, guided nature walks, a better train service. Talk about each idea, then decide which two are best."
      ],
      "p4": [
-      "Is it better to travel in your own country or abroad?",
-      "What can tourists do to protect the places they visit?",
-      "Do you think air travel should be more expensive to protect the environment?",
-      "How has tourism changed the place where you live?"
+      {
+       "q": "Is it better to travel in your own country or abroad?",
+       "modele": "I think it is worth knowing your own country first, but going abroad opens your mind. If I could, I would do both."
+      },
+      {
+       "q": "What can tourists do to protect the places they visit?",
+       "modele": "They can respect local customs, avoid leaving rubbish and buy from local people rather than large companies."
+      },
+      {
+       "q": "Do you think air travel should be more expensive to protect the environment?",
+       "modele": "I am not sure. Higher prices might reduce pollution, but they would mainly affect people who do not fly often and cannot afford it."
+      },
+      {
+       "q": "How has tourism changed the place where you live?",
+       "modele": "There are more hotels and jobs than before, which is positive. However, some things have become more expensive for local people."
+      }
      ]
     },
     {
      "id": "b2-4",
      "titre": "Santé et mode de vie",
      "p1": [
-      "How do you stay fit?",
-      "What kind of food do you enjoy cooking?",
-      "Tell me about a sport you have tried.",
-      "Do you usually get up early or late? Why?",
-      "What do you do when you feel tired?",
-      "Is there something you would like to do to be healthier?"
+      {
+       "q": "How do you stay fit?",
+       "modele": "I stay fit by walking instead of taking a taxi, and I do some exercises at home twice a week."
+      },
+      {
+       "q": "What kind of food do you enjoy cooking?",
+       "modele": "I enjoy cooking yassa, because the smell is wonderful and everyone in my family loves it."
+      },
+      {
+       "q": "Tell me about a sport you have tried.",
+       "modele": "I once tried basketball at school. I was not very good at it, but I enjoyed playing in a team."
+      },
+      {
+       "q": "Do you usually get up early or late? Why?",
+       "modele": "I usually get up early, because it is quiet and I can organise my day before everyone wakes up."
+      },
+      {
+       "q": "What do you do when you feel tired?",
+       "modele": "When I feel tired, I take a short break, drink some water and, if possible, sleep for twenty minutes."
+      },
+      {
+       "q": "Is there something you would like to do to be healthier?",
+       "modele": "I would like to eat less sugar, especially in my tea, and to walk a little more every day."
+      }
      ],
      "p2": [
       {
@@ -10134,10 +10599,22 @@
       "A college wants to help students feel less stressed before exams. Here are some ideas: free sports sessions, quiet study rooms, a short meditation class, healthy food in the café, shorter lessons before exams. Talk about each idea, then decide which two would help most."
      ],
      "p4": [
-      "Why do some people find it hard to stay healthy?",
-      "Do you think schools should teach students how to cook?",
-      "How important is it to get enough sleep?",
-      "What can people do to deal with stress?"
+      {
+       "q": "Why do some people find it hard to stay healthy?",
+       "modele": "I think it is because of long working hours, stress and the price of some healthy food. Habits are also hard to change."
+      },
+      {
+       "q": "Do you think schools should teach students how to cook?",
+       "modele": "Yes, I do. Cooking is a useful life skill, and it would help young people eat better and spend less money."
+      },
+      {
+       "q": "How important is it to get enough sleep?",
+       "modele": "It is very important. Without enough sleep we make more mistakes, we feel irritable and our health suffers."
+      },
+      {
+       "q": "What can people do to deal with stress?",
+       "modele": "They can talk to someone they trust, exercise, pray or rest. It also helps to organise your tasks one at a time."
+      }
      ]
     }
    ],
@@ -10208,12 +10685,30 @@
       "Describe a time when you helped someone. What did you do, and how did that person feel?"
      ],
      "inter": [
-      "Do you like to cook at home?",
-      "What is your favorite meal, and why?",
-      "Who usually cooks in your family?",
-      "Do you prefer to buy food at a market or in a supermarket?",
-      "What can you buy at a market in your town?",
-      "How is shopping today different from shopping in the past?"
+      {
+       "q": "Do you like to cook at home?",
+       "modele": "Yes, I do. I cook for my family at the weekend, and I enjoy it."
+      },
+      {
+       "q": "What is your favorite meal, and why?",
+       "modele": "My favourite meal is thieboudienne, because it is tasty and we eat it together."
+      },
+      {
+       "q": "Who usually cooks in your family?",
+       "modele": "My mother usually cooks, and my sisters help her."
+      },
+      {
+       "q": "Do you prefer to buy food at a market or in a supermarket?",
+       "modele": "I prefer the market, because the food is fresh and I can discuss the price."
+      },
+      {
+       "q": "What can you buy at a market in your town?",
+       "modele": "You can buy fish, rice, vegetables, fruit, spices and also clothes."
+      },
+      {
+       "q": "How is shopping today different from shopping in the past?",
+       "modele": "In the past people went to the market every day. Now many pay with their phone and some order online."
+      }
      ],
      "echant": [
       "Talk about a person who is important to you. Explain why this person matters in your life."
@@ -10231,12 +10726,30 @@
       "Do you think technology makes life easier or more complicated? Explain your opinion with examples."
      ],
      "inter": [
-      "How do you usually travel to school or work?",
-      "Is traffic a problem in your town?",
-      "What do you use your phone for every day?",
-      "Do you prefer to call friends or send messages?",
-      "What new technology would you like to try?",
-      "How could public transport be improved in your city?"
+      {
+       "q": "How do you usually travel to school or work?",
+       "modele": "I usually go by bus. When it is not far, I walk."
+      },
+      {
+       "q": "Is traffic a problem in your town?",
+       "modele": "Yes, it is, especially in the morning and in the evening, when everyone goes to work or comes home."
+      },
+      {
+       "q": "What do you use your phone for every day?",
+       "modele": "I use it to call my family, send messages, pay with mobile money and learn English."
+      },
+      {
+       "q": "Do you prefer to call friends or send messages?",
+       "modele": "I prefer to send messages, because it is cheap and people can answer when they are free."
+      },
+      {
+       "q": "What new technology would you like to try?",
+       "modele": "I would like to try a tool that translates my voice into another language while I speak."
+      },
+      {
+       "q": "How could public transport be improved in your city?",
+       "modele": "The city could add more buses, respect fixed times and build proper bus stops with shade."
+      }
      ],
      "echant": [
       "Describe a trip you remember well. Where did you go, who was with you, and what happened?"
@@ -10254,12 +10767,30 @@
       "Describe your ideal weekend. What would you do and who would you spend it with?"
      ],
      "inter": [
-      "Do you live in a house or an apartment?",
-      "Who do you live with?",
-      "What is your favorite room at home, and why?",
-      "How often do you visit your relatives?",
-      "What is a family tradition that you enjoy?",
-      "Do you think families spend enough time together today?"
+      {
+       "q": "Do you live in a house or an apartment?",
+       "modele": "I live in a house with a small yard."
+      },
+      {
+       "q": "Who do you live with?",
+       "modele": "I live with my parents, my brother and my sister."
+      },
+      {
+       "q": "What is your favorite room at home, and why?",
+       "modele": "My favourite room is the living room, because we talk and drink tea there."
+      },
+      {
+       "q": "How often do you visit your relatives?",
+       "modele": "I visit my relatives about twice a month, and more often during festivals."
+      },
+      {
+       "q": "What is a family tradition that you enjoy?",
+       "modele": "On festival days we greet our neighbours and share food. I like it because it brings people closer."
+      },
+      {
+       "q": "Do you think families spend enough time together today?",
+       "modele": "I think many families do not, because of work and phones. We should eat together more often."
+      }
      ],
      "echant": [
       "Talk about a skill you would like to learn and explain why it would be useful in your life."
@@ -10277,12 +10808,30 @@
       "Talk about a time when you learned something new at work or at school. What did you learn, and how did it help you?"
      ],
      "inter": [
-      "What do you do for a living?",
-      "What do you like most about your job or your studies?",
-      "Do you work better alone or with other people?",
-      "How do you manage your time during a busy week?",
-      "What skill is the most important in your field?",
-      "Where do you see yourself in five years?"
+      {
+       "q": "What do you do for a living?",
+       "modele": "I work in a small shop. I serve customers and manage the stock."
+      },
+      {
+       "q": "What do you like most about your job or your studies?",
+       "modele": "What I like most is talking with customers and seeing them satisfied."
+      },
+      {
+       "q": "Do you work better alone or with other people?",
+       "modele": "I work better with other people, because we share ideas and help each other when it is difficult."
+      },
+      {
+       "q": "How do you manage your time during a busy week?",
+       "modele": "I write a short list in the morning and do the most urgent tasks first."
+      },
+      {
+       "q": "What skill is the most important in your field?",
+       "modele": "Communication is very important, because you must understand what people need and explain things clearly."
+      },
+      {
+       "q": "Where do you see yourself in five years?",
+       "modele": "In five years, I would like to run my own business and speak English with confidence."
+      }
      ],
      "echant": [
       "Describe your daily routine and explain which part of your day you enjoy the most."
@@ -10300,12 +10849,30 @@
       "What is your favorite holiday or festival? Explain why it is special for you and how you celebrate it."
      ],
      "inter": [
-      "Do you prefer holidays by the sea or in the mountains?",
-      "Who do you usually travel with?",
-      "What is the best meal you have eaten on a trip?",
-      "How do you prepare before a long journey?",
-      "Which festival do you celebrate with your family?",
-      "Would you like to live in another country? Why or why not?"
+      {
+       "q": "Do you prefer holidays by the sea or in the mountains?",
+       "modele": "I prefer the sea, because the air is fresh and I like to walk on the beach."
+      },
+      {
+       "q": "Who do you usually travel with?",
+       "modele": "I usually travel with my family, sometimes with a friend."
+      },
+      {
+       "q": "What is the best meal you have eaten on a trip?",
+       "modele": "The best meal was grilled fish in Saint-Louis. It was very fresh and we ate it near the river."
+      },
+      {
+       "q": "How do you prepare before a long journey?",
+       "modele": "I check my ticket and documents, pack my bag the day before and charge my phone."
+      },
+      {
+       "q": "Which festival do you celebrate with your family?",
+       "modele": "We celebrate Korité. We pray, wear new clothes and visit our relatives."
+      },
+      {
+       "q": "Would you like to live in another country? Why or why not?",
+       "modele": "Yes, I would like to live in Canada for a few years, to study and get work experience. Then I would come back."
+      }
      ],
      "echant": [
       "Talk about a place you would like to visit and explain what you would do there."
@@ -10576,8 +11143,14 @@
       }
      ],
      "rts": [
-      "You borrowed a book from your classmate and you spilled water on it. Your classmate needs it tomorrow. What would you say to your classmate?",
-      "You cannot attend an important class because you have a doctor's appointment. Speak to your teacher and ask for help to catch up."
+      {
+       "q": "You borrowed a book from your classmate and you spilled water on it. Your classmate needs it tomorrow. What would you say to your classmate?",
+       "modele": "I am so sorry, I spilled water on your book. I will dry it tonight, and if it is damaged, I will buy you a new one before tomorrow."
+      },
+      {
+       "q": "You cannot attend an important class because you have a doctor's appointment. Speak to your teacher and ask for help to catch up.",
+       "modele": "Excuse me, I have a doctor's appointment and I will miss the class. Could you please tell me what you will cover, so that I can catch up?"
+      }
      ]
     },
     {
@@ -10755,8 +11328,14 @@
       }
      ],
      "rts": [
-      "Your neighbour plays loud music late at night and you have an exam in the morning. Talk to your neighbour politely.",
-      "You ordered a laptop online, but the wrong model arrived. Call the shop and explain what you want."
+      {
+       "q": "Your neighbour plays loud music late at night and you have an exam in the morning. Talk to your neighbour politely.",
+       "modele": "Good evening, sorry to disturb you. I have an exam tomorrow morning. Could you please turn the music down a little? Thank you very much."
+      },
+      {
+       "q": "You ordered a laptop online, but the wrong model arrived. Call the shop and explain what you want.",
+       "modele": "Hello, I ordered a laptop but I received the wrong model. I would like to exchange it for the one I chose. Could you tell me how to return it?"
+      }
      ]
     },
     {
@@ -10931,8 +11510,14 @@
       }
      ],
      "rts": [
-      "A new colleague does not know how to use the office printer. Explain that you can help and when.",
-      "Your friend wants to stop studying English because it feels too difficult. Encourage your friend."
+      {
+       "q": "A new colleague does not know how to use the office printer. Explain that you can help and when.",
+       "modele": "Don't worry, the printer is a bit tricky at first. I am free after lunch, and I can show you how it works if you like."
+      },
+      {
+       "q": "Your friend wants to stop studying English because it feels too difficult. Encourage your friend.",
+       "modele": "I know it feels difficult, but you have already made progress. Let's practise together for ten minutes every day. Please don't give up now."
+      }
      ]
     },
     {
@@ -11103,8 +11688,14 @@
       }
      ],
      "rts": [
-      "You will arrive thirty minutes late to a team meeting because of traffic. Call your manager.",
-      "You would like to change your shift at work next Saturday. Ask a colleague to swap with you."
+      {
+       "q": "You will arrive thirty minutes late to a team meeting because of traffic. Call your manager.",
+       "modele": "Hello, I am sorry, I am stuck in traffic and I will be about thirty minutes late. Could you start without me? I will join as soon as I arrive."
+      },
+      {
+       "q": "You would like to change your shift at work next Saturday. Ask a colleague to swap with you.",
+       "modele": "Hi, could you swap shifts with me next Saturday? I have a family event. I can work one of your shifts whenever you need."
+      }
      ]
     }
    ],
