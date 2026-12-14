@@ -89,22 +89,22 @@
   function note(n) { try { window.DiisooSuivi && DiisooSuivi.noter && DiisooSuivi.noter("action", n, NOM + (IOS ? " iOS" : " Android")); } catch (e) {} }
   function occupe() {
     /* le guide de bienvenue ne compte pas : c'est justement là que le visiteur TikTok doit voir le conseil « ouvre dans ton navigateur » */
-    var l = document.querySelectorAll("#dsn:not(.hidden), #dcv:not(.hidden), #dii-fmt, #dar, #dsr, #dii-obj, #dii-defi, .dii4-ov, [role='dialog'], [aria-modal='true']");
-    for (var i = 0; i < l.length; i++) { if (l[i].id === "screen-tutorial" || l[i].id === "dg-welcome" || (l[i].closest && l[i].closest("#screen-tutorial, #dg-welcome"))) continue; if (l[i].id === "dii-inapp") continue; return true; }
+    var l = document.querySelectorAll("#dtp, #dpe, #dsn:not(.hidden), #dcv:not(.hidden), #dii-fmt, #dar, #dsr, #dii-obj, #dii-defi, .dii4-ov, [role='dialog'], [aria-modal='true']");
+    for (var i = 0; i < l.length; i++) { if (l[i].id === "screen-tutorial" || l[i].id === "dg-welcome" || (l[i].closest && l[i].closest("#screen-tutorial, #dg-welcome"))) continue; if (l[i].id === "dii-inapp" || !l[i].getClientRects().length) continue; return true; }
     return false;
   }
   function montrer() {
-    if (document.getElementById("dii-inapp") || occupe()) return false;
+    if (document.getElementById("dii-inapp") || lire("diisoo_premiere_faite") !== "1" || occupe()) return false;
     var d = document.createElement("div"); d.id = "dii-inapp";
     d.style.cssText = "position:fixed;left:10px;right:10px;top:10px;z-index:9000;max-width:520px;margin:0 auto;background:#141A2B;border:1px solid #F3A94E;border-radius:18px;padding:14px;color:#F6F1E7;box-shadow:0 8px 30px rgba(0,0,0,.55);font-family:inherit";
-    d.innerHTML = '<div style="font-weight:800;font-size:15px">✅ Rien à installer, c\'est prêt</div>' +
-      '<div style="font-size:13px;color:#C9BFA8;margin:6px 0 10px;line-height:1.4">Tu peux commencer ici, tout de suite. Pour garder ta progression : touche <b>⋯</b> ou <b>↗</b>, puis <b>' + (IOS ? "« Ouvrir dans Safari »" : "« Ouvrir dans le navigateur »") + '</b>.</div>' +
+    d.innerHTML = '<div style="font-weight:800;font-size:15px">📲 Garde Diisoo</div>' +
+      '<div style="font-size:14px;color:#C9BFA8;margin:6px 0 10px;line-height:1.4">Touche <b>⋯</b> puis <b>' + (IOS ? "« Ouvrir dans Safari »" : "« Ouvrir dans le navigateur »") + '</b>.</div>' +
       '<div style="display:flex;gap:8px"><button type="button" id="dii-inapp-c" style="flex:1;min-height:46px;border:0;border-radius:14px;background:linear-gradient(135deg,#F3A94E,#E1693F);color:#1a0f00;font-weight:800;font-size:14px">📋 Copier le lien</button>' +
       '<button type="button" id="dii-inapp-x" style="min-height:46px;padding:0 16px;border-radius:14px;background:#0B0F1C;border:1px solid #1E2740;color:#C9BFA8;font-size:13px">Compris</button></div>';
     document.body.appendChild(d); note("inapp_vu");
     document.getElementById("dii-inapp-x").onclick = function () { d.remove(); note("inapp_plus_tard"); };
     document.getElementById("dii-inapp-c").onclick = function () {
-      var b = this, u = "https://diisoo.sn/", ok = function () { b.textContent = "✅ Copié : colle-le dans Safari"; note("inapp_copie"); setTimeout(function () { d.remove(); }, 2600); };
+      var b = this, u = "https://diisoo.sn/", ok = function () { b.textContent = "✅ Copié : colle-le dans " + (IOS ? "Safari" : "Chrome"); note("inapp_copie"); setTimeout(function () { d.remove(); }, 2600); };
       try { navigator.clipboard.writeText(u).then(ok, function () { throw 0; }); } catch (e) {
         try { var t = document.createElement("textarea"); t.value = u; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); ok(); } catch (e2) { b.textContent = u; }
       }
@@ -115,6 +115,6 @@
   setTimeout(function () {
     var j = new Date().toISOString().slice(0, 10), n = 0;
     if (lire("diisoo_inapp_j") === j) return;
-    var t = setInterval(function () { n++; if (n > 80) { clearInterval(t); return; } if (montrer()) { clearInterval(t); ecrire("diisoo_inapp_j", j); } }, 1500);
+    var t = setInterval(function () { n++; if (n > 1200) { clearInterval(t); return; } if (montrer()) { clearInterval(t); ecrire("diisoo_inapp_j", j); } }, 1500);
   }, 4000);
 })();
