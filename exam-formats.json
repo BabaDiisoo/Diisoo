@@ -1024,6 +1024,958 @@
        ]
       }
      ]
+    },
+    {
+     "id": "ie-neighbours",
+     "titre": "Les voisins",
+     "p1a": [
+      "What is your name?",
+      "Where are you from?"
+     ],
+     "p1b": [
+      "Who is your favourite neighbour?",
+      "Do your neighbours have children?"
+     ],
+     "ask": [
+      "Ask your partner three questions. For example: What is your neighbour's name?"
+     ],
+     "p2a": [
+      {
+       "t": "My name is Karim. I live in a house in Thiès. My neighbours are very kind. Every morning the old man next door says hello and gives me fresh bread. On Sundays we all eat lunch together in the street.",
+       "cles": [
+        "Karim",
+        "Thiès",
+        "kind",
+        "old man",
+        "bread",
+        "Sundays",
+        "lunch",
+        "street"
+       ]
+      }
+     ],
+     "p2b": [
+      "My neighbours are like my family. What about your neighbours?",
+      "I think it is important to know your neighbours. What do you think?"
+     ],
+     "taches": [
+      {
+       "id": "o1a",
+       "type": "question",
+       "titre": "Partie 1a · Parle de toi",
+       "nb": 6,
+       "prep_s": 0,
+       "rep_s": 15,
+       "banque": "o1a",
+       "consigne": "L'examinateur t'interroge. Réponds par une phrase."
+      },
+      {
+       "id": "o1bq",
+       "type": "question",
+       "titre": "Partie 1b · Tu poses la question",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o1bq",
+       "consigne": "Pose la question en anglais à ton partenaire."
+      },
+      {
+       "id": "o1br",
+       "type": "question",
+       "titre": "Partie 1b · Ton partenaire t'interroge",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o1br",
+       "consigne": "Réponds à ton partenaire par une phrase."
+      },
+      {
+       "id": "o2a",
+       "type": "question",
+       "titre": "Partie 2a · Écoute",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o2a",
+       "consigne": "Écoute, puis réponds à la question."
+      },
+      {
+       "id": "o2b",
+       "type": "question",
+       "titre": "Partie 2b · Discussion",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 25,
+       "banque": "o2b",
+       "consigne": "Discute avec ton partenaire : réponds et donne une raison."
+      }
+     ],
+     "o1a": [
+      {
+       "q": "What is your name?",
+       "modele": "My name is Awa.",
+       "attendu": [
+        "my name|i am|i'm|call me|it's|it is"
+       ],
+       "autres": [
+        "I'm Awa.",
+        "You can call me Awa."
+       ]
+      },
+      {
+       "q": "Where are you from?",
+       "modele": "I am from Senegal.",
+       "attendu": [
+        "from|i am|i'm|senegal|senegalese|dakar|born"
+       ],
+       "autres": [
+        "I come from Senegal.",
+        "I'm Senegalese."
+       ]
+      },
+      {
+       "q": "Do you work or study?",
+       "modele": "I work in a shop.",
+       "attendu": [
+        "work|working|study|studying|student|job|i am|i'm|teacher|driver|trader|business|sell|school|university|retired"
+       ],
+       "autres": [
+        "I'm a student.",
+        "I have my own business."
+       ]
+      },
+      {
+       "q": "Where do you live?",
+       "modele": "I live in Thiès.",
+       "attendu": [
+        "live|living|stay|in|from"
+       ],
+       "autres": [
+        "I'm living in Dakar.",
+        "In Thiès, near the market."
+       ]
+      },
+      {
+       "q": "Do you know your neighbours?",
+       "modele": "Yes, I do. I know all my neighbours.",
+       "attendu": [
+        "yes|no|i|know|some"
+       ],
+       "autres": [
+        "Yes, I know them well.",
+        "No, only one or two."
+       ]
+      },
+      {
+       "q": "Do you live near a market or a school?",
+       "modele": "I live near a school.",
+       "attendu": [
+        "near|market|school|live|yes|no"
+       ],
+       "autres": [
+        "I live near the big market.",
+        "No, I live far from them."
+       ]
+      }
+     ],
+     "o1bq": [
+      {
+       "q": "Ask your partner what his neighbour's name is.",
+       "fr": "Demande-lui comment s'appelle son voisin.",
+       "modele": "What is your neighbour's name?",
+       "attendu": [
+        "what|what's|can you tell me|could you tell me",
+        "neighbour|neighbours|neighbor|neighbors|neighbour's|neighbor's",
+        "name|called"
+       ],
+       "rep": "His name is Moussa.",
+       "titreModele": "Un exemple de question",
+       "autres": [
+        "What is your neighbour called?",
+        "Can you tell me your neighbour's name?"
+       ]
+      },
+      {
+       "q": "Ask your partner if he talks to his neighbours.",
+       "fr": "Demande-lui s'il parle avec ses voisins.",
+       "modele": "Do you talk to your neighbours?",
+       "attendu": [
+        "do you|can you tell me|could you tell me|may i ask",
+        "talk|speak|chat|greet|say hello",
+        "neighbour|neighbours|neighbor|neighbors|neighbour's|neighbor's"
+       ],
+       "rep": "Yes, I do. We talk every morning.",
+       "titreModele": "Un exemple de question",
+       "autres": [
+        "Do you speak with your neighbours?",
+        "Do you say hello to your neighbours?"
+       ]
+      },
+      {
+       "q": "Ask your partner where his neighbours live.",
+       "fr": "Demande-lui où habitent ses voisins.",
+       "modele": "Where do your neighbours live?",
+       "attendu": [
+        "where",
+        "do your|do the|do they|can you tell me|could you tell me|may i ask",
+        "neighbour|neighbours|neighbor|neighbors|neighbour's|neighbor's",
+        "live|stay"
+       ],
+       "rep": "They live next door.",
+       "titreModele": "Un exemple de question",
+       "autres": [
+        "Where do the neighbours live?",
+        "Can you tell me where your neighbours live?"
+       ]
+      }
+     ],
+     "o1br": [
+      {
+       "q": "Who is your favourite neighbour?",
+       "modele": "My favourite neighbour is Mrs Fall.",
+       "attendu": [
+        "neighbour|neighbor|my|is|mr|mrs|i"
+       ],
+       "autres": [
+        "It is Mr Diop. He is very kind.",
+        "I like the woman next door."
+       ]
+      },
+      {
+       "q": "Do your neighbours have children?",
+       "modele": "Yes, they do. They have two children.",
+       "attendu": [
+        "yes|no|they|children|have"
+       ],
+       "autres": [
+        "Yes, three boys.",
+        "No, they don't."
+       ]
+      },
+      {
+       "q": "When do you see your neighbours?",
+       "modele": "I see them in the evening.",
+       "attendu": [
+        "see|morning|evening|afternoon|every|weekend|day|when|sometimes|never"
+       ],
+       "autres": [
+        "Every morning.",
+        "At the weekend."
+       ]
+      }
+     ],
+     "o2a": [
+      {
+       "q": "Where do the neighbours eat lunch on Sundays?",
+       "modele": "They eat lunch in the street.",
+       "attendu": [
+        "street"
+       ],
+       "autres": [
+        "In the street.",
+        "They eat together in the street."
+       ],
+       "audio": "My name is Karim. I live in a house in Thiès. My neighbours are very kind. Every morning the old man next door says hello and gives me fresh bread. On Sundays we all eat lunch together in the street."
+      },
+      {
+       "q": "What does the old man give Karim?",
+       "modele": "He gives him fresh bread.",
+       "attendu": [
+        "bread"
+       ],
+       "autres": [
+        "Fresh bread.",
+        "He gives him bread."
+       ],
+       "reaudio": "My name is Karim. I live in a house in Thiès. My neighbours are very kind. Every morning the old man next door says hello and gives me fresh bread. On Sundays we all eat lunch together in the street."
+      },
+      {
+       "q": "In which town does Karim live?",
+       "modele": "He lives in Thiès.",
+       "attendu": [
+        "thiès|thies"
+       ],
+       "autres": [
+        "In Thiès.",
+        "Karim lives in Thiès."
+       ],
+       "reaudio": "My name is Karim. I live in a house in Thiès. My neighbours are very kind. Every morning the old man next door says hello and gives me fresh bread. On Sundays we all eat lunch together in the street."
+      }
+     ],
+     "o2b": [
+      {
+       "q": "My neighbours are like my family. What about your neighbours?",
+       "modele": "My neighbours are my friends. We help each other.",
+       "attendu": [
+        "neighbour|neighbours|neighbor|neighbors|they|them|we|my|yes|no"
+       ],
+       "autres": [
+        "They are very kind to us.",
+        "I don't know them well, because I am new."
+       ],
+       "rep": "That is lovely."
+      },
+      {
+       "q": "I think it is important to know your neighbours. What do you think?",
+       "modele": "I agree, because they can help you.",
+       "attendu": [
+        "think|yes|no|agree|important|because"
+       ],
+       "autres": [
+        "Yes, because you can ask for help.",
+        "I think so too."
+       ],
+       "rep": "Yes, that is true."
+      },
+      {
+       "q": "I like a quiet street. Do you like a quiet street?",
+       "modele": "Yes, I do. I like a quiet street because I can sleep.",
+       "attendu": [
+        "yes|no|like|quiet|noisy|prefer|because"
+       ],
+       "autres": [
+        "Yes, because my children can rest.",
+        "No, I like to hear children playing."
+       ],
+       "rep": "I understand."
+      }
+     ]
+    },
+    {
+     "id": "ie-family",
+     "titre": "Ma famille",
+     "p1a": [
+      "What is your name?",
+      "Where are you from?"
+     ],
+     "p1b": [
+      "What does your mother do?",
+      "How often do you see your family?"
+     ],
+     "ask": [
+      "Ask your partner three questions. For example: Do you have a big family?"
+     ],
+     "p2a": [
+      {
+       "t": "Hello, I am Fatou. I have a big family. I live with my mother, my father and three brothers. My grandmother is seventy years old. On Sundays we visit her and we eat rice and fish together.",
+       "cles": [
+        "Fatou",
+        "big family",
+        "mother",
+        "father",
+        "three brothers",
+        "grandmother",
+        "seventy",
+        "Sundays",
+        "rice",
+        "fish"
+       ]
+      }
+     ],
+     "p2b": [
+      "I like big family meals. Do you like eating with your family?",
+      "On holidays I visit my parents. What do you do on holidays?"
+     ],
+     "taches": [
+      {
+       "id": "o1a",
+       "type": "question",
+       "titre": "Partie 1a · Parle de toi",
+       "nb": 6,
+       "prep_s": 0,
+       "rep_s": 15,
+       "banque": "o1a",
+       "consigne": "L'examinateur t'interroge. Réponds par une phrase."
+      },
+      {
+       "id": "o1bq",
+       "type": "question",
+       "titre": "Partie 1b · Tu poses la question",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o1bq",
+       "consigne": "Pose la question en anglais à ton partenaire."
+      },
+      {
+       "id": "o1br",
+       "type": "question",
+       "titre": "Partie 1b · Ton partenaire t'interroge",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o1br",
+       "consigne": "Réponds à ton partenaire par une phrase."
+      },
+      {
+       "id": "o2a",
+       "type": "question",
+       "titre": "Partie 2a · Écoute",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o2a",
+       "consigne": "Écoute, puis réponds à la question."
+      },
+      {
+       "id": "o2b",
+       "type": "question",
+       "titre": "Partie 2b · Discussion",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 25,
+       "banque": "o2b",
+       "consigne": "Discute avec ton partenaire : réponds et donne une raison."
+      }
+     ],
+     "o1a": [
+      {
+       "q": "What is your name?",
+       "modele": "My name is Awa.",
+       "attendu": [
+        "my name|i am|i'm|call me|it's|it is"
+       ],
+       "autres": [
+        "I'm Awa.",
+        "You can call me Awa."
+       ]
+      },
+      {
+       "q": "Where are you from?",
+       "modele": "I am from Senegal.",
+       "attendu": [
+        "from|i am|i'm|senegal|senegalese|dakar|born"
+       ],
+       "autres": [
+        "I come from Senegal.",
+        "I'm Senegalese."
+       ]
+      },
+      {
+       "q": "Do you work or study?",
+       "modele": "I work in a shop.",
+       "attendu": [
+        "work|working|study|studying|student|job|i am|i'm|teacher|driver|trader|business|sell|school|university|retired"
+       ],
+       "autres": [
+        "I'm a student.",
+        "I have my own business."
+       ]
+      },
+      {
+       "q": "Where do you live?",
+       "modele": "I live in Thiès.",
+       "attendu": [
+        "live|living|stay|in|from"
+       ],
+       "autres": [
+        "I'm living in Dakar.",
+        "In Thiès, near the market."
+       ]
+      },
+      {
+       "q": "Do you have any brothers or sisters?",
+       "modele": "Yes, I do. I have two brothers and one sister.",
+       "attendu": [
+        "yes|no|brother|brothers|sister|sisters|i"
+       ],
+       "autres": [
+        "I have one big sister.",
+        "No, I don't."
+       ]
+      },
+      {
+       "q": "What do you do with your family?",
+       "modele": "We eat together and we talk.",
+       "attendu": [
+        "we|i|eat|talk|watch|visit|pray|play"
+       ],
+       "autres": [
+        "We watch television together.",
+        "I cook with my mother."
+       ]
+      }
+     ],
+     "o1bq": [
+      {
+       "q": "Ask your partner if he has a big family.",
+       "fr": "Demande-lui s'il a une grande famille.",
+       "modele": "Do you have a big family?",
+       "attendu": [
+        "do you have|have you got|is your family|can you tell me|could you tell me|may i ask",
+        "big|large|small",
+        "family"
+       ],
+       "rep": "Yes, I do. There are eight of us.",
+       "titreModele": "Un exemple de question",
+       "autres": [
+        "Is your family big?",
+        "Have you got a big family?"
+       ]
+      },
+      {
+       "q": "Ask your partner who he lives with.",
+       "fr": "Demande-lui avec qui il habite.",
+       "modele": "Who do you live with?",
+       "attendu": [
+        "who",
+        "do you|can you tell me|could you tell me|may i ask",
+        "live|stay",
+        "with"
+       ],
+       "rep": "I live with my parents.",
+       "titreModele": "Un exemple de question",
+       "autres": [
+        "Who do you stay with?",
+        "Can you tell me who you live with?"
+       ]
+      },
+      {
+       "q": "Ask your partner who the oldest person in his family is.",
+       "fr": "Demande-lui qui est la personne la plus âgée de sa famille.",
+       "modele": "Who is the oldest person in your family?",
+       "attendu": [
+        "who|who's|can you tell me|could you tell me",
+        "oldest|eldest",
+        "family"
+       ],
+       "rep": "My grandfather is the oldest.",
+       "titreModele": "Un exemple de question",
+       "autres": [
+        "Who's the oldest in your family?",
+        "Can you tell me who is the oldest in your family?"
+       ]
+      }
+     ],
+     "o1br": [
+      {
+       "q": "What does your mother do?",
+       "modele": "My mother sells fish at the market.",
+       "attendu": [
+        "my|she|mother|works|sells|is"
+       ],
+       "autres": [
+        "She is a teacher.",
+        "She works at home."
+       ]
+      },
+      {
+       "q": "How often do you see your family?",
+       "modele": "I see my family every day.",
+       "attendu": [
+        "every|once|twice|often|week|day|month|sometimes|never"
+       ],
+       "autres": [
+        "Every weekend.",
+        "Once a month."
+       ]
+      },
+      {
+       "q": "Who cooks in your family?",
+       "modele": "My mother cooks, and sometimes I help her.",
+       "attendu": [
+        "mother|father|sister|brother|wife|husband|i|we|my|cook|cooks"
+       ],
+       "autres": [
+        "My sister cooks.",
+        "We all cook."
+       ]
+      }
+     ],
+     "o2a": [
+      {
+       "q": "Who does Fatou visit on Sundays?",
+       "modele": "She visits her grandmother.",
+       "attendu": [
+        "grandmother|grandma"
+       ],
+       "autres": [
+        "Her grandmother.",
+        "She goes to see her grandmother."
+       ],
+       "audio": "Hello, I am Fatou. I have a big family. I live with my mother, my father and three brothers. My grandmother is seventy years old. On Sundays we visit her and we eat rice and fish together."
+      },
+      {
+       "q": "How many brothers does Fatou have?",
+       "modele": "She has three brothers.",
+       "attendu": [
+        "three|3"
+       ],
+       "autres": [
+        "Three.",
+        "She has got three brothers."
+       ],
+       "reaudio": "Hello, I am Fatou. I have a big family. I live with my mother, my father and three brothers. My grandmother is seventy years old. On Sundays we visit her and we eat rice and fish together."
+      },
+      {
+       "q": "What do they eat on Sundays?",
+       "modele": "They eat rice and fish.",
+       "attendu": [
+        "rice|fish"
+       ],
+       "autres": [
+        "Rice and fish.",
+        "They have rice with fish."
+       ],
+       "reaudio": "Hello, I am Fatou. I have a big family. I live with my mother, my father and three brothers. My grandmother is seventy years old. On Sundays we visit her and we eat rice and fish together."
+      }
+     ],
+     "o2b": [
+      {
+       "q": "I like big family meals. Do you like eating with your family?",
+       "modele": "Yes, I do. I like it because we talk and laugh.",
+       "attendu": [
+        "yes|no|like|love|enjoy|prefer|because"
+       ],
+       "autres": [
+        "Yes, because the food is good.",
+        "No, I prefer to eat early."
+       ],
+       "rep": "That is very nice."
+      },
+      {
+       "q": "On holidays I visit my parents. What do you do on holidays?",
+       "modele": "On holidays, I visit my grandparents in the village.",
+       "attendu": [
+        "i|we|visit|go|stay|rest|travel|see"
+       ],
+       "autres": [
+        "I stay at home with my children.",
+        "We go to the village."
+       ],
+       "rep": "Good idea."
+      },
+      {
+       "q": "I think children should help at home. What do you think?",
+       "modele": "I agree, because parents are often tired.",
+       "attendu": [
+        "think|yes|no|agree|should|because|children|help"
+       ],
+       "autres": [
+        "Yes, because they learn to work.",
+        "I think they can help a little."
+       ],
+       "rep": "Yes, you are right."
+      }
+     ]
+    },
+    {
+     "id": "ie-free-time",
+     "titre": "Le temps libre",
+     "p1a": [
+      "What is your name?",
+      "Where are you from?"
+     ],
+     "p1b": [
+      "Do you watch television?",
+      "Do you have a hobby?"
+     ],
+     "ask": [
+      "Ask your partner three questions. For example: What do you do in your free time?"
+     ],
+     "p2a": [
+      {
+       "t": "My name is Peter. In my free time I like football. I play with my friends on Saturday afternoon. After the game we drink tea and talk. On Sunday I listen to music and read a book at home.",
+       "cles": [
+        "Peter",
+        "football",
+        "friends",
+        "Saturday",
+        "tea",
+        "talk",
+        "Sunday",
+        "music",
+        "book",
+        "home"
+       ]
+      }
+     ],
+     "p2b": [
+      "I like football because I play with my friends. What do you like to do?",
+      "At the weekend I prefer to stay at home. What about you?"
+     ],
+     "taches": [
+      {
+       "id": "o1a",
+       "type": "question",
+       "titre": "Partie 1a · Parle de toi",
+       "nb": 6,
+       "prep_s": 0,
+       "rep_s": 15,
+       "banque": "o1a",
+       "consigne": "L'examinateur t'interroge. Réponds par une phrase."
+      },
+      {
+       "id": "o1bq",
+       "type": "question",
+       "titre": "Partie 1b · Tu poses la question",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o1bq",
+       "consigne": "Pose la question en anglais à ton partenaire."
+      },
+      {
+       "id": "o1br",
+       "type": "question",
+       "titre": "Partie 1b · Ton partenaire t'interroge",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o1br",
+       "consigne": "Réponds à ton partenaire par une phrase."
+      },
+      {
+       "id": "o2a",
+       "type": "question",
+       "titre": "Partie 2a · Écoute",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 20,
+       "banque": "o2a",
+       "consigne": "Écoute, puis réponds à la question."
+      },
+      {
+       "id": "o2b",
+       "type": "question",
+       "titre": "Partie 2b · Discussion",
+       "nb": 3,
+       "prep_s": 0,
+       "rep_s": 25,
+       "banque": "o2b",
+       "consigne": "Discute avec ton partenaire : réponds et donne une raison."
+      }
+     ],
+     "o1a": [
+      {
+       "q": "What is your name?",
+       "modele": "My name is Awa.",
+       "attendu": [
+        "my name|i am|i'm|call me|it's|it is"
+       ],
+       "autres": [
+        "I'm Awa.",
+        "You can call me Awa."
+       ]
+      },
+      {
+       "q": "Where are you from?",
+       "modele": "I am from Senegal.",
+       "attendu": [
+        "from|i am|i'm|senegal|senegalese|dakar|born"
+       ],
+       "autres": [
+        "I come from Senegal.",
+        "I'm Senegalese."
+       ]
+      },
+      {
+       "q": "Do you work or study?",
+       "modele": "I work in a shop.",
+       "attendu": [
+        "work|working|study|studying|student|job|i am|i'm|teacher|driver|trader|business|sell|school|university|retired"
+       ],
+       "autres": [
+        "I'm a student.",
+        "I have my own business."
+       ]
+      },
+      {
+       "q": "Where do you live?",
+       "modele": "I live in Thiès.",
+       "attendu": [
+        "live|living|stay|in|from"
+       ],
+       "autres": [
+        "I'm living in Dakar.",
+        "In Thiès, near the market."
+       ]
+      },
+      {
+       "q": "Do you like music?",
+       "modele": "Yes, I do. I like music very much.",
+       "attendu": [
+        "yes|no|like|love|music"
+       ],
+       "autres": [
+        "Yes, I love Senegalese music.",
+        "No, not really."
+       ]
+      },
+      {
+       "q": "What do you do on Sunday?",
+       "modele": "On Sunday, I rest and I see my friends.",
+       "attendu": [
+        "i|we|rest|see|play|visit|go|pray|cook|sleep"
+       ],
+       "autres": [
+        "I visit my family.",
+        "I wash my clothes and I rest."
+       ]
+      }
+     ],
+     "o1bq": [
+      {
+       "q": "Ask your partner what he does in his free time.",
+       "fr": "Demande-lui ce qu'il fait pendant son temps libre.",
+       "modele": "What do you do in your free time?",
+       "attendu": [
+        "what",
+        "do you|can you tell me|could you tell me|may i ask",
+        "free time|spare time"
+       ],
+       "rep": "I read books and I play football.",
+       "titreModele": "Un exemple de question",
+       "autres": [
+        "What do you like doing in your free time?",
+        "Can you tell me what you do in your free time?"
+       ]
+      },
+      {
+       "q": "Ask your partner if he likes sport.",
+       "fr": "Demande-lui s'il aime le sport.",
+       "modele": "Do you like sport?",
+       "attendu": [
+        "do you|can you tell me|could you tell me|may i ask",
+        "like|love|enjoy|play",
+        "sport|sports"
+       ],
+       "rep": "Yes, I do. I like football.",
+       "titreModele": "Un exemple de question",
+       "autres": [
+        "Do you enjoy sport?",
+        "Do you play any sport?"
+       ]
+      },
+      {
+       "q": "Ask your partner who he spends his free time with.",
+       "fr": "Demande-lui avec qui il passe son temps libre.",
+       "modele": "Who do you spend your free time with?",
+       "attendu": [
+        "who",
+        "do you|can you tell me|could you tell me|may i ask",
+        "spend|share|pass|play",
+        "free time|spare time|with"
+       ],
+       "rep": "I spend it with my friends.",
+       "titreModele": "Un exemple de question",
+       "autres": [
+        "Who do you play with in your free time?",
+        "Can you tell me who you spend your free time with?"
+       ]
+      }
+     ],
+     "o1br": [
+      {
+       "q": "Do you watch television?",
+       "modele": "Yes, I do. I watch it in the evening.",
+       "attendu": [
+        "yes|no|i|watch|television|tv|sometimes|never"
+       ],
+       "autres": [
+        "Sometimes, at the weekend.",
+        "No, I listen to the radio."
+       ]
+      },
+      {
+       "q": "Do you have a hobby?",
+       "modele": "Yes, I do. My hobby is cooking.",
+       "attendu": [
+        "yes|no|hobby|i|like"
+       ],
+       "autres": [
+        "I like sewing.",
+        "My hobby is football."
+       ]
+      },
+      {
+       "q": "When do you have free time?",
+       "modele": "I have free time at the weekend.",
+       "attendu": [
+        "weekend|weekends|evening|evenings|morning|afternoon|sunday|sundays|saturday|saturdays|night|after|never|when"
+       ],
+       "autres": [
+        "In the evening, after work.",
+        "Only on Sundays."
+       ]
+      }
+     ],
+     "o2a": [
+      {
+       "q": "What sport does Peter like?",
+       "modele": "He likes football.",
+       "attendu": [
+        "football|soccer"
+       ],
+       "autres": [
+        "Football.",
+        "He likes playing football."
+       ],
+       "audio": "My name is Peter. In my free time I like football. I play with my friends on Saturday afternoon. After the game we drink tea and talk. On Sunday I listen to music and read a book at home."
+      },
+      {
+       "q": "When does Peter play with his friends?",
+       "modele": "He plays on Saturday afternoon.",
+       "attendu": [
+        "saturday"
+       ],
+       "autres": [
+        "On Saturday.",
+        "On Saturday afternoon."
+       ],
+       "reaudio": "My name is Peter. In my free time I like football. I play with my friends on Saturday afternoon. After the game we drink tea and talk. On Sunday I listen to music and read a book at home."
+      },
+      {
+       "q": "What do Peter and his friends do after the game?",
+       "modele": "They drink tea and talk.",
+       "attendu": [
+        "tea|talk"
+       ],
+       "autres": [
+        "They drink tea.",
+        "They talk together."
+       ],
+       "reaudio": "My name is Peter. In my free time I like football. I play with my friends on Saturday afternoon. After the game we drink tea and talk. On Sunday I listen to music and read a book at home."
+      }
+     ],
+     "o2b": [
+      {
+       "q": "I like football because I play with my friends. What do you like to do?",
+       "modele": "I like cooking because my family enjoys it.",
+       "attendu": [
+        "i|like|love|enjoy|play|because"
+       ],
+       "autres": [
+        "I like reading because it is quiet.",
+        "I enjoy walking with my friends."
+       ],
+       "rep": "That sounds great."
+      },
+      {
+       "q": "At the weekend I prefer to stay at home. What about you?",
+       "modele": "I prefer to go out, because I want to see my friends.",
+       "attendu": [
+        "i|we|home|out|go|stay|prefer|because"
+       ],
+       "autres": [
+        "I stay at home too, because I am tired.",
+        "I like to visit the market."
+       ],
+       "rep": "I see."
+      },
+      {
+       "q": "I think sport is good for everyone. What do you think?",
+       "modele": "I agree, because it keeps us healthy.",
+       "attendu": [
+        "think|yes|no|agree|sport|good|because|healthy"
+       ],
+       "autres": [
+        "Yes, because you feel strong.",
+        "I think walking is enough."
+       ],
+       "rep": "Yes, me too."
+      }
+     ]
     }
    ],
    "remplace_ancien": true,
