@@ -580,14 +580,26 @@ try{
     passage: "Tontul ñetti laaj ngir dem ci kanam.",
     examen: "Tànnal sa examen.",
     test: "Tànnal benn test.",
-    retour: "Dellu ginnaaw."
+    retour: "Dellu ginnaaw.",
+    /* premier parcours sans lire (phrases validées par Babacar) */
+    commencer: "Bësal fii ngir tàmbali.",
+    choix: "Tànnal : àngale, wolof, njaay, wala examen.",
+    reecouter: "Bësal haut-parleur bi ngir dégluwaat.",
+    autoriser: "Bësal « Autoriser » ngir ma mën laa dégg.",
+    repete: "Déglul, nga wax li nga dégg.",
+    bloque: "Micro bi tëju na. Bësal fii ngir wéy te doo wax.",
+    heure: "Tànnal waxtu wi ma lay fàttali : suba, njolloor wala ngoon.",
+    fini: "Jeex na, baax na ! Dellusil suba."
   };
   var FR = {
     menu: "Choisis ce que tu veux.", niveau: "Choisis ton niveau.", debutant: "Facile (Débutant).",
     inter: "Moyen (Intermédiaire).", avance: "Difficile (Avancé).", verrou: "Étudie d'abord, puis avance.",
     theme: "Choisis un thème.", micro: "Maintiens, parle, relâche.", annule: "Glisse pour annuler.",
     bravo: "Bravo !", encore: "Réessaie.", passage: "Réponds aux questions pour passer.",
-    examen: "Choisis ton examen.", test: "Choisis un test.", retour: "Retour."
+    examen: "Choisis ton examen.", test: "Choisis un test.", retour: "Retour.",
+    commencer: "Touche ici pour commencer.", choix: "Choisis : anglais, wolof, commerce ou examens.", reecouter: "Touche le haut-parleur pour réécouter.",
+    autoriser: "Touche « Autoriser » pour que je t'entende.", repete: "Écoute, puis répète après moi.", bloque: "Micro bloqué. Touche ici pour continuer sans parler.",
+    heure: "Choisis l'heure du rappel : matin, midi ou soir.", fini: "C'est fini, bravo. Reviens demain."
   };
   window.DiisooAideWolof = { phrases: P };
 
@@ -681,7 +693,34 @@ try{
   function pickerVisible(key) { var e = document.getElementById("lvl-" + key); return !!(e && e.style.display !== "none" && e.offsetParent !== null); }
 
   /* Quelle aide pour l'etape actuelle ? */
+  /* premier parcours : en essai, visible seulement avec ?voixnouv=1 (?voixnouv=0 coupe) */
+  var NOUV = false;
+  try {
+    var qv = /[?&]voixnouv=([01])/.exec(location.search);
+    if (qv) localStorage.setItem("diisoo_voixnouv", qv[1]);
+    NOUV = localStorage.getItem("diisoo_voixnouv") === "1";
+  } catch (e) {}
+  function parcours() {
+    var dsn = document.querySelector("#dsn:not(.hidden)");
+    if (dsn) {
+      if (dsn.querySelector("#dsn-micro-non")) return { sig: "p:bloque", l: [P.bloque] };
+      if (dsn.querySelector("#dsn-go")) return { sig: "p:intro", l: [P.autoriser, P.repete] };
+      var sans = dsn.querySelector("#dsn-sans");
+      if (sans && sans.offsetParent !== null) return { sig: "p:fin", l: [P.fini, P.heure] };
+      return { sig: "p:lecon", l: [] }; /* pendant les mots, rien ne doit couvrir la leçon */
+    }
+    if (document.getElementById("dpe")) return { sig: "p:choix", l: [P.choix, P.reecouter] };
+    if (visible("screen-onboarding")) return { sig: "p:commencer", l: [P.commencer] };
+    return null;
+  }
+  /* un toucher sur la leçon coupe la consigne en cours */
+  window.addEventListener("click", function (ev) {
+    if (!NOUV || !ev.target.closest) return;
+    if (ev.target.closest("#dsn button, #dpe button")) { jeton++; arreter(); bulle.style.display = "none"; }
+  }, true);
+
   function phrasesEcran() {
+    if (NOUV) { var p = parcours(); if (p) return p.l.length ? p : null; }
     if (visible("dii-passage")) return { sig: "passage", l: [P.passage] };
     if (visible("screen-dashboard")) return { sig: "menu", l: [P.menu] };
     if (visible("screen-general") || visible("screen-wolof")) {
@@ -719,7 +758,9 @@ try{
     var e = phrasesEcran();
     if (e && surcouche()) e = null;
     /* le bouton ne reste pas affiche en permanence : 10 s a chaque nouvel ecran (20 s s'il clignote), puis il disparait */
-    btn.style.display = (e && Date.now() < montreJusqua) ? "flex" : "none";
+    var guide = !!(e && e.sig.indexOf("p:") === 0); /* premier parcours : le haut-parleur reste, au-dessus de tout */
+    btn.style.zIndex = guide ? "99995" : "";
+    btn.style.display = (e && (guide || Date.now() < montreJusqua)) ? "flex" : "none";
     if (!e) { derniere = ""; return; }
     if (e.sig === derniere) return;
     derniere = e.sig;
@@ -730,7 +771,7 @@ try{
     if (recent && n < MAXAUTO) {
       c[e.sig] = n + 1; ecrire(c);
       var sig = e.sig;
-      setTimeout(function () { var x = phrasesEcran(); if (x && x.sig === sig) dire(x.l); }, 250);
+      setTimeout(function () { var x = phrasesEcran(); if (x && x.sig === sig) dire(x.l); }, sig === "p:fin" ? 1800 : 250);
     } else if (!recent) {
       /* pas de geste recent (ouverture de l'app) : le navigateur bloque le son, on attire l'oeil */
       var vu = false; try { vu = !!localStorage.getItem("diisoo_aide_vu"); } catch (x) {}
