@@ -15066,20 +15066,15 @@ try{
       '<button class="dsn-b p" type="button" id="dsn-installer" style="min-height:68px;font-size:19px">📲 Installer Diisoo</button>' +
       '<button class="dsn-b" type="button" id="dsn-inst-non" style="background:none;border:0;font-size:14px">Plus tard</button></div>' +
       '<div class="dsn-row" id="dsn-suite" style="flex-direction:column;display:none">' +
-      '<button class="dsn-b p" type="button" id="dsn-p-en">📚 Continuer l\'anglais</button>' +
-      '<button class="dsn-b" type="button" id="dsn-more-btn">Voir d\'autres choix</button>' +
-      '<div id="dsn-more" style="display:none;flex-direction:column;gap:8px;width:100%">' +
-      '<button class="dsn-b" type="button" id="dsn-p-ex">✈️ Examens &amp; Mobilité académique</button>' +
-      '<button class="dsn-b" type="button" id="dsn-p-bz">💼 Business et métiers</button>' +
-      '<button class="dsn-b" type="button" id="dsn-p-wo">🇸🇳 Wolof ↔ Anglais</button></div>' +
-      '<button class="dsn-b" type="button" id="dsn-end">Plus tard</button></div>';
+      '<button class="dsn-b p" type="button" id="dsn-p-en" style="min-height:68px;font-size:19px">▶️ Continuer l\'anglais</button>' +
+      '<button class="dsn-b" type="button" id="dsn-end">📚 Tous les thèmes</button>' +
+      '<button class="dsn-b" type="button" id="dsn-p-inst" style="display:none">📲 Installer Diisoo</button></div>';
     liens();
     var aInstaller = !!(window.DiisooInstallerApp && window.DiisooInstallerApp.possible());
     var suite = function () { var s = $(aInstaller ? "dsn-inst" : "dsn-suite"), r = $("dsn-sans-rang"), h = $("dsn-rappel"); if (s) s.style.display = "flex"; if (r) r.style.display = "none"; if (h) h.style.display = "none"; if (aInstaller) window.DiisooInstallerApp.voix(); };
     $("dsn-installer").onclick = function () { window.DiisooInstallerApp.lancer(); };
     $("dsn-inst-non").onclick = function () { aInstaller = false; var b = $("dsn-inst"), c = $("dsn-suite"); if (b) b.style.display = "none"; if (c) c.style.display = "flex"; };
     $("dsn-sans").onclick = suite;
-    $("dsn-more-btn").onclick = function () { var m = $("dsn-more"); if (m) m.style.display = "flex"; this.style.display = "none"; };
     ["dsn-h1", "dsn-h2", "dsn-h3"].forEach(function (id) {
       var bt = $(id); if (!bt) return;
       bt.onclick = function () {
@@ -15090,10 +15085,9 @@ try{
         try { if (window.DiisooRappel && DiisooRappel.activer) DiisooRappel.activer({ heure: h }).then(fini); else fini(false); } catch (e) { fini(false); }
       };
     });
-    $("dsn-end").onclick = fin;
-    $("dsn-p-ex").onclick = function () { allerA(/Examens|Exams/); };
-    $("dsn-p-bz").onclick = function () { allerA(/Business/); };
-    $("dsn-p-wo").onclick = function () { allerA(/Wolof/); };
+    $("dsn-end").onclick = function () { fin(); try { openGeneralModule(); } catch (e) {} };
+    if (window.DiisooInstallerApp && window.DiisooInstallerApp.possible()) $("dsn-p-inst").style.display = "";
+    $("dsn-p-inst").onclick = function () { window.DiisooInstallerApp.lancer(); };
     $("dsn-p-en").onclick = function () { fin(); demarrer(key); };
     try { if (typeof speak === "function") speak("Bravo", "en-US"); } catch (e) {}
   }
