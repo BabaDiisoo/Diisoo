@@ -1792,9 +1792,11 @@ try{
     BADGE = ex.bouton ? ex.groupe + " " + ex.bouton : ex.court;
     var box = cadre("Format réel");
     box.appendChild(el("h3", null, ex.nom));
-    var minutes = Math.max(1, Math.round(ex.taches.reduce(function (s, t) {
+    var duree = function (l) { return Math.max(1, Math.round(l.reduce(function (s, t) {
       return s + (t.type === "info" ? t.nb * ((t.lecture_s || 0) / Math.max(1, t.nb) + 20) : t.nb * ((t.rep_s || 10) + 8));
-    }, 0) / 60));
+    }, 0) / 60)); };
+    var durees = [duree(ex.taches)].concat(ex.tests.filter(function (x) { return x.taches; }).map(function (x) { return duree(x.taches); }));
+    var mini = Math.min.apply(null, durees), maxi = Math.max.apply(null, durees), minutes = mini === maxi ? mini : mini + " à " + maxi;
     var st = el("div", "fm-st");
     st.appendChild(el("span", "fm-chip", "⏱ ~" + minutes + " min"));
     st.appendChild(el("span", "fm-chip", ex.taches.length + " parties"));
@@ -2194,9 +2196,10 @@ try{
       var n = mots(texte).length, objectif = Math.round(e.tache.rep_s * 1.2), plein = n >= objectif * 0.6, wpm = dur > 3 ? Math.round(n / dur * 60) : 0;
       if (e.item && e.item.attendu) {
         /* la reponse est jugee sur son contenu : chaque groupe d'expressions attendues doit etre present */
-        var juste = e.item.attendu.every(function (g) { return aMatch(texte, g); });
+        var manque = e.item.attendu.filter(function (g) { return !aMatch(texte, g); }), juste = !manque.length;
+        var dire = manque.map(function (g) { var l = g.split("|").map(function (w) { return w === "i" ? "I" : w; }); return l.length === 1 ? "« " + l[0] + " »" : "un de ces mots : " + l.slice(0, 5).join(", "); }).join(" et ");
         bilan.adapte.push(juste ? 1 : 0);
-        carte(juste ? "✓" : "✗", juste ? "" : "o", juste ? (e.item.rep && e.item.fr ? "Bonne question" : "Ta réponse convient") : "Pas tout à fait", juste ? "Tu as répondu à ce qu'on demandait." : "Compare avec le modèle, puis recommence.");
+        carte(juste ? "✓" : "✗", juste ? "" : "o", juste ? "L'essentiel y est" : "Pas tout à fait", juste ? "Compare quand même avec le modèle." : "Il manque " + dire + ".");
         son(juste ? "juste" : "reessaie");
       } else {
       bilan.oraux.push({ mots: n, obj: objectif });

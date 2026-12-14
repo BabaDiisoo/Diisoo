@@ -209,6 +209,7 @@
        "modele": "What time do you get up?",
        "attendu": [
         "what time",
+        "do you",
         "get up|wake up"
        ],
        "rep": "I get up at half past six.",
@@ -220,6 +221,7 @@
        "modele": "What do you eat for breakfast?",
        "attendu": [
         "what",
+        "do you",
         "eat|have|breakfast"
        ],
        "rep": "I eat bread and butter, and I drink coffee.",
@@ -231,6 +233,7 @@
        "modele": "How do you go to work?",
        "attendu": [
         "how",
+        "do you",
         "go|get|travel"
        ],
        "rep": "I go to work by bus.",
@@ -453,6 +456,7 @@
        "modele": "Where do you live?",
        "attendu": [
         "where",
+        "do you",
         "live"
        ],
        "rep": "I live in a small house in Thiès.",
@@ -464,6 +468,7 @@
        "modele": "How many rooms are there in your home?",
        "attendu": [
         "how many",
+        "are there|do you|have you",
         "room|rooms|bedroom|bedrooms"
        ],
        "rep": "There are four rooms.",
@@ -475,6 +480,7 @@
        "modele": "Do you like your neighbours?",
        "attendu": [
         "do you",
+        "like",
         "neighbour|neighbours|neighbor|neighbors"
        ],
        "rep": "Yes, I do. They are very kind.",
@@ -698,7 +704,8 @@
        "modele": "Where do you buy your food?",
        "attendu": [
         "where",
-        "buy|shop|food"
+        "do you",
+        "buy|shop|get"
        ],
        "rep": "I buy my food at the market.",
        "titreModele": "La bonne question"
@@ -709,6 +716,7 @@
        "modele": "What fruit do you like?",
        "attendu": [
         "what|which",
+        "do you",
         "fruit|fruits"
        ],
        "rep": "I like mangoes and bananas.",
@@ -720,7 +728,7 @@
        "modele": "Do you do any sport?",
        "attendu": [
         "do you",
-        "sport|sports|exercise|play"
+        "sport|sports|exercise"
        ],
        "rep": "Yes, I do. I play football on Sundays.",
        "titreModele": "La bonne question"
