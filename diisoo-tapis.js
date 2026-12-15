@@ -1,6 +1,7 @@
 /* diisoo-tapis.js : accueil « tapis rouge » du nouveau venu. Un écran à la fois :
  * la bienvenue, puis une seule page avec les quatre parties. Voix wolof de l'application. Ni prénom ni compte à l'entrée.
- * Jamais montré à qui a déjà commencé. Interrupteur : ?entree2=0 */
+ * Jamais montré à qui a déjà commencé. Interrupteur : ?entree2=0
+ * Langue anglaise (?lang=en ou choix gardé) : la personne apprend le WOLOF, directement, sans écran de choix. */
 (function () {
   "use strict";
   if (window.__tapis) return; window.__tapis = true;
@@ -16,6 +17,8 @@
     { c: "business", i: "💼", n: "Business", t: "Vendre et négocier" },
     { c: "examen", i: "✈️", n: "Examens", t: "IELTS, TOEFL, TOEIC" }
   ];
+  var EN = /[?&]lang=en/.test(location.search) || lire("diisoo_lang") === "en";
+  function langue(l) { ecrire("diisoo_lang", l); try { var u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.toString()); } catch (e) { location.reload(); } }
   var o, choisi = false;
   var CHOIX = "Tànnal li nga bëgg."; // voix Oolel déjà gardée dans la base (diisoo_lecons) : aucun quota
   function trace(n, d) { try { if (window.DiisooSuivi) DiisooSuivi.noter("action", n, d || ""); } catch (e) {} }
@@ -31,10 +34,12 @@
   }
 
   function bienvenue() {
-    el('<div class="c"><img src="icon-192.png" alt="Diisoo"><h2>Dalal ak jàmm</h2><p>Bienvenue sur Diisoo</p></div>' +
-      '<div class="b"><button type="button" class="p" id="tp-entrer">🔊 Entrer</button>' +
-      '<button type="button" class="l" id="tp-compte">J\'ai déjà un compte</button></div>');
-    clic("tp-entrer", function () { parties(); dire(["Dalal ak jàmm", CHOIX]); });
+    el('<div class="c"><img src="icon-192.png" alt="Diisoo"><h2>Dalal ak jàmm</h2><p>' + (EN ? "Welcome to Diisoo. Learn Wolof with your voice." : "Bienvenue sur Diisoo") + '</p></div>' +
+      '<div class="b"><button type="button" class="p" id="tp-entrer">' + (EN ? "🔊 Start" : "🔊 Entrer") + '</button>' +
+      '<button type="button" class="l" id="tp-compte">' + (EN ? "I already have an account" : "J\'ai déjà un compte") + '</button>' +
+      '<button type="button" class="l" id="tp-lang">' + (EN ? "Français" : "English") + '</button></div>');
+    clic("tp-lang", function () { langue(EN ? "fr" : "en"); });
+    clic("tp-entrer", function () { if (EN) { dire(["Dalal ak jàmm"]); choisir("wolof", null); } else { parties(); dire(["Dalal ak jàmm", CHOIX]); } });
     clic("tp-compte", function () { fermer(); });
   }
   function parties() {
@@ -49,7 +54,8 @@
   function fermer() { if (o) o.remove(); o = null; }
   function choisir(c, b) {
     if (choisi) return; choisi = true; tour++;
-    if (b) { b.classList.add("on"); var t2 = b.querySelector("small"); if (t2) t2.textContent = "Un instant…"; }
+    if (b) { b.classList.add("on"); var t2 = b.querySelector("small"); if (t2) t2.textContent = EN ? "One moment…" : "Un instant…"; }
+    if (!b && EN) { var en = document.getElementById("tp-entrer"); if (en) { en.textContent = "One moment…"; en.disabled = true; } }
     var n = 0, t = setInterval(function () {
       n++;
       var pret = typeof window.terminerInscription === "function" && window.DiisooEntree2 && window.DiisooVoixGuide;

@@ -15052,6 +15052,7 @@ try{
     }, 600);
   }
   function bilanPremier(n, key) {
+    var EN = document.documentElement.getAttribute("data-lang") === "en" || /[?&]lang=en/.test(location.search);
     try { localStorage.setItem("diisoo_premiere_faite", "1"); } catch (e) {} /* fin de la première leçon : l'accueil complet s'ouvre */
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">🎉</div><div class="dsn-big">Bravo !</div>' +
       '<div class="dsn-msg">' + n + (S.muet ? ' mots découverts' : ' mots appris') + '. Ta série commence : 🔥 1 jour.</div>' +
@@ -15067,8 +15068,8 @@ try{
       '<button class="dsn-b p" type="button" id="dsn-installer" style="min-height:68px;font-size:19px">📲 Installer Diisoo</button>' +
       '<button class="dsn-b" type="button" id="dsn-inst-non" style="background:none;border:0;font-size:14px">Plus tard</button></div>' +
       '<div class="dsn-row" id="dsn-suite" style="flex-direction:column;display:none">' +
-      '<button class="dsn-b p" type="button" id="dsn-p-en" style="min-height:68px;font-size:19px">▶️ Continuer l\'anglais</button>' +
-      '<button class="dsn-b" type="button" id="dsn-end">📚 Tous les thèmes</button>' +
+      '<button class="dsn-b p" type="button" id="dsn-p-en" style="min-height:68px;font-size:19px">' + (key === "wolof" ? (EN ? "▶️ Continue Wolof" : "▶️ Continuer le wolof") : "▶️ Continuer l\'anglais") + '</button>' +
+      '<button class="dsn-b" type="button" id="dsn-end">' + (EN ? "📚 All topics" : "📚 Tous les thèmes") + '</button>' +
       '<button class="dsn-b" type="button" id="dsn-p-inst" style="display:none">📲 Installer Diisoo</button></div>';
     liens();
     var aInstaller = !!(window.DiisooInstallerApp && window.DiisooInstallerApp.possible());
@@ -15080,10 +15081,10 @@ try{
       if (pn && pn !== "Ami") return suite2();
       var r = $("dsn-sans-rang"), h = $("dsn-rappel"); if (r) r.style.display = "none"; if (h) h.style.display = "none";
       var z = document.createElement("div"); z.id = "dsn-nom"; z.className = "dsn-row"; z.style.cssText = "flex-direction:column;gap:10px";
-      z.innerHTML = '<div style="text-align:center;font-size:17px;font-weight:700">Comment t\'appelles-tu ?</div>' +
-        '<input id="dsn-nom-in" type="text" autocomplete="given-name" maxlength="30" placeholder="Ton prénom" style="width:100%;min-height:52px;border-radius:14px;border:1px solid #2A3454;background:#141A2B;color:#F6F1E7;font-size:18px;text-align:center;padding:0 12px">' +
-        '<button class="dsn-b p" type="button" id="dsn-nom-ok" style="min-height:56px;font-size:18px">Valider</button>' +
-        '<button class="dsn-b" type="button" id="dsn-nom-non" style="background:none;border:0;font-size:14px">Plus tard</button>';
+      z.innerHTML = '<div style="text-align:center;font-size:17px;font-weight:700">' + (EN ? "What is your name?" : "Comment t\'appelles-tu ?") + '</div>' +
+        '<input id="dsn-nom-in" type="text" autocomplete="given-name" maxlength="30" placeholder="' + (EN ? "Your first name" : "Ton prénom") + '" style="width:100%;min-height:52px;border-radius:14px;border:1px solid #2A3454;background:#141A2B;color:#F6F1E7;font-size:18px;text-align:center;padding:0 12px">' +
+        '<button class="dsn-b p" type="button" id="dsn-nom-ok" style="min-height:56px;font-size:18px">' + (EN ? "Done" : "Valider") + '</button>' +
+        '<button class="dsn-b" type="button" id="dsn-nom-non" style="background:none;border:0;font-size:14px">' + (EN ? "Later" : "Plus tard") + '</button>';
       if (r) r.parentNode.insertBefore(z, r.nextSibling); else ov.appendChild(z);
       var ok = function () {
         var v = String(($("dsn-nom-in") || {}).value || "").replace(/[<>"&\\]/g, "").replace(/\s+/g, " ").trim().slice(0, 30);
@@ -15106,7 +15107,7 @@ try{
         try { if (window.DiisooRappel && DiisooRappel.activer) DiisooRappel.activer({ heure: h }).then(fini); else fini(false); } catch (e) { fini(false); }
       };
     });
-    $("dsn-end").onclick = function () { fin(); try { openGeneralModule(); } catch (e) {} };
+    $("dsn-end").onclick = function () { fin(); try { if (key === "wolof") openWolofModule(); else openGeneralModule(); } catch (e) {} };
     if (window.DiisooInstallerApp && window.DiisooInstallerApp.possible()) $("dsn-p-inst").style.display = "";
     $("dsn-p-inst").onclick = function () { window.DiisooInstallerApp.lancer(); };
     $("dsn-p-en").onclick = function () { fin(); demarrer(key); };
@@ -18908,6 +18909,31 @@ try{
     [/^Prononciation : (\d+) %$/, "Pronunciation: $1%"],
     [/^Il faut (\d+).*$/, "You need $1 correct answers"]
   ];
+  /* Premiere lecon et rappel, en anglais */
+  R.push(
+    [/^(\d+) mots découverts\. Ta série commence : 🔥 (\d+) jours?\.$/, "$1 words discovered. Your streak starts: 🔥 $2 day."],
+    [/^(\d+) mots appris\. Ta série commence : 🔥 (\d+) jours?\.$/, "$1 words learned. Your streak starts: 🔥 $2 day."],
+    [/^Reviens demain pour (\d+) nouveaux mots\.$/, "Come back tomorrow for $1 new words."],
+    [/^environ (\d+) min$/, "about $1 min"],
+    [/^✅ C'est noté : rappel à (.+)$/, "✅ Noted: reminder at $1"]
+  );
+  Object.assign(T, {
+    "Ton téléphone va demander le micro : touche « Autoriser ».": "Your phone will ask for the microphone: tap “Allow”.",
+    "C'est parti": "Let's go", "Je ne peux pas parler maintenant": "I can't speak right now",
+    "Écoute, puis répète dans ta tête": "Listen, then repeat in your head",
+    "Je te rappelle demain à quelle heure ?": "What time should I remind you tomorrow?",
+    "Sans rappel, continuer": "No reminder, continue",
+    "Pour retrouver Diisoo demain": "To find Diisoo again tomorrow",
+    "Installer Diisoo": "Install Diisoo", "Installer": "Install",
+    "⏳ Un instant…": "⏳ One moment…", "Un instant…": "One moment…",
+    "Autorise les notifications pour recevoir le rappel.": "Allow notifications to receive the reminder.",
+    "Intermédiaire": "Intermediate", "Avancé": "Advanced", "Débutant": "Beginner",
+    "Touche un niveau fermé pour passer le test et le débloquer.": "Tap a locked level to take the test and unlock it.",
+    "Commencer ma leçon": "Start my lesson", "Continuer ma leçon": "Continue my lesson",
+    "Les premiers échanges": "First exchanges", "La vie de tous les jours": "Everyday life", "Travail et démarches": "Work and errands",
+    "✓ Terminé": "✓ Done"
+  });
+  R.push([/^(.+) · environ (\d+) min$/, "$1 · about $2 min"]);
   Object.assign(T, {
     "Taille du texte": "Text size", "Grand": "Large", "Très grand": "Very large", "Contacter ABC-GLOBAL": "Contact ABC-GLOBAL",
     "à faire": "to do", "faite": "done", "coffre ouvert": "chest open", "ouvre le coffre": "open the chest",

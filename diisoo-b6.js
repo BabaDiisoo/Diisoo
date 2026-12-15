@@ -3424,6 +3424,31 @@ try{
     [/^Prononciation : (\d+) %$/, "Pronunciation: $1%"],
     [/^Il faut (\d+).*$/, "You need $1 correct answers"]
   ];
+  /* Premiere lecon et rappel, en anglais */
+  R.push(
+    [/^(\d+) mots découverts\. Ta série commence : 🔥 (\d+) jours?\.$/, "$1 words discovered. Your streak starts: 🔥 $2 day."],
+    [/^(\d+) mots appris\. Ta série commence : 🔥 (\d+) jours?\.$/, "$1 words learned. Your streak starts: 🔥 $2 day."],
+    [/^Reviens demain pour (\d+) nouveaux mots\.$/, "Come back tomorrow for $1 new words."],
+    [/^environ (\d+) min$/, "about $1 min"],
+    [/^✅ C'est noté : rappel à (.+)$/, "✅ Noted: reminder at $1"]
+  );
+  Object.assign(T, {
+    "Ton téléphone va demander le micro : touche « Autoriser ».": "Your phone will ask for the microphone: tap “Allow”.",
+    "C'est parti": "Let's go", "Je ne peux pas parler maintenant": "I can't speak right now",
+    "Écoute, puis répète dans ta tête": "Listen, then repeat in your head",
+    "Je te rappelle demain à quelle heure ?": "What time should I remind you tomorrow?",
+    "Sans rappel, continuer": "No reminder, continue",
+    "Pour retrouver Diisoo demain": "To find Diisoo again tomorrow",
+    "Installer Diisoo": "Install Diisoo", "Installer": "Install",
+    "⏳ Un instant…": "⏳ One moment…", "Un instant…": "One moment…",
+    "Autorise les notifications pour recevoir le rappel.": "Allow notifications to receive the reminder.",
+    "Intermédiaire": "Intermediate", "Avancé": "Advanced", "Débutant": "Beginner",
+    "Touche un niveau fermé pour passer le test et le débloquer.": "Tap a locked level to take the test and unlock it.",
+    "Commencer ma leçon": "Start my lesson", "Continuer ma leçon": "Continue my lesson",
+    "Les premiers échanges": "First exchanges", "La vie de tous les jours": "Everyday life", "Travail et démarches": "Work and errands",
+    "✓ Terminé": "✓ Done"
+  });
+  R.push([/^(.+) · environ (\d+) min$/, "$1 · about $2 min"]);
   Object.assign(T, {
     "Taille du texte": "Text size", "Grand": "Large", "Très grand": "Very large", "Contacter ABC-GLOBAL": "Contact ABC-GLOBAL",
     "à faire": "to do", "faite": "done", "coffre ouvert": "chest open", "ouvre le coffre": "open the chest",

@@ -51,7 +51,18 @@
     var r = json("diisoo_srs");
     return function (cle) { return !!(s[cle] || r[cle]); };
   }
+  function enAnglais() { return document.documentElement.getAttribute("data-lang") === "en"; }
+  /* Interface en anglais : la personne apprend le WOLOF (parcours Wolof, 3 niveaux par tiers de la liste) */
+  function etapesWolof() {
+    try {
+      var n = WOLOF_THEMES.length, tiers = Math.ceil(n / 3);
+      return WOLOF_THEMES.map(function (t, i) {
+        return { id: t.id, i: i, niv: Math.min(3, Math.floor(i / tiers) + 1), titre: propre(t.title), cles: LEXICON.filter(function (w) { return w.cat === t.id; }).map(function (w) { return "wo:" + w.en; }) };
+      });
+    } catch (e) { return []; }
+  }
   function etapes() {
+    if (enAnglais()) return etapesWolof();
     try {
       return GENERAL_THEMES.map(function (t, i) {
         var m = /N([123])\b/.exec(t.title);
@@ -60,7 +71,7 @@
     } catch (e) { return []; }
   }
   function part(t, vu) { return t.cles.length ? t.cles.filter(vu).length / t.cles.length : 0; }
-  function nivMax() { try { return tierState().general.unlocked || 1; } catch (e) { return 1; } }
+  function nivMax() { try { return tierState()[enAnglais() ? "wolof" : "general"].unlocked || 1; } catch (e) { return 1; } }
 
   /* Avancement d'une partie, de 0 a 1 : mots deja travailles / mots de la partie */
   function avanceGlobal(prefixe, total) {
@@ -77,13 +88,14 @@
 
   /* ---------- Les actions : toujours par les boutons et les fonctions d'origine ---------- */
   function lancerAnglais(t) {
-    appeler("openGeneralModule");
+    var k = enAnglais() ? "wolof" : "general";
+    appeler(k === "wolof" ? "openWolofModule" : "openGeneralModule");
     setTimeout(function () {
       try {
-        var p = $("lvl-general"), b = p && p.querySelectorAll(".lvl-btn")[t.niv - 1]; if (b) b.click();
-        var box = $("general-tabs"), tab = box && box.children[t.i]; if (tab) tab.click();
+        var p = $("lvl-" + k), b = p && p.querySelectorAll(".lvl-btn")[t.niv - 1]; if (b) b.click();
+        var box = $(k + "-tabs"), tab = box && box.children[t.i]; if (tab) tab.click();
       } catch (e) {}
-      setTimeout(function () { try { window.DiisooSeance.demarrer("general", 0, true); } catch (e) {} }, 350);
+      setTimeout(function () { try { window.DiisooSeance.demarrer(k, 0, true); } catch (e) {} }, 350);
     }, 120);
   }
 
@@ -94,7 +106,7 @@
     var liste = etapes(); if (!liste.length) { document.body.classList.remove("ds-on"); return; }
 
     var profil = json("diisoo_profile"), prenom = String(profil.first_name || "").trim() || "Ami";
-    var vu = vusFn(), max = Math.max(1, nivMax());
+    var EN = enAnglais(), vu = vusFn(), max = Math.max(1, nivMax());
     /* Les etapes de son niveau : le premier niveau pas encore fini, dans la limite de ce qui est ouvert */
     var niv = 1;
     for (var n = 1; n <= max; n++) { niv = n; if (liste.filter(function (t) { return t.niv === n; }).some(function (t) { return part(t, vu) < 1; })) break; }
@@ -105,27 +117,33 @@
     var fait = ici.filter(function (t) { return part(t, vu) >= 1; }).length;
 
     var seg = ici.map(function (t) { var a = part(t, vu); return '<i class="' + (a >= 1 ? "f" : t === suite ? "c" : "") + '"></i>'; }).join("");
-    var nomNiv = ["Débutant", "Intermédiaire", "Avancé"][niv - 1] || "Débutant";
+    var nomNiv = (EN ? ["Beginner", "Intermediate", "Advanced"] : ["Débutant", "Intermédiaire", "Avancé"])[niv - 1] || (EN ? "Beginner" : "Débutant");
     var serie = txt("streak-counter") || "🔥 1 jour", niveau = txt("xp-label");
-    var jours = /(\d+)\s*jours?/.exec(txt("bandeau-gratuit")), banniere = jours ? "⭐ Gratuit encore " + jours[1] + " jours" : "⭐ Gratuit jusqu'au 1er janvier";
+    var jours = /(\d+)\s*(?:jours?|days?)/.exec(txt("bandeau-gratuit")), banniere = EN ? (jours ? "⭐ Free for " + jours[1] + " more days" : "⭐ Free until 1 January") : (jours ? "⭐ Gratuit encore " + jours[1] + " jours" : "⭐ Gratuit jusqu'au 1er janvier");
     var pe = function (v) { return Math.round(v * 100); };
     var aEn = fait / Math.max(1, liste.length) , aWo = avanceGlobal("wo:", totalWolof()), aBz = avanceGlobal("biz:", totalBiz());
-    aEn = avanceGlobal("gen:", liste.reduce(function (s, t) { return s + t.cles.length; }, 0));
+    aEn = avanceGlobal("gen:", EN ? 0 : liste.reduce(function (s, t) { return s + t.cles.length; }, 0));
+    if (EN) aWo = avanceGlobal("wo:", liste.reduce(function (s, t) { return s + t.cles.length; }, 0));
 
+    var T = EN
+      ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", etape: "Step ", sur: " of ", chemin: "Your Wolof path", etapes: " steps", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", foot: "🏢 A product of ABC-GLOBAL" }
+      : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", etape: "Étape ", sur: " sur ", chemin: "Ton parcours Anglais", etapes: " étapes", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", foot: "🏢 Un produit ABC-GLOBAL" };
+    var tuiles = EN
+      ? '<button type="button" class="ds-t" data-a="wo" style="grid-column:1/-1"><b><u>🇸🇳</u>' + T.wo + '</b><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>'
+      : '<button type="button" class="ds-t" data-a="en"><b><u>📚</u>Anglais</b><span class="ds-bar"><span style="width:' + pe(aEn) + '%"></span></span></button>' +
+        '<button type="button" class="ds-t" data-a="wo"><b><u>🇸🇳</u>' + T.wo + '</b><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>' +
+        '<button type="button" class="ds-t" data-a="bz"><b><u>💼</u>Business</b><span class="ds-bar"><span style="width:' + pe(aBz) + '%"></span></span></button>' +
+        '<button type="button" class="ds-t" data-a="ex"><b><u>✈️</u>Examens</b><small>IELTS · TOEFL · TOEIC</small></button>';
     var html =
-      '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>Bonjour ' + esc(prenom) + ' 👋</b></div>' +
+      '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
       '<div class="ds-pill"><span>' + esc(serie) + '</span>' + (niveau ? '<span>' + esc(niveau) + '</span>' : "") + '</div></div>' +
-      '<button type="button" class="ds-go" data-a="suite"><i>▶</i><span><small>' + (debut && fait === 0 ? "Pour commencer" : "Ta prochaine leçon") + '</small><b>' + esc(suite.titre) + '</b><em>Étape ' + rang + ' sur ' + ici.length + ' · ' + esc(nomNiv) + '</em></span></button>' +
-      '<div class="ds-path"><p>Ton parcours Anglais <span>' + fait + ' / ' + ici.length + ' étapes</span></p><div class="ds-seg">' + seg + '</div></div>' +
-      '<div class="ds-two"><button type="button" class="ds-chip vert" data-a="rev">🔁 <span>Réviser mes mots</span></button>' +
-      '<button type="button" class="ds-chip" data-a="dis">🎙️ <span>Dis-moi ce que tu veux étudier</span></button></div>' +
-      '<div class="ds-g">' +
-      '<button type="button" class="ds-t" data-a="en"><b><u>📚</u>Anglais</b><span class="ds-bar"><span style="width:' + pe(aEn) + '%"></span></span></button>' +
-      '<button type="button" class="ds-t" data-a="wo"><b><u>🇸🇳</u>Wolof ↔ Anglais</b><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>' +
-      '<button type="button" class="ds-t" data-a="bz"><b><u>💼</u>Business</b><span class="ds-bar"><span style="width:' + pe(aBz) + '%"></span></span></button>' +
-      '<button type="button" class="ds-t" data-a="ex"><b><u>✈️</u>Examens</b><small>IELTS · TOEFL · TOEIC</small></button></div>' +
+      '<button type="button" class="ds-go" data-a="suite"><i>▶</i><span><small>' + (debut && fait === 0 ? T.debut : T.suite) + '</small><b>' + esc(suite.titre) + '</b><em>' + T.etape + rang + T.sur + ici.length + ' · ' + esc(nomNiv) + '</em></span></button>' +
+      '<div class="ds-path"><p>' + T.chemin + ' <span>' + fait + ' / ' + ici.length + T.etapes + '</span></p><div class="ds-seg">' + seg + '</div></div>' +
+      '<div class="ds-two"><button type="button" class="ds-chip vert" data-a="rev">🔁 <span>' + T.rev + '</span></button>' +
+      '<button type="button" class="ds-chip" data-a="dis">🎙️ <span>' + T.dis + '</span></button></div>' +
+      '<div class="ds-g">' + tuiles + '</div>' +
       '<button type="button" class="ds-plus" data-a="plus"><b>' + esc(banniere) + '</b><span>Diisoo Plus</span></button>' +
-      '<p class="ds-foot">🏢 Un produit ABC-GLOBAL</p>';
+      '<p class="ds-foot">' + T.foot + '</p>';
 
     var wa = $("wa-capture"); if (wa) wa.classList.toggle("ds-keep", !wa.classList.contains("hidden"));
     var tete = dash.firstElementChild; if (tete) tete.classList.add("ds-keep");
