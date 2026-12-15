@@ -674,7 +674,7 @@ try{
     var q = btn("", "⬅️", "Retour à l'accueil", "", function () { try { quitTest(); } catch (e) {} });
     q.style.minHeight = "44px"; h.appendChild(q);
     var d = document.createElement("div"); d.className = "xh-d";
-    d.textContent = "Préparation indépendante. Diisoo n'est pas affilié aux organismes d'examen."; h.appendChild(d);
+    d.textContent = "Préparation indépendante. Diisoo n'est affilié ni aux organismes d'examen ni aux ambassades. Aucune promesse de visa."; h.appendChild(d);
     p.insertBefore(h, p.firstChild);
   }
   var o = window.startTestSimulation;
@@ -2022,13 +2022,13 @@ try{
   "use strict";
   if (window.DiisooABC) return;
   var CAS = [
-    { fin: "mv-x2", ok: /Entretien réussi|Interview passed/, cle: "visa", t: "Tu es prêt. Besoin d'aide pour ton projet d'études à l'étranger ?", b: "Parler à ABC-GLOBAL",
+    { fin: "mv-x2", ok: /Entretien réussi|Entraînement réussi|Interview passed/, cle: "visa", t: "Bravo pour ton entraînement. Besoin d'aide pour ton projet d'études à l'étranger ?", b: "Parler à ABC-GLOBAL",
       m: "Bonjour ABC-GLOBAL, j'ai réussi la mission entretien sur Diisoo. Je voudrais de l'aide pour mon projet d'études à l'étranger." },
     { fin: "mvy-x2", ok: /Bon voyage/, cle: "voyage", t: "Tu voyages bientôt ? On réserve ton billet.", b: "Demander un billet",
       m: "Bonjour ABC-GLOBAL, j'ai fini la mission voyage sur Diisoo. Je voudrais un billet d'avion." },
     { fin: "mp-x2", ok: /Belle rencontre/, cle: "presentation", t: "Tu veux parler anglais en confiance ? Cours accompagné ABC-GLOBAL.", b: "En savoir plus",
       m: "Bonjour ABC-GLOBAL, j'ai réussi la mission présentation sur Diisoo. Je voudrais en savoir plus sur le cours d'anglais accompagné." },
-    { fin: "me-x2", ok: /Embauché/, cle: "emploi", t: "Prêt pour l'entretien en anglais ? Cours accompagné ABC-GLOBAL.", b: "En savoir plus",
+    { fin: "me-x2", ok: /Embauché/, cle: "emploi", t: "Entraîné pour l'entretien en anglais ? Cours accompagné ABC-GLOBAL.", b: "En savoir plus",
       m: "Bonjour ABC-GLOBAL, j'ai réussi la mission entretien d'embauche sur Diisoo. Je voudrais en savoir plus sur le cours d'anglais accompagné." },
     { fin: "mm-x2", ok: /Vente conclue/, cle: "marche", t: "Tu veux parler anglais avec tes clients ? Cours accompagné ABC-GLOBAL.", b: "En savoir plus",
       m: "Bonjour ABC-GLOBAL, j'ai réussi la mission marché sur Diisoo. Je voudrais en savoir plus sur le cours d'anglais accompagné pour commerçants." }
@@ -3347,7 +3347,7 @@ try{
     "Écoute + micro": "Listening + mic", "Life Skills A1": "Life Skills A1", "Simulation pro": "Business simulation",
     "S'entraîner avant": "Warm up first", "Parle": "Speak", "Seul, avec correction": "Solo, with feedback",
     "Écoute": "Listen", "Comprendre": "Understanding", "Retour à l'accueil": "Back to home",
-    "Préparation indépendante. Diisoo n'est pas affilié aux organismes d'examen.": "Independent preparation. Diisoo is not affiliated with any exam organisation.",
+    "Préparation indépendante. Diisoo n'est affilié ni aux organismes d'examen ni aux ambassades. Aucune promesse de visa.": "Independent preparation. Diisoo is not affiliated with any exam organisation or embassy. No visa is promised.",
     /* wolof */
     "Souveraineté Économique": "Wolof, spoken in Senegal", "Anglais Wolof": "Wolof ↔ English",
     "Écoute le wolof, répète en anglais.": "Listen to the Wolof, then practise aloud.",

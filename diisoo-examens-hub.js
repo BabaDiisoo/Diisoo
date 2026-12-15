@@ -67,7 +67,7 @@
     var q = btn("", "⬅️", "Retour à l'accueil", "", function () { try { quitTest(); } catch (e) {} });
     q.style.minHeight = "44px"; h.appendChild(q);
     var d = document.createElement("div"); d.className = "xh-d";
-    d.textContent = "Préparation indépendante. Diisoo n'est pas affilié aux organismes d'examen."; h.appendChild(d);
+    d.textContent = "Préparation indépendante. Diisoo n'est affilié ni aux organismes d'examen ni aux ambassades. Aucune promesse de visa."; h.appendChild(d);
     p.insertBefore(h, p.firstChild);
   }
   var o = window.startTestSimulation;

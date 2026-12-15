@@ -11277,6 +11277,7 @@ try{
       o.innerHTML = '<div class="k">🎙️ Entretien · question ' + (i + 1) + '/' + Q.length + '</div>' +
         '<div class="q">' + esc(cur.q) + '</div>' +
         '<div class="r" id="mv-r">Touche le micro et réponds en anglais.</div>' +
+        '<div style="font-size:11.5px;line-height:1.3;color:#A69C86;max-width:320px">Entraînement à l\'anglais, sans lien avec une ambassade ni promesse de visa.</div>' +
         '<button class="m" id="mv-mic" type="button" aria-label="Répondre au micro">🎤</button>' +
         '<button class="b2" id="mv-ec" type="button">🔊 Réécouter la question</button>' +
         '<button class="b1" id="mv-next" type="button" style="display:none">Suivant</button>' +
@@ -11307,19 +11308,19 @@ try{
     function fin() {
       var ok = score >= 4;
       if (ok) {
-        try { if (typeof BADGES !== "undefined" && !BADGES["entretien-visa"]) BADGES["entretien-visa"] = { icon: "🛂", label: "Entretien réussi", desc: "Mission entretien réussie à l'oral" }; } catch (e) {}
+        try { if (typeof BADGES !== "undefined" && !BADGES["entretien-visa"]) BADGES["entretien-visa"] = { icon: "🛂", label: "Entraînement réussi", desc: "Mission d'entraînement à l'entretien réussie à l'oral" }; } catch (e) {}
         try { if (typeof awardBadge === "function") awardBadge("entretien-visa"); } catch (e) {}
       }
       noter("mission_visa", score + "/" + Q.length);
-      o.innerHTML = '<div class="k">🎙️ Mission entretien</div><div class="q">' + (ok ? "Entretien réussi ! 🎉" : "Pas encore…") + '</div>' +
-        '<div class="r">' + (ok ? 'Score : <b class="ok">' + score + '/' + Q.length + '</b><br>Badge « Entretien réussi » débloqué.' : 'Score : <b class="or">' + score + '/' + Q.length + '</b><br>Il faut 4 sur 5. Révise les phrases du thème Mobilité et réessaie.') + '</div>' +
+      o.innerHTML = '<div class="k">🎙️ Mission entretien</div><div class="q">' + (ok ? "Entraînement réussi ! 🎉" : "Pas encore…") + '</div>' +
+        '<div class="r">' + (ok ? 'Score : <b class="ok">' + score + '/' + Q.length + '</b><br>Badge « Entraînement réussi » débloqué.' : 'Score : <b class="or">' + score + '/' + Q.length + '</b><br>Il faut 4 sur 5. Révise les phrases du thème Mobilité et réessaie.') + '</div>' +
         (ok ? '<button class="b1" id="mv-sh" type="button">Partager sur WhatsApp</button>' : '<button class="b1" id="mv-re" type="button">Réessayer</button>') +
         '<button class="b3" id="mv-x2" type="button">Fermer</button>';
       document.getElementById("mv-x2").onclick = function () { o.remove(); };
       var re = document.getElementById("mv-re"); if (re) re.onclick = function () { o.remove(); ouvrir(); };
       var sh = document.getElementById("mv-sh");
       if (sh) sh.onclick = function () {
-        var t = "J'ai réussi mon entretien en anglais sur Diisoo 🎙️ (" + score + "/" + Q.length + "). Teste-toi, c'est gratuit : https://diisoo.sn/?source=mission";
+        var t = "J'ai réussi mon entraînement à l'entretien en anglais sur Diisoo 🎙️ (" + score + "/" + Q.length + "). Teste-toi, c'est gratuit : https://diisoo.sn/?source=mission";
         noter("mission_partage");
         try { if (navigator.share) { navigator.share({ text: t }); return; } } catch (e) {}
         window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank");
@@ -11336,7 +11337,7 @@ try{
     var id = ""; try { id = generalThemeId; } catch (e) {}
     if (id !== "visa") return;
     var b = document.createElement("button"); b.type = "button"; b.id = "mv-btn";
-    b.innerHTML = '<span style="font-size:22px">🛂</span><span>Mission : passer l\'entretien<small>5 questions à voix haute, badge à la clé</small></span>';
+    b.innerHTML = '<span style="font-size:22px">🛂</span><span>Mission : t\'entraîner à l\'entretien<small>5 questions à voix haute, badge à la clé</small></span>';
     b.onclick = ouvrir;
     box.insertBefore(b, box.firstChild);
   }
@@ -16161,7 +16162,7 @@ try{
     var q = btn("", "⬅️", "Retour à l'accueil", "", function () { try { quitTest(); } catch (e) {} });
     q.style.minHeight = "44px"; h.appendChild(q);
     var d = document.createElement("div"); d.className = "xh-d";
-    d.textContent = "Préparation indépendante. Diisoo n'est pas affilié aux organismes d'examen."; h.appendChild(d);
+    d.textContent = "Préparation indépendante. Diisoo n'est affilié ni aux organismes d'examen ni aux ambassades. Aucune promesse de visa."; h.appendChild(d);
     p.insertBefore(h, p.firstChild);
   }
   var o = window.startTestSimulation;
@@ -17509,13 +17510,13 @@ try{
   "use strict";
   if (window.DiisooABC) return;
   var CAS = [
-    { fin: "mv-x2", ok: /Entretien réussi|Interview passed/, cle: "visa", t: "Tu es prêt. Besoin d'aide pour ton projet d'études à l'étranger ?", b: "Parler à ABC-GLOBAL",
+    { fin: "mv-x2", ok: /Entretien réussi|Entraînement réussi|Interview passed/, cle: "visa", t: "Bravo pour ton entraînement. Besoin d'aide pour ton projet d'études à l'étranger ?", b: "Parler à ABC-GLOBAL",
       m: "Bonjour ABC-GLOBAL, j'ai réussi la mission entretien sur Diisoo. Je voudrais de l'aide pour mon projet d'études à l'étranger." },
     { fin: "mvy-x2", ok: /Bon voyage/, cle: "voyage", t: "Tu voyages bientôt ? On réserve ton billet.", b: "Demander un billet",
       m: "Bonjour ABC-GLOBAL, j'ai fini la mission voyage sur Diisoo. Je voudrais un billet d'avion." },
     { fin: "mp-x2", ok: /Belle rencontre/, cle: "presentation", t: "Tu veux parler anglais en confiance ? Cours accompagné ABC-GLOBAL.", b: "En savoir plus",
       m: "Bonjour ABC-GLOBAL, j'ai réussi la mission présentation sur Diisoo. Je voudrais en savoir plus sur le cours d'anglais accompagné." },
-    { fin: "me-x2", ok: /Embauché/, cle: "emploi", t: "Prêt pour l'entretien en anglais ? Cours accompagné ABC-GLOBAL.", b: "En savoir plus",
+    { fin: "me-x2", ok: /Embauché/, cle: "emploi", t: "Entraîné pour l'entretien en anglais ? Cours accompagné ABC-GLOBAL.", b: "En savoir plus",
       m: "Bonjour ABC-GLOBAL, j'ai réussi la mission entretien d'embauche sur Diisoo. Je voudrais en savoir plus sur le cours d'anglais accompagné." },
     { fin: "mm-x2", ok: /Vente conclue/, cle: "marche", t: "Tu veux parler anglais avec tes clients ? Cours accompagné ABC-GLOBAL.", b: "En savoir plus",
       m: "Bonjour ABC-GLOBAL, j'ai réussi la mission marché sur Diisoo. Je voudrais en savoir plus sur le cours d'anglais accompagné pour commerçants." }
@@ -18832,7 +18833,7 @@ try{
     "Écoute + micro": "Listening + mic", "Life Skills A1": "Life Skills A1", "Simulation pro": "Business simulation",
     "S'entraîner avant": "Warm up first", "Parle": "Speak", "Seul, avec correction": "Solo, with feedback",
     "Écoute": "Listen", "Comprendre": "Understanding", "Retour à l'accueil": "Back to home",
-    "Préparation indépendante. Diisoo n'est pas affilié aux organismes d'examen.": "Independent preparation. Diisoo is not affiliated with any exam organisation.",
+    "Préparation indépendante. Diisoo n'est affilié ni aux organismes d'examen ni aux ambassades. Aucune promesse de visa.": "Independent preparation. Diisoo is not affiliated with any exam organisation or embassy. No visa is promised.",
     /* wolof */
     "Souveraineté Économique": "Wolof, spoken in Senegal", "Anglais Wolof": "Wolof ↔ English",
     "Écoute le wolof, répète en anglais.": "Listen to the Wolof, then practise aloud.",
