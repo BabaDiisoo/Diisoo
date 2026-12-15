@@ -2478,6 +2478,36 @@ try{
       pc.querySelector(".dp-pc").onclick = function () { payer("commercants"); };
       box.appendChild(pc);
 
+      /* Packs pro a venir : simple vote d'interet, aucun paiement */
+      var PROS = [
+        { id: "examens", ico: "🎯", t: "Examens officiels", d: "IELTS, TOEFL, TOEIC" },
+        { id: "business", ico: "💼", t: "Anglais de ton métier", d: "Vente, compta, santé, artisanat" },
+        { id: "voyage", ico: "✈️", t: "Voyage et logistique", d: "Agence, transport, import-export" }
+      ];
+      var vote = {}; try { vote = JSON.parse(localStorage.getItem("diisoo_pro_vote") || "{}") || {}; } catch (e) {}
+      var pro = el('<div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F3A94E">🚀 Bientôt : packs pro</div>' +
+        '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin:2px 0 6px">Pas encore disponibles. Touche celui que tu veux en premier.</div>');
+      pro.className += " dp-pro";
+      PROS.forEach(function (p) {
+        var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-pro", p.id);
+        b.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;margin-top:6px;padding:6px 12px;border-radius:12px;border:1px solid #1E2740;background:#0B0F1C;color:#F6F1E7;text-align:left";
+        function dessin() {
+          b.innerHTML = '<span style="min-width:0"><b style="display:block;font-size:13px">' + p.ico + " " + p.t + '</b><small style="display:block;font-size:11px;color:#A69C86;line-height:1.3">' + p.d + '</small></span>' +
+            '<span style="font-size:11px;font-weight:800;color:' + (vote[p.id] ? "#5FC98F" : "#F3A94E") + ';white-space:nowrap">' + (vote[p.id] ? "✅ Noté" : "Je veux ça") + "</span>";
+          b.style.borderColor = vote[p.id] ? "#2F7D55" : "#1E2740";
+        }
+        dessin();
+        b.onclick = function () {
+          if (vote[p.id]) return;
+          vote[p.id] = 1;
+          try { localStorage.setItem("diisoo_pro_vote", JSON.stringify(vote)); } catch (e) {}
+          try { if (window.DiisooSuivi && window.DiisooSuivi.noter) window.DiisooSuivi.noter("action", "pro_interet", p.id); } catch (e) {}
+          dessin();
+        };
+        pro.appendChild(b);
+      });
+      box.appendChild(pro);
+
       var rows = ["visa", "coaching", "pro"].map(function (id) {
         var o = offre(id); if (!o) return "";
         var lien = ""; try { lien = premiumLien(o); } catch (e) { lien = "https://wa.me/" + WA; }
