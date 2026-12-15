@@ -4,8 +4,8 @@
   "use strict";
   var CFG = {
     numero: "221768426961",
-    cartesActives: true,    /* paiement par carte via la fonction Supabase pay-init ; repli WhatsApp si indisponible */
-    endpoint: "https://jkwtyoefqvafnlqkhium.supabase.co/functions/v1/clever-processor",
+    cartesActives: false,   /* PayDunya retire le 15/12/2026 : le paiement par carte passe par WhatsApp [PAIEMENT-INTERNATIONAL] */
+    endpoint: "",
     usdParEur: 1.1          /* indicatif d'affichage seulement */
   };
   var TAGS = ["PAIEMENT-LOCAL", "PAIEMENT-INTERNATIONAL", "EXAMENS-VISAS", "SUPPORT-TECH"];
