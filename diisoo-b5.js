@@ -3021,6 +3021,87 @@ try{
       });
     });
   }
+  /* v9 : mode anglais. L'apprenant parle anglais et apprend le WOLOF : il repete le wolof, jamais l'anglais.
+     Aucun navigateur ne reconnait le wolof : la tentative compte (micro entendu), et la personne juge elle-meme si elle savait. */
+  function estEN() { return document.documentElement.getAttribute("data-lang") === "en" || /[?&]lang=en/.test(location.search); }
+  function repWo() { return !!S && S.key === "wolof" && estEN(); }
+  function ecouterTentative(mon) {
+    return new Promise(function (res) {
+      var h, coupe = null;
+      try {
+        h = startListening("fr-FR", 7000, false, function (t) {
+          if ((!S || mon !== S.jeton) || coupe || !t) return;
+          coupe = setTimeout(function () { try { h.stop(); } catch (e) {} }, 1400);
+        });
+      } catch (e) { res({ text: "", indispo: true }); return; }
+      S.h = h;
+      h.promise.then(function (r) {
+        if (coupe) clearTimeout(coupe);
+        r = r || {};
+        if (r.unsupported || r.error === "not-allowed" || r.error === "service-not-allowed") r.indispo = true;
+        res(r);
+      });
+    });
+  }
+  function reveler(w, mon) {
+    var rep = $("dsn-rep"), msg = $("dsn-msg"), orb = $("dsn-orb"), barre = $("dsn-rv");
+    if (rep) rep.textContent = "\u{1F1F8}\u{1F1F3} " + w.wo;
+    if (orb) { orb.textContent = "\u{1F50A}"; orb.className = "dsn-orb"; }
+    if (msg) msg.textContent = "Did you remember it?";
+    if (barre) barre.innerHTML = '<button class="dsn-b" type="button" id="dsn-non">\u{1F4AA} Not yet</button><button class="dsn-b p" type="button" id="dsn-oui">✅ I knew it</button>';
+    return new Promise(function (res) {
+      var fini = false, t = setInterval(function () { if (!S || mon !== S.jeton) { clearInterval(t); res("stop"); } }, 300);
+      function choix(v) { return function () { if (fini) return; fini = true; clearInterval(t); try { stopAllAudio(); } catch (e) {} res(v); }; }
+      if ($("dsn-non")) $("dsn-non").onclick = choix("non");
+      if ($("dsn-oui")) $("dsn-oui").onclick = choix("oui");
+      dire(w.wo, "wo");
+    });
+  }
+  function demandeWolof(w, mon, lab, sauter) {
+    ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">' + lab + '</div>' +
+      '<div class="dsn-fr">Say it in Wolof</div><div class="dsn-big">' + esc(w.en) + '</div>' +
+      '<div class="dsn-big" id="dsn-rep" style="font-size:30px;color:#F3A94E;min-height:40px"></div>' +
+      '<div class="dsn-orb" id="dsn-orb" role="img" aria-label="Mic">\u{1F50A}</div><div class="dsn-msg" id="dsn-msg">Listen...</div></div>' +
+      '<div class="dsn-row" id="dsn-rv"><button class="dsn-b" type="button" id="dsn-skip">' + sauter + '</button><button class="dsn-b" type="button" id="dsn-voir">\u{1F440} Show answer</button></div>';
+    liens();
+    var etat = "";
+    $("dsn-skip").onclick = function () { etat = "skip"; try { S.h && S.h.stop(); stopAllAudio(); } catch (e) {} };
+    $("dsn-voir").onclick = function () { etat = "voir"; try { S.h && S.h.stop(); stopAllAudio(); } catch (e) {} };
+    function attendre() { return new Promise(function (res) { var t = setInterval(function () { if (!S || mon !== S.jeton) { clearInterval(t); res("stop"); } else if (etat) { clearInterval(t); res(etat); } }, 250); }); }
+    return dire(w.en, "en-US").then(function () {
+      if (!S || mon !== S.jeton) return "stop";
+      if (etat) return etat;
+      var orb = $("dsn-orb"), msg = $("dsn-msg");
+      if (S.micOff) { if (msg) msg.textContent = "Say it out loud, then tap Show answer"; if (orb) orb.textContent = "\u{1F5E3}️"; return attendre(); }
+      if (orb) { orb.textContent = "\u{1F399}️"; orb.className = "dsn-orb on"; }
+      if (msg) msg.textContent = "Your turn: say it in Wolof";
+      return ecouterTentative(mon).then(function (r) {
+        if (!S || mon !== S.jeton) return "stop";
+        if (r && r.indispo) { S.micOff = true; var m2 = $("dsn-msg"); if (m2) m2.textContent = "Say it out loud, then tap Show answer"; return etat || attendre(); }
+        return etat || "voir";
+      });
+    }).then(function (e) {
+      if (e === "stop" || e === "skip") return e;
+      return reveler(w, mon);
+    });
+  }
+  function questionOraleWo(w, k, n, tour, mon) {
+    maj(Math.round(k / n * 100));
+    return demandeWolof(w, mon, "Flash test " + (k + 1) + " of " + n + (tour > 0 ? " · 2nd try" : ""), "Later").then(function (e) {
+      if (e === "stop") return "stop";
+      if (e === "skip") return "later";
+      var bon = e === "oui"; note(w, bon);
+      return bon ? "ok" : "rate";
+    });
+  }
+  function revoirAvantWo(liste, k, mon) {
+    var it = liste[k];
+    return demandeWolof(it.w, mon, "To review " + (k + 1) + " of " + liste.length, "Skip").then(function (e) {
+      if (e === "stop") return "stop";
+      if (e === "oui" || e === "non") noterRevision(it, e === "oui");
+      return revoirAvant(liste, k + 1, mon);
+    });
+  }
   function note(w, bon) {
     try {
       if (S.key === "general") bumpStat("diisoo_word_stats", "gen:" + S.id + ":" + w.en, bon ? "correct" : "wrong");
@@ -3046,50 +3127,53 @@ try{
     });
   }
   function carte(w, i, essai, mon) {
-    var n = S.mots.length;
+    var n = S.mots.length, rw = repWo() && !!w.wo;
     maj(Math.max(S.court ? 12 : 0, Math.round(i / (n + S.quiz.length) * 100)));
     ov.innerHTML = entete() +
-      '<div class="dsn-c"><div class="dsn-lab">Mot</div>' + jauge(i + 1, n) +
-      (S.key !== "general" && w.wo ? '<div class="dsn-wo">🇸🇳 ' + esc(w.wo) + '</div>' : "") +
-      '<div class="dsn-big">' + esc(w.en) + '</div><div class="dsn-fr">' + esc(w.fr || "") + '</div>' +
+      '<div class="dsn-c"><div class="dsn-lab">' + (rw ? "Word" : "Mot") + '</div>' + jauge(i + 1, n) +
+      (rw ? '<div class="dsn-fr">' + esc(w.en) + '</div><div class="dsn-big">🇸🇳 ' + esc(w.wo) + '</div>' : (S.key !== "general" && w.wo ? '<div class="dsn-wo">🇸🇳 ' + esc(w.wo) + '</div>' : "") +
+      '<div class="dsn-big">' + esc(w.en) + '</div><div class="dsn-fr">' + esc(w.fr || "") + '</div>') +
       (S.key === "general" && w.wo ? '<div class="dsn-fr" style="color:#5FC98F">🗣️ ' + esc(w.wo) + '</div>' : "") +
       '<div class="dsn-orb" id="dsn-orb" role="img" aria-label="Micro">🔊</div><div class="dsn-msg" id="dsn-msg">Écoute...</div><div id="dsn-heard" class="dsn-fr"></div></div>' +
-      '<div class="dsn-row"><button class="dsn-b" type="button" id="dsn-skip">Passer</button><button class="dsn-b" type="button" id="dsn-again">🔁 Réécouter</button></div>';
+      '<div class="dsn-row"><button class="dsn-b" type="button" id="dsn-skip">Passer</button><button class="dsn-b" type="button" id="dsn-again">🔁 Réécouter</button>' + (rw ? '<button class="dsn-b" type="button" id="dsn-said">✅ I said it</button>' : "") + '</div>';
     liens();
-    var passer = false, reecouter = false;
+    var passer = false, reecouter = false, said = false;
     $("dsn-skip").onclick = function () { passer = true; try { S.h && S.h.stop(); } catch (e) {} };
     $("dsn-again").onclick = function () { reecouter = true; try { S.h && S.h.stop(); stopAllAudio(); } catch (e) {} };
-    var dit = (S.key !== "general" && w.wo && essai === 0) ? dire(w.wo, "wo").then(function () { return (S && mon === S.jeton) && pause(250); }) : Promise.resolve();
-    return dit.then(function () { return (S && mon === S.jeton) && dire(w.en, "en-US"); }).then(function () {
+    if ($("dsn-said")) $("dsn-said").onclick = function () { said = true; try { S.h && S.h.stop(); stopAllAudio(); } catch (e) {} };
+    var dit = rw ? dire(w.wo, "wo") : (S.key !== "general" && w.wo && essai === 0) ? dire(w.wo, "wo").then(function () { return (S && mon === S.jeton) && pause(250); }) : Promise.resolve();
+    return dit.then(function () { return (S && mon === S.jeton) && (rw ? true : dire(w.en, "en-US")); }).then(function () {
       if ((!S || mon !== S.jeton)) return "stop";
       var orb = $("dsn-orb"), msg = $("dsn-msg");
-      if (S.muet) { if (orb) orb.textContent = "👂"; if (msg) msg.textContent = "Écoute, puis répète dans ta tête"; return pause(1800).then(function () { return (S && mon === S.jeton) ? { muet: true } : "stop"; }); }
+      if (S.muet) { if (orb) orb.textContent = "👂"; if (msg) msg.textContent = rw ? "Listen, then repeat in your head" : "Écoute, puis répète dans ta tête"; return pause(1800).then(function () { return (S && mon === S.jeton) ? { muet: true } : "stop"; }); }
       if (orb) { orb.textContent = "🎙️"; orb.className = "dsn-orb on"; }
-      if (msg) msg.textContent = "À toi : répète en anglais";
-      return ecouterMot(w.en, mon);
+      if (rw && (passer || reecouter || said)) return { text: "" };
+      if (msg) msg.textContent = rw ? "Your turn: say it in Wolof" : "À toi : répète en anglais";
+      return rw ? ecouterTentative(mon) : ecouterMot(w.en, mon);
     }).then(function (r) {
       if (r === "stop" || (!S || mon !== S.jeton)) return "stop";
       var orb = $("dsn-orb"), msg = $("dsn-msg");
       if (reecouter) return carte(w, i, 1, mon);
       if (passer || r.muet) return "suite";
       if (r.indispo) { S.micOff = true; return microBloque(r.unsupported, mon).then(function (choix) { return choix === "encore" ? carte(w, i, 1, mon) : choix; }); }
-      var heard = norm(r.text), bon = heard && voixJuste(heard, norm(w.en));
+      var heard = norm(r.text), bon = rw ? (said || !!heard) : (heard && voixJuste(heard, norm(w.en)));
       /* première leçon : les deux premiers mots comptent dès la tentative (le premier succès compte plus que l'exactitude) */
       var osé = !bon && heard && S.court && i < 2;
       if (bon || osé) {
         S.bons++; note(w, true);
         if (orb) { orb.textContent = "✅"; orb.className = "dsn-orb ok"; }
         var ok = ""; try { ok = osé ? "Bravo, tu as osé parler !" : encourageMsg(); } catch (e) { ok = "Bravo !"; }
+        if (rw) ok = "Great, you said it in Wolof!";
         if (msg) msg.textContent = ok;
         return pause(1100).then(function () { return "suite"; });
       }
       if (essai === 0) {
         if (orb) { orb.textContent = "💪"; orb.className = "dsn-orb"; }
-        if (msg) msg.textContent = heard ? "J'ai entendu « " + heard + " ». Écoute encore et réessaie." : "Je n'ai rien entendu. On réessaie.";
+        if (msg) msg.textContent = rw ? "I did not hear you. Listen again and try." : heard ? "J'ai entendu « " + heard + " ». Écoute encore et réessaie." : "Je n'ai rien entendu. On réessaie.";
         return pause(900).then(function () { return carte(w, i, 1, mon); });
       }
-      note(w, false); S.revoir.push(w);
-      if (msg) msg.textContent = "Pas grave, on le reverra. Ça se dit : " + w.en;
+      if (!rw) note(w, false); S.revoir.push(w);
+      if (msg) msg.textContent = rw ? "No problem, we will see it again: " + w.wo : "Pas grave, on le reverra. Ça se dit : " + w.en;
       return pause(1300).then(function () { return "suite"; });
     });
   }
@@ -3097,13 +3181,14 @@ try{
   /* ---------- le quiz ---------- */
   function questions() {
     var M = S.mots, out = [];
-    var base = melanger(M).slice(0, Math.min(5, M.length));
+    var rw = repWo();
+    var base = melanger(rw ? M.filter(function (x) { return x.wo; }) : M).slice(0, Math.min(5, M.length));
     base.forEach(function (w) {
-      var champ = S.key === "general" ? "fr" : "en";
+      var champ = rw ? "wo" : S.key === "general" ? "fr" : "en";
       var autres = melanger(M.filter(function (x) { return x !== w && x[champ] && x[champ] !== w[champ]; })).slice(0, 2);
       if (autres.length < 1) return;
       var opts = melanger([w[champ]].concat(autres.map(function (x) { return x[champ]; })));
-      out.push({ q: S.key === "wolof" ? "Comment dit-on « " + w.wo + " » en anglais ?" : S.key === "business" ? "Comment dit-on « " + w.fr + " » en anglais ?" : "Que veut dire « " + w.en + " » ?", bonne: w[champ], opts: opts, mot: w });
+      out.push({ q: rw ? "How do you say « " + w.en + " » in Wolof?" : S.key === "wolof" ? "Comment dit-on « " + w.wo + " » en anglais ?" : S.key === "business" ? "Comment dit-on « " + w.fr + " » en anglais ?" : "Que veut dire « " + w.en + " » ?", bonne: w[champ], opts: opts, mot: w });
     });
     return out;
   }
@@ -3122,9 +3207,9 @@ try{
           b.className = "dsn-opt " + (bon ? "bon" : "mal");
           if (!bon) Array.prototype.forEach.call(tous, function (x) { if (x.textContent === Q.bonne) x.className = "dsn-opt bon"; });
           if (bon) { S.qbons++; try { addXP(2); } catch (e) {} }
-          $("dsn-msg").textContent = bon ? "✅ Exact !" : "Pas tout à fait. C'était : " + Q.bonne;
+          $("dsn-msg").textContent = repWo() ? (bon ? "✅ Correct!" : "Not quite. It was: " + Q.bonne) : (bon ? "✅ Exact !" : "Pas tout à fait. C'était : " + Q.bonne);
           var l = S.key === "wolof" ? "en-US" : "en-US";
-          dire(Q.mot.en, l).then(function () { return pause(700); }).then(res);
+          (repWo() ? dire(Q.mot.wo, "wo") : dire(Q.mot.en, l)).then(function () { return pause(700); }).then(res);
         };
         $("dsn-opts").appendChild(b);
       });
@@ -3133,7 +3218,7 @@ try{
 
   /* v5 : question posée à voix haute, l'apprenant répond à voix haute (groupe A). Les boutons de réponse restent en secours. */
   function question(k, mon) {
-    if (!S || S.test !== "A" || S.micOff || S.sansOral) return questionQCM(k, mon);
+    if (!S || S.test !== "A" || S.micOff || S.sansOral || repWo()) return questionQCM(k, mon);
     var Q = S.quiz[k], n = S.mots.length, w = Q.mot;
     var langRep = S.key === "general" ? "fr-FR" : "en-US";
     var parle = S.key === "general" ? Q.q : (w.fr ? "Comment dit-on « " + w.fr + " » en anglais ?" : Q.q);
@@ -3311,6 +3396,7 @@ try{
     } catch (e) { return "B"; }
   }
   function questionOrale(w, k, n, tour, mon) {
+    if (repWo() && w.wo) return questionOraleWo(w, k, n, tour, mon);
     var wo = "", texte = (S.key === "wolof" && w.wo) ? w.wo : (w.fr || w.en), lang = "fr-FR";
     maj(Math.round(k / n * 100));
     ov.innerHTML = entete() +
@@ -3384,8 +3470,8 @@ try{
   /* v6 : écran d'arrêt avant le défi oral. Jamais imposé : « Plus tard » continue la séance (QCM pour le quiz). */
   function porte(genre, mon) {
     var quiz = genre === "quiz";
-    ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">🎯</div><div class="dsn-big">' + (quiz ? "Défi : réponds à voix haute" : "Défi éclair") + '</div>' +
-      '<div class="dsn-msg">' + (quiz ? "On te pose 5 questions, tu réponds à l\'oral." : "5 questions à l\'oral sur les mots que tu viens de voir.") + '</div></div>' +
+    ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">🎯</div><div class="dsn-big">' + (repWo() ? (quiz ? "Challenge: find the Wolof word" : "Flash challenge") : (quiz ? "Défi : réponds à voix haute" : "Défi éclair")) + '</div>' +
+      '<div class="dsn-msg">' + (repWo() ? (quiz ? "5 questions: tap the right Wolof word." : "5 words from memory: say each one in Wolof.") : (quiz ? "On te pose 5 questions, tu réponds à l\'oral." : "5 questions à l\'oral sur les mots que tu viens de voir.")) + '</div></div>' +
       '<div class="dsn-row" style="flex-direction:column"><button class="dsn-b p" type="button" id="dsn-go">🎙️ Je relève le défi</button><button class="dsn-b" type="button" id="dsn-later">Plus tard</button></div>';
     liens();
     trace("defi_propose", S.id + "|" + genre);
@@ -3425,6 +3511,7 @@ try{
     if (!S || mon !== S.jeton) return Promise.resolve("stop");
     if (k >= liste.length) return Promise.resolve("suite");
     var it = liste[k], w = it.w, wolof = S.key === "wolof" && w.wo;
+    if (repWo() && w.wo) return revoirAvantWo(liste, k, mon);
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">À revoir ' + (k + 1) + ' sur ' + liste.length + '</div>' +
       '<div class="dsn-fr">Tu te souviens ? Dis-le en anglais</div><div class="dsn-big">' + esc(wolof ? w.wo : w.fr) + '</div>' +
       (wolof ? '<div class="dsn-fr">' + esc(w.fr || "") + '</div>' : "") +
@@ -3504,7 +3591,7 @@ try{
     ov.classList.remove("hidden");
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Séance guidée</div><div class="dsn-big">' + esc(th.titre) + '</div>' +
       '<div class="dsn-fr">' + 'environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min</div>' +
-      '<div class="dsn-fr">Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.</div>' +
+      '<div class="dsn-fr">' + (repWo() ? "Listen and repeat the Wolof out loud. I move to the next word myself." : "Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.") + '</div>' +
       (dus.length ? '<div class="dsn-fr" style="color:#5FC98F">🧠 D\'abord ' + dus.length + (dus.length > 1 ? ' mots' : ' mot') + ' à revoir</div>' : "") +
       (court ? '<div class="dsn-fr" style="color:#F3A94E">Ton téléphone va demander le micro : touche « Autoriser ».</div>' : "") + '</div>' +
       '<div class="dsn-row" style="flex-direction:column"><button class="dsn-b p" type="button" id="dsn-go">' + (court ? "▶️ C\'est parti" : "▶️ Commencer") + '</button>' +
