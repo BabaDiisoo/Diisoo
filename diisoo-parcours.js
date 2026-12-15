@@ -36,6 +36,9 @@
     ".dp-t.fini{border-color:#2F7D55;background:#10261A}.dp-t.cours{border:2px solid #F3A94E}" +
     ".dp-t em{font-style:normal;font-size:10.5px;font-weight:800;color:#F3A94E}.dp-t.fini em{color:#7FD9A8}" +
     ".dp-bar{display:block;height:4px;border-radius:4px;background:#2A3450;overflow:hidden}.dp-bar>span{display:block;height:4px;background:#F3A94E}.dp-t.fini .dp-bar>span{background:#5FC98F}" +
+    ".dp-lock{width:100%;min-height:56px;text-align:left;border-radius:14px;border:1px dashed #3A456B;background:#0F1526;color:#A69C86;padding:10px 12px;display:flex;flex-direction:column;gap:2px}" +
+    ".dp-lock b{font-size:13px;color:#C9BFA8}" +
+    ".dp-lock small{font-size:11.5px;line-height:1.3;color:#8C8064}" +
     ".dp-plus{width:100%;min-height:44px;border-radius:13px;border:1px solid #3FAE74;background:#10251A;color:#7FD9A8;font-size:13px;font-weight:800}" +
     /* Compteurs « 3 / 18 » des cartes : remplacés par une barre, sans nombre */
     ".wo-row>span.dp-jauge,.bz-row>span.dp-jauge,.ga-row>span.dp-jauge,.fx-rowlab.dp-jauge{color:transparent!important;font-size:0!important;align-self:center;height:5px;min-width:60px;border-radius:5px;background:linear-gradient(90deg,#F3A94E var(--dp),#2A3450 var(--dp))!important}";
@@ -164,6 +167,13 @@
           (p >= 1 ? "<em>✓ Terminé</em>" : p > 0 ? "<em>En cours</em>" : "") +
           '<span class="dp-bar"><span style="width:' + (p > 0 ? Math.max(8, Math.round(p * 100)) : 0) + '%"></span></span></button>';
       }).join("") + "</div>";
+    });
+    /* niveaux fermes : on montre ce qui attend la personne (les noms des themes), un appui ouvre le test de passage */
+    if (k === "wolof") [2, 3].forEach(function (n) {
+      if (n <= max) return;
+      var noms = liste.filter(function (t) { return t.niv === n; }).map(function (t) { return "<span>" + esc(t.titre) + "</span>"; });
+      if (!noms.length) return;
+      h += '<button type="button" class="dp-lock" data-niv="' + n + '"><b>🔒 <span>' + NOMS[n - 1] + "</span></b><small>" + noms.slice(0, 4).join(", ") + (noms.length > 4 ? " …" : "") + "</small></button>";
     });
     if (k === "business" && $("fx-biz-btn")) h += '<button type="button" class="dp-plus" data-plus="simu">🎯 Simulation : vends, achète, négocie</button>';
     if (k === "business") h += '<button type="button" class="dp-plus" data-plus="marches">🛒 Anglais des marchés</button>';

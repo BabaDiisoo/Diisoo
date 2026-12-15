@@ -134,7 +134,7 @@
     "Écoute le wolof, répète en anglais.": "Listen to the Wolof, then practise aloud.",
     "Étape 1 : choisis ton niveau": "Step 1: choose your level",
     "Étape 2 : choisis ton thème": "Step 2: choose your topic",
-    "Débutant": "Beginner", "Intermédiaire": "Intermediate", "Avancé": "Advanced",
+    "Débutant": "Beginner", "Intermédiaire": "Intermediate", "Avancé": "Advanced", "Intermédiaire 🔒": "Intermediate 🔒", "Avancé 🔒": "Advanced 🔒",
     "Accueil": "Home", "Revenir": "Back", "Retour": "Back", "Fermer": "Close", "Terminer": "Finish", "Passer": "Skip", "Arrêter": "Stop",
     "Salutations": "Greetings", "Famille": "Family", "Temps & nombres": "Time & numbers", "Marché & argent": "Market & money",
     "Nourriture": "Food", "Déplacements": "Getting around", "Maison & vie quotidienne": "Home & daily life", "Corps & santé": "Body & health",
