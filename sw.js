@@ -57,6 +57,7 @@ const SHELL = [
   "./pte-data.json",
   "./diisoo-ecran-simple.js",
   "./diisoo-parcours.js",
+  "./diisoo-salon.js",
   "./diisoo-mots-plus.js",
 "./supabase-js-2.118.0.js",
   "./diisoo-tests-extra.js",

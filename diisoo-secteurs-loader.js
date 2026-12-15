@@ -275,6 +275,13 @@
     (document.head || document.documentElement).appendChild(pc);
   } catch (e) {}
 
+  /* Accueil « salon d'honneur » sur un seul ecran : fichier autonome. Interrupteur : ?salon=0 */
+  try {
+    var sl = document.createElement("script");
+    sl.src = "diisoo-salon.js?v=20261215a";
+    (document.head || document.documentElement).appendChild(sl);
+  } catch (e) {}
+
   /* Ecran Business en 3 zones : fichier autonome. Interrupteur : ?ecranb=0 */
   try {
     var bz = document.createElement("script");

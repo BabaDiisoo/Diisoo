@@ -1,0 +1,155 @@
+/* diisoo-salon.js : le « salon d'honneur », l'accueil de l'application sur UN SEUL ecran, sans defilement.
+ * Salutation, « Ta prochaine leçon », parcours d'Anglais, les 4 parties avec une barre d'avancement (sans nombre de questions).
+ * Il masque le reste de l'ancien accueil, mais le bouton d'origine reste en dessous : les actions passent par les fonctions d'origine.
+ * Interrupteur : ?salon=0 remet l'ancien accueil. Fichier autonome, aucun fichier existant modifie. */
+(function () {
+  "use strict";
+  if (window.__salon) return; window.__salon = true;
+  try { if (new URLSearchParams(location.search).get("salon") === "0") return; } catch (e) {}
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function json(c) { try { return JSON.parse(localStorage.getItem(c) || "null") || {}; } catch (e) { return {}; } }
+  function propre(t) { return String(t || "").replace(/^N\d\s*·\s*/, "").replace(/^🏝️\s*/, ""); }
+  function txt(id) { var e = $(id); return e ? String(e.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+  function appeler(nom) { try { if (typeof window[nom] === "function") window[nom](); } catch (e) {} }
+
+  var st = document.createElement("style");
+  st.textContent =
+    "body.ds-on #screen-dashboard>*:not(.ds-keep):not(.ds){display:none!important}" +
+    "body.ds-on #screen-dashboard{justify-content:flex-start!important;margin:0!important;padding-top:.25rem!important;gap:0!important}" +
+    "body.ds-on #screen-dashboard:not(.hidden)>div.ds{order:0!important;margin-top:6px!important;padding:0!important}" +
+    ".ds{display:flex;flex-direction:column;gap:8px;width:100%;color:#F6F1E7;text-align:left}" +
+    ".ds button{font-family:inherit;margin:0;cursor:pointer}" +
+    ".ds-hello{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+    ".ds-hello b{display:block;font-size:19px;line-height:1.15;font-weight:800}.ds-hello small{display:block;font-size:11px;color:#C9BFA8;font-weight:700;letter-spacing:.02em}" +
+    ".ds-pill{display:flex;gap:5px;flex:none}.ds-pill span{font-size:11px;font-weight:700;color:#A69C86;padding:4px 8px;border-radius:999px;border:1px solid #25304F;white-space:nowrap}" +
+    ".ds-go{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;border:0;border-radius:18px;padding:10px 14px;background:linear-gradient(135deg,#E1693F,#F3A94E);color:#1A0F06;text-align:left}" +
+    ".ds-go i{width:42px;height:42px;flex:none;border-radius:999px;background:#0B0F1C;color:#F6F1E7;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px}" +
+    ".ds-go small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8}" +
+    ".ds-go b{display:block;font-size:17px;line-height:1.2}.ds-go em{display:block;font-style:normal;font-size:12px;font-weight:700;margin-top:1px}" +
+    ".ds-path{display:flex;flex-direction:column;gap:4px}" +
+    ".ds-path p{margin:0;display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#C9BFA8}" +
+    ".ds-path p span{color:#F3A94E}" +
+    ".ds-seg{display:flex;gap:3px}.ds-seg i{flex:1;height:7px;border-radius:4px;background:#2A3450}.ds-seg i.f{background:#5FC98F}.ds-seg i.c{background:#F3A94E}" +
+    ".ds-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
+    ".ds-chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;font-size:12px;font-weight:700;text-align:left;line-height:1.2}" +
+    ".ds-chip.vert{border-color:#2F7D55;background:#10261A;color:#7FD9A8}" +
+    ".ds-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
+    ".ds-t{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:62px;padding:8px 10px;border-radius:14px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;text-align:left}" +
+    ".ds-t b{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.15}.ds-t b u{text-decoration:none;font-size:18px}" +
+    ".ds-t small{display:block;font-size:10.5px;color:#A69C86;line-height:1.2}" +
+    ".ds-bar{display:block;height:4px;border-radius:4px;background:#2A3450;overflow:hidden}.ds-bar>span{display:block;height:4px;background:#F3A94E}" +
+    ".ds-plus{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid #6B5A2A;background:#241D0C;color:#F3C77A;font-size:12px;font-weight:800;text-align:left}" +
+    ".ds-plus span{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(243,199,122,.16)}" +
+    ".ds-foot{margin:0;text-align:center;font-size:10.5px;font-weight:700;color:#8C8064}";
+  document.head.appendChild(st);
+
+  /* ---------- Les etapes du parcours d'Anglais ---------- */
+  function vusFn() {
+    var s = {}; try { s = getWordStats() || {}; } catch (e) {}
+    var r = json("diisoo_srs");
+    return function (cle) { return !!(s[cle] || r[cle]); };
+  }
+  function etapes() {
+    try {
+      return GENERAL_THEMES.map(function (t, i) {
+        var m = /N([123])\b/.exec(t.title);
+        return { id: t.id, i: i, niv: m ? +m[1] : 1, titre: propre(t.title), cles: (t.vocab || []).map(function (w) { return "gen:" + t.id + ":" + w.en; }) };
+      });
+    } catch (e) { return []; }
+  }
+  function part(t, vu) { return t.cles.length ? t.cles.filter(vu).length / t.cles.length : 0; }
+  function nivMax() { try { return tierState().general.unlocked || 1; } catch (e) { return 1; } }
+
+  /* Avancement d'une partie, de 0 a 1 : mots deja travailles / mots de la partie */
+  function avanceGlobal(prefixe, total) {
+    var s = {}; try { s = getWordStats() || {}; } catch (e) {}
+    var r = json("diisoo_srs"), n = 0;
+    Object.keys(s).forEach(function (k) { if (k.indexOf(prefixe) === 0) n++; });
+    Object.keys(r).forEach(function (k) { if (k.indexOf(prefixe) === 0 && !s[k]) n++; });
+    return total > 0 ? Math.min(1, n / total) : 0;
+  }
+  function totalWolof() { try { return LEXICON.filter(function (w) { return WOLOF_THEMES.some(function (t) { return t.id === w.cat; }); }).length; } catch (e) { return 0; } }
+  function totalBiz() {
+    try { var n = 0; Object.keys(CHINA_TRADE_WOLOF).forEach(function (k) { n += (CHINA_TRADE_WOLOF[k].vocab || []).length; }); return n; } catch (e) { return 0; }
+  }
+
+  /* ---------- Les actions : toujours par les boutons et les fonctions d'origine ---------- */
+  function lancerAnglais(t) {
+    appeler("openGeneralModule");
+    setTimeout(function () {
+      try {
+        var p = $("lvl-general"), b = p && p.querySelectorAll(".lvl-btn")[t.niv - 1]; if (b) b.click();
+        var box = $("general-tabs"), tab = box && box.children[t.i]; if (tab) tab.click();
+      } catch (e) {}
+      setTimeout(function () { try { window.DiisooSeance.demarrer("general", 0, true); } catch (e) {} }, 350);
+    }, 120);
+  }
+
+  var derniere = "";
+  function dessiner() {
+    var dash = $("screen-dashboard");
+    if (!dash || dash.classList.contains("hidden")) { document.body.classList.remove("ds-on"); return; }
+    var liste = etapes(); if (!liste.length) { document.body.classList.remove("ds-on"); return; }
+
+    var profil = json("diisoo_profile"), prenom = String(profil.first_name || "").trim() || "Ami";
+    var vu = vusFn(), max = Math.max(1, nivMax());
+    /* Les etapes de son niveau : le premier niveau pas encore fini, dans la limite de ce qui est ouvert */
+    var niv = 1;
+    for (var n = 1; n <= max; n++) { niv = n; if (liste.filter(function (t) { return t.niv === n; }).some(function (t) { return part(t, vu) < 1; })) break; }
+    var ici = liste.filter(function (t) { return t.niv === niv; }); if (!ici.length) { ici = liste; niv = 1; }
+    var suite = ici.filter(function (t) { var a = part(t, vu); return a > 0 && a < 1; })[0] || ici.filter(function (t) { return part(t, vu) === 0; })[0] || ici[0];
+    var rang = ici.indexOf(suite) + 1;
+    var debut = ici.every(function (t) { return part(t, vu) === 0; });
+    var fait = ici.filter(function (t) { return part(t, vu) >= 1; }).length;
+
+    var seg = ici.map(function (t) { var a = part(t, vu); return '<i class="' + (a >= 1 ? "f" : t === suite ? "c" : "") + '"></i>'; }).join("");
+    var nomNiv = ["Débutant", "Intermédiaire", "Avancé"][niv - 1] || "Débutant";
+    var serie = txt("streak-counter") || "🔥 1 jour", niveau = txt("xp-label");
+    var jours = /(\d+)\s*jours?/.exec(txt("bandeau-gratuit")), banniere = jours ? "⭐ Gratuit encore " + jours[1] + " jours" : "⭐ Gratuit jusqu'au 1er janvier";
+    var pe = function (v) { return Math.round(v * 100); };
+    var aEn = fait / Math.max(1, liste.length) , aWo = avanceGlobal("wo:", totalWolof()), aBz = avanceGlobal("biz:", totalBiz());
+    aEn = avanceGlobal("gen:", liste.reduce(function (s, t) { return s + t.cles.length; }, 0));
+
+    var html =
+      '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>Bonjour ' + esc(prenom) + ' 👋</b></div>' +
+      '<div class="ds-pill"><span>' + esc(serie) + '</span>' + (niveau ? '<span>' + esc(niveau) + '</span>' : "") + '</div></div>' +
+      '<button type="button" class="ds-go" data-a="suite"><i>▶</i><span><small>' + (debut && fait === 0 ? "Pour commencer" : "Ta prochaine leçon") + '</small><b>' + esc(suite.titre) + '</b><em>Étape ' + rang + ' sur ' + ici.length + ' · ' + esc(nomNiv) + '</em></span></button>' +
+      '<div class="ds-path"><p>Ton parcours Anglais <span>' + fait + ' / ' + ici.length + ' étapes</span></p><div class="ds-seg">' + seg + '</div></div>' +
+      '<div class="ds-two"><button type="button" class="ds-chip vert" data-a="rev">🔁 <span>Réviser mes mots</span></button>' +
+      '<button type="button" class="ds-chip" data-a="dis">🎙️ <span>Dis-moi ce que tu veux étudier</span></button></div>' +
+      '<div class="ds-g">' +
+      '<button type="button" class="ds-t" data-a="en"><b><u>📚</u>Anglais</b><span class="ds-bar"><span style="width:' + pe(aEn) + '%"></span></span></button>' +
+      '<button type="button" class="ds-t" data-a="wo"><b><u>🇸🇳</u>Wolof ↔ Anglais</b><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>' +
+      '<button type="button" class="ds-t" data-a="bz"><b><u>💼</u>Business</b><span class="ds-bar"><span style="width:' + pe(aBz) + '%"></span></span></button>' +
+      '<button type="button" class="ds-t" data-a="ex"><b><u>✈️</u>Examens</b><small>IELTS · TOEFL · TOEIC</small></button></div>' +
+      '<button type="button" class="ds-plus" data-a="plus"><b>' + esc(banniere) + '</b><span>Diisoo Plus</span></button>' +
+      '<p class="ds-foot">🏢 Un produit ABC-GLOBAL</p>';
+
+    var wa = $("wa-capture"); if (wa) wa.classList.toggle("ds-keep", !wa.classList.contains("hidden"));
+    var tete = dash.firstElementChild; if (tete) tete.classList.add("ds-keep");
+
+    var p = $("ds-panel");
+    if (!p) { p = document.createElement("div"); p.id = "ds-panel"; p.className = "ds"; dash.appendChild(p); }
+    if (derniere !== html || !p.firstChild) { p.innerHTML = html; derniere = html; }
+    p.dataset.suite = suite.id;
+    document.body.classList.add("ds-on");
+  }
+
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("#ds-panel [data-a]") : null; if (!b) return;
+    var a = b.getAttribute("data-a");
+    if (a === "suite") { var t = etapes().filter(function (x) { return x.id === $("ds-panel").dataset.suite; })[0]; if (t) lancerAnglais(t); }
+    else if (a === "rev") appeler("openRevision");
+    else if (a === "dis") { var d = $("dg-open"); if (d) d.click(); }
+    else if (a === "en") appeler("openGeneralModule");
+    else if (a === "wo") appeler("openWolofModule");
+    else if (a === "bz") appeler("openBusinessModule");
+    else if (a === "ex") appeler("startTestSimulation");
+    else if (a === "plus") appeler("openPremium");
+  });
+
+  setInterval(function () { try { dessiner(); } catch (e) {} }, 900);
+  setTimeout(function () { try { dessiner(); } catch (e) {} }, 400);
+})();
