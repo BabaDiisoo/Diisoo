@@ -574,7 +574,7 @@ button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:trans
                     <span class="text-[10px] font-bold text-[#241505] bg-[#241505]/15 px-2 py-0.5 rounded-full">Premium</span>
                 </button>
                 <button type="button" onclick="partagerDiisoo()" class="w-full text-left bg-[#141A2B]/60 px-4 py-2.5 rounded-2xl border border-[#3FAE74]/30">
-                    <p class="text-[11px] text-[#C9BFA8]">📤 Invite 3 amis : <span class="text-[#F0906B] font-bold">1 mois Premium offert</span></p>
+                    <p class="text-[11px] text-[#C9BFA8]">📤 Invite tes amis : <span class="text-[#F0906B] font-bold">apprenez ensemble</span></p>
                     <p id="ref-compteur" class="text-[11px] text-[#5FC98F] font-bold"></p>
                 </button>
             </div>
@@ -1712,8 +1712,7 @@ async function majCompteurParrainage() {
         } catch (e) {}
     }
     if (n >= 10) el.textContent = "🎁 " + n + " amis invités : Pack Commerçants offert !";
-    else if (n >= 3) el.textContent = "🎁 " + n + " amis invités : 1 mois Premium gagné ! 10 amis = Pack Commerçants offert.";
-    else el.textContent = "Amis invités : " + n + " / 3 pour 1 mois Premium offert.";
+    else el.textContent = "Amis invités : " + n;
 }
 (function () {
     const _xp = addXP;

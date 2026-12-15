@@ -1708,7 +1708,7 @@ try{
   var TXT = {
     badge: ["🏅 Badge gagné !", "Invite un ami : vous apprenez ensemble et vous grimpez dans la ligue."],
     serie3: ["🔥 3 jours d'affilée !", "Invite un ami pour tenir la série à deux."],
-    serie7: ["🔥 7 jours d'affilée !", "Bravo. Invite un ami, 3 amis actifs = 1 mois Premium."],
+    serie7: ["🔥 7 jours d'affilée !", "Bravo. Invite un ami à apprendre avec toi."],
     top10: ["🏆 Tu es dans le Top 10 !", "Invite un ami pour le battre, la ligue est plus drôle à plusieurs."]
   };
   var st = document.createElement("style");
@@ -3402,7 +3402,7 @@ try{
     [/^Niv\. (\d+)$/, "Lvl $1"],
     [/^Gratuit encore (\d+) jours.*$/, "Free for $1 more days"],
     [/^Tout est gratuit jusqu'au.*$/, "Everything is free until January 1, 2027"],
-    [/^Invite 3 amis.*$/, "Invite 3 friends"],
+    [/^Invite tes amis.*$/, "Invite your friends"],
     [/^(\d+) (?:jours?|day\(s\)) · ✅ (\d+) mots? réussis? aujourd'hui$/, "$1 day(s) · ✅ $2 word(s) correct today"],
     [/^(\d+) thèmes$/, "$1 topics"],
     [/^Ouvert · (\d+) thèmes$/, "Open · $1 topics"],

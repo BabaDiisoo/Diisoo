@@ -183,7 +183,7 @@
     [/^Niv\. (\d+)$/, "Lvl $1"],
     [/^Gratuit encore (\d+) jours.*$/, "Free for $1 more days"],
     [/^Tout est gratuit jusqu'au.*$/, "Everything is free until January 1, 2027"],
-    [/^Invite 3 amis.*$/, "Invite 3 friends"],
+    [/^Invite tes amis.*$/, "Invite your friends"],
     [/^(\d+) (?:jours?|day\(s\)) · ✅ (\d+) mots? réussis? aujourd'hui$/, "$1 day(s) · ✅ $2 word(s) correct today"],
     [/^(\d+) thèmes$/, "$1 topics"],
     [/^Ouvert · (\d+) thèmes$/, "Open · $1 topics"],

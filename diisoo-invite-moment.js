@@ -11,7 +11,7 @@
   var TXT = {
     badge: ["🏅 Badge gagné !", "Invite un ami : vous apprenez ensemble et vous grimpez dans la ligue."],
     serie3: ["🔥 3 jours d'affilée !", "Invite un ami pour tenir la série à deux."],
-    serie7: ["🔥 7 jours d'affilée !", "Bravo. Invite un ami, 3 amis actifs = 1 mois Premium."],
+    serie7: ["🔥 7 jours d'affilée !", "Bravo. Invite un ami à apprendre avec toi."],
     top10: ["🏆 Tu es dans le Top 10 !", "Invite un ami pour le battre, la ligue est plus drôle à plusieurs."]
   };
   var st = document.createElement("style");

@@ -1314,12 +1314,10 @@ try{
     var el = $("ref-compteur");
     if (!el) return;
     var n = nb(), cible = n >= 3 ? 10 : 3, pct = Math.min(100, Math.round(n / cible * 100));
-    var txt = n >= 10 ? "🎁 " + n + " amis actifs : Pack Commerçants offert !"
-      : n >= 3 ? "🎁 " + n + " amis actifs : 1 mois Premium gagné. Encore " + (10 - n) + " pour le Pack Commerçants."
-      : n + " / 3 amis actifs. Encore " + (3 - n) + " pour 1 mois Premium.";
-    var h = '<span style="display:block">' + txt + '</span><span class="pr-b"><i style="width:' + pct + '%"></i></span>' +
+    var txt = n > 1 ? n + " amis actifs" : n + " ami actif";
+    var h = '<span style="display:block">' + txt + '</span>' +
       '<span style="display:block;font-size:10px;color:#A69C86;font-weight:400">Un ami compte quand il a fait son premier exercice.</span>';
-    var fait = lire("diisoo_ref_reclame", 0) | 0, palier = n >= 10 ? 10 : n >= 3 ? 3 : 0;
+    var fait = lire("diisoo_ref_reclame", 0) | 0, palier = 0;
     el.innerHTML = h;
     if (palier && fait < palier) {
       var b = document.createElement("span");
@@ -2442,7 +2440,7 @@ try{
     try {
       box.innerHTML = "";
             var g = el('<div style="font-size:14px;font-weight:800;color:#F6F1E7">🆓 Gratuit pour toujours</div>' +
-        '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin-top:4px">Leçons d\'anglais et de wolof, tourisme, coach vocal, 3 tests d\'examen, entraînement oral, objectifs, parrainage.</div>', "border-color:#25D366;margin-top:0");
+        '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin-top:4px">Leçons d\'anglais et de wolof, tourisme, coach vocal, 3 tests d\'examen, entraînement oral, objectifs.</div>', "border-color:#25D366;margin-top:0");
       box.appendChild(g);
 
       var plus = el('<div style="font-size:15px;font-weight:800;color:#F6F1E7">⭐ Diisoo Plus</div>' +
