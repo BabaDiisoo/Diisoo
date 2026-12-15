@@ -17,17 +17,27 @@ const verifier = (ok, msg) => { if (!ok) echecs.push(msg); };
     const m = await p.evaluate(() => {
       const bas = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().bottom) : null; };
       const tuiles = [...document.querySelectorAll(".ds-t")].map(e => e.getAttribute("data-a"));
+      const bouton = e => { const r = e.getBoundingClientRect(); return { h: Math.round(r.height), bas: Math.round(r.bottom), l: Math.round(r.width) }; };
+      const etapes = [...document.querySelectorAll(".ds-st")].map(bouton), tous = document.querySelector(".ds-all"), drapeauSN = [...document.querySelectorAll("#ds-panel .dflag.fSN")].map(e => { const r = e.getBoundingClientRect(), f = getComputedStyle(e).backgroundImage; return { l: Math.round(r.width), h: Math.round(r.height), image: /svg/.test(f) }; });
       const textes = [...document.querySelectorAll("#ds-panel button")].map(e => e.textContent.replace(/\s+/g, " ").trim());
-      return { vh: innerHeight, doc: document.documentElement.scrollHeight, panneau: bas("#ds-panel"), pied: bas(".ds-foot"), tuiles, taches: document.querySelectorAll(".ds-tk").length, rang: !!document.querySelector(".ds-rang"), doublons: textes.filter(t => /R[ée]viser mes mots|Review my words/.test(t)).length, haut: document.querySelector(".ds-go") ? document.querySelector(".ds-go").getBoundingClientRect().top : 9999 };
+      return { vh: innerHeight, doc: document.documentElement.scrollHeight, panneau: bas("#ds-panel"), pied: bas(".ds-foot"), plus: bas(".ds-plus"), taches3: bas(".ds-tk3"), tuiles, etapes, tous: tous ? bouton(tous) : null, drapeauSN, taches: document.querySelectorAll(".ds-tk").length, rang: !!document.querySelector(".ds-rang"), doublons: textes.filter(t => /R[ée]viser mes mots|Review my words/.test(t)).length, haut: document.querySelector(".ds-go") ? document.querySelector(".ds-go").getBoundingClientRect().top : 9999 };
     });
     verifier(m.panneau !== null, nom + " : le salon n'apparait pas");
     if (m.panneau !== null) {
       verifier(m.doc <= m.vh + 2, nom + " : l'ecran defile (" + m.doc + " > " + m.vh + ")");
       verifier(m.panneau >= m.vh - 120, nom + " : le salon ne remplit pas l'ecran (bas a " + m.panneau + " sur " + m.vh + ")");
+      verifier(m.pied !== null && m.pied <= m.vh + 1, nom + " : le bas de l'ecran est coupe, le pied de page est a " + m.pied + " pour " + m.vh + " (les boutons du bas sont inaccessibles)");
+      verifier(m.plus !== null && m.plus <= m.vh + 1, nom + " : le bandeau Plus est coupe (bas a " + m.plus + " pour " + m.vh + ")");
+      verifier(m.taches3 === null || m.taches3 <= m.vh + 1, nom + " : les 3 taches du jour sont coupees (bas a " + m.taches3 + " pour " + m.vh + ")");
       verifier(m.rang, nom + " : le classement manque");
       verifier(m.doublons === 0, nom + " : doublon « Reviser mes mots »");
       if (lang === "fr") { verifier(m.taches === 3, nom + " : les 3 taches du jour manquent (" + m.taches + ")"); verifier(m.tuiles.join() === "bz,ex,en,wo", nom + " : ordre des parties inattendu (" + m.tuiles.join() + ")"); }
-      else verifier(m.tuiles.join() === "wo", nom + " : en anglais, seule la partie Wolof est attendue (" + m.tuiles.join() + ")");
+      else {
+        verifier(m.etapes.length >= 3, nom + " : en anglais, les etapes du parcours doivent etre de vrais boutons (" + m.etapes.length + ")");
+        verifier(m.etapes.every(e => e.h >= 40 && e.l >= 100 && e.bas <= m.vh), nom + " : les boutons d'etape sont trop petits ou coupes " + JSON.stringify(m.etapes.slice(0, 2)));
+        verifier(m.tous && m.tous.h >= 40, nom + " : le bouton « All Wolof lessons » manque ou est trop petit");
+      }
+      verifier(m.drapeauSN.length >= 1 && m.drapeauSN.every(d => d.image && d.l >= 16 && d.h >= 11), nom + " : le drapeau du Senegal doit etre une image visible (" + JSON.stringify(m.drapeauSN.slice(0, 2)) + ")");
     }
     verifier(err.length === 0, nom + " : erreurs de page : " + err.join(" | ").slice(0, 200));
     await c.close();

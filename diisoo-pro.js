@@ -595,9 +595,22 @@ function normaliserWolof(texte) {
     return avant + (v !== void 0 ? v : mot);
   });
 }
+function nettoyerTexteWolof(t) {
+  const avant = String(t || "");
+  const n = avant
+    .replace(/[\u200B-\u200D\uFEFF]/g, "")
+    .replace(/\u2026/g, "...")
+    .replace(/\s+([?!.,;:])/g, "$1")
+    .replace(/([?!])[?!]+/g, "$1")
+    .replace(/[^\p{L}\p{N}\s'\u2019?!.,;:\-]/gu, " ")
+    .replace(/\s+([?!.,;:])/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  return n || avant.replace(/\s+/g, " ").trim();
+}
 function chunkWolofText(texte, max) {
   const limite = max || 500;
-  let reste = normaliserWolof(texte).replace(/\s+/g, " ").trim();
+  let reste = nettoyerTexteWolof(normaliserWolof(texte));
   const morceaux = [];
   while (reste.length > limite) {
     const fenetre = reste.slice(0, limite);
@@ -610,6 +623,64 @@ function chunkWolofText(texte, max) {
   if (reste) morceaux.push(reste);
   return morceaux;
 }
+function coupeParasites(x, sr, lettres, texte) {
+  if (!lettres || lettres > 24 || /(?:^|[^\p{L}])\p{L}(?:-\p{L}){2,}/u.test(String(texte || ""))) return null;
+  const fr = Math.max(1, Math.round(sr * 0.02)), nf = Math.floor(x.length / fr);
+  if (nf < 10) return null;
+  const rms = new Float32Array(nf);
+  for (let i = 0; i < nf; i++) { let a = 0; for (let j = i * fr, e = j + fr; j < e; j++) a += x[j] * x[j]; rms[i] = Math.sqrt(a / fr); }
+  const tri = Array.from(rms).sort((a, b) => a - b);
+  const seuil = Math.max(0.004, tri[Math.floor(nf * 0.95)] * 0.08);
+  const parle = (i) => rms[i] >= seuil;
+  let f0 = 0; while (f0 < nf && !parle(f0)) f0++;
+  if (f0 >= nf) return null;
+  const rafales = []; let a = f0, dernier = f0, silence = 0;
+  for (let i = f0 + 1; i < nf; i++) {
+    if (parle(i)) { dernier = i; silence = 0; }
+    else if (++silence >= 15 && a >= 0) { rafales.push([a, dernier]); a = -1; }
+    if (a < 0 && parle(i)) a = i;
+  }
+  if (a >= 0) rafales.push([a, dernier]);
+  const E = 0.095 * lettres + 0.25, limite = 1.3 * E + 0.25;
+  const duree = (fin) => (fin + 1 - f0) * 0.02;
+  if (duree(rafales[rafales.length - 1][1]) <= limite) return null;
+  let coupe = -1;
+  for (const r of rafales) { const d = duree(r[1]); if (d >= 0.6 * E && d <= limite) { coupe = r[1]; break; } }
+  if (coupe < 0) {
+    const lisse = (i) => (rms[i - 1] + rms[i] + rms[i + 1]) / 3;
+    const debut = f0 + Math.ceil(0.75 * E / 0.02), fin = Math.min(nf - 2, f0 + Math.floor(limite / 0.02));
+    const voix = Array.from(rms).filter((v) => v >= seuil).sort((p, q) => p - q), mediane = voix[Math.floor(voix.length / 2)] || seuil;
+    let mini = 1e9, im = -1;
+    for (let i = Math.max(1, debut); i <= fin; i++) { const v = lisse(i); if (v < mini) { mini = v; im = i; } }
+    coupe = (im > 0 && mini < 0.45 * mediane) ? im : f0 + Math.ceil((1.1 * E + 0.2) / 0.02);
+  }
+  const fin = Math.min(x.length, (coupe + 1) * fr + Math.round(sr * 0.05));
+  return fin < x.length - fr ? fin : null;
+}
+function nettoyerParasites(buf, texte) {
+  try {
+    if (!buf || !buf.length) return buf;
+    const lettres = (String(texte || "").match(/\p{L}/gu) || []).length;
+    const fin = coupeParasites(buf.getChannelData(0), buf.sampleRate, lettres, texte);
+    if (!fin) return buf;
+    const sortie = contexteAudio().createBuffer(buf.numberOfChannels, fin, buf.sampleRate);
+    const fondu = Math.min(fin, Math.round(buf.sampleRate * 0.1));
+    for (let c = 0; c < buf.numberOfChannels; c++) {
+      const src = buf.getChannelData(c), dst = sortie.getChannelData(c);
+      dst.set(src.subarray(0, fin));
+      for (let i = 0; i < fondu; i++) dst[fin - 1 - i] *= i / fondu;
+    }
+    console.info("Diisoo voix : parasite coupe", String(texte).slice(0, 30), (buf.length / buf.sampleRate).toFixed(2) + "s ->", (fin / buf.sampleRate).toFixed(2) + "s");
+    return sortie;
+  } catch (e) {
+    return buf;
+  }
+}
+async function decoderPourLangue(ab, langue, texte) {
+  const b = await decoder(ab);
+  return langue === "wo" ? nettoyerParasites(b, texte) : b;
+}
+window.DiisooVoixNette = { coupe: coupeParasites, texte: nettoyerTexteWolof };
 const DOSSIER_AUDIO = { wo: "audio/wolof/", en: "audio/en/" };
 const DELAI_SECOURS = 3e3;
 const CLIENT_URL = "https://cdn.jsdelivr.net/npm/@gradio/client@2.9.0/dist/index.min.js";
@@ -888,7 +959,7 @@ function preparerUn(cle, langue, texte, voixNom, texteChemin) {
   const principal = (async () => {
     const hash = await hashTexte(cle);
     const d = await obtenirDonnees(cle, hash, langue, texte, voixNom);
-    const buf = await decoder(d.data.slice(0));
+    const buf = await decoderPourLangue(d.data.slice(0), langue, texte);
     tamponsRAM.set(cle, buf);
     return buf;
   })();
@@ -980,7 +1051,7 @@ async function prechargerVoix(textes, langue, voixNom) {
     const d = rec ? await donneesDeIDB(rec) : null;
     if (d) {
       try {
-        tamponsRAM.set(it.cle, await decoder(d.data.slice(0)));
+        tamponsRAM.set(it.cle, await decoderPourLangue(d.data.slice(0), langue, it.cle));
         continue;
       } catch (error) {
         console.error("Erreur Audio Diisoo :", error);
@@ -1000,7 +1071,7 @@ async function prechargerVoix(textes, langue, voixNom) {
         if (!it || !row.audio_base64) continue;
         const d = await depaqueter(row.audio_base64, row.mime);
         idbPut(it.h, d);
-        tamponsRAM.set(it.cle, await decoder(d.data.slice(0)));
+        tamponsRAM.set(it.cle, await decoderPourLangue(d.data.slice(0), langue, it.cle));
       }
     } catch (error) {
       console.error("Erreur Audio Diisoo :", error);

@@ -23,7 +23,7 @@
     ".ds{display:flex;flex-direction:column;gap:8px;width:100%;flex:1 1 auto;color:#F6F1E7;text-align:left}" +
     ".ds button{font-family:inherit;margin:0;cursor:pointer}" +
     ".ds-hello{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
-    ".ds-hello b{display:block;font-size:19px;line-height:1.15;font-weight:800}.ds-hello small{display:block;font-size:11px;color:#C9BFA8;font-weight:700;letter-spacing:.02em}" +
+    ".ds-hello>div:first-child{min-width:0;flex:1 1 auto}.ds-hello b{display:block;font-size:17px;line-height:1.15;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-hello small{display:block;font-size:11px;color:#C9BFA8;font-weight:700;letter-spacing:.02em}" +
     ".ds-pill{display:flex;gap:5px;flex:none}.ds-pill span,.ds-pill button{font-size:11px;font-weight:700;color:#A69C86;padding:4px 8px;border-radius:999px;border:1px solid #25304F;white-space:nowrap;background:none}" +
     ".ds-pill button.ds-rang{color:#F3A94E;border-color:rgba(243,169,78,.45);background:rgba(243,169,78,.08);font-weight:800}" +
     ".ds-go{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;border:0;border-radius:18px;padding:10px 14px;background:linear-gradient(135deg,#E1693F,#F3A94E);color:#1A0F06;text-align:left}" +
@@ -48,6 +48,10 @@
     "@media (min-height:720px){.ds-t{gap:9px;padding:12px}.ds-t b{flex-direction:column;align-items:flex-start;gap:6px;font-size:15px}.ds-t b u{font-size:30px;line-height:1}.ds-bar{height:6px}.ds-bar>span{height:6px}}" +
     ".ds-t small{display:block;font-size:10.5px;color:#A69C86;line-height:1.2}" +
     ".ds-bar{display:block;height:4px;border-radius:4px;background:#2A3450;overflow:hidden}.ds-bar>span{display:block;height:4px;background:#F3A94E}" +
+    ".ds-st{min-height:50px!important;padding:6px 10px!important;gap:5px!important;border-color:#2F7D55;background:#10261A}.ds-st.cur{border-color:#F3A94E;background:#241D0C;box-shadow:0 0 0 1px rgba(243,169,78,.55)}.ds-st.ok{border-color:#2F7D55;background:#123222}.ds-st b{flex-direction:row!important;align-items:center!important;gap:8px!important;font-size:14px!important}.ds-st b u{font-size:17px!important}.ds-st .ds-bar,.ds-st .ds-bar>span{height:4px!important}.ds-st .ds-bar>span{background:#1FB46A}.ds-st.cur .ds-bar>span{background:#F3A94E}" +
+    "@media (max-height:700px){.ds-en .ds-path{display:none}.ds-en .ds-g{grid-auto-rows:minmax(44px,1fr)}.ds-en .ds-st{min-height:44px!important;padding:4px 10px!important}.ds-en .ds-all{min-height:42px}}" +
+    "@media (max-width:420px){.ds-pill>span:nth-of-type(2){display:none}}" +
+    ".ds-all{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;border:0;background:#0E8A4A;color:#fff;font-size:15px;font-weight:800;box-shadow:0 2px 0 #086b39}.ds-all .dflag{font-size:20px}" +
     ".ds-plus{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid #6B5A2A;background:#241D0C;color:#F3C77A;font-size:12px;font-weight:800;text-align:left}" +
     ".ds-plus span{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(243,199,122,.16)}" +
     ".ds-foot{margin:0;text-align:center;font-size:10.5px;font-weight:700;color:#8C8064}";
@@ -149,10 +153,11 @@
       }
     } catch (e) {}
     var T = EN
-      ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", etape: "Step ", sur: " of ", chemin: "Your Wolof path", etapes: " steps", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", foot: "🏢 A product of ABC-GLOBAL" }
-      : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", etape: "Étape ", sur: " sur ", chemin: "Ton parcours Anglais", etapes: " étapes", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", foot: "🏢 Un produit ABC-GLOBAL" };
+      ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", etape: "Step ", sur: " of ", chemin: "Your Wolof path", etapes: " steps", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", tous: "All Wolof lessons", foot: "🏢 A product of ABC-GLOBAL" }
+      : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", etape: "Étape ", sur: " sur ", chemin: "Ton parcours Anglais", etapes: " étapes", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", tous: "", foot: "🏢 Un produit ABC-GLOBAL" };
     var tuiles = EN
-      ? '<button type="button" class="ds-t" data-a="wo" style="grid-column:1/-1"><b><u>🇸🇳</u>' + T.wo + '</b><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>'
+      ? ici.map(function (t) { var av = part(t, vu); return '<button type="button" class="ds-t ds-st' + (av >= 1 ? " ok" : t === suite ? " cur" : "") + '" data-a="etape" data-id="' + esc(t.id) + '"><b><u>' + (av >= 1 ? "✅" : "🇸🇳") + '</u>' + esc(t.titre) + '</b><span class="ds-bar"><span style="width:' + pe(av) + '%"></span></span></button>'; }).join("") +
+        '<button type="button" class="ds-all" data-a="wo">🇸🇳 ' + T.tous + ' ›</button>'
       : '<button type="button" class="ds-t" data-a="bz"><b><u>💼</u>Business</b><span class="ds-bar"><span style="width:' + pe(aBz) + '%"></span></span></button>' +
         '<button type="button" class="ds-t" data-a="ex"><b><u>✈️</u>Examens</b><small>IELTS · TOEFL · TOEIC</small></button>' +
         '<button type="button" class="ds-t" data-a="en"><b><u>📚</u>Anglais</b><span class="ds-bar"><span style="width:' + pe(aEn) + '%"></span></span></button>' +
@@ -174,6 +179,7 @@
     var p = $("ds-panel");
     if (!p) { p = document.createElement("div"); p.id = "ds-panel"; p.className = "ds"; dash.appendChild(p); }
     if (derniere !== html || !p.firstChild) { p.innerHTML = html; derniere = html; }
+    p.classList.toggle("ds-en", !!EN);
     p.dataset.suite = suite.id;
     document.body.classList.add("ds-on");
   }
@@ -182,6 +188,7 @@
     var b = ev.target && ev.target.closest ? ev.target.closest("#ds-panel [data-a]") : null; if (!b) return;
     var a = b.getAttribute("data-a");
     if (a === "suite") { var t = etapes().filter(function (x) { return x.id === $("ds-panel").dataset.suite; })[0]; if (t) lancerAnglais(t); }
+    else if (a === "etape") { var id = b.getAttribute("data-id"), e2 = etapes().filter(function (x) { return x.id === id; })[0]; if (e2) lancerAnglais(e2); }
     else if (a === "rev") appeler("openRevision");
     else if (a === "dis") { var d = $("dg-open"); if (d) d.click(); }
     else if (a === "en") appeler("openGeneralModule");

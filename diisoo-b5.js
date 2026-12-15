@@ -3052,7 +3052,7 @@ try{
       '<div class="dsn-c"><div class="dsn-lab">Mot</div>' + jauge(i + 1, n) +
       (S.key !== "general" && w.wo ? '<div class="dsn-wo">🇸🇳 ' + esc(w.wo) + '</div>' : "") +
       '<div class="dsn-big">' + esc(w.en) + '</div><div class="dsn-fr">' + esc(w.fr || "") + '</div>' +
-      (S.key === "general" && w.wo ? '<div class="dsn-fr" style="color:#5FC98F">🗣️ ' + esc(w.wo) + '</div>' : "") +
+      (S.key === "general" && w.wo ? '<div class="dsn-fr" style="color:#5FC98F">🇸🇳 ' + esc(w.wo) + '</div>' : "") +
       '<div class="dsn-orb" id="dsn-orb" role="img" aria-label="Micro">🔊</div><div class="dsn-msg" id="dsn-msg">Écoute...</div><div id="dsn-heard" class="dsn-fr"></div></div>' +
       '<div class="dsn-row"><button class="dsn-b" type="button" id="dsn-skip">Passer</button><button class="dsn-b" type="button" id="dsn-again">🔁 Réécouter</button></div>';
     liens();
