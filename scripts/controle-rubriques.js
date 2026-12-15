@@ -10,7 +10,7 @@ const srv = http.createServer((q, r) => { let f = path.join(R, decodeURIComponen
   await p.addInitScript(() => { try { localStorage.setItem("diisoo_profile", JSON.stringify({ first_name: "Awa", last_name: "Fall", email: null, phone: null })); localStorage.setItem("diisoo_tuto_seen", "true"); localStorage.setItem("diisoo_entree2_nouveau", "0"); localStorage.setItem("diisoo_tiers", JSON.stringify({ general: { unlocked: 3, pts: 0 }, wolof: { unlocked: 3, pts: 0 }, business: { unlocked: 3, pts: 0 }, ielts: { unlocked: 3, pts: 0 } })); } catch (e) {} });
   await p.goto("http://localhost:8773/"); await p.waitForTimeout(6000);
   await p.evaluate(() => window.openGeneralModule()); await p.waitForTimeout(800);
-  const attendu = { 1: { n: 8, g: ["Moi et les miens", "Voyage et tourisme"] }, 2: { n: 19, g: ["Travail et études", "La vie courante", "Voyage et tourisme", "Services et démarches"] }, 3: { n: 14, g: ["Travail et projets", "Voyage et tourisme"] } };
+  const attendu = { 1: { n: 8, g: ["Moi et les miens", "Voyage et tourisme"] }, 2: { n: 19, g: ["Travail et études", "La vie courante", "Voyage et tourisme", "Services et démarches"] }, 3: { n: 15, g: ["Travail et projets", "Voyage et tourisme"] } };
   const place = { "Travail et études": ["Travail & routine", "Études & école", "Freelance"], "La vie courante": ["Achats & argent", "Santé & urgences", "Logement", "Fêtes & événements"], "Voyage et tourisme": ["Voyage & transport", "Réserver un hôtel"], "Services et démarches": ["Banque", "Téléphone", "Administration"] };
   for (const L of [1, 2, 3]) {
     await p.evaluate(L => { const bs = [...document.querySelectorAll("#screen-general button")].filter(x => /Débutant|Intermédiaire|Avancé/.test(x.textContent)); bs[L - 1] && bs[L - 1].click(); }, L);

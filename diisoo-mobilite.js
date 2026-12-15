@@ -174,7 +174,41 @@
       { q: "Someone is waiting ___ me outside.", o: ["to", "at", "for"], a: 2, why: "On dit « wait for » : waiting for me." }
     ]
   };
-  var THEMES = [T1, T2, T3, T4, T5];
+  var T6 = {
+    id: "visa-difficile", title: "Mobilité : répondre quand c'est difficile",
+    vocab: [
+      { en: "Sorry, I did not hear you", fr: "Pardon, je ne vous ai pas entendu", wo: "Baal ma, dégguma la" },
+      { en: "Could you speak a little louder?", fr: "Pouvez-vous parler un peu plus fort ?", wo: "Ndax mën nga wax ak baat bu gën a kawe tuuti ?" },
+      { en: "What does that word mean?", fr: "Que veut dire ce mot ?", wo: "Lan la baat boobu di tekki ?" },
+      { en: "I am a little nervous", fr: "Je suis un peu nerveux", wo: "Dama tiit tuuti" },
+      { en: "Let me correct my answer", fr: "Permettez-moi de corriger ma réponse", wo: "Bàyyil ma jubanti sama tontu" },
+      { en: "I meant to say two years", fr: "Je voulais dire deux ans", wo: "Dama bëggoon a wax ñaari at" },
+      { en: "Let me give you an example", fr: "Laissez-moi vous donner un exemple", wo: "Bàyyil ma jox la ab misaal" },
+      { en: "I did not catch the last word", fr: "Je n'ai pas saisi le dernier mot", wo: "Dégguma baat bu mujj bi" },
+      { en: "I need a few seconds", fr: "Il me faut quelques secondes", wo: "May ma ay saa tuuti" },
+      { en: "Please let me finish", fr: "Laissez-moi terminer, s'il vous plaît", wo: "Bàyyil ma jeexal, su la neexee" },
+      { en: "I am still learning English", fr: "J'apprends encore l'anglais", wo: "Maa ngi jàng àngale ba léegi" },
+      { en: "Thank you for your patience", fr: "Merci de votre patience", wo: "Jërëjëf ci sa muñ" }
+    ],
+    dialogue: [
+      { who: "A", en: "Where did you study English?", fr: "Où avez-vous étudié l'anglais ?" },
+      { who: "B", en: "Sorry, I did not hear you. Could you speak a little louder?", fr: "Pardon, je ne vous ai pas entendu. Pouvez-vous parler un peu plus fort ?" },
+      { who: "A", en: "Where did you study English?", fr: "Où avez-vous étudié l'anglais ?" },
+      { who: "B", en: "In Thiès. I am a little nervous.", fr: "À Thiès. Je suis un peu nerveux." },
+      { who: "A", en: "Do not worry. How long did you study?", fr: "Ne vous inquiétez pas. Combien de temps avez-vous étudié ?" },
+      { who: "B", en: "Two years. No, I meant to say three years.", fr: "Deux ans. Non, je voulais dire trois ans." },
+      { who: "A", en: "That is fine. Take your time.", fr: "C'est bien. Prenez votre temps." },
+      { who: "B", en: "Thank you for your patience.", fr: "Merci de votre patience." }
+    ],
+    quiz: [
+      { q: "I am still ___ English.", o: ["learn", "learning", "learned"], a: 1, why: "« Still » + forme en -ing : I am still learning." },
+      { q: "Sorry, I did not ___ you.", o: ["hear", "heard", "hearing"], a: 0, why: "Après « did not », verbe de base : did not hear." },
+      { q: "I meant to ___ three years.", o: ["saying", "said", "say"], a: 2, why: "Après « to », verbe de base : meant to say." },
+      { q: "Let me ___ my answer.", o: ["correcting", "correct", "corrected"], a: 1, why: "Après « let me », verbe de base : let me correct." },
+      { q: "Thank you for your ___.", o: ["patient", "patiently", "patience"], a: 2, why: "Après « your », un nom : your patience." }
+    ]
+  };
+  var THEMES = [T1, T2, T3, T4, T5, T6];
   var essais = 0;
   function poser() {
     var G; try { G = typeof GENERAL_THEMES !== "undefined" ? GENERAL_THEMES : null; } catch (e) { G = null; }
