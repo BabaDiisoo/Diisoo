@@ -33,6 +33,7 @@
     ".ds-path{display:flex;flex-direction:column;gap:4px}" +
     ".ds-path p{margin:0;display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#C9BFA8}" +
     ".ds-path p span{color:#F3A94E}" +
+    ".ds-en .ds-seg{display:none}" +
     ".ds-seg{display:flex;gap:3px}.ds-seg i{flex:1;height:7px;border-radius:4px;background:#2A3450}.ds-seg i.f{background:#5FC98F}.ds-seg i.c{background:#F3A94E}" +
     ".ds-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
     ".ds-chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;font-size:12px;font-weight:700;text-align:left;line-height:1.2}" +
