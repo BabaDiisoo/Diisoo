@@ -89,7 +89,7 @@
     w.appendChild(ui.bouton("", '<span class="ie-n">⏱ Test blanc (format réduit)</span><div class="ie-s">15 minutes · lecture, écoute, écriture · une seule écoute</div>', blanc));
     w.appendChild(ui.bouton("", '<span class="ie-n">📋 Test complet modèle</span><div class="ie-s">Au nombre de questions de la structure officielle · sans chrono · 8 types de questions</div>', complet));
     if (h.length) { var d = h[h.length - 1]; w.appendChild(el("div", "ie-note", "Dernier test blanc : " + d.p + " % · niveau estimé " + K.niveau(d.p))); }
-    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.ui.accueil(); }));
+    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.fermer(); }));
   }
   function format() {
     ui.vider(); ui.entete("Format Duolingo English Test", accueil); var w = ui.racine();

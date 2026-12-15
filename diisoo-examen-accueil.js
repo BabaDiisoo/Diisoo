@@ -43,7 +43,8 @@
     "#ie-ov .xo-grid>button.xo-carte .xo-s{-webkit-line-clamp:3}" +
     "#ie-ov .xo-grid>button.xo-ret{grid-column:1/-1;flex-direction:row;min-height:44px;align-items:center;font-weight:800;color:#7FD9A8;border:1px solid #3FAE74;background:#10251A}" +
     "#ie-ov button.ie-p .ie-s{color:#FFE7DA}" +
-    "#ie-ov .xo-grid.xo-long>button{min-height:72px}" +
+    "#ie-ov .xo-grid.xo-long>button{min-height:64px;padding:8px 10px 8px 12px;gap:2px}" +
+    "#ie-ov .xo-grid.xo-long .xo-i{font-size:18px}" +
     "#ie-ov .xo-grid.xo-long .xo-s{-webkit-line-clamp:1}" +
     "#ie-ov .xo-grid.xo-long>button.xo-hero{min-height:60px}";
 

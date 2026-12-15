@@ -41,9 +41,14 @@
       var w = U.racine();
       w.appendChild(el("p", "", "Conditions d'examen : chrono, une seule écoute, pas de pause. Choisis ta simulation."));
       w.appendChild(pasBouton(accueil));
-      TYPES.forEach(function (t) {
-        w.appendChild(bouton(t[0] === "complet" ? "ie-p" : "", '<div class="ie-n">' + t[1] + '</div><div class="ie-s">' + t[2] + "</div>", function () { lancer(t[0]); }));
-      });
+      /* rangement en tiroirs : l'examen complet, puis une epreuve a la fois, puis Life Skills (tout visible sans derouler) */
+      var COURT = { listening: ["Écoute", "1 écoute, chrono"], reading: ["Lecture", "Chrono"], writing: ["Écriture", "Task 2, 40 min"], "lsk-a1-": ["A1", "Écoute"], "lsk-a2-": ["A2", "Écoute"], "lsk-b1-": ["B1", "Écoute"] };
+      function rangee() { var g = el("div", ""); g.style.cssText = "display:grid;grid-template-columns:repeat(3,1fr);gap:8px"; return g; }
+      function mini(t) { var c = COURT[t[0]]; var b = bouton("", '<div class="ie-n">' + c[0] + '</div><div class="ie-s">' + c[1] + "</div>", function () { lancer(t[0]); }); b.style.padding = "10px 10px"; b.style.minHeight = "58px"; return b; }
+      TYPES.forEach(function (t) { if (t[0] === "complet") w.appendChild(bouton("ie-p", '<div class="ie-n">' + t[1] + '</div><div class="ie-s">' + t[2] + "</div>", function () { lancer(t[0]); })); });
+      var r1 = rangee(); TYPES.forEach(function (t) { if (!/^lsk-|^complet$/.test(t[0])) r1.appendChild(mini(t)); }); w.appendChild(r1);
+      var lab = el("div", "ie-note", "Life Skills : écoute, sans note"); lab.style.fontWeight = "800"; w.appendChild(lab);
+      var r2 = rangee(); TYPES.forEach(function (t) { if (/^lsk-/.test(t[0])) r2.appendChild(mini(t)); }); w.appendChild(r2);
       var h = histoLire().slice(-5).reverse();
       if (h.length) {
         w.appendChild(el("h2", "", "Tes dernières simulations"));

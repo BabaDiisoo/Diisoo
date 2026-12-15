@@ -73,7 +73,7 @@
     });
     w.appendChild(el("div", "ie-note", "Pas sûr de ton niveau ? Fais d'abord le test d'entrée de 12 questions (environ 5 minutes), puis choisis. Si les exercices sont trop faciles, passe au niveau suivant. Estimation Diisoo, pas une note Cambridge."));
     if (K.entree) w.appendChild(ui.bouton("", '<span class="ie-n">🧭 Test d\'entrée · 12 questions</span><div class="ie-s">' + (K.entreeNiv ? K.entreeNiv("cambridge") : "5 minutes pour estimer ton niveau") + "</div>", function () { K.entree("cambridge", choix); }));
-    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.ui.accueil(); }));
+    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.fermer(); }));
   }
   var METH = {
     b2: [
@@ -123,7 +123,7 @@
     if (niv !== "b2") w.appendChild(ui.bouton("", '<span class="ie-n">⏱ Examen blanc (format réduit)</span><div class="ie-s">Reading & Writing ' + N.rw + " min · Listening " + N.li + " min · une seule écoute</div>", function () { menuBlanc(niv); }));
     if (h.length) { var d = h[h.length - 1]; w.appendChild(el("div", "ie-note", "Dernier examen blanc : " + ui.esc(d.t) + " · " + d.p + " % · niveau estimé " + K.niveau(d.p))); }
     w.appendChild(ui.bouton("ie-x", "Changer de niveau Cambridge", function () { choix(); }));
-    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.ui.accueil(); }));
+    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.fermer(); }));
   }
   function format(niv) {
     var N = NIV[niv]; ui.vider(); ui.entete("Format " + N.nom, function () { accueil(niv); }); var w = ui.racine();

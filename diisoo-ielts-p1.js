@@ -40,7 +40,9 @@
     "#ie-ov .ie-top{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
     "#ie-ov button{font:inherit;color:inherit;text-align:left;border-radius:16px;border:1px solid #1E2740;background:#141A2B;padding:12px 14px;min-height:48px}" +
     "#ie-ov button:active{border-color:#E1693F}" +
-    "#ie-ov .ie-x{min-height:40px;padding:8px 14px;text-align:center}" +
+    "#ie-ov .ie-x{min-height:44px;padding:8px 14px;text-align:center}" +
+    "#ie-ov .ie-top{position:sticky;top:0;z-index:3;background:#0B0F1C;padding:4px 0 8px;margin-top:-4px}" +
+    "#ie-ov .ie-top .ie-x{white-space:nowrap;flex-shrink:0}" +
     "#ie-ov .ie-p{background:linear-gradient(135deg,#C2542D,#E1693F);border:0;font-weight:800;text-align:center}" +
     "#ie-ov .ie-p[disabled]{opacity:.45}" +
     "#ie-ov .ie-n{font-weight:800;font-size:15px}" +
@@ -77,21 +79,28 @@
   function vider() { w.innerHTML = ""; if (ov) ov.scrollTop = 0; }
   function entete(titre, retour) {
     var t = el("div", "ie-top"); t.appendChild(el("h2", "", titre));
-    var b = el("button", "ie-x", retour ? "← Retour" : "Fermer"); b.onclick = retour || fermer; t.appendChild(b); w.appendChild(t);
+    var b = el("button", "ie-x", "← Retour"); b.onclick = retour || fermer; t.appendChild(b); w.appendChild(t);
   }
   function bouton(cls, html, fn) { var b = el("button", cls, html); b.type = "button"; b.onclick = fn; return b; }
 
   /* ---------- données ---------- */
+  /* connexion lente : apres 2,5 s on affiche le contenu de secours au lieu d'un ecran blanc */
+  function avecDelai(p, ms, secours) {
+    return new Promise(function (res) {
+      var fini = false, t = setTimeout(function () { if (!fini) { fini = true; res(secours); } }, ms);
+      p.then(function (v) { if (!fini) { fini = true; clearTimeout(t); res(v); } }, function () { if (!fini) { fini = true; clearTimeout(t); res(secours); } });
+    });
+  }
   function chargerCatalogue() {
     var c = sb();
     if (!c) return Promise.resolve({ exams: EXAMS_SECOURS, objectifs: OBJECTIFS_SECOURS });
-    return Promise.all([
+    return avecDelai(Promise.all([
       c.from("ielts_exam_types").select("code,nom,objectif,competences,resultat,ordre").order("ordre"),
       c.from("ielts_goals").select("code,libelle,exams,ordre").order("ordre")
     ]).then(function (r) {
       var e = r[0].data, g = r[1].data;
       return { exams: e && e.length ? e : EXAMS_SECOURS, objectifs: g && g.length ? g : OBJECTIFS_SECOURS };
-    }).catch(function () { return { exams: EXAMS_SECOURS, objectifs: OBJECTIFS_SECOURS }; });
+    }).catch(function () { return { exams: EXAMS_SECOURS, objectifs: OBJECTIFS_SECOURS }; }), 2500, { exams: EXAMS_SECOURS, objectifs: OBJECTIFS_SECOURS });
   }
 
   /* ---------- écran 1 : accueil / catalogue ---------- */

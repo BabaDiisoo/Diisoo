@@ -159,7 +159,7 @@
     w.appendChild(el("p", "ie-n", "Étape 3 · Te tester"));
     w.appendChild(ui.bouton("", '<span class="ie-n">⏱ Examen blanc (Writing, Reading, Listening)</span><div class="ie-s">Writing 40 min · Reading 27 min · Listening 35 min · une seule écoute</div>', menuBlanc));
     if (h.length) { var d = h[h.length - 1]; w.appendChild(el("div", "ie-note", "Dernier examen blanc : " + d.p + " % · niveau estimé " + K.niveau(d.p))); }
-    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.ui.accueil(); }));
+    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.fermer(); }));
   }
   function format() {
     ui.vider(); ui.entete("Format PTE Academic", accueil); var w = ui.racine();

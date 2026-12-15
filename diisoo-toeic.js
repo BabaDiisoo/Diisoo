@@ -44,7 +44,7 @@
     w.appendChild(el("p", "ie-n", "Étape 3 · Te tester"));
     w.appendChild(ui.bouton("", '<span class="ie-n">⏱ Examen blanc (format réduit au tiers)</span><div class="ie-s">Listening 14 min · Reading 25 min · une seule écoute</div>', menuBlanc));
     if (h.length) { var d = h[h.length - 1]; w.appendChild(el("div", "ie-note", "Dernier examen blanc : " + ui.esc(d.t) + " · " + d.p + " % · niveau estimé " + K.niveau(d.p))); }
-    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.ui.accueil(); }));
+    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.fermer(); }));
   }
   function formatEcran() {
     ui.vider(); ui.entete("Format TOEIC Listening & Reading", accueil); var w = ui.racine();

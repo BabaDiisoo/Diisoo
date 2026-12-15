@@ -245,7 +245,7 @@
     if (h.length) {
       var d = h[h.length - 1]; w.appendChild(el("div", "ie-note", "Dernier examen blanc : " + ui.esc(d.t) + " · " + (d.p != null ? d.p + " % · niveau estimé " + niveau(d.p) : "terminé")));
     }
-    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { retourIelts(); }));
+    w.appendChild(ui.bouton("ie-x", "← Tous les examens", function () { window.DiisooIelts.fermer(); }));
   }
   function formatEcran() {
     ui.vider(); ui.entete("Format TOEFL iBT 2026", accueil); var w = ui.racine();
