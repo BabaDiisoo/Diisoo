@@ -1,4 +1,4 @@
-/* diisoo-mobilite.js v2 : themes « Mobilité : dossier et rendez-vous » et « Mobilité : entretien consulaire » (Anglais, niveau 3), a la suite du theme « Mobilite & Entretiens ».
+/* diisoo-mobilite.js v3 : themes « Mobilité : dossier et rendez-vous », « Mobilité : entretien consulaire » et « Mobilité : études à l'étranger » (Anglais, niveau 3), a la suite du theme « Mobilite & Entretiens ».
  * Wolof des 12 expressions de chaque theme : corrige et valide par Babacar (15 dec 2026). Dialogue et quiz : sans wolof (rien n'est ecrit sans validation).
  * Ne modifie aucune phrase existante : ajoute un theme, une seule fois. Interrupteur : ?mobilite=0 */
 (function () {
@@ -72,7 +72,41 @@
       { q: "That is ___.", o: ["correctly", "corrects", "correct"], a: 2, why: "Après « is », un adjectif : correct." }
     ]
   };
-  var THEMES = [T1, T2];
+  var T3 = {
+    id: "visa-etudes", title: "Mobilité : études à l'étranger",
+    vocab: [
+      { en: "I would like to apply to this university", fr: "Je voudrais postuler à cette université", wo: "Bëgg naa bindu ci iniwersite bii" },
+      { en: "Here is my admission letter", fr: "Voici ma lettre d'admission", wo: "Sama bataaxalu nangu bi mo ngi nii" },
+      { en: "My course lasts two years", fr: "Ma formation dure deux ans", wo: "Sama njàng bi dina jël ñaari at" },
+      { en: "What are the tuition fees?", fr: "Quels sont les frais de scolarité ?", wo: "Ñaata la frais njàng yi ?" },
+      { en: "I have a scholarship", fr: "J'ai une bourse", wo: "Am naa burs" },
+      { en: "My family will help me pay", fr: "Ma famille m'aidera à payer", wo: "Sama njaboot dina ma dimbali ci fey gi" },
+      { en: "I would like to live on campus", fr: "Je voudrais habiter sur le campus", wo: "Bëgg naa dëkk ci campus bi" },
+      { en: "Where is the student residence?", fr: "Où est la résidence étudiante ?", wo: "Fan la residansu ndongo yi nekk ?" },
+      { en: "I have my school certificates", fr: "J'ai mes diplômes et mes relevés de notes", wo: "Am naa sama diplom yi ak sama kayitu not yi" },
+      { en: "My English level is B1", fr: "Mon niveau d'anglais est B1", wo: "Sama niwo ci àngale mooy B1" },
+      { en: "I want to come back and work in Senegal", fr: "Je veux revenir travailler au Sénégal", wo: "Bëgg naa dellusi liggéey ci Senegaal" },
+      { en: "When does the semester start?", fr: "Quand commence le semestre ?", wo: "Kañ la semestar bi di tàmbali ?" }
+    ],
+    dialogue: [
+      { who: "A", en: "Which course would you like to follow?", fr: "Quelle formation voudriez-vous suivre ?" },
+      { who: "B", en: "I would like to follow a course in management.", fr: "Je voudrais suivre une formation en gestion." },
+      { who: "A", en: "How will you pay the tuition fees?", fr: "Comment paierez-vous les frais de scolarité ?" },
+      { who: "B", en: "I have a scholarship, and my family will help me.", fr: "J'ai une bourse, et ma famille m'aidera." },
+      { who: "A", en: "Where will you live?", fr: "Où habiterez-vous ?" },
+      { who: "B", en: "I would like to live on campus. Where is the student residence?", fr: "Je voudrais habiter sur le campus. Où est la résidence étudiante ?" },
+      { who: "A", en: "It is near the library. Do you have your admission letter?", fr: "Elle est près de la bibliothèque. Avez-vous votre lettre d'admission ?" },
+      { who: "B", en: "Yes, here is my admission letter.", fr: "Oui, voici ma lettre d'admission." }
+    ],
+    quiz: [
+      { q: "I would like to ___ to this university.", o: ["applying", "apply", "applied"], a: 1, why: "« Would like to » + verbe de base : would like to apply." },
+      { q: "What are the tuition ___?", o: ["fee", "feet", "fees"], a: 2, why: "Les frais de scolarité sont au pluriel : tuition fees." },
+      { q: "I have a ___.", o: ["scholarship", "scholar", "scholarly"], a: 0, why: "« Scholarship » = bourse." },
+      { q: "I would like to live ___ campus.", o: ["in", "at", "on"], a: 2, why: "On dit « on campus »." },
+      { q: "When does the semester ___?", o: ["start", "starts", "starting"], a: 0, why: "Après « does », verbe de base : does the semester start." }
+    ]
+  };
+  var THEMES = [T1, T2, T3];
   var essais = 0;
   function poser() {
     var G; try { G = typeof GENERAL_THEMES !== "undefined" ? GENERAL_THEMES : null; } catch (e) { G = null; }

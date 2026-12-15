@@ -1,4 +1,4 @@
-/* Controle des themes « Mobilité : dossier et rendez-vous » et « Mobilité : entretien consulaire » (Anglais, niveau 3) : places juste apres « Mobilite & Entretiens », dans l'ordre,
+/* Controle des themes « Mobilité : dossier et rendez-vous », « entretien consulaire » et « études à l'étranger » (Anglais, niveau 3) : places juste apres « Mobilite & Entretiens », dans l'ordre,
    12 expressions chacun avec le wolof valide mot pour mot, dialogue de 8 lignes sans wolof non valide, 5 questions dont la bonne reponse n'est pas toujours au meme rang, visibles sur l'ecran du niveau 3 sans derouler.
    Utilisation : node scripts/controle-mobilite.js (depuis la racine du depot). Variable MOB0=1 : charge la page avec ?mobilite=0 (le controle doit alors echouer). */
 const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
@@ -6,7 +6,8 @@ const R = path.resolve(__dirname, ".."), CAP = process.env.CAPTURE;
 const T = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml" };
 const ATTENDUS = [
   { id: "visa-dossier", titre: "Mobilité : dossier et rendez-vous", wo: ["Sama bataaxalu rendez-vous bi mo ngi nii", "Sama dokimaa yépp ñoo ngi nii", "Am naa ñaari foto paspoor", "Sama formileer bi mo ngi nii", "Sama paspoor baax na ba léegi", "Ndax am nga benn kopi ?", "Am naa bu njëkk bi ak benn kopi", "Fey naa frais yi démb", "Resi bi mo ngi nii", "Kañ laay jotaat sama paspoor ?", "Xaaral fii, su la neexee", "Sa nimero lañuy woo"] },
-  { id: "visa-entretien", titre: "Mobilité : entretien consulaire", wo: ["Ndax mën naa ko leeral ?", "Bàyyil ma xalaat tuuti", "Dégguma laaj bi", "Mën nga waxaat laaj bi ci beneen anam ?", "Loolu dëgg la", "Ànd naa ak sama dokimaa yépp", "Mën naa la won firnde bi", "Ndax mën naa la jox beneen dokimaa ?", "Sama patroŋ xam na sama tukki", "Dama yor benn butik bu ndaw", "Dégg naa", "Jërëjëf ci sa tontu yi"] }
+  { id: "visa-entretien", titre: "Mobilité : entretien consulaire", wo: ["Ndax mën naa ko leeral ?", "Bàyyil ma xalaat tuuti", "Dégguma laaj bi", "Mën nga waxaat laaj bi ci beneen anam ?", "Loolu dëgg la", "Ànd naa ak sama dokimaa yépp", "Mën naa la won firnde bi", "Ndax mën naa la jox beneen dokimaa ?", "Sama patroŋ xam na sama tukki", "Dama yor benn butik bu ndaw", "Dégg naa", "Jërëjëf ci sa tontu yi"] },
+  { id: "visa-etudes", titre: "Mobilité : études à l'étranger", wo: ["Bëgg naa bindu ci iniwersite bii", "Sama bataaxalu nangu bi mo ngi nii", "Sama njàng bi dina jël ñaari at", "Ñaata la frais njàng yi ?", "Am naa burs", "Sama njaboot dina ma dimbali ci fey gi", "Bëgg naa dëkk ci campus bi", "Fan la residansu ndongo yi nekk ?", "Am naa sama diplom yi ak sama kayitu not yi", "Sama niwo ci àngale mooy B1", "Bëgg naa dellusi liggéey ci Senegaal", "Kañ la semestar bi di tàmbali ?"] }
 ];
 const echecs = [], verifier = (ok, msg) => { if (!ok) echecs.push(msg); };
 const srv = http.createServer((q, r) => { let f = path.join(R, decodeURIComponent(q.url.split("?")[0])); if (f.endsWith("/")) f += "index.html"; fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { "content-type": T[path.extname(f)] || "application/octet-stream" }); r.end(d); }); }).listen(8783, async () => {
@@ -14,8 +15,8 @@ const srv = http.createServer((q, r) => { let f = path.join(R, decodeURIComponen
   const c = await b.newContext({ viewport: { width: 360, height: 800 } }), p = await c.newPage(); p.on("pageerror", e => erreurs.push(String(e)));
   await p.addInitScript(() => { try { localStorage.setItem("diisoo_profile", JSON.stringify({ first_name: "Awa", last_name: "Fall", email: null, phone: null })); localStorage.setItem("diisoo_tuto_seen", "true"); localStorage.setItem("diisoo_tiers", JSON.stringify({ general: { unlocked: 3, pts: 0 } })); } catch (e) {} });
   await p.goto("http://localhost:8783/" + (process.env.MOB0 ? "?mobilite=0" : "")); await p.waitForTimeout(11000);
-  const ordre = await p.evaluate(() => { const G = GENERAL_THEMES, v = G.findIndex(t => t.id === "visa"); return G.slice(v, v + 3).map(t => t.id); });
-  verifier(JSON.stringify(ordre) === JSON.stringify(["visa", "visa-dossier", "visa-entretien"]), "l'ordre des themes doit etre : Mobilite & Entretiens, dossier, entretien consulaire (lu : " + ordre.join(", ") + ")");
+  const ordre = await p.evaluate(() => { const G = GENERAL_THEMES, v = G.findIndex(t => t.id === "visa"); return G.slice(v, v + 4).map(t => t.id); });
+  verifier(JSON.stringify(ordre) === JSON.stringify(["visa", "visa-dossier", "visa-entretien", "visa-etudes"]), "l'ordre des themes doit etre : Mobilite & Entretiens, dossier, entretien consulaire, etudes (lu : " + ordre.join(", ") + ")");
   for (const A of ATTENDUS) {
     const d = await p.evaluate(id => { const t = GENERAL_THEMES.find(x => x.id === id); return !t ? null : { niveau: t.niveau, titre: t.title, wo: t.vocab.map(v => v.wo), nvoc: t.vocab.length, ndia: t.dialogue.length, diaWo: t.dialogue.filter(l => l.wo).length, quiz: t.quiz.map(q => q.a >= 0 && q.a < q.o.length && q.o.length === 3), rangs: t.quiz.map(q => q.a), enFr: t.vocab.every(v => v.en && v.fr) }; }, A.id);
     verifier(!!d, "le theme « " + A.titre + " » est absent");
