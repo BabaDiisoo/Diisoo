@@ -161,11 +161,10 @@
       '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
       '<div class="ds-pill"><button type="button" class="ds-rang" data-a="rang" aria-label="' + (EN ? "Weekly ranking" : "Classement de la semaine") + '">' + rangTxt + '</button><span>' + esc(serie) + '</span>' + (niveau ? '<span>' + esc(niveau) + '</span>' : "") + '</div></div>' +
       '<button type="button" class="ds-go" data-a="suite"><i>▶</i><span><small>' + (debut && fait === 0 ? T.debut : T.suite) + '</small><b>' + esc(suite.titre) + '</b><em>' + T.etape + rang + T.sur + ici.length + ' · ' + esc(nomNiv) + '</em></span></button>' +
+      '<div class="ds-path"><p>' + T.chemin + ' <span>' + fait + ' / ' + ici.length + T.etapes + '</span></p><div class="ds-seg">' + seg + '</div></div>' +
+      '<button type="button" class="ds-chip" data-a="dis" style="width:100%">🎙️ <span>' + T.dis + '</span></button>' +
       '<div class="ds-g">' + tuiles + '</div>' +
       (nbTk ? '<p class="ds-tk-h">' + (EN ? "Today" : "Aujourd'hui") + ' <span>' + (EN ? "3 small tasks" : "3 petites tâches") + '</span></p><div class="ds-tk3">' + tk + '</div>' : "") +
-      '<div class="ds-path"><p>' + T.chemin + ' <span>' + fait + ' / ' + ici.length + T.etapes + '</span></p><div class="ds-seg">' + seg + '</div></div>' +
-      '<div class="ds-two"><button type="button" class="ds-chip vert" data-a="rev">🔁 <span>' + T.rev + '</span></button>' +
-      '<button type="button" class="ds-chip" data-a="dis">🎙️ <span>' + T.dis + '</span></button></div>' +
       '<button type="button" class="ds-plus" data-a="plus"><b>' + esc(banniere) + '</b><span>Diisoo Plus</span></button>' +
       '<p class="ds-foot">' + T.foot + '</p>';
 

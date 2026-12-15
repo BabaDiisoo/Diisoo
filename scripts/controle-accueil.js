@@ -1,0 +1,38 @@
+/* Controle de l'accueil de Diisoo : a lancer avant toute publication.  node scripts/controle-accueil.js
+   Verifie, sur 3 tailles de telephone, en francais et en anglais : l'ecran est rempli, sans defilement, sans doublon,
+   avec le classement, les 3 taches du jour, les 4 parties dans le bon ordre, et sans erreur de page. */
+const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
+const racine = path.join(__dirname, ".."), types = { ".js": "application/javascript", ".html": "text/html; charset=utf-8", ".json": "application/json", ".css": "text/css" };
+const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split("?")[0]); if (u === "/") u = "/index.html"; fs.readFile(path.join(racine, u), (e, d) => { if (e) { r.statusCode = 404; return r.end(); } r.setHeader("Content-Type", types[path.extname(u)] || "application/octet-stream"); r.end(d); }); }).listen(8766);
+const echecs = [];
+const verifier = (ok, msg) => { if (!ok) echecs.push(msg); };
+(async () => {
+  const b = await chromium.launch();
+  for (const lang of ["fr", "en"]) for (const [w, h] of [[390, 844], [360, 800], [360, 640]]) {
+    const c = await b.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block" }), p = await c.newPage(), err = [], nom = `${lang} ${w}x${h}`;
+    p.on("pageerror", e => err.push(e.message));
+    await p.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+    await p.addInitScript(l => { try { localStorage.setItem("diisoo_profile", JSON.stringify({ first_name: "Awa", last_name: "Fall", email: null, phone: null })); localStorage.setItem("diisoo_tuto_seen", "true"); localStorage.setItem("diisoo_entree2_nouveau", "0"); localStorage.setItem("diisoo_lang", l); } catch (e) {} }, lang);
+    await p.goto("http://localhost:8766/" + (lang === "en" ? "?lang=en" : "")); await p.waitForTimeout(6500);
+    const m = await p.evaluate(() => {
+      const bas = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().bottom) : null; };
+      const tuiles = [...document.querySelectorAll(".ds-t")].map(e => e.getAttribute("data-a"));
+      const textes = [...document.querySelectorAll("#ds-panel button")].map(e => e.textContent.replace(/\s+/g, " ").trim());
+      return { vh: innerHeight, doc: document.documentElement.scrollHeight, panneau: bas("#ds-panel"), pied: bas(".ds-foot"), tuiles, taches: document.querySelectorAll(".ds-tk").length, rang: !!document.querySelector(".ds-rang"), doublons: textes.filter(t => /R[ée]viser mes mots|Review my words/.test(t)).length, haut: document.querySelector(".ds-go") ? document.querySelector(".ds-go").getBoundingClientRect().top : 9999 };
+    });
+    verifier(m.panneau !== null, nom + " : le salon n'apparait pas");
+    if (m.panneau !== null) {
+      verifier(m.doc <= m.vh + 2, nom + " : l'ecran defile (" + m.doc + " > " + m.vh + ")");
+      verifier(m.panneau >= m.vh - 120, nom + " : le salon ne remplit pas l'ecran (bas a " + m.panneau + " sur " + m.vh + ")");
+      verifier(m.rang, nom + " : le classement manque");
+      verifier(m.doublons === 0, nom + " : doublon « Reviser mes mots »");
+      if (lang === "fr") { verifier(m.taches === 3, nom + " : les 3 taches du jour manquent (" + m.taches + ")"); verifier(m.tuiles.join() === "bz,ex,en,wo", nom + " : ordre des parties inattendu (" + m.tuiles.join() + ")"); }
+      else verifier(m.tuiles.join() === "wo", nom + " : en anglais, seule la partie Wolof est attendue (" + m.tuiles.join() + ")");
+    }
+    verifier(err.length === 0, nom + " : erreurs de page : " + err.join(" | ").slice(0, 200));
+    await c.close();
+  }
+  await b.close(); srv.close();
+  console.log(echecs.length ? "ECHEC accueil :\n- " + echecs.join("\n- ") : "**Accueil : tout est bon.**");
+  process.exit(echecs.length ? 1 : 0);
+})();
