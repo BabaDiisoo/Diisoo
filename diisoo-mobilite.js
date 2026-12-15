@@ -140,7 +140,41 @@
       { q: "Let me ___ my colleague.", o: ["introducing", "introduced", "introduce"], a: 2, why: "Après « let me », verbe de base : introduce." }
     ]
   };
-  var THEMES = [T1, T2, T3, T4];
+  var T5 = {
+    id: "visa-aeroport", title: "Mobilité : arrivée à l'aéroport",
+    vocab: [
+      { en: "Where is the immigration desk?", fr: "Où est le contrôle d'immigration ?", wo: "Fan la birowu imigrasiyoŋ bi nekk ?" },
+      { en: "I have just landed", fr: "Je viens d'atterrir", wo: "Léegi laa wàcc ci awiyoŋ" },
+      { en: "Where can I collect my luggage?", fr: "Où puis-je récupérer mes bagages ?", wo: "Fan laa mëna jëlaat sama bagaas yi ?" },
+      { en: "My suitcase has not arrived", fr: "Ma valise n'est pas arrivée", wo: "Sama waliis bi àggagul" },
+      { en: "Here is the address where I will stay", fr: "Voici l'adresse où je vais loger", wo: "Adres bi ma wara dal mo ngi nii" },
+      { en: "I have nothing to declare", fr: "Je n'ai rien à déclarer", wo: "Amuma dara lu ma wara deklare" },
+      { en: "Please open your bag", fr: "Ouvrez votre sac, s'il vous plaît", wo: "Ubbil sa saak bi, su la neexee" },
+      { en: "Where is the exit?", fr: "Où est la sortie ?", wo: "Fan la buntu génn bi nekk ?" },
+      { en: "Where can I get a taxi?", fr: "Où puis-je prendre un taxi ?", wo: "Fan laa mëna jële taksi ?" },
+      { en: "Someone is waiting for me outside", fr: "Quelqu'un m'attend dehors", wo: "Am na ku may xaar ci biti" },
+      { en: "Where can I buy a SIM card?", fr: "Où puis-je acheter une carte SIM ?", wo: "Fan laa mëna jënde kaartu SIM ?" },
+      { en: "I missed my connecting flight", fr: "J'ai raté mon vol de correspondance", wo: "Ràtte naa sama awiyoŋ bu ñaareel bi" }
+    ],
+    dialogue: [
+      { who: "A", en: "Good evening. Where are you coming from?", fr: "Bonsoir. D'où venez-vous ?" },
+      { who: "B", en: "I am coming from Dakar.", fr: "Je viens de Dakar." },
+      { who: "A", en: "Do you have anything to declare?", fr: "Avez-vous quelque chose à déclarer ?" },
+      { who: "B", en: "No, I have nothing to declare.", fr: "Non, je n'ai rien à déclarer." },
+      { who: "A", en: "Please open your bag.", fr: "Ouvrez votre sac, s'il vous plaît." },
+      { who: "B", en: "Of course.", fr: "Bien sûr." },
+      { who: "A", en: "Thank you. Welcome.", fr: "Merci. Bienvenue." },
+      { who: "B", en: "Thank you. Where is the exit?", fr: "Merci. Où est la sortie ?" }
+    ],
+    quiz: [
+      { q: "I have just ___.", o: ["land", "landed", "landing"], a: 1, why: "« Have just » + participe passé : have just landed." },
+      { q: "I have nothing to ___.", o: ["declare", "declaring", "declared"], a: 0, why: "Après « to », verbe de base : to declare." },
+      { q: "Where can I ___ my luggage?", o: ["collecting", "collected", "collect"], a: 2, why: "Après « can », verbe de base : can I collect." },
+      { q: "My suitcase has not ___.", o: ["arrive", "arrived", "arriving"], a: 1, why: "« Has not » + participe passé : has not arrived." },
+      { q: "Someone is waiting ___ me outside.", o: ["to", "at", "for"], a: 2, why: "On dit « wait for » : waiting for me." }
+    ]
+  };
+  var THEMES = [T1, T2, T3, T4, T5];
   var essais = 0;
   function poser() {
     var G; try { G = typeof GENERAL_THEMES !== "undefined" ? GENERAL_THEMES : null; } catch (e) { G = null; }
