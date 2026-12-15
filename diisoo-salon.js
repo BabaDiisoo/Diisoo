@@ -18,12 +18,14 @@
   st.textContent =
     "body.ds-on #screen-dashboard>*:not(.ds-keep):not(.ds){display:none!important}" +
     "body.ds-on #screen-dashboard{justify-content:flex-start!important;margin:0!important;padding-top:.25rem!important;gap:0!important}" +
-    "body.ds-on #screen-dashboard:not(.hidden)>div.ds{order:0!important;margin-top:6px!important;padding:0!important}" +
-    ".ds{display:flex;flex-direction:column;gap:8px;width:100%;color:#F6F1E7;text-align:left}" +
+    "body.ds-on #screen-dashboard:not(.hidden)>div.ds{order:0!important;margin-top:6px!important;padding:0 0 46px!important;flex:1 1 auto!important;min-height:0!important}" +
+    "body.ds-on #screen-dashboard:not(.hidden){flex:1 1 auto!important;min-height:calc(100dvh - 150px)!important}" +
+    ".ds{display:flex;flex-direction:column;gap:8px;width:100%;flex:1 1 auto;color:#F6F1E7;text-align:left}" +
     ".ds button{font-family:inherit;margin:0;cursor:pointer}" +
     ".ds-hello{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
     ".ds-hello b{display:block;font-size:19px;line-height:1.15;font-weight:800}.ds-hello small{display:block;font-size:11px;color:#C9BFA8;font-weight:700;letter-spacing:.02em}" +
-    ".ds-pill{display:flex;gap:5px;flex:none}.ds-pill span{font-size:11px;font-weight:700;color:#A69C86;padding:4px 8px;border-radius:999px;border:1px solid #25304F;white-space:nowrap}" +
+    ".ds-pill{display:flex;gap:5px;flex:none}.ds-pill span,.ds-pill button{font-size:11px;font-weight:700;color:#A69C86;padding:4px 8px;border-radius:999px;border:1px solid #25304F;white-space:nowrap;background:none}" +
+    ".ds-pill button.ds-rang{color:#F3A94E;border-color:rgba(243,169,78,.45);background:rgba(243,169,78,.08);font-weight:800}" +
     ".ds-go{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;border:0;border-radius:18px;padding:10px 14px;background:linear-gradient(135deg,#E1693F,#F3A94E);color:#1A0F06;text-align:left}" +
     ".ds-go i{width:42px;height:42px;flex:none;border-radius:999px;background:#0B0F1C;color:#F6F1E7;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px}" +
     ".ds-go small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8}" +
@@ -35,9 +37,15 @@
     ".ds-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
     ".ds-chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;font-size:12px;font-weight:700;text-align:left;line-height:1.2}" +
     ".ds-chip.vert{border-color:#2F7D55;background:#10261A;color:#7FD9A8}" +
-    ".ds-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
+    ".ds-g{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(54px,1fr);gap:8px;flex:1 1 auto}" +
+    ".ds-tk-h{margin:0;width:100%;display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#C9BFA8}.ds-tk-h span{color:#A69C86;font-weight:700;letter-spacing:0;text-transform:none}" +
+    ".ds-tk3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}" +
+    ".ds-tk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;padding:5px 3px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;font-size:12px;font-weight:800;line-height:1.15}" +
+    ".ds-tk b{font-size:18px;font-weight:400}.ds-tk small{font-size:10px;font-weight:700;color:#A69C86}" +
+    ".ds-tk.ok{border-color:#2F7D55;background:#10261A}.ds-tk.pret{border-color:#F3A94E;background:#241D0C}" +
     ".ds-t{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:62px;padding:8px 10px;border-radius:14px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;text-align:left}" +
     ".ds-t b{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.15}.ds-t b u{text-decoration:none;font-size:18px}" +
+    "@media (min-height:720px){.ds-t{gap:9px;padding:12px}.ds-t b{flex-direction:column;align-items:flex-start;gap:6px;font-size:15px}.ds-t b u{font-size:30px;line-height:1}.ds-bar{height:6px}.ds-bar>span{height:6px}}" +
     ".ds-t small{display:block;font-size:10.5px;color:#A69C86;line-height:1.2}" +
     ".ds-bar{display:block;height:4px;border-radius:4px;background:#2A3450;overflow:hidden}.ds-bar>span{display:block;height:4px;background:#F3A94E}" +
     ".ds-plus{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid #6B5A2A;background:#241D0C;color:#F3C77A;font-size:12px;font-weight:800;text-align:left}" +
@@ -125,6 +133,21 @@
     aEn = avanceGlobal("gen:", EN ? 0 : liste.reduce(function (s, t) { return s + t.cles.length; }, 0));
     if (EN) aWo = avanceGlobal("wo:", liste.reduce(function (s, t) { return s + t.cles.length; }, 0));
 
+    /* Classement de la semaine : meme bouton que l'ancien accueil (ouvre le Top 10) */
+    var rangTxt = "🏆";
+    try { var lg = window.DiisooLigue && DiisooLigue.etat && DiisooLigue.etat(); if (lg && (lg.actifs | 0) >= 3 && lg.mon_rang) rangTxt += " " + lg.mon_rang + (lg.mon_rang === 1 ? (EN ? "st" : "er") : (EN ? (lg.mon_rang === 2 ? "nd" : lg.mon_rang === 3 ? "rd" : "th") : "e")); } catch (e) {}
+    /* Les 3 petites taches du jour : les boutons d'origine (#dii-auj) restent la source, on les reflete et on les clique */
+    var noms = EN ? ["Review", "Question", "Quest"] : ["Révision", "Question", "Quête"], tk = "", nbTk = 0;
+    try {
+      var bs = $("dii-auj") ? $("dii-auj").querySelectorAll("button") : [];
+      for (var q = 0; q < Math.min(3, bs.length); q++) {
+        if (bs[q].hidden) continue;
+        var ic = bs[q].querySelector("b"), sm = bs[q].querySelector("small");
+        var fait2 = /ok/.test(bs[q].className), pret = /pret/.test(bs[q].className);
+        tk += '<button type="button" class="ds-tk ' + (fait2 ? "ok" : pret ? "pret" : "") + '" data-a="tk' + q + '"><b>' + esc(ic ? ic.textContent : "") + '</b>' + noms[q] + '<small>' + esc(sm ? sm.textContent : "") + '</small></button>';
+        nbTk++;
+      }
+    } catch (e) {}
     var T = EN
       ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", etape: "Step ", sur: " of ", chemin: "Your Wolof path", etapes: " steps", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", foot: "🏢 A product of ABC-GLOBAL" }
       : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", etape: "Étape ", sur: " sur ", chemin: "Ton parcours Anglais", etapes: " étapes", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", foot: "🏢 Un produit ABC-GLOBAL" };
@@ -136,11 +159,12 @@
         '<button type="button" class="ds-t" data-a="ex"><b><u>✈️</u>Examens</b><small>IELTS · TOEFL · TOEIC</small></button>';
     var html =
       '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
-      '<div class="ds-pill"><span>' + esc(serie) + '</span>' + (niveau ? '<span>' + esc(niveau) + '</span>' : "") + '</div></div>' +
+      '<div class="ds-pill"><button type="button" class="ds-rang" data-a="rang" aria-label="' + (EN ? "Weekly ranking" : "Classement de la semaine") + '">' + rangTxt + '</button><span>' + esc(serie) + '</span>' + (niveau ? '<span>' + esc(niveau) + '</span>' : "") + '</div></div>' +
       '<button type="button" class="ds-go" data-a="suite"><i>▶</i><span><small>' + (debut && fait === 0 ? T.debut : T.suite) + '</small><b>' + esc(suite.titre) + '</b><em>' + T.etape + rang + T.sur + ici.length + ' · ' + esc(nomNiv) + '</em></span></button>' +
       '<div class="ds-path"><p>' + T.chemin + ' <span>' + fait + ' / ' + ici.length + T.etapes + '</span></p><div class="ds-seg">' + seg + '</div></div>' +
       '<div class="ds-two"><button type="button" class="ds-chip vert" data-a="rev">🔁 <span>' + T.rev + '</span></button>' +
       '<button type="button" class="ds-chip" data-a="dis">🎙️ <span>' + T.dis + '</span></button></div>' +
+      (nbTk ? '<p class="ds-tk-h">' + (EN ? "Today" : "Aujourd'hui") + ' <span>' + (EN ? "3 small tasks" : "3 petites tâches") + '</span></p><div class="ds-tk3">' + tk + '</div>' : "") +
       '<div class="ds-g">' + tuiles + '</div>' +
       '<button type="button" class="ds-plus" data-a="plus"><b>' + esc(banniere) + '</b><span>Diisoo Plus</span></button>' +
       '<p class="ds-foot">' + T.foot + '</p>';
@@ -166,6 +190,8 @@
     else if (a === "bz") appeler("openBusinessModule");
     else if (a === "ex") appeler("startTestSimulation");
     else if (a === "plus") appeler("openPremium");
+    else if (a === "rang") { try { window.DiisooLigue.ouvrir(); } catch (e) {} }
+    else if (/^tk[0-2]$/.test(a)) { try { var o = $("dii-auj").querySelectorAll("button")[+a.slice(2)]; if (o) o.click(); } catch (e) {} }
   });
 
   setInterval(function () { try { dessiner(); } catch (e) {} }, 900);
