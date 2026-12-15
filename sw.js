@@ -1,4 +1,4 @@
-const VERSION = "diisoo-cache-v379";
+const VERSION = "diisoo-cache-v380";
 /* Liste allégée : ne pas y ajouter les fichiers déjà regroupés dans diisoo-b1.js à b6.js, sinon le téléphone les télécharge deux fois. */
 const SHELL = [
   "./",
@@ -73,6 +73,7 @@ const SHELL = [
   "https://cdn.jsdelivr.net/npm/@gradio/client@2.9.0/dist/index.min.js",
   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
 ];
+const RUNTIME = "diisoo-runtime";
 const EXCLUS = ["version.json", "supabase.co", "supabase.in", "query.wikidata.org", "hf.space", "huggingface.co", "gradio.live", "paytech.sn", "soynade"];
 
 /* Préchargement par petits lots (au lieu de 155 téléchargements simultanés). Sur iPhone, lots de 6 et sans le bundle
@@ -84,13 +85,14 @@ function liste() {
 }
 async function prechargerParLots(c, urls, taille) {
   for (let i = 0; i < urls.length; i += taille) {
-    await Promise.all(urls.slice(i, i + taille).map((u) => c.add(u).catch(() => {})));
+    /* cache: "reload" : on ne reprend jamais une copie ancienne gardee par le navigateur (10 minutes chez l'hebergeur) */
+    await Promise.all(urls.slice(i, i + taille).map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {})));
   }
 }
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(VERSION).then((c) => prechargerParLots(c, liste(), IOS_SW ? 6 : 12))
+    caches.open(VERSION).then((c) => prechargerParLots(c, liste(), IOS_SW ? 6 : 12)).then(() => self.skipWaiting())
   );
 });
 
@@ -101,40 +103,45 @@ self.addEventListener("message", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => k !== VERSION && !k.startsWith("diisoo-audio-")).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => k !== VERSION && k !== RUNTIME && !k.startsWith("diisoo-audio-")).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-function garder(req, res) {
-  if (res && (res.ok || res.type === "opaque")) {
-    const copie = res.clone();
-    caches.open(VERSION).then((c) => c.put(req, copie)).catch(() => {});
-  }
-  return res;
-}
-
+/* VERSION ATOMIQUE. Tous les fichiers de l'application sont telecharges ensemble a l'installation et ne sont jamais
+   remplaces un par un ensuite : une nouvelle version ne peut donc plus se melanger avec l'ancienne.
+   - Fichiers de la version : toujours pris dans ce jeu (rapide et hors ligne).
+   - Autres fichiers de code : reseau d'abord, copie de secours rangee dans la version.
+   - Sons, images, bibliotheques externes : cache d'abord, rafraichis en arriere-plan (ne dependent pas de la version). */
+const CODE = /\.(js|html|css|json|webmanifest)$/i;
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   if (EXCLUS.some((x) => req.url.includes(x))) return;
   if (req.headers.has("range")) return;
   if (!/^https?:/i.test(req.url)) return;
+  const url = new URL(req.url), ici = url.origin === self.location.origin;
 
-  e.respondWith(
-    caches.match(req, { ignoreSearch: req.mode === "navigate" }).then((cache) => {
-      const reseau = fetch(req).then((res) => garder(req, res)).catch(() => null);
-      if (cache) {
-        e.waitUntil(reseau);
-        return cache;
-      }
-      return reseau.then((res) => {
-        if (res) return res;
-        if (req.mode === "navigate") return caches.match("./index.html");
+  e.respondWith((async () => {
+    const coque = await caches.open(VERSION);
+    const dedans = await coque.match(req, { ignoreSearch: true });
+    if (dedans) return dedans;
+    if (ici && (req.mode === "navigate" || CODE.test(url.pathname))) {
+      try {
+        const res = await Promise.race([fetch(req), new Promise((_, non) => setTimeout(non, 8000))]);
+        if (res && res.ok) coque.put(req, res.clone()).catch(() => {});
+        return res;
+      } catch (x) {
+        if (req.mode === "navigate") return (await coque.match("./index.html")) || Response.error();
         return Response.error();
-      });
-    })
-  );
+      }
+    }
+    const rt = await caches.open(RUNTIME);
+    const ancien = await rt.match(req);
+    const reseau = fetch(req).then((res) => { if (res && (res.ok || res.type === "opaque")) rt.put(req, res.clone()).catch(() => {}); return res; }).catch(() => null);
+    if (ancien) { e.waitUntil(reseau); return ancien; }
+    return (await reseau) || Response.error();
+  })());
 });
 
 /* journal des rappels : savoir si la notification est recue et cliquee (type action, ecran sw) */

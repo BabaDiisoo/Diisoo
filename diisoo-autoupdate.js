@@ -48,25 +48,19 @@
     }
     function surveiller() { if (!tick) tick = setInterval(tenter, 5000); }
 
+    /* La mise a jour passe uniquement par le service worker : il telecharge TOUTE la nouvelle version d'un bloc,
+       puis la remplace d'un coup. On ne range plus de fichiers un par un dans l'ancien cache (cause des melanges anciennes/nouvelles versions). */
     async function rafraichir(version) {
         try {
-            var urls = [location.origin + "/", location.origin + "/index.html"];
-            var sc = document.querySelectorAll("script[src]");
-            for (var i = 0; i < sc.length; i++) {
-                var u = new URL(sc[i].getAttribute("src"), location.href);
-                if (u.origin === location.origin) urls.push(u.href.split("?")[0]);
+            if (!navigator.serviceWorker) return false;
+            var reg = await navigator.serviceWorker.getRegistration();
+            if (!reg) return false;
+            await reg.update();
+            for (var i = 0; i < 40; i++) {             /* jusqu'a ~80 s pour que la nouvelle version soit installee et active */
+                if (!reg.installing && !reg.waiting) return true;
+                await new Promise(function (ok) { setTimeout(ok, 2000); });
             }
-            var noms = (window.caches && (await caches.keys())) || [];
-            noms = noms.filter(function (n) { return n.indexOf("diisoo-cache-") === 0; });
-            for (var j = 0; j < urls.length; j++) {
-                var res = await fetch(urls[j] + (urls[j].indexOf("?") < 0 ? "?b=" : "&b=") + encodeURIComponent(version), { cache: "no-store" });
-                if (!res || !res.ok) { if (j < 2) return false; continue; }   /* page d'accueil obligatoire, le reste tolere */
-                for (var k = 0; k < noms.length; k++) {
-                    var c = await caches.open(noms[k]);
-                    await c.put(urls[j], res.clone());
-                }
-            }
-            return true;
+            return false;
         } catch (e) { return false; }
     }
 
