@@ -20,7 +20,7 @@ const verifier = (ok, msg) => { if (!ok) echecs.push(msg); };
       const bouton = e => { const r = e.getBoundingClientRect(); return { h: Math.round(r.height), bas: Math.round(r.bottom), l: Math.round(r.width) }; };
       const etapes = [...document.querySelectorAll(".ds-st")].map(bouton), tous = document.querySelector(".ds-all"), drapeauSN = [...document.querySelectorAll("#ds-panel .dflag.fSN")].map(e => { const r = e.getBoundingClientRect(), f = getComputedStyle(e).backgroundImage; return { l: Math.round(r.width), h: Math.round(r.height), image: /svg/.test(f) }; });
       const textes = [...document.querySelectorAll("#ds-panel button")].map(e => e.textContent.replace(/\s+/g, " ").trim());
-      return { vh: innerHeight, doc: document.documentElement.scrollHeight, panneau: bas("#ds-panel"), pied: bas(".ds-foot"), plus: bas(".ds-plus"), taches3: bas(".ds-tk3"), tuiles, etapes, tous: tous ? bouton(tous) : null, drapeauSN, taches: document.querySelectorAll(".ds-tk").length, rang: !!document.querySelector(".ds-rang"), seg: [...document.querySelectorAll(".ds-seg")].filter(e => e.getBoundingClientRect().height > 0).length, doublons: textes.filter(t => /R[ée]viser mes mots|Review my words/.test(t)).length, haut: document.querySelector(".ds-go") ? document.querySelector(".ds-go").getBoundingClientRect().top : 9999 };
+      return { vh: innerHeight, doc: document.documentElement.scrollHeight, panneau: bas("#ds-panel"), pied: bas(".ds-foot"), plus: bas(".ds-plus"), taches3: bas(".ds-tk3"), tuiles, etapes, tous: tous ? bouton(tous) : null, drapeauSN, taches: document.querySelectorAll(".ds-tk").length, rang: !!document.querySelector(".ds-rang"), memeLecon: (() => { const g = document.querySelector(".ds-go b"), c = g ? g.textContent.trim() : null; return c ? [...document.querySelectorAll(".ds-st")].filter(e => e.textContent.replace(/^\s*(?:\d+|✅)\s*/, "").replace(/\s+/g, " ").trim() === c).length : 0; })(), seg: [...document.querySelectorAll(".ds-seg")].filter(e => e.getBoundingClientRect().height > 0).length, doublons: textes.filter(t => /R[ée]viser mes mots|Review my words/.test(t)).length, haut: document.querySelector(".ds-go") ? document.querySelector(".ds-go").getBoundingClientRect().top : 9999 };
     });
     verifier(m.panneau !== null, nom + " : le salon n'apparait pas");
     if (m.panneau !== null) {
@@ -35,7 +35,7 @@ const verifier = (ok, msg) => { if (!ok) echecs.push(msg); };
       else {
         verifier(m.etapes.length >= 3, nom + " : en anglais, les etapes du parcours doivent etre de vrais boutons (" + m.etapes.length + ")");
         verifier(m.etapes.every(e => e.h >= 40 && e.l >= 100 && e.bas <= m.vh), nom + " : les boutons d'etape sont trop petits ou coupes " + JSON.stringify(m.etapes.slice(0, 2)));
-        verifier(m.seg === 0, nom + " : en anglais, la barre de segments repete les 6 etapes deja en boutons"); verifier(m.tous && m.tous.h >= 40, nom + " : le bouton « All Wolof lessons » manque ou est trop petit");
+        verifier(m.memeLecon === 0, nom + " : en anglais, la lecon de la grande carte est repetee dans la liste des etapes"); verifier(m.seg === 0, nom + " : en anglais, la barre de segments repete les 6 etapes deja en boutons"); verifier(m.tous && m.tous.h >= 40, nom + " : le bouton « All Wolof lessons » manque ou est trop petit");
       }
       verifier(m.drapeauSN.length >= 1 && m.drapeauSN.every(d => d.image && d.l >= 16 && d.h >= 11), nom + " : le drapeau du Senegal doit etre une image visible (" + JSON.stringify(m.drapeauSN.slice(0, 2)) + ")");
     }
