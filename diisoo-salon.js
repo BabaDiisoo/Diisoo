@@ -153,10 +153,10 @@
       : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", etape: "Étape ", sur: " sur ", chemin: "Ton parcours Anglais", etapes: " étapes", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", foot: "🏢 Un produit ABC-GLOBAL" };
     var tuiles = EN
       ? '<button type="button" class="ds-t" data-a="wo" style="grid-column:1/-1"><b><u>🇸🇳</u>' + T.wo + '</b><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>'
-      : '<button type="button" class="ds-t" data-a="en"><b><u>📚</u>Anglais</b><span class="ds-bar"><span style="width:' + pe(aEn) + '%"></span></span></button>' +
-        '<button type="button" class="ds-t" data-a="wo"><b><u>🇸🇳</u>' + T.wo + '</b><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>' +
-        '<button type="button" class="ds-t" data-a="bz"><b><u>💼</u>Business</b><span class="ds-bar"><span style="width:' + pe(aBz) + '%"></span></span></button>' +
-        '<button type="button" class="ds-t" data-a="ex"><b><u>✈️</u>Examens</b><small>IELTS · TOEFL · TOEIC</small></button>';
+      : '<button type="button" class="ds-t" data-a="bz"><b><u>💼</u>Business</b><span class="ds-bar"><span style="width:' + pe(aBz) + '%"></span></span></button>' +
+        '<button type="button" class="ds-t" data-a="ex"><b><u>✈️</u>Examens</b><small>IELTS · TOEFL · TOEIC</small></button>' +
+        '<button type="button" class="ds-t" data-a="en"><b><u>📚</u>Anglais</b><span class="ds-bar"><span style="width:' + pe(aEn) + '%"></span></span></button>' +
+        '<button type="button" class="ds-t" data-a="wo"><b><u>🇸🇳</u>' + T.wo + '</b><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>';
     var html =
       '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
       '<div class="ds-pill"><button type="button" class="ds-rang" data-a="rang" aria-label="' + (EN ? "Weekly ranking" : "Classement de la semaine") + '">' + rangTxt + '</button><span>' + esc(serie) + '</span>' + (niveau ? '<span>' + esc(niveau) + '</span>' : "") + '</div></div>' +
