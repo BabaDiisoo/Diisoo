@@ -53,7 +53,7 @@
     if (!el) return;
     var n = nb(), cible = n >= 3 ? 10 : 3, pct = Math.min(100, Math.round(n / cible * 100));
     var txt = n > 1 ? n + " amis actifs" : n + " ami actif";
-    var h = '<span style="display:block">' + txt + '</span>' +
+    var h = '<span style="display:block">' + txt + '</span><span class="pr-b" style="display:none"></span>' +
       '<span style="display:block;font-size:10px;color:#A69C86;font-weight:400">Un ami compte quand il a fait son premier exercice.</span>';
     var fait = lire("diisoo_ref_reclame", 0) | 0, palier = 0;
     el.innerHTML = h;
