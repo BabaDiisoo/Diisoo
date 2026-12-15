@@ -10796,6 +10796,8 @@ try{
       o.heure = $("ob-heure").value || "20:30";
       o.debut = (lire() && lire().debut) || aujourd();
       ecrire(o);
+      /* mesure anonyme : quel objectif les gens choisissent (visa, business, tourisme, wolof) */
+      try { if (o.but && window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "objectif_choisi", o.but); } catch (e) {}
       ov.remove();
       rendre();
       var repli = function () {
