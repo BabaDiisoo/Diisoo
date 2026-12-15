@@ -1759,13 +1759,13 @@ async function majStatutAcces() {
 function aAcces(type) { return enPeriodeTest() || !!lireAcces()[type]; }
 const IELTS_TESTS_GRATUITS = 3; /* nombre de tests IELTS gratuits ; mettre 0 pour tout verrouiller */
 function verrouBiz(mod, v, i) {
-    if (aAcces("commercants") || v.niveau === "debutant") return null;
+    if (aAcces("commercants") || aAcces("premium") || v.niveau === "debutant") return null;
     if (!(i === 0 || mod.vocab[i - 1].niveau !== v.niveau)) return "";
     const off = PREMIUM_CONFIG.offres.find(o => o.id === "commercants") || {};
     return '<p class="text-[11px] font-bold text-[#C99CEA] pt-2">' + (NIVEAUX_BIZ[v.niveau] || "") + '</p>' +
         '<button type="button" onclick="openPremium()" class="w-full text-left bg-[#141A2B] border border-[#C99CEA]/40 rounded-xl p-3">' +
-            '<p class="text-sm font-bold text-[#F6F1E7]">🔒 Réservé au Pack Commerçants</p>' +
-            '<p class="text-[11px] text-[#A69C86]">' + (off.prix || "") + ', paiement unique, accès à vie. Appuie pour voir l\'offre.</p>' +
+            '<p class="text-sm font-bold text-[#F6F1E7]">🔒 Réservé à Diisoo Plus ou au Pack Commerçants</p>' +
+            '<p class="text-[11px] text-[#A69C86]">Pack Commerçants : ' + (off.prix || "") + ', paiement unique, accès à vie. Appuie pour voir les offres.</p>' +
         '</button>';
 }
 window.addEventListener("online", majStatutAcces);
