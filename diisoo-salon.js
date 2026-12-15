@@ -156,7 +156,7 @@
       ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", etape: "Step ", sur: " of ", chemin: "Your Wolof path", etapes: " steps", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", tous: "All Wolof lessons", foot: "🏢 A product of ABC-GLOBAL" }
       : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", etape: "Étape ", sur: " sur ", chemin: "Ton parcours Anglais", etapes: " étapes", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", tous: "", foot: "🏢 Un produit ABC-GLOBAL" };
     var tuiles = EN
-      ? ici.map(function (t) { var av = part(t, vu); return '<button type="button" class="ds-t ds-st' + (av >= 1 ? " ok" : t === suite ? " cur" : "") + '" data-a="etape" data-id="' + esc(t.id) + '"><b><u>' + (av >= 1 ? "✅" : "🇸🇳") + '</u>' + esc(t.titre) + '</b><span class="ds-bar"><span style="width:' + pe(av) + '%"></span></span></button>'; }).join("") +
+      ? ici.map(function (t) { var av = part(t, vu); return '<button type="button" class="ds-t ds-st' + (av >= 1 ? " ok" : t === suite ? " cur" : "") + '" data-a="etape" data-id="' + esc(t.id) + '"><b><u>' + (av >= 1 ? "✅" : String(ici.indexOf(t) + 1)) + '</u>' + esc(t.titre) + '</b><span class="ds-bar"><span style="width:' + pe(av) + '%"></span></span></button>'; }).join("") +
         '<button type="button" class="ds-all" data-a="wo">🇸🇳 ' + T.tous + ' ›</button>'
       : '<button type="button" class="ds-t" data-a="bz"><b><u>💼</u>Business</b><span class="ds-bar"><span style="width:' + pe(aBz) + '%"></span></span></button>' +
         '<button type="button" class="ds-t" data-a="ex"><b><u>✈️</u>Examens</b><small>IELTS · TOEFL · TOEIC</small></button>' +

@@ -48,9 +48,9 @@
     "#lexicon-container>.fx-em>div:first-of-type>div:first-child>p:first-child{order:1;font-size:26px!important;line-height:1.15!important;margin:0}" +
     "#lexicon-container>.fx-em>div:first-of-type>div:first-child>p:last-child{order:3;font-size:14px!important;color:#A69C86!important;margin:0}" +
     "#lexicon-container>.fx-em>div:first-of-type>div:last-child>p{font-size:26px!important;line-height:1.15!important;margin:0}" +
-    "#lexicon-container>.fx-em>div:first-of-type>div:first-child>p:first-child::before{content:'WOLOF';display:block;padding-left:28px;min-height:16px;line-height:16px;background:var(--dflag-sn,none) no-repeat left center/22px 15px;font-size:11px;letter-spacing:.12em;font-weight:700;color:#5FC98F;margin-bottom:2px}" +
-    "#lexicon-container>.fx-em>div:first-of-type>div:last-child>p::before{content:'ENGLISH';display:block;padding-left:28px;min-height:16px;line-height:16px;background:var(--dflag-gb,none) no-repeat left center/22px 15px;font-size:11px;letter-spacing:.12em;font-weight:700;color:#A69C86;margin-bottom:2px}" +
-    "#lexicon-container>.fx-em>div:first-of-type>div:first-child>p:last-child::before{content:'';display:inline-block;width:20px;height:14px;margin-right:6px;vertical-align:-2px;background:var(--dflag-fr,none) no-repeat center/100% 100%}" +
+    "#lexicon-container>.fx-em>div:first-of-type>div:first-child>p:first-child::before{content:'\\1F1F8\\1F1F3  WOLOF';display:block;font-size:11px;letter-spacing:.12em;font-weight:700;color:#5FC98F;margin-bottom:2px}" +
+    "#lexicon-container>.fx-em>div:first-of-type>div:last-child>p::before{content:'\\1F1EC\\1F1E7  ENGLISH';display:block;font-size:11px;letter-spacing:.12em;font-weight:700;color:#A69C86;margin-bottom:2px}" +
+    "#lexicon-container>.fx-em>div:first-of-type>div:first-child>p:last-child::before{content:'\\1F1EB\\1F1F7  '}" +
     "#lexicon-container>.fx-em>.grid{grid-template-columns:1fr 1fr 1fr!important;gap:10px!important}" +
     "#lexicon-container .grid>button.dii-b:nth-child(1)::before{content:'1'}" +
     "#lexicon-container .grid>button.dii-b:nth-child(2)::before{content:'2'}" +

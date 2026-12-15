@@ -77,7 +77,7 @@
   var IGNORE = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1, NOSCRIPT: 1, TITLE: 1, SELECT: 1 };
   function traiterTexte(n) {
     var p = n.parentNode;
-    if (!p || IGNORE[p.nodeName] || (p.classList && p.classList.contains("dflag")) || (p.isContentEditable)) return;
+    if (!p || !(p.closest && p.closest("#ds-panel")) || IGNORE[p.nodeName] || (p.classList && p.classList.contains("dflag")) || (p.isContentEditable)) return;
     var t = n.nodeValue; if (!t || t.length < 4) return;
     RE.lastIndex = 0; if (!RE.test(t)) return;
     RE.lastIndex = 0;
