@@ -268,6 +268,13 @@
     (document.head || document.documentElement).appendChild(mp);
   } catch (e) {}
 
+  /* Theme « Visa : dossier et rendez-vous » (Anglais) : fichier autonome. Interrupteur : ?mobilite=0 */
+  try {
+    var mo = document.createElement("script");
+    mo.src = "diisoo-mobilite.js?v=20261215a";
+    (document.head || document.documentElement).appendChild(mo);
+  } catch (e) {}
+
   /* Ecran unique des themes (Anglais, Wolof, Business) : fichier autonome. Interrupteur : ?parcours=0 */
   try {
     var pc = document.createElement("script");
