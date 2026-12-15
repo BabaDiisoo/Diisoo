@@ -106,7 +106,41 @@
       { q: "When does the semester ___?", o: ["start", "starts", "starting"], a: 0, why: "Après « does », verbe de base : does the semester start." }
     ]
   };
-  var THEMES = [T1, T2, T3];
+  var T4 = {
+    id: "visa-affaires", title: "Mobilité : voyage d'affaires",
+    vocab: [
+      { en: "I am attending a trade fair", fr: "Je participe à un salon professionnel", wo: "Damay teewe ab salonu liggéey" },
+      { en: "My partner invited me to visit his factory", fr: "Mon partenaire m'a invité à visiter son usine", wo: "Sama pàrtaneer woo na ma ngir ma seetsi isin bi" },
+      { en: "I have an appointment with the manager", fr: "J'ai rendez-vous avec le directeur", wo: "Am naa rendez-vous ak njiit li" },
+      { en: "Here is the price list", fr: "Voici la liste de prix", wo: "Listu njeeg yi mo ngi nii" },
+      { en: "I would like to place an order", fr: "Je voudrais passer une commande", wo: "Bëgg naa def ab komànd" },
+      { en: "What is the minimum quantity?", fr: "Quelle est la quantité minimale ?", wo: "Ban kantite moo gën a tuuti ?" },
+      { en: "Can we sign the order today?", fr: "Peut-on signer la commande aujourd'hui ?", wo: "Ndax mën nanu siñe komànd bi tey ?" },
+      { en: "I will pay by bank transfer", fr: "Je paierai par virement bancaire", wo: "Dinaa fey jaarale ko ci wirmã bankeer" },
+      { en: "I will stay for five days", fr: "Je resterai cinq jours", wo: "Dinaa toog juróomi fan" },
+      { en: "My return flight is on Friday", fr: "Mon vol retour est vendredi", wo: "Sama awiyoŋ bu dellu bi Àjjuma lay dem" },
+      { en: "The company pays for my hotel", fr: "L'entreprise paie mon hôtel", wo: "Kompañi bi mooy fey sama otel" },
+      { en: "Let me introduce my colleague", fr: "Permettez-moi de vous présenter mon collègue", wo: "Bàyyil ma won la sama nawle ci liggéey bi" }
+    ],
+    dialogue: [
+      { who: "A", en: "Welcome to our stand. How can I help you?", fr: "Bienvenue à notre stand. Comment puis-je vous aider ?" },
+      { who: "B", en: "Good morning. I am attending the trade fair.", fr: "Bonjour. Je participe au salon." },
+      { who: "A", en: "Are you here for your company?", fr: "Êtes-vous ici pour votre entreprise ?" },
+      { who: "B", en: "Yes, I run a small business in Dakar.", fr: "Oui, je dirige une petite entreprise à Dakar." },
+      { who: "A", en: "Here is our price list.", fr: "Voici notre liste de prix." },
+      { who: "B", en: "What is the minimum quantity?", fr: "Quelle est la quantité minimale ?" },
+      { who: "A", en: "Fifty pieces. Would you like to place an order?", fr: "Cinquante pièces. Voulez-vous passer une commande ?" },
+      { who: "B", en: "Yes, and I will pay by bank transfer.", fr: "Oui, et je paierai par virement bancaire." }
+    ],
+    quiz: [
+      { q: "I would like to ___ an order.", o: ["placing", "place", "placed"], a: 1, why: "« Would like to » + verbe de base : would like to place." },
+      { q: "I am attending a trade ___.", o: ["fair", "fairly", "fare"], a: 0, why: "« Trade fair » = salon professionnel." },
+      { q: "I will pay ___ bank transfer.", o: ["on", "in", "by"], a: 2, why: "On dit « by bank transfer »." },
+      { q: "I will stay ___ five days.", o: ["since", "for", "ago"], a: 1, why: "« For » + durée : for five days." },
+      { q: "Let me ___ my colleague.", o: ["introducing", "introduced", "introduce"], a: 2, why: "Après « let me », verbe de base : introduce." }
+    ]
+  };
+  var THEMES = [T1, T2, T3, T4];
   var essais = 0;
   function poser() {
     var G; try { G = typeof GENERAL_THEMES !== "undefined" ? GENERAL_THEMES : null; } catch (e) { G = null; }
