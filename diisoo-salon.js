@@ -40,6 +40,8 @@
     ".ds-chip.vert{border-color:#2F7D55;background:#10261A;color:#7FD9A8}" +
     ".ds-g{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(54px,1fr);gap:8px;flex:1 1 auto}" +
     ".ds-tk-h{margin:0;width:100%;display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#C9BFA8}.ds-tk-h span{color:#A69C86;font-weight:700;letter-spacing:0;text-transform:none}" +
+    ".ds-rev{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:8px 14px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;font-size:14px;font-weight:800}.ds-rev small{font-size:12px;font-weight:700;color:#A69C86}.ds-rev.pret{border-color:#F3A94E;background:#241D0C}.ds-rev.ok{border-color:#2F7D55;background:#10261A}" +
+    "body.ds-on:has(#dii-installer) #screen-dashboard:not(.hidden)>div.ds{padding-bottom:92px!important}" +
     ".ds-tk3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}" +
     ".ds-tk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;padding:5px 3px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;font-size:12px;font-weight:800;line-height:1.15}" +
     ".ds-tk b{font-size:18px;font-weight:400}.ds-tk small{font-size:10px;font-weight:700;color:#A69C86}" +
@@ -55,7 +57,7 @@
     ".ds-all{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;border:0;background:#0E8A4A;color:#fff;font-size:15px;font-weight:800;box-shadow:0 2px 0 #086b39}.ds-all .dflag{font-size:20px}" +
     ".ds-plus{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid #6B5A2A;background:#241D0C;color:#F3C77A;font-size:12px;font-weight:800;text-align:left}" +
     ".ds-plus span{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(243,199,122,.16)}" +
-    ".ds-foot{margin:0;text-align:center;font-size:10.5px;font-weight:700;color:#8C8064}";
+    ".ds-foot{margin:0;align-self:flex-start;width:fit-content;max-width:60%;text-align:left;font-size:10.5px;font-weight:700;color:#8C8064}";
   document.head.appendChild(st);
 
   /* ---------- Les etapes du parcours d'Anglais ---------- */
@@ -145,11 +147,11 @@
     var noms = EN ? ["Review", "Question", "Quest"] : ["Révision", "Question", "Quête"], tk = "", nbTk = 0;
     try {
       var bs = $("dii-auj") ? $("dii-auj").querySelectorAll("button") : [];
-      for (var q = 0; q < Math.min(3, bs.length); q++) {
+      for (var q = 0; q < Math.min(1, bs.length); q++) {
         if (bs[q].hidden) continue;
         var ic = bs[q].querySelector("b"), sm = bs[q].querySelector("small");
         var fait2 = /ok/.test(bs[q].className), pret = /pret/.test(bs[q].className);
-        tk += '<button type="button" class="ds-tk ' + (fait2 ? "ok" : pret ? "pret" : "") + '" data-a="tk' + q + '"><b>' + esc(ic ? ic.textContent : "") + '</b>' + noms[q] + '<small>' + esc(sm ? sm.textContent : "") + '</small></button>';
+        tk += '<button type="button" class="ds-rev ' + (fait2 ? "ok" : pret ? "pret" : "") + '" data-a="tk' + q + '"><span>' + esc(ic ? ic.textContent : "") + ' ' + noms[q] + '</span><small>' + esc(sm ? sm.textContent : "") + '</small></button>';
         nbTk++;
       }
     } catch (e) {}
@@ -171,7 +173,7 @@
       '<div class="ds-path"><p>' + T.chemin + ' <span>' + fait + ' / ' + ici.length + T.etapes + '</span></p><div class="ds-seg">' + seg + '</div></div>' +
       '<button type="button" class="ds-chip" data-a="dis" style="width:100%">🎙️ <span>' + T.dis + '</span></button>' +
       '<div class="ds-g">' + tuiles + '</div>' +
-      (nbTk ? '<p class="ds-tk-h">' + (EN ? "Today" : "Aujourd'hui") + ' <span>' + (EN ? "3 small tasks" : "3 petites tâches") + '</span></p><div class="ds-tk3">' + tk + '</div>' : "") +
+      (nbTk ? tk : "") +
       '<button type="button" class="ds-plus" data-a="plus"><b>' + esc(banniere) + '</b><span>Diisoo Plus</span></button>' +
       '<p class="ds-foot">' + T.foot + '</p>';
 
