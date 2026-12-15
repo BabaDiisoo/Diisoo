@@ -15072,7 +15072,27 @@ try{
       '<button class="dsn-b" type="button" id="dsn-p-inst" style="display:none">📲 Installer Diisoo</button></div>';
     liens();
     var aInstaller = !!(window.DiisooInstallerApp && window.DiisooInstallerApp.possible());
-    var suite = function () { var s = $(aInstaller ? "dsn-inst" : "dsn-suite"), r = $("dsn-sans-rang"), h = $("dsn-rappel"); if (s) s.style.display = "flex"; if (r) r.style.display = "none"; if (h) h.style.display = "none"; if (aInstaller) window.DiisooInstallerApp.voix(); };
+    var suite2 = function () { var s = $(aInstaller ? "dsn-inst" : "dsn-suite"), r = $("dsn-sans-rang"), h = $("dsn-rappel"), nm = $("dsn-nom"); if (nm) nm.style.display = "none"; if (s) s.style.display = "flex"; if (r) r.style.display = "none"; if (h) h.style.display = "none"; if (aInstaller) window.DiisooInstallerApp.voix(); };
+    /* Le prénom se demande ici, une seule fois, quand la personne a déjà goûté à Diisoo (« Plus tard » possible) */
+    var suite = function () {
+      var p = {}; try { p = JSON.parse(localStorage.getItem("diisoo_profile") || "{}") || {}; } catch (e) {}
+      var pn = String(p.first_name || "").trim();
+      if (pn && pn !== "Ami") return suite2();
+      var r = $("dsn-sans-rang"), h = $("dsn-rappel"); if (r) r.style.display = "none"; if (h) h.style.display = "none";
+      var z = document.createElement("div"); z.id = "dsn-nom"; z.className = "dsn-row"; z.style.cssText = "flex-direction:column;gap:10px";
+      z.innerHTML = '<div style="text-align:center;font-size:17px;font-weight:700">Comment t\'appelles-tu ?</div>' +
+        '<input id="dsn-nom-in" type="text" autocomplete="given-name" maxlength="30" placeholder="Ton prénom" style="width:100%;min-height:52px;border-radius:14px;border:1px solid #2A3454;background:#141A2B;color:#F6F1E7;font-size:18px;text-align:center;padding:0 12px">' +
+        '<button class="dsn-b p" type="button" id="dsn-nom-ok" style="min-height:56px;font-size:18px">Valider</button>' +
+        '<button class="dsn-b" type="button" id="dsn-nom-non" style="background:none;border:0;font-size:14px">Plus tard</button>';
+      if (r) r.parentNode.insertBefore(z, r.nextSibling); else ov.appendChild(z);
+      var ok = function () {
+        var v = String(($("dsn-nom-in") || {}).value || "").replace(/[<>"&\\]/g, "").replace(/\s+/g, " ").trim().slice(0, 30);
+        if (v) { p.first_name = v; try { localStorage.setItem("diisoo_profile", JSON.stringify(p)); } catch (e) {} var wt = $("welcome-tag"); if (wt) wt.textContent = "Bonjour " + v; }
+        suite2();
+      };
+      $("dsn-nom-ok").onclick = ok; $("dsn-nom-non").onclick = suite2;
+      var inp = $("dsn-nom-in"); if (inp) inp.onkeydown = function (e) { if (e.key === "Enter") ok(); };
+    };
     $("dsn-installer").onclick = function () { window.DiisooInstallerApp.lancer(); };
     $("dsn-inst-non").onclick = function () { aInstaller = false; var b = $("dsn-inst"), c = $("dsn-suite"); if (b) b.style.display = "none"; if (c) c.style.display = "flex"; };
     $("dsn-sans").onclick = suite;
