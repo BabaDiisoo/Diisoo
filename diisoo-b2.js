@@ -209,7 +209,7 @@ try{
     ".lvl-ic{font-size:28px;line-height:1}" +
     ".lvl-nm{font-size:15px;font-weight:800;line-height:1.2}" +
     ".lvl-sub{font-size:11px;color:#A69C86;font-weight:400;margin-top:2px}" +
-    ".lvl-back{width:100%;min-height:38px;padding:6px 12px;margin-bottom:6px;background:#10251A;border:1px solid #3FAE74;" +
+    ".lvl-back{width:100%;min-height:44px;padding:6px 12px;margin-bottom:6px;background:#10251A;border:1px solid #3FAE74;" +
     "border-radius:12px;color:#5FC98F;font-size:12px;font-weight:700;text-align:left}" +
     ".lvl-back.th{background:#141A2B;border-color:#1E2740;color:#E4DCC9}" +
     ".lvl-step{text-align:center;font-size:12px;font-weight:700;color:#C9BFA8;margin:6px 0 0}" +

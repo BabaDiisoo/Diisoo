@@ -285,7 +285,7 @@
   /* Ecran Business en 3 zones : fichier autonome. Interrupteur : ?ecranb=0 */
   try {
     var bz = document.createElement("script");
-    bz.src = "diisoo-business-ecran.js?v=20261213b";
+    bz.src = "diisoo-business-ecran.js?v=20261215a";
     (document.head || document.documentElement).appendChild(bz);
   } catch (e) {}
 
