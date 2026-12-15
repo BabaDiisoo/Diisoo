@@ -50,6 +50,7 @@
       o.innerHTML = '<div class="k">🎙️ Entretien · question ' + (i + 1) + '/' + Q.length + '</div>' +
         '<div class="q">' + esc(cur.q) + '</div>' +
         '<div class="r" id="mv-r">Touche le micro et réponds en anglais.</div>' +
+        '<div style="font-size:11.5px;line-height:1.3;color:#A69C86;max-width:320px">Entraînement à l\'anglais, sans lien avec une ambassade ni promesse de visa.</div>' +
         '<button class="m" id="mv-mic" type="button" aria-label="Répondre au micro">🎤</button>' +
         '<button class="b2" id="mv-ec" type="button">🔊 Réécouter la question</button>' +
         '<button class="b1" id="mv-next" type="button" style="display:none">Suivant</button>' +
@@ -80,19 +81,19 @@
     function fin() {
       var ok = score >= 4;
       if (ok) {
-        try { if (typeof BADGES !== "undefined" && !BADGES["entretien-visa"]) BADGES["entretien-visa"] = { icon: "🛂", label: "Entretien réussi", desc: "Mission entretien réussie à l'oral" }; } catch (e) {}
+        try { if (typeof BADGES !== "undefined" && !BADGES["entretien-visa"]) BADGES["entretien-visa"] = { icon: "🛂", label: "Entraînement réussi", desc: "Mission d'entraînement à l'entretien réussie à l'oral" }; } catch (e) {}
         try { if (typeof awardBadge === "function") awardBadge("entretien-visa"); } catch (e) {}
       }
       noter("mission_visa", score + "/" + Q.length);
-      o.innerHTML = '<div class="k">🎙️ Mission entretien</div><div class="q">' + (ok ? "Entretien réussi ! 🎉" : "Pas encore…") + '</div>' +
-        '<div class="r">' + (ok ? 'Score : <b class="ok">' + score + '/' + Q.length + '</b><br>Badge « Entretien réussi » débloqué.' : 'Score : <b class="or">' + score + '/' + Q.length + '</b><br>Il faut 4 sur 5. Révise les phrases du thème Mobilité et réessaie.') + '</div>' +
+      o.innerHTML = '<div class="k">🎙️ Mission entretien</div><div class="q">' + (ok ? "Entraînement réussi ! 🎉" : "Pas encore…") + '</div>' +
+        '<div class="r">' + (ok ? 'Score : <b class="ok">' + score + '/' + Q.length + '</b><br>Badge « Entraînement réussi » débloqué.' : 'Score : <b class="or">' + score + '/' + Q.length + '</b><br>Il faut 4 sur 5. Révise les phrases du thème Mobilité et réessaie.') + '</div>' +
         (ok ? '<button class="b1" id="mv-sh" type="button">Partager sur WhatsApp</button>' : '<button class="b1" id="mv-re" type="button">Réessayer</button>') +
         '<button class="b3" id="mv-x2" type="button">Fermer</button>';
       document.getElementById("mv-x2").onclick = function () { o.remove(); };
       var re = document.getElementById("mv-re"); if (re) re.onclick = function () { o.remove(); ouvrir(); };
       var sh = document.getElementById("mv-sh");
       if (sh) sh.onclick = function () {
-        var t = "J'ai réussi mon entretien en anglais sur Diisoo 🎙️ (" + score + "/" + Q.length + "). Teste-toi, c'est gratuit : https://diisoo.sn/?source=mission";
+        var t = "J'ai réussi mon entraînement à l'entretien en anglais sur Diisoo 🎙️ (" + score + "/" + Q.length + "). Teste-toi, c'est gratuit : https://diisoo.sn/?source=mission";
         noter("mission_partage");
         try { if (navigator.share) { navigator.share({ text: t }); return; } } catch (e) {}
         window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank");
@@ -109,7 +110,7 @@
     var id = ""; try { id = generalThemeId; } catch (e) {}
     if (id !== "visa") return;
     var b = document.createElement("button"); b.type = "button"; b.id = "mv-btn";
-    b.innerHTML = '<span style="font-size:22px">🛂</span><span>Mission : passer l\'entretien<small>5 questions à voix haute, badge à la clé</small></span>';
+    b.innerHTML = '<span style="font-size:22px">🛂</span><span>Mission : t\'entraîner à l\'entretien<small>5 questions à voix haute, badge à la clé</small></span>';
     b.onclick = ouvrir;
     box.insertBefore(b, box.firstChild);
   }

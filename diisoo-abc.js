@@ -3,7 +3,7 @@
   "use strict";
   if (window.DiisooABC) return;
   var CAS = [
-    { fin: "mv-x2", ok: /Entretien réussi|Interview passed/, cle: "visa", t: "Tu es prêt. Besoin d'aide pour ton projet d'études à l'étranger ?", b: "Parler à ABC-GLOBAL",
+    { fin: "mv-x2", ok: /Entretien réussi|Entraînement réussi|Interview passed/, cle: "visa", t: "Bravo pour ton entraînement. Besoin d'aide pour ton projet d'études à l'étranger ?", b: "Parler à ABC-GLOBAL",
       m: "Bonjour ABC-GLOBAL, j'ai réussi la mission entretien sur Diisoo. Je voudrais de l'aide pour mon projet d'études à l'étranger." },
     { fin: "mvy-x2", ok: /Bon voyage/, cle: "voyage", t: "Tu voyages bientôt ? On réserve ton billet.", b: "Demander un billet",
       m: "Bonjour ABC-GLOBAL, j'ai fini la mission voyage sur Diisoo. Je voudrais un billet d'avion." },

@@ -128,7 +128,7 @@
     "Écoute + micro": "Listening + mic", "Life Skills A1": "Life Skills A1", "Simulation pro": "Business simulation",
     "S'entraîner avant": "Warm up first", "Parle": "Speak", "Seul, avec correction": "Solo, with feedback",
     "Écoute": "Listen", "Comprendre": "Understanding", "Retour à l'accueil": "Back to home",
-    "Préparation indépendante. Diisoo n'est pas affilié aux organismes d'examen.": "Independent preparation. Diisoo is not affiliated with any exam organisation.",
+    "Préparation indépendante. Diisoo n'est affilié ni aux organismes d'examen ni aux ambassades. Aucune promesse de visa.": "Independent preparation. Diisoo is not affiliated with any exam organisation or embassy. No visa is promised.",
     /* wolof */
     "Souveraineté Économique": "Wolof, spoken in Senegal", "Anglais Wolof": "Wolof ↔ English",
     "Écoute le wolof, répète en anglais.": "Listen to the Wolof, then practise aloud.",

@@ -1,11 +1,11 @@
-/* diisoo-mobilite.js v1 : theme « Visa : dossier et rendez-vous » (Anglais, niveau 3), a la suite du theme « Mobilite & Entretiens ».
+/* diisoo-mobilite.js v1 : theme « Mobilité : dossier et rendez-vous » (Anglais, niveau 3), a la suite du theme « Mobilite & Entretiens ».
  * Wolof des 12 expressions : corrige et valide par Babacar (15 dec 2026). Dialogue et quiz : sans wolof (rien n'est ecrit sans validation).
  * Ne modifie aucune phrase existante : ajoute un theme, une seule fois. Interrupteur : ?mobilite=0 */
 (function () {
   "use strict";
   if (window.__diisooMobilite || /[?&]mobilite=0(&|$)/.test(location.search)) return;
   var THEME = {
-    id: "visa-dossier", title: "Visa : dossier et rendez-vous",
+    id: "visa-dossier", title: "Mobilité : dossier et rendez-vous",
     vocab: [
         { en: "Here is my appointment letter", fr: "Voici ma convocation", wo: "Sama bataaxalu rendez-vous bi mo ngi nii" },
         { en: "Here are all my documents", fr: "Voici tous mes documents", wo: "Sama dokimaa yépp ñoo ngi nii" },
