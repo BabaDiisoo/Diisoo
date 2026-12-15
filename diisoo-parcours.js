@@ -54,8 +54,9 @@
 
   /* ---------- Les thèmes d'une partie, avec leur niveau, leur groupe et leurs mots ---------- */
   function groupeGeneral(id, niv) {
-    if (/^tour-/.test(id)) return "Tourisme";
-    if (/^(banking|phone|admin|school|freelance|fetes|bills|diaspora)$/.test(id)) return "Services et démarches";
+    if (/^(tour-|travel$|hotel$)/.test(id)) return "Voyage et tourisme";
+    if (/^(work|school|freelance)$/.test(id)) return "Travail et études";
+    if (/^(banking|phone|admin|bills|diaspora)$/.test(id)) return "Services et démarches";
     return niv === 1 ? "Moi et les miens" : niv === 2 ? "La vie courante" : "Travail et projets";
   }
   function themes(k) {
