@@ -14,15 +14,15 @@ const srv = http.createServer((q, r) => { let f = path.join(R, decodeURIComponen
   await p.waitForTimeout(1500);
   const m = await p.evaluate(() => {
     const pro = document.querySelector("#premium-offers .dp-pro"), bs = pro ? [...pro.querySelectorAll("button")] : [];
-    return { present: !!pro, n: bs.length, ids: bs.map(x => x.getAttribute("data-pro")).join(), texte: pro ? pro.textContent : "", dans: bs.length ? bs.map(x => Math.round(x.getBoundingClientRect().height)) : [] };
+    return { present: !!pro, n: bs.length, ids: bs.map(x => x.getAttribute("data-pro")).join(), texte: pro ? pro.textContent : "", plus: (document.querySelector("#premium-offers").textContent.match(/Débloque[^.]*\./) || [""])[0], dans: bs.length ? bs.map(x => Math.round(x.getBoundingClientRect().height)) : [] };
   });
-  verifier(m.present && m.n === 3 && m.ids === "examens,business,voyage", "les 3 packs pro manquent sur l'ecran Premium (" + m.n + ")");
+  verifier(m.present && m.n === 3 && m.ids === "sante,compta,secretariat", "les 3 metiers a voter manquent sur l'ecran Premium (" + m.n + ")");
   verifier(!/FCFA|Payer|\d\s?F\b/.test(m.texte), "un pack pro affiche un prix ou un bouton de paiement : ce ne doit etre qu'un vote");
-  verifier(m.dans.every(h => h >= 44), "un bouton pro est trop petit " + JSON.stringify(m.dans));
+  verifier(m.plus && /du Business/.test(m.plus) && !/Tout est débloqué/.test(m.plus), "la phrase de Diisoo Plus doit dire que les niveaux Intermédiaire et Avancé sont ceux du Business"); verifier(m.dans.every(h => h >= 44), "un bouton pro est trop petit " + JSON.stringify(m.dans));
   for (let i = 0; i < 2; i++) { await p.evaluate(() => { const x = document.querySelector("#premium-offers .dp-pro button"); if (x) x.click(); }); await p.waitForTimeout(300); }
   const a = await p.evaluate(() => { const x = document.querySelector("#premium-offers .dp-pro button"); return { ev: window.__ev, txt: x ? x.textContent : "", vote: localStorage.getItem("diisoo_pro_vote") }; });
-  verifier(a.ev.length === 1 && a.ev[0][1] === "pro_interet" && a.ev[0][2] === "examens", "un vote doit envoyer exactement un evenement pro_interet:examens (" + JSON.stringify(a.ev) + ")");
-  verifier(/Noté/.test(a.txt) && /examens/.test(a.vote || ""), "le vote n'est pas affiche ni garde");
+  verifier(a.ev.length === 1 && a.ev[0][1] === "pro_interet" && a.ev[0][2] === "sante", "un vote doit envoyer exactement un evenement pro_interet:sante (" + JSON.stringify(a.ev) + ")");
+  verifier(/Noté/.test(a.txt) && /sante/.test(a.vote || ""), "le vote n'est pas affiche ni garde");
   verifier(erreurs.length === 0, "erreurs de page : " + erreurs.join(" ; "));
   await p.evaluate(() => { const x = document.querySelector("#premium-offers .dp-pro"); if (x) x.scrollIntoView({ block: "center" }); }); await p.waitForTimeout(300);
   await p.screenshot({ path: process.env.CAPTURE || "/tmp/premium-pro.png" });

@@ -14229,11 +14229,11 @@ try{
 
   var NEUF = [
     { id: "plus30", icone: "⭐", titre: "Diisoo Plus · 30 jours", prix: PRIX.plus30, dispo: true,
-      texte: "Tout est débloqué. Pas de renouvellement automatique." },
+      texte: "Examens complets et Business avancé. Pas de renouvellement automatique." },
     { id: "plus90", icone: "⭐", titre: "Diisoo Plus · 90 jours", prix: PRIX.plus90, dispo: true,
       texte: "Le même accès pendant 3 mois." },
     { id: "plus365", icone: "🏆", titre: "Diisoo Plus · 1 an", prix: PRIX.plus365, dispo: true,
-      texte: "Un an d'accès complet." }
+      texte: "Un an d'examens complets et de Business avancé." }
   ];
 
   function ajuster() {
@@ -14280,11 +14280,11 @@ try{
     try {
       box.innerHTML = "";
             var g = el('<div style="font-size:14px;font-weight:800;color:#F6F1E7">🆓 Gratuit pour toujours</div>' +
-        '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin-top:4px">Leçons d\'anglais et de wolof, tourisme, coach vocal, 3 tests d\'examen, entraînement oral, objectifs.</div>', "border-color:#25D366;margin-top:0");
+        '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin-top:4px">Leçons d\'anglais et de wolof (tous les niveaux, avec un test de passage), tourisme, coach vocal, 3 tests d\'examen, entraînement oral, objectifs.</div>', "border-color:#25D366;margin-top:0");
       box.appendChild(g);
 
       var plus = el('<div style="font-size:15px;font-weight:800;color:#F6F1E7">⭐ Diisoo Plus</div>' +
-        '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin:4px 0 8px">Tout est débloqué : simulateur IELTS complet, tests de format réel (TOEFL, TOEIC, Cambridge, Duolingo, PTE), niveaux Intermédiaire et Avancé. Pas de renouvellement automatique.</div>' +
+        '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin:4px 0 8px">Débloque le simulateur IELTS complet, les tests de format réel (TOEFL, TOEIC, Cambridge, Duolingo, PTE) et les niveaux Intermédiaire et Avancé du Business. Pas de renouvellement automatique.</div>' +
         '<div class="dp-seg" style="display:flex;gap:6px"></div>' +
         '<button type="button" class="dp-pay" style="margin-top:10px;' + BTN + '"></button>' +
         '<div style="' + SOUS + '">Wave, Orange Money, Visa ou Mastercard, d\'où que tu sois. Activation immédiate sur ton numéro.</div>' +
@@ -14320,13 +14320,13 @@ try{
 
       /* Packs pro a venir : simple vote d'interet, aucun paiement */
       var PROS = [
-        { id: "examens", ico: "🎯", t: "Examens officiels", d: "IELTS, TOEFL, TOEIC" },
-        { id: "business", ico: "💼", t: "Anglais de ton métier", d: "Vente, compta, santé, artisanat" },
-        { id: "voyage", ico: "✈️", t: "Voyage et logistique", d: "Agence, transport, import-export" }
+        { id: "sante", ico: "🩺", t: "Santé", d: "Patients, urgences, pharmacie" },
+        { id: "compta", ico: "📊", t: "Comptabilité et gestion", d: "Factures, devis, banque" },
+        { id: "secretariat", ico: "🗂️", t: "Secrétariat et administration", d: "Accueil, courriels, rendez-vous" }
       ];
       var vote = {}; try { vote = JSON.parse(localStorage.getItem("diisoo_pro_vote") || "{}") || {}; } catch (e) {}
-      var pro = el('<div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F3A94E">🚀 Bientôt : packs pro</div>' +
-        '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin:2px 0 6px">Pas encore disponibles. Touche celui que tu veux en premier.</div>');
+      var pro = el('<div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F3A94E">🚀 Bientôt : anglais de ton métier</div>' +
+        '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin:2px 0 6px">Pas encore disponible. Touche le métier que tu veux en premier.</div>');
       pro.className += " dp-pro";
       PROS.forEach(function (p) {
         var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-pro", p.id);
