@@ -27,6 +27,8 @@ const SHELL = [
   "./diisoo-entree.js",
   "./privacy.html",
   "./confidentialite.html",
+  "./a-propos.html",
+  "./about.html",
   "./diisoo-ios-fix.js",
   "./diisoo-ios-sonde.js",
   "./diisoo-premier-pas.js",

@@ -58,6 +58,14 @@
     ".ds-plus{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid #6B5A2A;background:#241D0C;color:#F3C77A;font-size:12px;font-weight:800;text-align:left}" +
     ".ds-plus span{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(243,199,122,.16);flex-shrink:0}" +
     ".ds-plus b{display:block}.ds-plus small{display:block;margin-top:2px;font-size:10px;font-weight:600;line-height:1.3;color:#CDB783}" +
+    ".ds-pack{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;padding:6px 12px;border-radius:12px;border:1px solid #8A4A2B;background:#22140D;text-align:left}"+
+    ".ds-pack i,.ds-plus i{display:flex;align-items:center;justify-content:space-between;gap:8px;font-style:normal}"+
+    ".ds-pack b{font-size:11.5px;font-weight:800;color:#F6F1E7;line-height:1.25}.ds-pack small{display:block;font-size:10.5px;font-weight:600;line-height:1.3;color:#C9A48F}"+
+    ".ds-pack u{text-decoration:none;flex-shrink:0;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#E1693F;color:#fff}"+
+    ".ds-plus{flex-direction:column;align-items:stretch;gap:2px}.ds-plus,.ds-pack{flex:none;min-height:0}"+
+    "#ds-panel:has(.ds-pack) .ds-t{padding:7px 12px!important;gap:4px!important}#ds-panel:has(.ds-pack) .ds-t b{gap:3px!important}#ds-panel:has(.ds-pack) .ds-t b u{font-size:24px!important}"+
+    "body.dii-wa-on #ds-panel .ds-foot{margin-left:58px!important;max-width:calc(100% - 200px)!important}" +
+    ".ds-foot a{color:#F0906B;text-decoration:underline}" +
     ".ds-foot{margin:0;align-self:flex-start;width:fit-content;max-width:60%;text-align:left;font-size:10.5px;font-weight:700;color:#8C8064}";
   document.head.appendChild(st);
 
@@ -160,8 +168,8 @@
       }
     } catch (e) {}
     var T = EN
-      ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", nom: "Wolof", etape: "Lesson ", sur: " / ", chemin: "Your Wolof path", etapes: " lessons", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", tous: "All Wolof lessons", foot: "🏢 A product of ABC-GLOBAL" }
-      : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", nom: "Anglais", etape: "Leçon ", sur: " / ", chemin: "Ton parcours Anglais", etapes: " leçons", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", tous: "", foot: "🏢 Un produit ABC-GLOBAL" };
+      ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", nom: "Wolof", etape: "Lesson ", sur: " / ", chemin: "Your Wolof path", etapes: " lessons", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", tous: "All Wolof lessons", foot: '© Diisoo · ABC-GLOBAL · <a href="/about">About</a>' }
+      : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", nom: "Anglais", etape: "Leçon ", sur: " / ", chemin: "Ton parcours Anglais", etapes: " leçons", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", tous: "", foot: '© Diisoo · ABC-GLOBAL · <a href="/a-propos">À propos</a>' };
     var autres = ici.filter(function (t) { return t !== suite; });
     var tuiles = EN
       ? autres.map(function (t, k) { var av = part(t, vu); return '<button type="button" class="ds-t ds-st' + (av >= 1 ? " ok" : "") + (autres.length % 2 === 1 && k === autres.length - 1 ? " ds-wide" : "") + '" data-a="etape" data-id="' + esc(t.id) + '"><b><u>' + (av >= 1 ? "✅" : String(ici.indexOf(t) + 1)) + '</u>' + esc(t.titre) + '</b><span class="ds-bar"><span style="width:' + pe(av) + '%"></span></span></button>'; }).join("") +
@@ -170,6 +178,12 @@
         '<button type="button" class="ds-t" data-a="ex"><b><u>✈️</u>Examens</b><small>IELTS · TOEFL · TOEIC</small></button>' +
         '<button type="button" class="ds-t" data-a="en"><b><u>📚</u>Anglais</b><span class="ds-bar"><span style="width:' + pe(aEn) + '%"></span></span></button>' +
         '<button type="button" class="ds-t" data-a="wo"><b><u>🇸🇳</u>' + T.wo + '</b><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>';
+    var pack = "";
+    try {
+      var ac = (typeof lireAcces === "function" && lireAcces()) || {};
+      var of = (PREMIUM_CONFIG.offres || []).filter(function (o) { return o.id === "commercants"; })[0];
+      if (!EN && of && !ac.commercants) pack = '<button type="button" class="ds-pack" data-a="pack"><i><b>🧰 Pack Commerçants · ' + esc(String(of.prix || "").replace(" FCFA", " F")) + ', à vie</b><u>Voir le pack</u></i><small>Apprends l\'anglais pour ton business : pièces détachées, mode, électronique, import Chine.</small></button>';
+    } catch (e) {}
     var html =
       '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
       '<div class="ds-pill"><button type="button" class="ds-rang" data-a="rang" aria-label="' + (EN ? "Weekly ranking" : "Classement de la semaine") + '">' + rangTxt + '</button><span>' + esc(serie) + '</span>' + (niveau ? '<span>' + esc(niveau) + '</span>' : "") + '</div></div>' +
@@ -177,8 +191,8 @@
       '<div class="ds-path"><p>' + T.chemin + ' <span>' + fait + ' / ' + ici.length + T.etapes + '</span></p><div class="ds-seg">' + seg + '</div></div>' +
       '<button type="button" class="ds-chip" data-a="dis" style="width:100%">🎙️ <span>' + T.dis + '</span></button>' +
       '<div class="ds-g">' + tuiles + '</div>' +
-      (nbTk ? tk : "") +
-      '<button type="button" class="ds-plus" data-a="plus"><div><b>' + esc(gr[0]) + '</b><small>' + esc(gr[1]) + '</small></div><span>Diisoo Plus</span></button>' +
+      (nbTk ? tk : "") + pack +
+      '<button type="button" class="ds-plus" data-a="plus"><i><b>' + esc(gr[0]) + '</b><span>Diisoo Plus</span></i><small>' + esc(gr[1]) + '</small></button>' +
       '<p class="ds-foot">' + T.foot + '</p>';
 
     var wa = $("wa-capture"); if (wa) wa.classList.toggle("ds-keep", !wa.classList.contains("hidden"));
@@ -204,6 +218,7 @@
     else if (a === "bz") appeler("openBusinessModule");
     else if (a === "ex") appeler("startTestSimulation");
     else if (a === "plus") appeler("openPremium");
+    else if (a === "pack") { appeler("openPremium"); setTimeout(function () { try { var h = Array.prototype.filter.call(document.querySelectorAll("#screen-premium *"), function (e) { return !e.children.length && /Pack Commerçants/.test(e.textContent); })[0]; if (h) h.scrollIntoView({ block: "center" }); } catch (e) {} }, 450); }
     else if (a === "rang") { try { window.DiisooLigue.ouvrir(); } catch (e) {} }
     else if (/^tk[0-2]$/.test(a)) { try { var o = $("dii-auj").querySelectorAll("button")[+a.slice(2)]; if (o) o.click(); } catch (e) {} }
   });

@@ -2448,6 +2448,7 @@ try{
         '<div class="dp-seg" style="display:flex;gap:6px"></div>' +
         '<button type="button" class="dp-pay" style="margin-top:10px;' + BTN + '"></button>' +
         '<div style="' + SOUS + '">Wave, Orange Money, Visa ou Mastercard, d\'où que tu sois. Activation immédiate sur ton numéro.</div>' +
+        '<div style="' + SOUS + '">Un problème de paiement Wave / Orange Money ? <a href="#" data-wa="PAIEMENT-LOCAL" data-wa-mode="probleme" style="color:#5FC98F;font-weight:800;text-decoration:underline">Écris-nous sur WhatsApp.</a></div>' +
         (new Date() < new Date("2027-01-01T00:00:00") ? '<div style="font-size:11px;color:#5FC98F;line-height:1.5;margin-top:6px;text-align:center">Si tu paies avant, tes jours commencent le 1er janvier 2027.</div>' : ''));
       var seg = plus.querySelector(".dp-seg"), pay = plus.querySelector(".dp-pay");
       function maj() {
