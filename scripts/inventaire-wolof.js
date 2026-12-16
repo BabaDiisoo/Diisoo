@@ -32,7 +32,15 @@ function manquantes() {
   }
   return { total, man };
 }
-module.exports = { manquantes };
+function phrasesSansVoix() {
+  const idx = JSON.parse(fs.readFileSync(path.join(R, "audio-wo/index.json"), "utf8")).i;
+  const out = new Set();
+  for (const p of phrases()) {
+    if (chunk(p).some((c) => !idx[crypto.createHash("sha256").update(c).digest("hex")])) out.add(p.trim());
+  }
+  return [...out].sort();
+}
+module.exports = { manquantes, phrasesSansVoix };
 if (require.main === module) {
   const { total, man } = manquantes();
   if (process.argv.includes("--liste")) console.log(man.join("\n"));

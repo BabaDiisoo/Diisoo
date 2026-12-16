@@ -34,7 +34,18 @@ try {
   const { manquantes } = require("./inventaire-wolof.js");
   const f = path.join(R, "scripts/sans-voix-wolof.json");
   const { total, man } = manquantes();
-  if (process.argv.includes("--reinitialiser")) { fs.writeFileSync(f, JSON.stringify(man.sort(), null, 0)); console.log("Retard reinitialise : " + man.length + " phrases."); process.exit(0); }
+  if (process.argv.includes("--reinitialiser")) {
+    fs.writeFileSync(f, JSON.stringify(man.sort(), null, 0)); console.log("Retard reinitialise : " + man.length + " phrases.");
+    spawnSync("node", ["scripts/liste-sans-voix.js"], { cwd: R, stdio: "inherit" });
+    process.exit(0);
+  }
+  /* La liste lue par l'application (boutons Ecouter caches) doit correspondre aux voix reellement presentes. */
+  const { phrasesSansVoix } = require("./inventaire-wolof.js");
+  const attendue = JSON.stringify(phrasesSansVoix());
+  let presente = "";
+  try { presente = JSON.stringify(JSON.parse(fs.readFileSync(path.join(R, "audio-wo/sans-voix.json"), "utf8"))); } catch (e) { /* absente */ }
+  if (presente !== attendue) { echec = true; console.log("**ECHEC liste sans voix** : audio-wo/sans-voix.json n'est pas a jour. Lance : node scripts/liste-sans-voix.js"); }
+  else console.log("**Liste des phrases sans voix (boutons caches) : a jour.**");
   const connues = new Set(JSON.parse(fs.readFileSync(f, "utf8")));
   const nouvelles = man.filter((t) => !connues.has(t));
   if (nouvelles.length) {

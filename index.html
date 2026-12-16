@@ -3839,9 +3839,9 @@ function selectBusinessModule(sectionKey) {
                 '<p class="text-sm font-semibold text-[#F6F1E7]">' + v.en + '</p>' +
                 '<p class="text-xs text-[#A69C86]">' + v.fr + '</p>' +
                 (v.wo ? '<p class="text-xs text-[#5FC98F] italic">🗣️ ' + v.wo + '</p>' : '') +
-                '<div class="grid grid-cols-2 gap-2 mt-1">' +
+                '<div class="grid ' + (v.wo && !sansVoixWo(v.wo) ? "grid-cols-2" : "grid-cols-1") + ' gap-2 mt-1">' +
                     '<button data-biz="en" data-sec="' + sectionKey + '" data-i="' + i + '" data-practice="biz-en:' + sectionKey + ':' + i + '" data-gate="0" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 English</button>' +
-                    (v.wo ? '<button data-biz="wo" data-sec="' + sectionKey + '" data-i="' + i + '" data-practice="biz-wo:' + sectionKey + ':' + i + '" data-gate="0" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 Wolof</button>' : '') +
+                    (v.wo && !sansVoixWo(v.wo) ? '<button data-biz="wo" data-sec="' + sectionKey + '" data-i="' + i + '" data-practice="biz-wo:' + sectionKey + ':' + i + '" data-gate="0" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 Wolof</button>' : '') +
                 '</div>' +
                 '<button onclick="practiceBusinessPhrase(\'' + sectionKey + '\',' + i + ')" data-practice="biz:' + sectionKey + ':' + i + '" class="mt-1 w-full py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🎤 M\'entraîner</button>' +
                 '<p id="biz-res-' + sectionKey + '-' + i + '" class="text-[11px] text-[#A69C86]">👂 Écoute d\'abord l\'anglais, puis entraîne-toi.</p>' +
@@ -4093,8 +4093,8 @@ function renderLexicon() {
               (due ? '<span class="text-[9px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded-full">🔁 À revoir</span>' : '') +
               '</div>' +
             '</div>' +
-            '<div class="grid grid-cols-3 gap-2">' +
-              '<button onclick="playWolof(' + i + ')" data-practice="w-wo" data-gate="0" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 Wolof</button>' +
+            '<div class="grid ' + (sansVoixWo(w.wo) ? "grid-cols-2" : "grid-cols-3") + ' gap-2">' +
+              (sansVoixWo(w.wo) ? '' : '<button onclick="playWolof(' + i + ')" data-practice="w-wo" data-gate="0" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 Wolof</button>') +
               '<button onclick="playEnglish(' + i + ')" data-practice="w-en" data-gate="0" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 English</button>' +
               '<button onclick="practiceWord(' + i + ')" data-practice="lex:' + esc(w.cat) + ':' + esc(w.en) + '" class="py-2 btn-primary rounded-lg text-[11px] font-bold">🎤 Parler</button>' +
             '</div>' +
@@ -4103,6 +4103,12 @@ function renderLexicon() {
     });
     refreshPracticeButtons();
 }
+
+/* Phrases wolof dont la voix n'existe pas encore (liste audio-wo/sans-voix.json, tenue a jour par scripts/liste-sans-voix.js).
+   Leur bouton « Wolof » est cache : mieux vaut pas de bouton qu'une voix qui echoue. En cas d'echec de lecture de la liste, rien n'est cache. */
+const SANS_VOIX_WO = new Set();
+fetch("audio-wo/sans-voix.json").then(r => (r.ok ? r.json() : [])).then(a => { if (Array.isArray(a)) a.forEach(t => SANS_VOIX_WO.add(t)); }).catch(() => {});
+function sansVoixWo(t) { return !!t && SANS_VOIX_WO.has(String(t).trim()); }
 
 async function speakWolofOolel(text) {
     return _speak(text, "wo", 0.9, null, false);
@@ -6413,9 +6419,9 @@ function revRepondre(k) {
             '<p class="text-base font-bold text-[#F6F1E7]">' + esc(it.en) + '</p>' +
             '<p class="text-xs text-[#C9BFA8]">🇫🇷 ' + esc(it.fr) + '</p>' +
             (it.wo ? '<p class="text-xs text-[#5FC98F]">🗣️ ' + esc(it.wo) + '</p>' : '') +
-            '<div class="grid ' + (it.wo ? "grid-cols-2" : "grid-cols-1") + ' gap-2 pt-1">' +
+            '<div class="grid ' + (it.wo && !sansVoixWo(it.wo) ? "grid-cols-2" : "grid-cols-1") + ' gap-2 pt-1">' +
                 '<button type="button" onclick="revJouer(\'en\')" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 English</button>' +
-                (it.wo ? '<button type="button" onclick="revJouer(\'wo\')" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 Wolof</button>' : '') +
+                (it.wo && !sansVoixWo(it.wo) ? '<button type="button" onclick="revJouer(\'wo\')" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 Wolof</button>' : '') +
             '</div>' +
         '</div>' +
         '<button type="button" onclick="revSuivant()" class="w-full py-3 btn-primary rounded-xl text-sm font-bold">' + (dernier ? "Voir mon résultat" : "Suivant ▶") + '</button>';
