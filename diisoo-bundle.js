@@ -14971,6 +14971,7 @@ try{
   }
   function carte(w, i, essai, mon) {
     var n = S.mots.length, rw = repWo() && !!w.wo;
+    if (S.court) trace("etape_mot", S.id + "|" + (i + 1) + "/" + n + "|essai" + essai); /* mesure anonyme : ou la premiere lecon s'arrete */
     maj(Math.max(S.court ? 12 : 0, Math.round(i / (n + S.quiz.length) * 100)));
     ov.innerHTML = entete() +
       '<div class="dsn-c"><div class="dsn-lab">' + (rw ? "Word" : "Mot") + '</div>' + jauge(i + 1, n) +
@@ -14998,6 +14999,7 @@ try{
       var orb = $("dsn-orb"), msg = $("dsn-msg");
       if (reecouter) return carte(w, i, 1, mon);
       if (passer || r.muet) return "suite";
+      if (S.court) trace("etape_micro", S.id + "|" + (i + 1) + "|" + (r.indispo ? "indispo" : (norm(r.text || "") ? "entendu" : "rien")) + "|essai" + essai);
       if (r.indispo) { S.micOff = true; return microBloque(r.unsupported, mon).then(function (choix) { return choix === "encore" ? carte(w, i, 1, mon) : choix; }); }
       var heard = norm(r.text), bon = rw ? (said || !!heard) : (heard && voixJuste(heard, norm(w.en)));
       /* première leçon : les deux premiers mots comptent dès la tentative (le premier succès compte plus que l'exactitude) */
@@ -15037,6 +15039,7 @@ try{
   }
   function questionQCM(k, mon) {
     var Q = S.quiz[k], n = S.mots.length;
+    if (S.court) trace("etape_quiz", S.id + "|" + (k + 1) + "/" + S.quiz.length);
     maj(Math.round((n + k) / (n + S.quiz.length) * 100));
     ov.innerHTML = entete() + '<div class="dsn-c" style="justify-content:flex-start;padding-top:28px"><div class="dsn-lab">Mini-quiz</div>' + jauge(k + 1, S.quiz.length) +
       '<div class="dsn-big" style="font-size:24px">' + esc(Q.q) + '</div><div style="width:100%" id="dsn-opts"></div><div class="dsn-msg" id="dsn-msg"></div></div>';
@@ -15063,6 +15066,7 @@ try{
   function question(k, mon) {
     if (!S || S.test !== "A" || S.micOff || S.sansOral || repWo()) return questionQCM(k, mon);
     var Q = S.quiz[k], n = S.mots.length, w = Q.mot;
+    if (S.court) trace("etape_quiz", S.id + "|" + (k + 1) + "/" + S.quiz.length);
     var langRep = S.key === "general" ? "fr-FR" : "en-US";
     var parle = S.key === "general" ? Q.q : (w.fr ? "Comment dit-on « " + w.fr + " » en anglais ?" : Q.q);
     maj(Math.round((n + k) / (n + S.quiz.length) * 100));
