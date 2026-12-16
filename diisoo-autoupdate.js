@@ -7,7 +7,7 @@
 (function () {
     "use strict";
     var CLE = "diisoo_build", CLE_RELOAD = "diisoo_build_reload";
-    var INTERVALLE = 20 * 60 * 1000, INACTIF = 10 * 1000, PAUSE_RELOAD = 10 * 60 * 1000;
+    var INTERVALLE = 20 * 60 * 1000, INACTIF = 45 * 1000, PAUSE_RELOAD = 10 * 60 * 1000;
     var nouvelle = null, pret = false, dernier = Date.now(), tick = null;
 
     function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -32,8 +32,29 @@
         var a = document.activeElement;
         return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
     }
+    /* Une leçon, un défi, une conversation ou une fenêtre ouverte posent leur écran PAR-DESSUS l'accueil : l'accueil reste « visible » dessous.
+       Sans cette vérification, la page se rechargeait en pleine leçon, et la personne perdait sa tâche (leçon, activation du rappel). */
+    function ecranOccupe() {
+        var l = document.querySelectorAll("#dtp, #dpe, #dsn:not(.hidden), #dcv:not(.hidden), #dii-fmt, #dar, #dsr, #dii-obj, #dii-defi, #dii-inapp, #dg-welcome:not(.hidden), .dii4-ov, [role='dialog'], [aria-modal='true']");
+        for (var i = 0; i < l.length; i++) if (l[i].getClientRects().length) return true;
+        return false;
+    }
+    /* Les fenêtres du navigateur (micro, notifications) ne donnent aucun toucher à la page : on compte leur durée comme une activité. */
+    function occupe() { dernier = Date.now(); }
+    try {
+        if (window.Notification && Notification.requestPermission) {
+            var rp = Notification.requestPermission.bind(Notification);
+            Notification.requestPermission = function () { occupe(); var p = rp.apply(null, arguments); try { Promise.resolve(p).then(occupe, occupe); } catch (e) {} return p; };
+        }
+        var md = navigator.mediaDevices;
+        if (md && md.getUserMedia) {
+            var gm = md.getUserMedia.bind(md);
+            md.getUserMedia = function () { occupe(); var p = gm.apply(null, arguments); try { p.then(occupe, occupe); } catch (e) {} return p; };
+        }
+    } catch (e) {}
+    window.addEventListener("blur", occupe);
     function peutRecharger() {
-        return pret && document.visibilityState === "visible" && surAccueil() && !sonEnCours() &&
+        return pret && document.visibilityState === "visible" && surAccueil() && !ecranOccupe() && !sonEnCours() &&
             (Date.now() - dernier) >= INACTIF;
     }
     function tenter() {
@@ -86,7 +107,7 @@
     window.addEventListener("online", verifier);
     setTimeout(verifier, 4000);
     setInterval(verifier, INTERVALLE);
-    window.DiisooAutoUpdate = { verifier: verifier, etat: function () { return { connue: lire(CLE), nouvelle: nouvelle, pret: pret, accueil: surAccueil() }; } };
+    window.DiisooAutoUpdate = { verifier: verifier, etat: function () { return { connue: lire(CLE), nouvelle: nouvelle, pret: pret, accueil: surAccueil(), occupe: ecranOccupe() }; } };
 })();
 ;(function () {
     /* Confidentialité : les nouveaux enregistrements ne portent plus de numéro ni d'e-mail dans leur nom. */
