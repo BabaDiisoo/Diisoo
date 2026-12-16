@@ -61,7 +61,7 @@
     enCours = true;
     try {
       box.innerHTML = "";
-            var g = el('<div style="font-size:14px;font-weight:800;color:#F6F1E7">🆓 Gratuit pour toujours</div>' +
+            var g = el('<div style="font-size:14px;font-weight:800;color:#F6F1E7">🆓 Leçons de base : gratuites pour toujours</div>' +
         '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin-top:4px">Leçons d\'anglais et de wolof, tourisme, coach vocal, 3 tests d\'examen, entraînement oral, objectifs.</div>', "border-color:#25D366;margin-top:0");
       box.appendChild(g);
 
@@ -70,7 +70,7 @@
         '<div class="dp-seg" style="display:flex;gap:6px"></div>' +
         '<button type="button" class="dp-pay" style="margin-top:10px;' + BTN + '"></button>' +
         '<div style="' + SOUS + '">Wave, Orange Money, Visa ou Mastercard, d\'où que tu sois. Activation immédiate sur ton numéro.</div>' +
-        (new Date() < new Date("2027-01-01T00:00:00") ? '<div style="font-size:11px;color:#5FC98F;line-height:1.5;margin-top:6px;text-align:center">Tout est gratuit jusqu\'au 1er janvier 2027. Si tu paies avant, tes jours commencent le 1er janvier 2027.</div>' : ''));
+        (new Date() < new Date("2027-01-01T00:00:00") ? '<div style="font-size:11px;color:#5FC98F;line-height:1.5;margin-top:6px;text-align:center">Si tu paies avant, tes jours commencent le 1er janvier 2027.</div>' : ''));
       var seg = plus.querySelector(".dp-seg"), pay = plus.querySelector(".dp-pay");
       function maj() {
         var d = DUREES.filter(function (x) { return x.id === choix; })[0];

@@ -56,7 +56,8 @@
     "@media (max-width:420px){.ds-pill>span:nth-of-type(2){display:none}}" +
     ".ds-all{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;border:0;background:#0E8A4A;color:#fff;font-size:15px;font-weight:800;box-shadow:0 2px 0 #086b39}.ds-all .dflag{font-size:20px}" +
     ".ds-plus{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid #6B5A2A;background:#241D0C;color:#F3C77A;font-size:12px;font-weight:800;text-align:left}" +
-    ".ds-plus span{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(243,199,122,.16)}" +
+    ".ds-plus span{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(243,199,122,.16);flex-shrink:0}" +
+    ".ds-plus b{display:block}.ds-plus small{display:block;margin-top:2px;font-size:10px;font-weight:600;line-height:1.3;color:#CDB783}" +
     ".ds-foot{margin:0;align-self:flex-start;width:fit-content;max-width:60%;text-align:left;font-size:10.5px;font-weight:700;color:#8C8064}";
   document.head.appendChild(st);
 
@@ -134,7 +135,10 @@
     var seg = ici.map(function (t) { var a = part(t, vu); return '<i class="' + (a >= 1 ? "f" : t === suite ? "c" : "") + '"></i>'; }).join("");
     var nomNiv = (EN ? ["Beginner", "Intermediate", "Advanced"] : ["Débutant", "Intermédiaire", "Avancé"])[niv - 1] || (EN ? "Beginner" : "Débutant");
     var serie = txt("streak-counter") || "🔥 1 jour", niveau = txt("xp-label");
-    var jours = /(\d+)\s*(?:jours?|days?)/.exec(txt("bandeau-gratuit")), banniere = EN ? (jours ? "⭐ Free for " + jours[1] + " more days" : "⭐ Free until 1 January") : (jours ? "⭐ Gratuit encore " + jours[1] + " jours" : "⭐ Gratuit jusqu'au 1er janvier");
+    var avant = new Date() < new Date("2027-01-01T00:00:00");
+    var gr = EN
+      ? (avant ? ["⭐ Free until 1 January 2027", "After that, the basic lessons stay free forever. Diisoo Plus stays paid."] : ["⭐ Basic lessons are free forever", "Diisoo Plus stays paid."])
+      : (avant ? ["⭐ Gratuit jusqu'au 1er janvier 2027", "Après cette date, les leçons de base restent gratuites pour toujours. Diisoo Plus reste payant."] : ["⭐ Leçons de base gratuites pour toujours", "Diisoo Plus reste payant."]);
     var pe = function (v) { return Math.round(v * 100); };
     var aEn = fait / Math.max(1, liste.length) , aWo = avanceGlobal("wo:", totalWolof()), aBz = avanceGlobal("biz:", totalBiz());
     aEn = avanceGlobal("gen:", EN ? 0 : liste.reduce(function (s, t) { return s + t.cles.length; }, 0));
@@ -156,8 +160,8 @@
       }
     } catch (e) {}
     var T = EN
-      ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", etape: "Step ", sur: " of ", chemin: "Your Wolof path", etapes: " steps", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", tous: "All Wolof lessons", foot: "🏢 A product of ABC-GLOBAL" }
-      : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", etape: "Étape ", sur: " sur ", chemin: "Ton parcours Anglais", etapes: " étapes", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", tous: "", foot: "🏢 Un produit ABC-GLOBAL" };
+      ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", nom: "Wolof", etape: "Lesson ", sur: " / ", chemin: "Your Wolof path", etapes: " lessons", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", tous: "All Wolof lessons", foot: "🏢 A product of ABC-GLOBAL" }
+      : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", nom: "Anglais", etape: "Leçon ", sur: " / ", chemin: "Ton parcours Anglais", etapes: " leçons", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", tous: "", foot: "🏢 Un produit ABC-GLOBAL" };
     var autres = ici.filter(function (t) { return t !== suite; });
     var tuiles = EN
       ? autres.map(function (t, k) { var av = part(t, vu); return '<button type="button" class="ds-t ds-st' + (av >= 1 ? " ok" : "") + (autres.length % 2 === 1 && k === autres.length - 1 ? " ds-wide" : "") + '" data-a="etape" data-id="' + esc(t.id) + '"><b><u>' + (av >= 1 ? "✅" : String(ici.indexOf(t) + 1)) + '</u>' + esc(t.titre) + '</b><span class="ds-bar"><span style="width:' + pe(av) + '%"></span></span></button>'; }).join("") +
@@ -169,12 +173,12 @@
     var html =
       '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
       '<div class="ds-pill"><button type="button" class="ds-rang" data-a="rang" aria-label="' + (EN ? "Weekly ranking" : "Classement de la semaine") + '">' + rangTxt + '</button><span>' + esc(serie) + '</span>' + (niveau ? '<span>' + esc(niveau) + '</span>' : "") + '</div></div>' +
-      '<button type="button" class="ds-go" data-a="suite"><i>▶</i><span><small>' + (debut && fait === 0 ? T.debut : T.suite) + '</small><b>' + esc(suite.titre) + '</b><em>' + T.etape + rang + T.sur + ici.length + ' · ' + esc(nomNiv) + '</em></span></button>' +
+      '<button type="button" class="ds-go" data-a="suite"><i>▶</i><span><small>' + (debut && fait === 0 ? T.debut : T.suite) + '</small><b>' + esc(suite.titre) + '</b><em>' + T.nom + ' · ' + T.etape + rang + T.sur + ici.length + ' · ' + esc(nomNiv) + '</em></span></button>' +
       '<div class="ds-path"><p>' + T.chemin + ' <span>' + fait + ' / ' + ici.length + T.etapes + '</span></p><div class="ds-seg">' + seg + '</div></div>' +
       '<button type="button" class="ds-chip" data-a="dis" style="width:100%">🎙️ <span>' + T.dis + '</span></button>' +
       '<div class="ds-g">' + tuiles + '</div>' +
       (nbTk ? tk : "") +
-      '<button type="button" class="ds-plus" data-a="plus"><b>' + esc(banniere) + '</b><span>Diisoo Plus</span></button>' +
+      '<button type="button" class="ds-plus" data-a="plus"><div><b>' + esc(gr[0]) + '</b><small>' + esc(gr[1]) + '</small></div><span>Diisoo Plus</span></button>' +
       '<p class="ds-foot">' + T.foot + '</p>';
 
     var wa = $("wa-capture"); if (wa) wa.classList.toggle("ds-keep", !wa.classList.contains("hidden"));

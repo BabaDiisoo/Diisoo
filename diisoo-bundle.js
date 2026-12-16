@@ -14314,7 +14314,7 @@ try{
     enCours = true;
     try {
       box.innerHTML = "";
-            var g = el('<div style="font-size:14px;font-weight:800;color:#F6F1E7">🆓 Gratuit pour toujours</div>' +
+            var g = el('<div style="font-size:14px;font-weight:800;color:#F6F1E7">🆓 Leçons de base : gratuites pour toujours</div>' +
         '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin-top:4px">Leçons d\'anglais et de wolof, tourisme, coach vocal, 3 tests d\'examen, entraînement oral, objectifs.</div>', "border-color:#25D366;margin-top:0");
       box.appendChild(g);
 
@@ -14323,7 +14323,7 @@ try{
         '<div class="dp-seg" style="display:flex;gap:6px"></div>' +
         '<button type="button" class="dp-pay" style="margin-top:10px;' + BTN + '"></button>' +
         '<div style="' + SOUS + '">Wave, Orange Money, Visa ou Mastercard, d\'où que tu sois. Activation immédiate sur ton numéro.</div>' +
-        (new Date() < new Date("2027-01-01T00:00:00") ? '<div style="font-size:11px;color:#5FC98F;line-height:1.5;margin-top:6px;text-align:center">Tout est gratuit jusqu\'au 1er janvier 2027. Si tu paies avant, tes jours commencent le 1er janvier 2027.</div>' : ''));
+        (new Date() < new Date("2027-01-01T00:00:00") ? '<div style="font-size:11px;color:#5FC98F;line-height:1.5;margin-top:6px;text-align:center">Si tu paies avant, tes jours commencent le 1er janvier 2027.</div>' : ''));
       var seg = plus.querySelector(".dp-seg"), pay = plus.querySelector(".dp-pay");
       function maj() {
         var d = DUREES.filter(function (x) { return x.id === choix; })[0];
@@ -18973,7 +18973,7 @@ try{
     "Écoute": "Listen", "Comprendre": "Understanding", "Retour à l'accueil": "Back to home",
     "Préparation indépendante. Diisoo n'est affilié ni aux organismes d'examen ni aux ambassades. Aucune promesse de visa.": "Independent preparation. Diisoo is not affiliated with any exam organisation or embassy. No visa is promised.",
     /* wolof */
-    "Souveraineté Économique": "Wolof, spoken in Senegal", "Anglais Wolof": "Wolof ↔ English",
+    "Souveraineté Économique": "Wolof, spoken in Senegal", "Anglais Wolof": "Wolof ↔ English", "Wolof ↔ Anglais": "Wolof ↔ English", "En cours": "In progress", "Prochain": "Next", "À reprendre": "Resume", "À venir": "Coming up",
     "Écoute le wolof, répète en anglais.": "Listen to the Wolof, then practise aloud.",
     "Étape 1 : choisis ton niveau": "Step 1: choose your level",
     "Étape 2 : choisis ton thème": "Step 2: choose your topic",
@@ -19024,8 +19024,9 @@ try{
     [/^(\d+) à revoir$/, "$1 to review"],
     [/^(\d+) jours?\b(.*)$/, "$1 day(s)$2"],
     [/^Niv\. (\d+)$/, "Lvl $1"],
-    [/^Gratuit encore (\d+) jours.*$/, "Free for $1 more days"],
-    [/^Tout est gratuit jusqu'au.*$/, "Everything is free until January 1, 2027"],
+    [/^Gratuit jusqu'au 1er janvier 2027.*$/, "Free until January 1, 2027"],
+    [/^Leçons de base gratuites pour toujours.*$/, "Basic lessons are free forever"],
+    [/^(.+) · Leçon\s(\d+)\s\/\s(\d+) · environ (\d+) min$/, function (m, t, a, b, c) { return (T[t] || t) + " · Lesson " + a + " / " + b + " · about " + c + " min"; }],
     [/^Invite tes amis.*$/, "Invite your friends"],
     [/^(\d+) (?:jours?|day\(s\)) · ✅ (\d+) mots? réussis? aujourd'hui$/, "$1 day(s) · ✅ $2 word(s) correct today"],
     [/^(\d+) thèmes$/, "$1 topics"],

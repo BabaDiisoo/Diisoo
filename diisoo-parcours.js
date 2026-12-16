@@ -9,7 +9,7 @@
 
   var NOMS = ["Débutant", "Intermédiaire", "Avancé"];
   var CODES = ["debutant", "intermediaire", "avance"];
-  var TITRES = { general: "Anglais", wolof: "Anglais Wolof", business: "Business" };
+  var TITRES = { general: "Anglais", wolof: "Wolof ↔ Anglais", business: "Business" };
   var vue = { general: 0, wolof: 0, business: 0 };
 
   var st = document.createElement("style");
@@ -34,7 +34,7 @@
     ".dp-g.serre .dp-t{min-height:48px;font-size:11px;padding:4px 6px}" +
     "@media (min-height:720px){.dp-g:not(.serre){gap:9px}.dp-g:not(.serre) .dp-t{min-height:clamp(54px,8.6vh,86px);font-size:14px}}" +
     ".dp-t.fini{border-color:#2F7D55;background:#10261A}.dp-t.cours{border:2px solid #F3A94E}" +
-    ".dp-t em{font-style:normal;font-size:10.5px;font-weight:800;color:#F3A94E}.dp-t.fini em{color:#7FD9A8}" +
+    ".dp-t em{font-style:normal;font-size:10.5px;font-weight:800;color:#F3A94E}.dp-t.fini em{color:#7FD9A8}.dp-t em.dp-av{color:#7C8AA8;font-weight:700}.dp-t em.dp-re{color:#C9B27A}" +
     ".dp-bar{display:block;height:4px;border-radius:4px;background:#2A3450;overflow:hidden}.dp-bar>span{display:block;height:4px;background:#F3A94E}.dp-t.fini .dp-bar>span{background:#5FC98F}" +
     ".dp-lock{width:100%;min-height:56px;text-align:left;border-radius:14px;border:1px dashed #3A456B;background:#0F1526;color:#A69C86;padding:10px 12px;display:flex;flex-direction:column;gap:2px}" +
     ".dp-lock b{font-size:13px;color:#C9BFA8}" +
@@ -155,16 +155,16 @@
     if (max < 3) h += '<p class="dp-aide">🔒 Touche un niveau fermé pour passer le test et le débloquer.</p>';
     var deja = liste.some(function (t) { return avance(t, vu) > 0; });
     var min = Math.max(2, Math.round(Math.min(suite.cles.length, 8) * 0.35));
-    h += '<button type="button" class="dp-go"><i>▶</i><span><b>' + (deja ? "Continuer ma leçon" : "Commencer ma leçon") + "</b><small>" + esc(suite.titre) + " · environ " + min + " min</small></span></button>";
+    h += '<button type="button" class="dp-go"><i>▶</i><span><b>' + (deja ? "Continuer ma leçon" : "Commencer ma leçon") + "</b><small>" + esc(suite.titre) + (k === "business" ? "" : " · Leçon\u00a0" + (ici.indexOf(suite) + 1) + "\u00a0/\u00a0" + ici.length) + " · environ " + min + " min</small></span></button>";
 
     var groupes = [];
     ici.forEach(function (t) { if (groupes.indexOf(t.groupe) < 0) groupes.push(t.groupe); });
     var serre = ici.length > 10;
     groupes.forEach(function (g) {
       h += "<h3>" + esc(g) + '</h3><div class="dp-g' + (serre ? " serre" : "") + '">' + ici.filter(function (t) { return t.groupe === g; }).map(function (t) {
-        var p = avance(t, vu), c = p >= 1 ? " fini" : p > 0 ? " cours" : "";
+        var p = avance(t, vu), cur = t === suite && p < 1, c = p >= 1 ? " fini" : cur ? " cours" : "";
         return '<button type="button" class="dp-t' + c + '" data-id="' + t.id + '"><span>' + (t.icone ? t.icone + " " : "") + esc(t.titre) + "</span>" +
-          (p >= 1 ? "<em>✓ Terminé</em>" : p > 0 ? "<em>En cours</em>" : "") +
+          (p >= 1 ? "<em>✓ Terminé</em>" : cur ? "<em>" + (p > 0 ? "En cours" : "Prochain") + "</em>" : p > 0 ? "<em class=\"dp-re\">À reprendre</em>" : k === "business" ? "" : "<em class=\"dp-av\">À venir</em>") +
           '<span class="dp-bar"><span style="width:' + (p > 0 ? Math.max(8, Math.round(p * 100)) : 0) + '%"></span></span></button>';
       }).join("") + "</div>";
     });
