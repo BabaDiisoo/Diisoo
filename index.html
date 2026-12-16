@@ -2339,7 +2339,7 @@ function renderGeneralDialogue(box, theme) {
             '<p class="text-sm font-semibold text-[#F6F1E7]">' + esc(line.en) +
                 ' <button type="button" onclick="speakDialogueLine(' + i + ')" data-practice="dlg-line" data-gate="0" class="text-[#F0906B] text-xs align-middle">🔊</button></p>' +
             (line.fr ? '<p class="dlg-fr text-[11px] text-[#A69C86] italic mt-1">🇫🇷 ' + esc(line.fr) + '</p>' : '') +
-            (line.wo ? '<p class="dlg-wo text-[11px] text-[#5FC98F] italic mt-1">🗣️ ' + esc(line.wo) + '</p>' : '');
+            (line.wo && !sansVoixWo(line.wo) ? '<p class="dlg-wo text-[11px] text-[#5FC98F] italic mt-1">🗣️ ' + esc(line.wo) + '</p>' : '');
         fil.appendChild(b);
     });
     box.appendChild(fil);
@@ -2492,7 +2492,7 @@ function renderGeneralContent() {
               '<p class="text-base font-bold text-[#F6F1E7]">' + w.en + '</p>' +
               '<div class="text-right">' +
                 '<p class="text-xs text-[#8C8064]">' + w.fr + '</p>' +
-                (w.wo ? '<p class="voc-wo text-[10px] text-[#5FC98F] italic">🗣️ ' + esc(w.wo) + '</p>' : '') +
+                (w.wo && !sansVoixWo(w.wo) ? '<p class="voc-wo text-[10px] text-[#5FC98F] italic">🗣️ ' + esc(w.wo) + '</p>' : '') +
                 (due ? '<span class="text-[9px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded-full">🔁 À revoir</span>' : '') +
               '</div>' +
             '</div>' +
@@ -3838,7 +3838,7 @@ function selectBusinessModule(sectionKey) {
             '<div class="bg-[#141A2B] border border-[#1E2740] rounded-xl p-3 space-y-1">' +
                 '<p class="text-sm font-semibold text-[#F6F1E7]">' + v.en + '</p>' +
                 '<p class="text-xs text-[#A69C86]">' + v.fr + '</p>' +
-                (v.wo ? '<p class="text-xs text-[#5FC98F] italic">🗣️ ' + v.wo + '</p>' : '') +
+                (v.wo && !sansVoixWo(v.wo) ? '<p class="text-xs text-[#5FC98F] italic">🗣️ ' + v.wo + '</p>' : '') +
                 '<div class="grid ' + (v.wo && !sansVoixWo(v.wo) ? "grid-cols-2" : "grid-cols-1") + ' gap-2 mt-1">' +
                     '<button data-biz="en" data-sec="' + sectionKey + '" data-i="' + i + '" data-practice="biz-en:' + sectionKey + ':' + i + '" data-gate="0" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 English</button>' +
                     (v.wo && !sansVoixWo(v.wo) ? '<button data-biz="wo" data-sec="' + sectionKey + '" data-i="' + i + '" data-practice="biz-wo:' + sectionKey + ':' + i + '" data-gate="0" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 Wolof</button>' : '') +
@@ -4105,9 +4105,9 @@ function renderLexicon() {
 }
 
 /* Phrases wolof dont la voix n'existe pas encore (liste audio-wo/sans-voix.json, tenue a jour par scripts/liste-sans-voix.js).
-   Leur bouton « Wolof » est cache : mieux vaut pas de bouton qu'une voix qui echoue. En cas d'echec de lecture de la liste, rien n'est cache. */
+   Leur bouton « Wolof » et leur ligne de texte sont caches : l'apprenant ne rencontre jamais une phrase sans voix. En cas d'echec de lecture de la liste, rien n'est cache. */
 const SANS_VOIX_WO = new Set();
-fetch("audio-wo/sans-voix.json").then(r => (r.ok ? r.json() : [])).then(a => { if (Array.isArray(a)) a.forEach(t => SANS_VOIX_WO.add(t)); }).catch(() => {});
+fetch("audio-wo/sans-voix.json").then(r => (r.ok ? r.json() : [])).then(a => { if (Array.isArray(a)) a.forEach(t => SANS_VOIX_WO.add(t)); document.querySelectorAll(".dlg-wo, .voc-wo").forEach(el => { if (sansVoixWo(el.textContent.replace(/^\s*🗣️\s*/, ""))) el.remove(); }); }).catch(() => {});
 function sansVoixWo(t) { return !!t && SANS_VOIX_WO.has(String(t).trim()); }
 
 async function speakWolofOolel(text) {
@@ -6418,7 +6418,7 @@ function revRepondre(k) {
             '<p class="text-[10px] font-bold text-[#8C8064] uppercase tracking-wider">À retenir</p>' +
             '<p class="text-base font-bold text-[#F6F1E7]">' + esc(it.en) + '</p>' +
             '<p class="text-xs text-[#C9BFA8]">🇫🇷 ' + esc(it.fr) + '</p>' +
-            (it.wo ? '<p class="text-xs text-[#5FC98F]">🗣️ ' + esc(it.wo) + '</p>' : '') +
+            (it.wo && !sansVoixWo(it.wo) ? '<p class="text-xs text-[#5FC98F]">🗣️ ' + esc(it.wo) + '</p>' : '') +
             '<div class="grid ' + (it.wo && !sansVoixWo(it.wo) ? "grid-cols-2" : "grid-cols-1") + ' gap-2 pt-1">' +
                 '<button type="button" onclick="revJouer(\'en\')" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 English</button>' +
                 (it.wo && !sansVoixWo(it.wo) ? '<button type="button" onclick="revJouer(\'wo\')" class="py-2 bg-[#1E2740] hover:bg-[#2A3454] rounded-lg text-[11px] font-semibold">🔊 Wolof</button>' : '') +
