@@ -164,7 +164,7 @@
       h += "<h3>" + esc(g) + '</h3><div class="dp-g' + (serre ? " serre" : "") + '">' + ici.filter(function (t) { return t.groupe === g; }).map(function (t) {
         var p = avance(t, vu), cur = t === suite && p < 1, c = p >= 1 ? " fini" : cur ? " cours" : "";
         return '<button type="button" class="dp-t' + c + '" data-id="' + t.id + '"><span>' + (t.icone ? t.icone + " " : "") + esc(t.titre) + "</span>" +
-          (p >= 1 ? "<em>✓ Terminé</em>" : cur ? "<em>" + (p > 0 ? "En cours" : "Prochain") + "</em>" : p > 0 ? "<em class=\"dp-re\">À reprendre</em>" : k === "business" ? "" : "<em class=\"dp-av\">À venir</em>") +
+          (p >= 1 ? "<em>✓ Terminé</em>" : p > 0 ? (cur ? "<em>En cours</em>" : "<em class=\"dp-re\">À reprendre</em>") : (serre || k === "business") ? "" : cur ? "<em>Prochain</em>" : "<em class=\"dp-av\">À venir</em>") +
           '<span class="dp-bar"><span style="width:' + (p > 0 ? Math.max(8, Math.round(p * 100)) : 0) + '%"></span></span></button>';
       }).join("") + "</div>";
     });
