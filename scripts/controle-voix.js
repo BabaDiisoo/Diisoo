@@ -28,4 +28,18 @@ try {
   if (probleme.length) { echec = true; console.log("**ECHEC voix wolof**\n- " + probleme.slice(0, 10).join("\n- ")); }
   else console.log("**Voix wolof : tout est bon.** (" + cles.length + " phrases dans " + Object.keys(paquets).length + " paquet(s))");
 } catch (e) { echec = true; console.log("**ECHEC voix wolof** : paquet audio-wo/ illisible (" + String(e.message).slice(0, 80) + ")"); }
+/* Regle : aucun nouveau contenu wolof sans sa voix. Les phrases deja en retard sont listees dans scripts/sans-voix-wolof.json
+   (a vider peu a peu : node scripts/controle-voix.js --reinitialiser apres avoir ajoute des voix). Toute NOUVELLE phrase sans voix bloque la publication. */
+try {
+  const { manquantes } = require("./inventaire-wolof.js");
+  const f = path.join(R, "scripts/sans-voix-wolof.json");
+  const { total, man } = manquantes();
+  if (process.argv.includes("--reinitialiser")) { fs.writeFileSync(f, JSON.stringify(man.sort(), null, 0)); console.log("Retard reinitialise : " + man.length + " phrases."); process.exit(0); }
+  const connues = new Set(JSON.parse(fs.readFileSync(f, "utf8")));
+  const nouvelles = man.filter((t) => !connues.has(t));
+  if (nouvelles.length) {
+    echec = true;
+    console.log("**ECHEC voix wolof : " + nouvelles.length + " nouvelle(s) phrase(s) sans voix** (regle : pas de contenu sans audio)\n- " + nouvelles.slice(0, 15).join("\n- ") + "\n- Ajoute ces voix dans audio-wo/ (make_audio_wo.py) avant de publier.");
+  } else console.log("**Regle voix wolof : tout est bon** (aucune nouvelle phrase sans voix). Retard a rattraper : " + man.length + " sur " + total + " phrases.");
+} catch (e) { echec = true; console.log("**ECHEC inventaire wolof** : " + String(e.message).slice(0, 100)); }
 process.exit(echec ? 1 : 0);
