@@ -18,8 +18,13 @@ def phrases():
     def add(t):
         t = re.sub(r"\s+", " ", str(t)).strip()
         if len(t) < 2 or len(t) > 900 or not re.search(r"[A-Za-z]{2}", t) or norm(t) in vu: return
+        if "___" in t or t.startswith("«"): return  # phrases a trous et consignes francaises : jamais lues a voix haute
         vu.add(norm(t)); S.append(t)
-    pat = [re.compile(r'\b(?:en|anglais|english|q|modele|eng)\s*:\s*"((?:[^"\\]|\\.)+)"'), re.compile(r'"(?:en|anglais|english)"\s*:\s*"((?:[^"\\]|\\.)+)"')]
+    pat = [re.compile(r'\b(?:en|anglais|english|q|modele|eng)\s*:\s*"((?:[^"\\]|\\.)+)"'), re.compile(r'"(?:en|anglais|english)"\s*:\s*"((?:[^"\\]|\\.)+)"'),
+           # v3 : formats oublies (fevrier : tourisme, piliers) : ["Anglais","Francais","Wolof"], ["A","Anglais","Francais","Wolof"], et lignes « Anglais | Francais | Wolof »
+           re.compile(r'\[\s*"([A-Z](?:[^"\\]|\\.){1,159})"\s*,\s*"(?:[^"\\]|\\.)+"\s*,\s*"(?:[^"\\]|\\.)*"\s*\]'),
+           re.compile(r'\[\s*"[A-Z]"\s*,\s*"([A-Z](?:[^"\\]|\\.){1,199})"\s*,\s*"(?:[^"\\]|\\.)+"\s*,'),
+           re.compile(r'^[ \t]*(?:[A-Z]> )?([A-Z][A-Za-z0-9 ,.\'?!-]{1,160}) \| [^|\n]+ \| [^|\n]+$', re.M)]
     PRIO = ["diisoo-arrivee.js", "diisoo-question-jour.js", "diisoo-quete.js", "diisoo-guide.js", "diisoo-mission-visa.js"]
     def visa_d_abord():
         try:
@@ -54,7 +59,7 @@ def phrases():
     return S
 def generer(a=0, b=None):
     from kokoro_onnx import Kokoro; import numpy as np, soundfile as sf
-    k = Kokoro("/tmp/vid/kokoro-v1.0.int8.onnx", "/tmp/vid/voices-v1.0.bin"); L = phrases()[a:b]; n = 0
+    k = Kokoro(os.environ.get("EN_MODEL", "/tmp/vid/kokoro-v1.0.int8.onnx"), os.environ.get("EN_VOIX", "/tmp/vid/voices-v1.0.bin")); L = [t for t in phrases() if cle(t) not in connus()][a:b]; n = 0
     for t in L:
         f = "%s/%s.mp3" % (TMP, cle(t))
         if os.path.exists(f): continue
@@ -62,6 +67,26 @@ def generer(a=0, b=None):
         w = f + ".wav"; sf.write(w, s, sr)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-ac", "1", "-ar", "24000", "-codec:a", "libmp3lame", "-b:a", "32k", f], check=True); os.remove(w); n += 1
     print("générées :", n, "sur", len(L))
+def connus():
+    try: return json.load(open(OUT + "/index.json", encoding="utf-8"))["i"]
+    except Exception: return {}
+def ajouter():
+    """Ajoute les phrases qui manquent dans audio-en/index.json, dans de NOUVEAUX paquets (les anciens paquets ne sont jamais touches)."""
+    d = json.load(open(OUT + "/index.json", encoding="utf-8")); index = d["i"]
+    num = max(v[0] for v in index.values()) + 1; cur = b""; ajout = 0; manque = 0
+    def clore():
+        nonlocal cur, num
+        if cur: open("%s/p%03d.mp3" % (OUT, num), "wb").write(cur); num += 1; cur = b""
+    for t in phrases():
+        if cle(t) in index: continue
+        f = "%s/%s.mp3" % (TMP, cle(t))
+        if not os.path.exists(f): manque += 1; continue
+        x = open(f, "rb").read()
+        if cur and len(cur) + len(x) > 280000: clore()
+        index[cle(t)] = [num, len(cur), len(x)]; cur += x; ajout += 1
+    clore(); d["n"] = len(index)
+    json.dump(d, open(OUT + "/index.json", "w"), separators=(",", ":"))
+    print("ajoutees :", ajout, "· sans audio :", manque, "· total :", len(index))
 def paquets():
     os.makedirs(OUT, exist_ok=True)
     for f in glob.glob(OUT + "/p*.mp3"): os.remove(f)
@@ -83,5 +108,11 @@ if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else ""
     if c == "generer": generer(int(sys.argv[2]) if len(sys.argv) > 2 else 0, int(sys.argv[3]) if len(sys.argv) > 3 else None)
     elif c == "paquets": paquets()
+    elif c == "ajouter": ajouter()
+    elif c == "verifier":
+        idx = connus(); m = [t for t in phrases() if cle(t) not in idx]
+        print(len(m), "phrase(s) sans voix enregistree")
+        for t in m[:15]: print(" -", t[:100])
+        sys.exit(1 if m else 0)
     elif c == "compter": L = phrases(); print(len(L), "phrases,", sum(len(x) for x in L), "caractères")
     else: print(__doc__)

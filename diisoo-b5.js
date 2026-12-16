@@ -3378,7 +3378,7 @@ try{
       var b = boutonSuivant(key); fin();
       if (b) { b.click(); setTimeout(function () { demarrer(key); }, 900); }
     };
-    try { if (typeof speak === "function") speak("Bravo, " + pct + " pour cent", "en-US"); } catch (e) {}
+    try { if (typeof speak === "function") speak("Bravo", "en-US"); } catch (e) {}
   }
 
   /* ---------- v4 : test éclair après chaque série de 5 mots ----------

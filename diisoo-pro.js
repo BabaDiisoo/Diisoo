@@ -903,11 +903,52 @@ function morceauxPour(texte, langue) {
   const t = String(texte || "").replace(/\s+/g, " ").trim().slice(0, 300);
   return t ? [t] : [];
 }
+let indexWo = null;
+const grosPaquetsWo = {};
+function chargerIndexWo() {
+  if (!indexWo) indexWo = fetch("audio-wo/index.json").then((r) => {
+    if (!r.ok) throw new Error("index voix wolof absent");
+    return r.json();
+  }).catch(() => {
+    indexWo = null;
+    return null;
+  });
+  return indexWo;
+}
+async function lirePaquetWo(hash) {
+  try {
+    const idx = await chargerIndexWo();
+    const e = idx && idx.i ? idx.i[hash] : null;
+    if (!e) return null;
+    const nom = "audio-wo/p" + ("00" + e[0]).slice(-3) + ".mp3";
+    const deb = e[1], fin = e[1] + e[2] - 1;
+    let ab = null;
+    if (grosPaquetsWo[nom]) ab = grosPaquetsWo[nom].slice(deb, fin + 1);
+    else {
+      const rep = await avecDelai(fetch(nom, { headers: { Range: "bytes=" + deb + "-" + fin } }), 8e3, "paquet voix wolof");
+      if (rep.status === 206) ab = await rep.arrayBuffer();
+      else if (rep.ok) {
+        const tout = await rep.arrayBuffer();
+        grosPaquetsWo[nom] = tout;
+        ab = tout.slice(deb, fin + 1);
+      }
+    }
+    if (!ab || ab.byteLength !== e[2]) return null;
+    return { data: ab, mime: "audio/mpeg" };
+  } catch (error) {
+    return null;
+  }
+}
 async function obtenirDonnees(cle, hash, langue, texte, voixNom) {
   const rec = hash ? await idbGet(hash) : null;
   if (rec) {
     const d = await donneesDeIDB(rec);
     if (d) return d;
+  }
+  const paquet = hash && langue === "wo" ? await lirePaquetWo(hash) : null;
+  if (paquet) {
+    idbPut(hash, paquet);
+    return paquet;
   }
   const serveur = hash ? await lireCache(hash) : null;
   if (serveur) {
@@ -1052,6 +1093,16 @@ async function prechargerVoix(textes, langue, voixNom) {
     if (d) {
       try {
         tamponsRAM.set(it.cle, await decoderPourLangue(d.data.slice(0), langue, it.cle));
+        continue;
+      } catch (error) {
+        console.error("Erreur Audio Diisoo :", error);
+      }
+    }
+    const paquet = langue === "wo" && it.h ? await lirePaquetWo(it.h) : null;
+    if (paquet) {
+      try {
+        tamponsRAM.set(it.cle, await decoderPourLangue(paquet.data.slice(0), langue, it.cle));
+        idbPut(it.h, paquet);
         continue;
       } catch (error) {
         console.error("Erreur Audio Diisoo :", error);
