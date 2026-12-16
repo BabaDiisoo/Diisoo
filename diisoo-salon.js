@@ -62,7 +62,7 @@
     ".ds-pack i,.ds-plus i{display:flex;align-items:center;justify-content:space-between;gap:8px;font-style:normal}"+
     ".ds-pack b{font-size:11.5px;font-weight:800;color:#F6F1E7;line-height:1.25}.ds-pack small{display:block;font-size:10.5px;font-weight:600;line-height:1.3;color:#C9A48F}"+
     ".ds-pack u{text-decoration:none;flex-shrink:0;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#E1693F;color:#fff}"+
-    ".ds-plus{flex-direction:column;align-items:stretch;gap:2px}.ds-plus,.ds-pack{flex:none;min-height:0}"+
+    ".ds-plus{flex-direction:column;align-items:stretch;gap:2px}.ds-plus,.ds-pack{flex:none;min-height:0}@media (max-height:699px){.ds-pack{display:none!important}}"+
     "#ds-panel:has(.ds-pack) .ds-t{padding:7px 12px!important;gap:4px!important}#ds-panel:has(.ds-pack) .ds-t b{gap:3px!important}#ds-panel:has(.ds-pack) .ds-t b u{font-size:24px!important}"+
     "body.dii-wa-on #ds-panel .ds-foot{margin-left:58px!important;max-width:calc(100% - 200px)!important}" +
     ".ds-foot a{color:#F0906B;text-decoration:underline}" +
