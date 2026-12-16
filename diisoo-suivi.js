@@ -17,6 +17,20 @@
     if (!a) { a = "a" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); ecrire("diisoo_anon", a); }
     return a;
   }
+  /* Lien copie depuis TikTok : ?r=<identifiant de l'appareil>. Si ce navigateur n'a pas encore d'identifiant, il reprend celui-la : une seule personne est comptee.
+     Sinon, le rapprochement est note (lien_tiktok, detail relie:...). Le code est retire de l'adresse, il ne contient aucune donnee personnelle. */
+  var lienTikTok = "";
+  try {
+    var mr = /[?&]r=(a[a-z0-9]{10,30})(?=&|#|$)/.exec(location.search || "");
+    if (mr) {
+      var deja = lire("diisoo_anon");
+      if (!deja) { ecrire("diisoo_anon", mr[1]); lienTikTok = "repris"; }
+      else if (deja !== mr[1]) lienTikTok = "relie:" + mr[1];
+      else lienTikTok = "meme";
+      var qs = location.search.replace(/([?&])r=a[a-z0-9]{10,30}(&|$)/, function (x, p, q) { return q ? p : ""; });
+      history.replaceState(null, "", location.pathname + qs + location.hash);
+    }
+  } catch (e) {}
   function base() { try { return SUPABASE_URL.replace(/\/$/, ""); } catch (e) { return ""; } }
   function cle() { try { return SUPABASE_KEY; } catch (e) { return ""; } }
   function ecran() {
@@ -144,6 +158,7 @@
   setTimeout(brancher, 4000);
   noter("action", "session", lire("diisoo_premier") ? "retour" : "nouveau");
   ecrire("diisoo_premier", "1");
+  if (lienTikTok) noter("action", "lien_tiktok", lienTikTok);
 
-  window.DiisooSuivi = { version: 1, noter: noter, envoyer: function () { envoyer(false); } };
+  window.DiisooSuivi = { version: 1, noter: noter, anon: anonId, envoyer: function () { envoyer(false); } };
 })();

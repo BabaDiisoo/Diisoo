@@ -857,7 +857,7 @@ try{
     document.body.appendChild(d); note("inapp_vu");
     document.getElementById("dii-inapp-x").onclick = function () { d.remove(); note("inapp_plus_tard"); };
     document.getElementById("dii-inapp-c").onclick = function () {
-      var b = this, u = "https://diisoo.sn/", ok = function () { b.textContent = "✅ Copié : colle-le dans " + (IOS ? "Safari" : "Chrome"); note("inapp_copie"); setTimeout(function () { d.remove(); }, 2600); };
+      var b = this, u = "https://diisoo.sn/" + (function () { try { return window.DiisooSuivi && DiisooSuivi.anon ? "?r=" + DiisooSuivi.anon() : ""; } catch (e) { return ""; } })(), ok = function () { b.textContent = "✅ Copié : colle-le dans " + (IOS ? "Safari" : "Chrome"); note("inapp_copie"); setTimeout(function () { d.remove(); }, 2600); };
       try { navigator.clipboard.writeText(u).then(ok, function () { throw 0; }); } catch (e) {
         try { var t = document.createElement("textarea"); t.value = u; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); ok(); } catch (e2) { b.textContent = u; }
       }
