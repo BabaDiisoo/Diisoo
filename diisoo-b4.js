@@ -2748,6 +2748,37 @@ try{
     } catch (e) {}
   }
 
+  /* ---- reabonnement silencieux : si l'abonnement a disparu ou a ete desactive cote serveur (404/410), on le refait une fois par jour,
+     sans rien demander (la permission est deja accordee). Une premiere fois pour tout le monde, puis tous les 14 jours. ---- */
+  function reveiller() {
+    try {
+      if (!ok() || localStorage.getItem("diisoo_rappel_on") !== "1" || Notification.permission !== "granted") return;
+      var j = aujourd();
+      if (localStorage.getItem("diisoo_rappel_reveil") === j) return;
+      localStorage.setItem("diisoo_rappel_reveil", j);
+      var o = lire("diisoo_obj", null), t = parseInt(localStorage.getItem("diisoo_rappel_neuf") || "0", 10) || 0;
+      var neuf = !t || (Date.now() - t) > 14 * 86400000, refait = false;
+      navigator.serviceWorker.ready.then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (s) {
+          if (s && neuf) return s.unsubscribe().then(function () { return null; });
+          return s;
+        }).then(function (s) {
+          if (s) return s;
+          refait = true;
+          try { localStorage.setItem("diisoo_rappel_neuf", String(Date.now())); } catch (e) {}
+          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(CLE_VAPID) });
+        });
+      }).then(function (s) {
+        return rpc("enregistrer_push", {
+          p_endpoint: s.endpoint, p_p256dh: buf(s.getKey("p256dh")), p_auth: buf(s.getKey("auth")),
+          p_minutes_utc: minutesUtc(o && o.heure), p_serie: serie(), p_but: langue(), p_jour: j, p_faits: faits()
+        });
+      }).then(function () {
+        try { window.DiisooSuivi && DiisooSuivi.noter && DiisooSuivi.noter("action", "rappel_reabonne", refait ? "neuf" : "meme"); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   /* ---- heure reelle de pratique : proposition apres 3 jours ---- */
   function noterHeure() {
     try {
@@ -2819,6 +2850,7 @@ try{
   noterHeure();
   setTimeout(proposer, 7000);
   setTimeout(sync, 4000);
+  setTimeout(reveiller, 9000);
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") sync(); });
   var essais = 0, t = setInterval(function () {
     essais++;
