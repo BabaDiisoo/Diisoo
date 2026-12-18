@@ -34,7 +34,7 @@
   }
 
   function bienvenue() {
-    el('<div class="c"><img src="icon-192.png" alt="Diisoo"><h2>Dalal ak jàmm</h2><p>' + (EN ? "Welcome to Diisoo. Learn Wolof with your voice." : "Bienvenue sur Diisoo") + '</p></div>' +
+    el('<div class="c"><img src="icon-192.png" alt="Diisoo"><h2>Dalal ak jàmm</h2><p>' + (EN ? "Welcome to Diisoo. Learn Wolof with your voice." : "Bienvenue sur Diisoo") + '</p><div class="pr"><b>' + (EN ? "✓ Free" : "✓ Gratuit") + '</b><b>' + (EN ? "✓ Nothing to install" : "✓ Rien à installer") + '</b><b>' + (EN ? "✓ First phrase in 2 min" : "✓ 1re phrase en 2 min") + '</b></div></div>' +
       '<div class="b"><button type="button" class="p" id="tp-entrer">' + (EN ? "🔊 Start" : "🔊 Entrer") + '</button>' +
       '<button type="button" class="l" id="tp-compte">' + (EN ? "I already have an account" : "J\'ai déjà un compte") + '</button>' +
       '<button type="button" class="l" id="tp-lang">' + (EN ? "Français" : "English") + '</button></div>');
@@ -80,6 +80,7 @@
       "#dtp img{width:104px;height:104px;border-radius:24px}#dtp span{font-size:54px;line-height:1.1}" +
       "#dtp h2{font-size:32px;font-weight:900;margin:0;line-height:1.15}#dtp p{font-size:18px;color:#C9BFA8;margin:0;max-width:300px;line-height:1.4}" +
       "#dtp .b{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px}" +
+      "#dtp .pr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px;max-width:320px}#dtp .pr b{font-size:14px;font-weight:800;color:#F3C77A;background:rgba(243,199,122,.12);border:1px solid #6B5A2A;border-radius:999px;padding:6px 12px}" +
       "#dtp button{min-height:60px;border-radius:18px;font-size:19px;font-weight:800;border:0}" +
       "#dtp .p{background:linear-gradient(135deg,#E1693F,#F3A94E);color:#1a1208}" +
       "#dtp .s{background:#141A2B;border:1px solid #2A3454;color:#F6F1E7}" +
