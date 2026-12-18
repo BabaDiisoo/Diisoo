@@ -2474,8 +2474,12 @@ try{
         '<button type="button" class="dp-pay" style="margin-top:8px;' + BTN + '"></button>' +
         '<div style="' + SOUS + '">Wave, Orange Money, Visa, Mastercard.' +
           (new Date() < new Date("2027-01-01T00:00:00") ? " Tes jours commencent le 1er janvier 2027." : " Activation immédiate.") +
-          (function () { try { return lireAcces().commercants ? " Ton Business à vie reste à toi." : ""; } catch (e) { return ""; } })() + '</div>', "margin-top:0");
+          (function () { try { return lireAcces().commercants ? " Ton Business à vie reste à toi." : ""; } catch (e) { return ""; } })() +
+          (WA ? ' <button type="button" class="dp-pb" style="background:none;border:0;padding:0;color:#5FC98F;font-size:11px;text-decoration:underline">Un souci de paiement ? WhatsApp</button>' : "") + '</div>', "margin-top:0");
       var seg = plus.querySelector(".dp-seg"), pay = plus.querySelector(".dp-pay");
+      /* 18/12 (retour de Babacar) : seul lien WhatsApp paiement, discret sous le bouton Payer */
+      var pb = plus.querySelector(".dp-pb");
+      if (pb) pb.onclick = function () { wa(msg("msgPaiement", "Bonjour Diisoo, j'ai un problème de paiement.")); };
       function maj() {
         var d = DUREES.filter(function (x) { return x.id === choix; })[0];
         Array.prototype.forEach.call(seg.children, function (b) {
@@ -2524,23 +2528,7 @@ try{
         });
       });
 
-      var slot = document.createElement("div");
-      slot.id = "dp-cad-slot"; slot.className = "dp-t"; slot.style.marginTop = "10px";
-      box.appendChild(slot);
-
-      if (WA) {
-        var w = document.createElement("div");
-        w.className = "dp-t";
-        w.style.cssText = "margin-top:10px";
-        var SB = "flex:1;min-height:40px;border:1px solid #25D366;border-radius:12px;background:transparent;color:#5FC98F;font-size:11.5px;font-weight:800;line-height:1.2;padding:4px";
-        /* 18/12 : un seul bouton WhatsApp ; au toucher, on choisit le motif */
-        /* 18/12 (retour de Babacar) : 2 petits boutons WhatsApp directs, Paiement / Nos services */
-        w.innerHTML = '<div style="display:flex;gap:6px"><button type="button" data-q="p" style="' + SB + '">💳 Paiement</button>' +
-          '<button type="button" data-q="s" style="' + SB + '">🤝 Nos services</button></div>';
-        w.querySelector('[data-q="p"]').onclick = function () { wa(msg("msgPaiement", "Bonjour Diisoo, j'ai un problème de paiement.")); };
-        w.querySelector('[data-q="s"]').onclick = function () { wa(msg("msgServices", "Bonjour Diisoo, je suis intéressé par vos services.")); };
-        box.appendChild(w);
-      }
+      /* 18/12 (retour de Babacar) : plus de bloc WhatsApp ni de bouton Offrir en bas (repetition) */
     } catch (e) { console.error("[diisoo-premium]", e); }
     enCours = false;
   }
