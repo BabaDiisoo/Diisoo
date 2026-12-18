@@ -2445,8 +2445,8 @@ try{
     "#premium-offers .dp-mini summary{min-height:28px;font-size:11.5px;color:#C9BFA8;justify-content:center}" +
     "#dp-cad-slot #dii-cadeau-b{min-height:40px;margin-top:0;font-size:13px}";
   document.head.appendChild(css);
-  function ligne(titre, droite, contenu) {
-    return '<details><summary><span>' + titre + '</span><span class="dp-px">' + droite + '</span></summary><div style="' + DETAIL + '">' + contenu + '</div></details>';
+  function ligne(titre, droite, contenu, ouvert) {
+    return '<details' + (ouvert ? ' open' : '') + '><summary><span>' + titre + '</span><span class="dp-px">' + droite + '</span></summary><div style="' + DETAIL + '">' + contenu + '</div></details>';
   }
   function msg(cle, defaut) { return (window.DIISOO_CONFIG || {})[cle] || defaut; }
   function wa(texte) { window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(texte), "_blank", "noopener"); }
@@ -2498,7 +2498,7 @@ try{
       var c = offre("commercants"), prixC = (c && c.prix) || "5 000 FCFA";
       var html = ligne("🧰 Pack Commerçants", prixC.replace(" FCFA", " F"),
         "Anglais de tous les secteurs : pièces détachées, mode, électronique, import Chine. Achat unique, accès à vie." +
-        '<button type="button" class="dp-pc" style="margin-top:8px;' + BTN + '">💳 Payer ' + prixC + '</button>');
+        '<button type="button" class="dp-pc" style="margin-top:8px;' + BTN + '">💳 Payer ' + prixC + '</button>', true);   /* ouvert d'office (maquette validee le 18/12) */
       var serv = ["visa", "coaching", "pro"].map(function (id) {
         var o = offre(id); if (!o) return "";
         return '<div style="margin-top:6px"><b style="color:#F6F1E7">' + o.icone + " " + o.titre + '</b> <span style="color:#F0906B;white-space:nowrap">' + o.prix + '</span><br>' + o.texte + '</div>';
