@@ -533,6 +533,12 @@
     obsO.__ov = ov; obsO.observe(ov, { childList: true, subtree: true });
     try { oral(ov.querySelector(".fm-box")); } catch (e) {}
   }
-  if (RANGER) { new MutationObserver(surveillerOral).observe(document.body, { childList: true }); }
+  /* le module peut être chargé avant <body> : on attend qu'il existe */
+  function demarrerOral() {
+    if (!document.body) { setTimeout(demarrerOral, 300); return; }
+    new MutationObserver(surveillerOral).observe(document.body, { childList: true });
+    surveillerOral();
+  }
+  if (RANGER) demarrerOral();
   window.DiisooExamAccueil = { version: 3 };
 })();
