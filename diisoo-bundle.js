@@ -14252,7 +14252,7 @@ try{
 
 try{
 /* ---- diisoo-premium.js ---- */
-/* diisoo-premium.js v5 : ecran Premium court, une seule offre Diisoo Pro (tout compris), detail au toucher. Prix : voir PRIX. */
+/* diisoo-premium.js v6 : ecran Premium court, une seule offre Diisoo Pro (tout compris), detail au toucher. Prix : voir PRIX. */
 (function () {
   "use strict";
 
@@ -14288,8 +14288,8 @@ try{
   var choix = "plus90";
   var DUREES = [
     { id: "plus30", court: "30 jours", prix: PRIX.plus30, note: "" },
-    { id: "plus90", court: "90 jours", prix: PRIX.plus90, note: "-20 %", badge: "Le plus choisi" },
-    { id: "plus365", court: "1 an", prix: PRIX.plus365, note: "-33 %" }
+    { id: "plus90", court: "90 jours", prix: PRIX.plus90, note: "soit 2 000 F/mois", badge: "Le plus choisi" },
+    { id: "plus365", court: "1 an", prix: PRIX.plus365, note: "soit 1 667 F/mois" }
   ];
   function el(html, css) {
     var d = document.createElement("div");
@@ -14339,15 +14339,18 @@ try{
       var vieux = box.parentNode && box.parentNode.querySelector("p.text-\\[10px\\]");
       if (vieux && /Après votre message WhatsApp/.test(vieux.textContent)) vieux.remove();
 
-      var plus = el('<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:15px;font-weight:800;color:#F6F1E7">⭐ Diisoo Pro</div>' +
+      var COCHE = "display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#F6F1E7";
+      var plus = el('<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px 8px">' +
+        ["Anglais général", "Business", "Examens", "Corrige-moi"].map(function (t) {
+          return '<div style="' + COCHE + '"><span style="color:#5FC98F;font-weight:900">✓</span>' + t + '</div>';
+        }).join("") + '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #1E2740"><div style="font-size:13px;font-weight:800;color:#F6F1E7">Choisis ta durée</div>' +
         '<div style="font-size:10px;color:#5FC98F">Sans renouvellement auto</div></div>' +
         '<div class="dp-seg" style="display:flex;gap:6px;margin-top:14px"></div>' +
         '<button type="button" class="dp-pay" style="margin-top:8px;' + BTN + '"></button>' +
-        '<div style="' + SOUS + '">Wave, Orange Money, Visa, Mastercard. Activation immédiate.</div>' +
-        '<div class="dp-mini" style="margin-top:2px">' + ligne("Ce que contient Diisoo Pro", "Voir",
-          "Tout est débloqué : anglais général, Business de tous les secteurs (pièces détachées, mode, électronique, import Chine) aux niveaux Intermédiaire et Avancé, simulateur IELTS complet et tests de format réel (TOEFL, TOEIC, Cambridge, Duolingo, PTE)." +
-          (function () { try { return lireAcces().commercants ? " Ton accès Business à vie reste à toi." : ""; } catch (e) { return ""; } })() +
-          (new Date() < new Date("2027-01-01T00:00:00") ? " Si tu paies avant, tes jours commencent le 1er janvier 2027." : "")) + '</div>', "margin-top:0");
+        '<div style="' + SOUS + '">Wave, Orange Money, Visa, Mastercard.' +
+          (new Date() < new Date("2027-01-01T00:00:00") ? " Tes jours commencent le 1er janvier 2027." : " Activation immédiate.") +
+          (function () { try { return lireAcces().commercants ? " Ton Business à vie reste à toi." : ""; } catch (e) { return ""; } })() + '</div>', "margin-top:0");
       var seg = plus.querySelector(".dp-seg"), pay = plus.querySelector(".dp-pay");
       function maj() {
         var d = DUREES.filter(function (x) { return x.id === choix; })[0];
@@ -14361,9 +14364,9 @@ try{
       DUREES.forEach(function (d) {
         var b = document.createElement("button");
         b.type = "button"; b.setAttribute("data-id", d.id);
-        b.style.cssText = "position:relative;flex:1;min-height:50px;border:1.5px solid #1E2740;border-radius:12px;color:#F6F1E7;padding:4px 2px;font-size:12px;line-height:1.25";
+        b.style.cssText = "position:relative;flex:1;min-height:58px;border:1.5px solid #1E2740;border-radius:12px;color:#F6F1E7;padding:4px 2px;font-size:12px;line-height:1.25";
         b.innerHTML = "<b>" + d.court + "</b><br><span style=\"font-size:11px;color:#F0906B\">" + d.prix.replace(" FCFA", " F") + "</span>" +
-          (d.note ? " <span style=\"font-size:10px;color:#5FC98F\">" + d.note + "</span>" : "") +
+          "<br><span style=\"font-size:10px;color:#5FC98F\">" + (d.note || "&nbsp;") + "</span>" +
           (d.badge ? "<span style=\"position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;font-weight:800;padding:1px 7px;border-radius:999px;background:#F3A94E;color:#1a1206\">⭐ " + d.badge + "</span>" : "");
         b.onclick = function () { choix = d.id; maj(); };
         seg.appendChild(b);
@@ -14404,10 +14407,14 @@ try{
       if (WA) {
         var w = document.createElement("div");
         w.className = "dp-t";
-        w.style.cssText = "display:flex;gap:6px;margin-top:10px";
+        w.style.cssText = "margin-top:10px";
         var SB = "flex:1;min-height:40px;border:1px solid #25D366;border-radius:12px;background:transparent;color:#5FC98F;font-size:11.5px;font-weight:800;line-height:1.2;padding:4px";
-        w.innerHTML = '<button type="button" data-q="p" style="' + SB + '">💬 Problème de paiement</button>' +
-          '<button type="button" data-q="s" style="' + SB + '">💬 Intéressé par nos services</button>';
+        /* 18/12 : un seul bouton WhatsApp ; au toucher, on choisit le motif */
+        w.innerHTML = '<button type="button" data-q="o" style="display:block;width:100%;' + SB + '">💬 Une question ? Écris-nous sur WhatsApp</button>' +
+          '<div data-q="c" hidden style="margin-top:6px"><div style="font-size:11px;color:#A69C86;text-align:center;margin-bottom:5px">C\'est pour quoi ?</div>' +
+          '<div style="display:flex;gap:6px"><button type="button" data-q="p" style="' + SB + '">💳 Problème de paiement</button>' +
+          '<button type="button" data-q="s" style="' + SB + '">🤝 Intéressé par nos services</button></div></div>';
+        w.querySelector('[data-q="o"]').onclick = function () { var c = w.querySelector('[data-q="c"]'); c.hidden = !c.hidden; };
         w.querySelector('[data-q="p"]').onclick = function () { wa(msg("msgPaiement", "Bonjour Diisoo, j'ai un problème de paiement.")); };
         w.querySelector('[data-q="s"]').onclick = function () { wa(msg("msgServices", "Bonjour Diisoo, je suis intéressé par vos services.")); };
         box.appendChild(w);
@@ -14431,7 +14438,7 @@ try{
   } catch (e) {}
   ajuster();
 
-  window.DiisooPremium = { version: 4, prix: PRIX };
+  window.DiisooPremium = { version: 6, prix: PRIX };
 })();
 
 }catch(e){console.error("Diisoo : erreur dans diisoo-premium.js",e);}

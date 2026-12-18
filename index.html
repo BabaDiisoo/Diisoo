@@ -383,14 +383,15 @@ button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:trans
         <!-- PREMIUM & PACKS (commande par WhatsApp) -->
         <!-- ======================================================== -->
         <div id="screen-premium" class="hidden fixed inset-0 z-50 bg-[#0B0F1C]/95 flex items-center justify-center p-6">
-            <div class="w-full max-w-md bg-[#141A2B] border border-[#1E2740] rounded-3xl p-5 space-y-4 pop-in max-h-[90vh] overflow-y-auto">
+            <div class="relative w-full max-w-md bg-[#141A2B] border border-[#1E2740] rounded-3xl p-5 space-y-4 pop-in max-h-[90vh] overflow-y-auto">
+                <button type="button" onclick="closePremium()" aria-label="Fermer" style="position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:999px;border:1px solid #1E2740;background:#0B0F1C;color:#F6F1E7;font-size:16px;font-weight:800;line-height:1">✕</button>
                 <div class="text-center space-y-1">
                     <span class="text-3xl">⭐</span>
-                    <h2 class="text-lg font-black text-[#F6F1E7]">Premium &amp; packs</h2>
+                    <h2 class="text-lg font-black text-[#F6F1E7]">Diisoo Pro</h2>
+                    <p class="text-sm font-bold text-[#F3C77A]">Tout Diisoo, sans limite.</p>
                     <p id="premium-test-note" class="text-xs text-[#A69C86]"></p>
                 </div>
                 <div id="premium-offers" class="space-y-3"></div>
-                <button onclick="closePremium()" class="w-full py-3 btn-primary rounded-2xl text-sm font-bold">Fermer</button>
             </div>
         </div>
 
@@ -1534,7 +1535,7 @@ function premiumLien(o) {
     return "https://wa.me/" + PREMIUM_CONFIG.whatsapp + "?text=" + encodeURIComponent(((window.DIISOO_CONFIG || {}).msgServices || "Bonjour Diisoo, je suis intéressé par vos services."));
 }
 function renderPremium() {
-    $("premium-test-note").textContent = new Date() < FIN_TEST ? "Gratuit jusqu'au " + PREMIUM_CONFIG.finTest + ". Après cette date, les leçons de base restent gratuites pour toujours. Diisoo Pro reste payant." : "Les leçons de base sont gratuites pour toujours. Diisoo Pro reste payant.";
+    $("premium-test-note").textContent = new Date() < FIN_TEST ? "Gratuit jusqu'au " + PREMIUM_CONFIG.finTest + "." : "Les leçons de base restent gratuites.";
     const dessiner = () => {
         const ac = lireAcces();
         const t = $("premium-test-note");
