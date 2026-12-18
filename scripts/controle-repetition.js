@@ -87,7 +87,7 @@ srv.listen(0, async () => {
       for (let n = 0; n < 60; n++) {
         const t = await dsn(p); vus.push(t);
         if (/Flash test/i.test(t) && !eclair) eclair = t;
-        if (await p.$("#dsn-voir")) { await p.click("#dsn-voir").catch(() => {}); await p.waitForTimeout(600); }
+        if (await p.$("#dsn-voir")) { await p.click("#dsn-voir").catch(() => {}); await p.waitForTimeout(600); vus.push(await dsn(p)); /* instantane juste apres « Show answer » : sans lui, la question « Did you remember it? » depend du hasard du timing */ }
         if (await p.$("#dsn-oui")) {
           if (!rep) rep = await p.evaluate(() => (document.querySelector("#dsn-rep") || {}).textContent || "");
           await p.click("#dsn-oui").catch(() => {});
