@@ -23,6 +23,8 @@ const SHELL = [
   "./diisoo-drapeaux.js",
   "./diisoo-step4.js",
   "./diisoo-whatsapp.js",
+  "./diisoo-config.js",
+  "./diisoo-cadeau.js",
   "./diisoo-autoupdate.js", "./diisoo-field.js", "./diisoo-ai.js", "./diisoo-audio-cache.js",
   "./diisoo-secteurs-loader.js",
   "./diisoo-entree.js",

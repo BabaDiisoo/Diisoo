@@ -281,7 +281,7 @@
     document.body.appendChild(ov);
     $("dg-close").onclick = fermer;
     $("dg-orb").onclick = function () { demarrer(false); };
-    var C = [["🇬🇧 Anglais", "anglais"], ["🇸🇳 Wolof", "wolof"], ["💼 Business", "business"], ["✈️ Examens", "examen"]];
+    var C = [["👨‍👩‍👧 Famille", "famille"], ["🛒 Marché", "marché"], ["💼 Business", "business"]];
     C.forEach(function (c) {
       var b = document.createElement("button"); b.type = "button"; b.textContent = c[0];
       b.onclick = function () { traiter(c[1], ++jeton); };
@@ -289,10 +289,29 @@
     });
   }
 
-  function traiter(texte, mon) {
+  /* Branchement IA (plus tard) : si window.DiisooGuideIA existe, elle recoit la phrase de l'apprenant
+     et renvoie (ou promet) un objet comme comprendre() : { type: "anglais"|"wolof"|"business"|"exams"|"exam", cle, niv }.
+     Sans elle, les mots-cles ci-dessus suffisent. */
+  function comprendreIA(texte) {
     var r = comprendre(texte);
+    if (r || !texte || typeof window.DiisooGuideIA !== "function") return Promise.resolve(r);
+    try { return Promise.resolve(window.DiisooGuideIA(texte)).then(function (x) { return x && x.type ? x : null; }, function () { return null; }); }
+    catch (e) { return Promise.resolve(null); }
+  }
+  function prenomSalut() {
+    var n = ""; try { var p = JSON.parse(localStorage.getItem("diisoo_profile") || "{}") || {}; n = String(p.first_name || "").trim(); } catch (e) {}
+    if (/^ami$/i.test(n)) n = "";
+    return n.replace(/[<>&"]/g, "").slice(0, 30);
+  }
+  function salut() { var n = prenomSalut(); return "Salaam" + (n ? " " + n : "") + " ! Tu veux réviser quoi aujourd'hui ?"; }
+  var SALUT_SUITE = "Famille, Marché, ou Business ? Dis-le-moi à voix haute.";
+
+  function traiter(texte, mon) {
+    return comprendreIA(texte).then(function (r) { if (mon !== jeton) return null; return traiterR(r, texte, mon); });
+  }
+  function traiterR(r, texte, mon) {
     if (!r) {
-      maj("Je n'ai pas compris", "Dis : « anglais », « wolof », « business » ou « examens »", texte ? "« " + texte + " »" : "", false);
+      maj("Je n'ai pas compris", "Dis : « famille », « marché » ou « business », ou touche un choix", texte ? "« " + texte + " »" : "", false);
       return dire("Dégg ma ko ñaar yoon. Waxaat ko, angale, wolof, walla njaay.", "wo").then(function () { return null; });
     }
     maj("Waaw, ñu ngi ko ubbi...", "J'ouvre ta leçon", texte ? "« " + texte + " »" : "", false);
@@ -307,10 +326,10 @@
   function demarrer(premiere) {
     var mon = ++jeton;
     try { if (ecoute && ecoute.stop) ecoute.stop(); } catch (e) {}
-    maj("Lan nga bëgg a jàng ?", "Qu'est-ce que tu veux étudier ? Dis : anglais, wolof, business ou examens", "", false);
+    maj(salut(), SALUT_SUITE, "", false);
     var suite = function () {
       if (mon !== jeton) return;
-      maj("Je t'écoute...", "Parle maintenant", "", true);
+      maj(salut(), SALUT_SUITE + " Je t'écoute...", "", true);
       var langues = ["fr-FR", "en-US"], essai = 0;
       (function tour() {
         if (mon !== jeton) return;

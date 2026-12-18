@@ -1,9 +1,9 @@
 /* Diisoo etape 5 (additif) : redirection WhatsApp sous-categorisee + point d'entree paiement carte.
-   Numero officiel unique : +221768426961. Expose : window.DiisooWA */
+   Numero : dans diisoo-config.js (DIISOO_CONFIG.whatsapp), nulle part ailleurs. Expose : window.DiisooWA */
 (function () {
   "use strict";
   var CFG = {
-    numero: "221768426961",
+    numero: String((window.DIISOO_CONFIG || {}).whatsapp || "").replace(/\D/g, ""),   /* diisoo-config.js */
     cartesActives: false,   /* PayDunya retire le 15/12/2026 : le paiement par carte passe par WhatsApp [PAIEMENT-INTERNATIONAL] */
     endpoint: "",
     usdParEur: 1.1          /* indicatif d'affichage seulement */
@@ -132,9 +132,10 @@
   brancherPremium();
 
   /* Bouton WhatsApp flottant (en bas a gauche : « Installer » est en bas a droite).
-     Visible sur l'accueil, les listes de themes et le menu Examens ; cache pendant une lecon, un test,
-     la bienvenue et dans Premium (le lien d'aide y est deja). Le numero vient de CFG.numero ci-dessus. */
-  var VUE_OK = ["screen-dashboard", "screen-general", "screen-wolof", "screen-business", "xh-hub"];
+     Visible sur tous les ecrans de l'app (accueil, listes de themes, Examens, Premium, A propos de l'app) ;
+     cache seulement pendant une lecon, un test ou une fenetre, pour ne pas couvrir les boutons de reponse.
+     Le numero vient de diisoo-config.js : sans numero, pas de bouton. */
+  var VUE_OK = ["screen-dashboard", "screen-general", "screen-wolof", "screen-business", "xh-hub", "screen-premium"];
   function visible(e) { return !!(e && e.getClientRects().length && !(e.classList && e.classList.contains("hidden"))); }
   function creerBoutonAide() {
     if (document.getElementById("dii-wa-aide") || !document.body) return;
@@ -147,8 +148,9 @@
     document.body.appendChild(d);
     function maj() {
       var ok = VUE_OK.some(function (id) { return visible(document.getElementById(id)); });
-      if (ok && visible(document.getElementById("screen-premium"))) ok = false;
-      if (ok && window.innerHeight < 680) ok = false;   /* petit ecran : il masquerait le pied de page, l'aide reste dans Premium */
+      if (!CFG.numero) ok = false;
+      /* petit ecran : sur l'accueil seulement, il masquerait le pied de page (l'aide reste dans Premium et les autres ecrans) */
+      if (ok && window.innerHeight < 680 && visible(document.getElementById("screen-dashboard"))) ok = false;
       if (ok) { try { if (window.DiisooAutoUpdate && DiisooAutoUpdate.etat().occupe) ok = false; } catch (e) {} }
       d.style.display = ok ? "flex" : "none";
       document.body.classList.toggle("dii-wa-on", !!ok);

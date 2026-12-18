@@ -31,7 +31,7 @@
     } catch (e) {}
   }
 
-  var WA = "221772882109";
+  var WA = String((window.DIISOO_CONFIG || {}).whatsapp || "").replace(/\D/g, "");   /* diisoo-config.js */
   var choix = "plus90";
   var DUREES = [
     { id: "plus30", court: "30 jours", prix: PRIX.plus30, note: "" },
@@ -61,7 +61,7 @@
     enCours = true;
     try {
       box.innerHTML = "";
-            var g = el('<div style="font-size:14px;font-weight:800;color:#F6F1E7">🆓 Leçons de base : gratuites pour toujours</div>' +
+            var g = el('<div style="font-size:14px;font-weight:800;color:#F6F1E7">🆓 Leçons de base - Gratuites pour toujours</div>' +
         '<div style="font-size:11px;color:#A69C86;line-height:1.5;margin-top:4px">Leçons d\'anglais et de wolof, tourisme, coach vocal, 3 tests d\'examen, entraînement oral, objectifs.</div>', "border-color:#25D366;margin-top:0");
       box.appendChild(g);
 

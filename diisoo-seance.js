@@ -411,27 +411,59 @@
       '<button class="dsn-b" type="button" id="dsn-end">' + (EN ? "📚 All topics" : "📚 Tous les thèmes") + '</button>' +
       '<button class="dsn-b" type="button" id="dsn-p-inst" style="display:none">📲 Installer Diisoo</button></div>';
     liens();
-    /* Avis en un geste, une seule fois : 3 visages, rien a ecrire (table avis + suivi anonyme) */
+    /* Avis apres la premiere lecon, une seule fois par personne : 5 etoiles + « Laisser un avis ».
+       Connecte : table diisoo_avis_lecon (une ligne par compte, RLS) ; sinon table avis comme avant. Rien a ecrire. */
     var avis1 = function () {
       try { if (localStorage.getItem("diisoo_avis_1re")) return; } catch (e) { return; }
       var c = ov.querySelector(".dsn-c"); if (!c || $("dsn-avis")) return;
-      var a = document.createElement("div"); a.id = "dsn-avis"; a.style.cssText = "width:100%;margin-top:14px";
-      a.innerHTML = '<div class="dsn-lab">' + (EN ? "How was your first lesson?" : "Ta première leçon, c\'était comment ?") + '</div>' +
-        '<div class="dsn-row" style="margin-top:8px"><button class="dsn-b" type="button" data-n="1" style="font-size:30px" aria-label="' + (EN ? "Not good" : "Pas bien") + '">😕</button><button class="dsn-b" type="button" data-n="3" style="font-size:30px" aria-label="' + (EN ? "OK" : "Moyen") + '">😐</button><button class="dsn-b" type="button" data-n="5" style="font-size:30px" aria-label="' + (EN ? "Great" : "Super") + '">😍</button></div>';
-      c.appendChild(a);
-      if (window.innerHeight < 700) { var st = ov.querySelector(".dsn-stars"), fr = ov.querySelector(".dsn-fr"); if (st) st.style.display = "none"; if (fr) fr.style.display = "none"; } /* petit ecran : on garde le tout sans defiler */
-      Array.prototype.forEach.call(a.querySelectorAll("button"), function (bt) {
-        bt.onclick = function () {
-          var n = +bt.getAttribute("data-n");
-          try { localStorage.setItem("diisoo_avis_1re", String(n)); } catch (e) {}
+      var marquer = function (n) { try { localStorage.setItem("diisoo_avis_1re", String(n)); } catch (e) {} };
+      var session = function () {
+        try { if (typeof db === "undefined" || !db || !db.auth) return Promise.resolve(null); return db.auth.getSession().then(function (r) { return (r && r.data && r.data.session) || null; }, function () { return null; }); }
+        catch (e) { return Promise.resolve(null); }
+      };
+      var montrer = function () {
+        if ($("dsn-avis") || !ov.contains(c)) return;
+        var a = document.createElement("div"); a.id = "dsn-avis"; a.style.cssText = "width:100%;margin-top:14px";
+        a.innerHTML = '<div class="dsn-lab" style="text-transform:none;letter-spacing:0;font-size:14px;color:#F6F1E7">' + (EN ? "You finished your first lesson! What do you think?" : "Tu as fini ta première leçon ! Qu\'est-ce que tu en penses ?") + '</div>' +
+          '<div class="dsn-row" style="margin-top:8px;gap:4px" role="radiogroup" aria-label="' + (EN ? "Your rating" : "Ta note") + '">' +
+          [1, 2, 3, 4, 5].map(function (k) { return '<button class="dsn-b" type="button" data-n="' + k + '" role="radio" aria-checked="false" aria-label="' + k + (EN ? " star" : " étoile") + (k > 1 ? "s" : "") + '" style="font-size:26px;min-height:50px;padding:0;color:#F3A94E">☆</button>'; }).join("") + '</div>' +
+          '<div class="dsn-row" style="margin-top:8px"><button class="dsn-b p" type="button" id="dsn-avis-ok" disabled style="opacity:.5">' + (EN ? "Leave a review" : "Laisser un avis") + '</button></div>';
+        c.appendChild(a);
+        if (window.innerHeight < 700) { var st = ov.querySelector(".dsn-stars"), fr = ov.querySelector(".dsn-fr"); if (st) st.style.display = "none"; if (fr) fr.style.display = "none"; } /* petit ecran : on garde le tout sans defiler */
+        var note = 0, ok = $("dsn-avis-ok"), etoiles = a.querySelectorAll("[data-n]");
+        Array.prototype.forEach.call(etoiles, function (bt) {
+          bt.onclick = function () {
+            note = +bt.getAttribute("data-n");
+            Array.prototype.forEach.call(etoiles, function (x) { var on = +x.getAttribute("data-n") <= note; x.textContent = on ? "★" : "☆"; x.setAttribute("aria-checked", +x.getAttribute("data-n") === note ? "true" : "false"); });
+            ok.disabled = false; ok.style.opacity = "1";
+          };
+        });
+        ok.onclick = function () {
+          if (!note) return;
+          var n = note; marquer(n);
           a.innerHTML = '<div class="dsn-lab" style="font-size:16px">' + (EN ? "Thank you 🙏" : "Merci 🙏") + '</div>';
           try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "avis_1re", String(n)); } catch (e) {}
-          try {
-            var pr = {}; try { pr = JSON.parse(localStorage.getItem("diisoo_profile") || "{}") || {}; } catch (e2) {}
-            var pn = String(pr.first_name || "").trim(); if (pn === "Ami") pn = "";
-            if (typeof db !== "undefined" && db) db.from("avis").insert({ rating: n, comment: "[1re leçon]", first_name: pn || null, created_at: new Date().toISOString() }).then(function () {}, function () {});
-          } catch (e) {}
+          var lecon = ""; try { var th = themeCourant(key); lecon = String((key || "") + ":" + ((th && (th.id || th.titre)) || "")).slice(0, 80); } catch (e) {}
+          session().then(function (s) {
+            try {
+              if (s) { db.from("diisoo_avis_lecon").insert({ note: n, lecon: lecon || null }).then(function () {}, function () {}); return; }
+              var pr = {}; try { pr = JSON.parse(localStorage.getItem("diisoo_profile") || "{}") || {}; } catch (e2) {}
+              var pn = String(pr.first_name || "").trim(); if (pn === "Ami") pn = "";
+              if (typeof db !== "undefined" && db) db.from("avis").insert({ rating: n, comment: "[1re leçon]", first_name: pn || null, created_at: new Date().toISOString() }).then(function () {}, function () {});
+            } catch (e) {}
+          });
         };
+      };
+      /* Compte connecte : deja note sur un autre appareil ? Alors on ne redemande pas. */
+      session().then(function (s) {
+        if (!s) return montrer();
+        try {
+          db.from("diisoo_avis_lecon").select("note").limit(1).then(function (r) {
+            var d = r && r.data && r.data[0];
+            if (d) { marquer(d.note); return; }
+            montrer();
+          }, function () { montrer(); });
+        } catch (e) { montrer(); }
       });
     };
     var aInstaller = !!(window.DiisooInstallerApp && window.DiisooInstallerApp.possible());

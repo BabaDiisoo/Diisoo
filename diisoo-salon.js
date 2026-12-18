@@ -62,11 +62,11 @@
     ".ds-pack i,.ds-plus i{display:flex;align-items:center;justify-content:space-between;gap:8px;font-style:normal}"+
     ".ds-pack b{font-size:11.5px;font-weight:800;color:#F6F1E7;line-height:1.25}.ds-pack small{display:block;font-size:10.5px;font-weight:600;line-height:1.3;color:#C9A48F}"+
     ".ds-pack u{text-decoration:none;flex-shrink:0;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#E1693F;color:#fff}"+
-    ".ds-plus{flex-direction:column;align-items:stretch;gap:2px}.ds-plus,.ds-pack{flex:none;min-height:0}@media (max-height:699px){.ds-pack{display:none!important}}"+
+    ".ds-plus{flex-direction:column;align-items:stretch;gap:2px}.ds-plus,.ds-pack{flex:none;min-height:0}@media (max-height:699px){.ds-pack{padding:4px 12px}.ds-pack small{display:none}#ds-panel:has(.ds-pack) .ds-t{min-height:44px!important;padding:4px 10px!important}}"+
     "#ds-panel:has(.ds-pack) .ds-t{padding:7px 12px!important;gap:4px!important}#ds-panel:has(.ds-pack) .ds-t b{gap:3px!important}#ds-panel:has(.ds-pack) .ds-t b u{font-size:24px!important}"+
-    "body.dii-wa-on #ds-panel .ds-foot{margin-left:58px!important;max-width:calc(100% - 200px)!important}" +
+    "body.dii-wa-on #ds-panel .ds-foot{margin-left:58px!important;max-width:calc(100% - 70px)!important}" +
     ".ds-foot a{color:#F0906B;text-decoration:underline}" +
-    ".ds-foot{margin:0;align-self:flex-start;width:fit-content;max-width:60%;text-align:left;font-size:10.5px;font-weight:700;color:#8C8064}";
+    ".ds-foot{margin:0;align-self:flex-start;width:fit-content;max-width:100%;text-align:left;font-size:10.5px;font-weight:700;color:#8C8064}";
   document.head.appendChild(st);
 
   /* ---------- Les etapes du parcours d'Anglais ---------- */
@@ -168,8 +168,8 @@
       }
     } catch (e) {}
     var T = EN
-      ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", nom: "Wolof", etape: "Lesson ", sur: " / ", chemin: "Your Wolof path", etapes: " lessons", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", tous: "All Wolof lessons", foot: '© Diisoo · ABC-GLOBAL · <a href="/about">About</a>' }
-      : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", nom: "Anglais", etape: "Leçon ", sur: " / ", chemin: "Ton parcours Anglais", etapes: " leçons", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", tous: "", foot: '© Diisoo · ABC-GLOBAL · <a href="/a-propos">À propos</a>' };
+      ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", nom: "Wolof", etape: "Lesson ", sur: " / ", chemin: "Your Wolof path", etapes: " lessons", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", tous: "All Wolof lessons", foot: '© Diisoo - ABC-GLOBAL, Dakar, Senegal · <a href="/about">About</a>' }
+      : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", nom: "Anglais", etape: "Leçon ", sur: " / ", chemin: "Ton parcours Anglais", etapes: " leçons", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", tous: "", foot: '© Diisoo - ABC-GLOBAL, Dakar, Sénégal · <a href="/a-propos">À propos</a>' };
     var autres = ici.filter(function (t) { return t !== suite; });
     var tuiles = EN
       ? autres.map(function (t, k) { var av = part(t, vu); return '<button type="button" class="ds-t ds-st' + (av >= 1 ? " ok" : "") + (autres.length % 2 === 1 && k === autres.length - 1 ? " ds-wide" : "") + '" data-a="etape" data-id="' + esc(t.id) + '"><b><u>' + (av >= 1 ? "✅" : String(ici.indexOf(t) + 1)) + '</u>' + esc(t.titre) + '</b><span class="ds-bar"><span style="width:' + pe(av) + '%"></span></span></button>'; }).join("") +
@@ -182,7 +182,7 @@
     try {
       var ac = (typeof lireAcces === "function" && lireAcces()) || {};
       var of = (PREMIUM_CONFIG.offres || []).filter(function (o) { return o.id === "commercants"; })[0];
-      if (!EN && of && !ac.commercants) pack = '<button type="button" class="ds-pack" data-a="pack"><i><b>🧰 Pack Commerçants · ' + esc(String(of.prix || "").replace(" FCFA", " F")) + ', à vie</b><u>Voir le pack</u></i><small>Apprends l\'anglais pour ton business : pièces détachées, mode, électronique, import Chine.</small></button>';
+      if (!EN && of && !ac.commercants) pack = '<button type="button" class="ds-pack" data-a="pack"><i><b>🧰 Pack Commerçants - ' + esc(String(of.prix || "").replace(" FCFA", " F")) + ', accès à vie</b><u>Voir le pack</u></i><small>Apprends l\'anglais pour ton business : pièces détachées, mode, électronique, import Chine.</small></button>';
     } catch (e) {}
     var html =
       '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
