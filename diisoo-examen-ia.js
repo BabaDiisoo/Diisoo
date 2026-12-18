@@ -15,6 +15,27 @@
     try { if (typeof speak === "function") return speak(t, "en-GB", 0.85); } catch (e) {}
     try { if (window.Diisoo && Diisoo.voix && Diisoo.voix.jouer) Diisoo.voix.jouer(t, "en"); } catch (e) {}
   }
+  /* Voix francaise du telephone (synthese du navigateur, gratuite). Sans voix francaise, pas de bouton. */
+  function voixFr() {
+    try {
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return null;
+      var vs = speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++) if (/^fr/i.test(vs[i].lang || "")) return vs[i];
+    } catch (e) {}
+    return null;
+  }
+  function lireFr(t) {
+    var v = voixFr(); if (!v) return;
+    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang || "fr-FR"; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) {}
+  }
+  function boutonExplication(c, t) {
+    var b = el("button", "fm-b s", "🔊 Explication"); b.type = "button"; b.style.minHeight = "40px"; b.style.display = "none";
+    b.onclick = function () { lireFr(t); };
+    function voir() { if (voixFr()) b.style.display = ""; }
+    voir();
+    try { if (b.style.display === "none" && window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", voir); } catch (e) {}
+    c.appendChild(b);
+  }
   function client() { try { return (typeof db !== "undefined" && db && db.functions) ? db : null; } catch (e) { return null; } }
 
   function ligne(zone, x) {
@@ -28,6 +49,8 @@
       var b = el("button", "fm-b s", "🔊 Écoute"); b.type = "button"; b.style.minHeight = "40px";
       b.onclick = function () { ecouter(x.correction); };
       c.appendChild(b);
+      var dire = [x.positif, x.explication].filter(Boolean).join(" ");
+      if (dire) boutonExplication(c, dire);
     }
     zone.appendChild(c);
   }
