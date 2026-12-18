@@ -320,7 +320,9 @@
               tuile(carte, s[2] + " " + autreNom, s[1], seul.length > 2 && !/^(Reading|Listening|Writing|Speaking|Oral|Écriture|Écoute|Lecture|Écoute et Lecture)$/i.test(seul) ? seul : lst[0].sous, B[2]);
             } else {
               carte = document.createElement("button"); carte.type = "button"; carte.setAttribute("data-comp", s[0]);
-              tuile(carte, s[2] + " " + s[0], s[1], lst.length + " exercices", B[2]);
+              /* pas de nombre affiché (règle de diisoo-suspense) : on montre les noms des exercices */
+              var noms = lst.map(function (x) { return nettoyer(x.titre).replace(/^(Reading|Listening|Writing|Speaking)\s*(&\s*\w+)?\s*[·:]?\s*/i, ""); }).join(", ");
+              tuile(carte, s[2] + " " + s[0], s[1], noms, B[2]);
               carte.onclick = function () { ouvert2[cle] = s[0]; liste(s); };
             }
             g3.appendChild(carte);
