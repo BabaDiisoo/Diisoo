@@ -1,7 +1,7 @@
 /* diisoo-corrige-moi.js v2 : « Corrige-moi » en coach (professeur IA) dans Anglais Général.
    L'élève connecté écrit une phrase en anglais. La fonction Supabase « corrige-moi » (Gemma 4) répond en coach :
    d'abord ce qui est juste, puis UNE seule faute, en 2 lignes maximum, en français. La phrase corrigée peut être écoutée.
-   Place : à la fin du Dialogue et à la fin du Jeu de rôle (là où l'élève écrit vraiment), pas sur les cartes Mots.
+   Place : à la fin du Dialogue et à la fin du Jeu de rôle (là où l'élève écrit vraiment), pas sur les cartes Mots. Pas de lien WhatsApp ici (réservé au paiement et aux services).
    Phase de test : caché par défaut. ?corrige=1 l'affiche sur cet appareil, ?corrige=0 le cache. */
 (function () {
   "use strict";
@@ -27,16 +27,6 @@
     } catch (e) {}
   }
 
-  function lienSouci() {
-    try {
-      if (!window.DiisooWA || typeof window.DiisooWA.lien !== "function") return null;
-      var a = el("a", "block text-center text-[11px] text-[#A69C86] underline", "Un souci avec Corrige-moi ? Écris-nous sur WhatsApp");
-      a.href = window.DiisooWA.lien("SUPPORT-TECH", ["Corrige-moi (Anglais Général, " + niveau() + ")", "Mon souci : "]);
-      a.target = "_blank"; a.rel = "noopener";
-      return a;
-    } catch (e) { return null; }
-  }
-
   function carte(id) {
     var c = el("div", "bg-[#141A2B] rounded-2xl p-4 space-y-3 border border-[#C2542D]/40 mt-3");
     c.id = id;
@@ -49,7 +39,6 @@
     bouton.type = "button";
     var sortie = el("div", "space-y-2 text-sm");
     c.appendChild(champ); c.appendChild(bouton); c.appendChild(sortie);
-    var souci = lienSouci(); if (souci) c.appendChild(souci);
 
     function message(txt) { sortie.innerHTML = ""; sortie.appendChild(el("p", "text-xs text-[#C9BFA8]", txt)); }
 
