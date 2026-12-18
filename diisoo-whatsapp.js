@@ -1,4 +1,4 @@
-/* Diisoo etape 5 (additif) : redirection WhatsApp sous-categorisee + point d'entree paiement carte.
+/* Diisoo : WhatsApp pour deux cas seulement (probleme de paiement, interet pour nos services), message simple.
    Numero : dans diisoo-config.js (DIISOO_CONFIG.whatsapp), nulle part ailleurs. Expose : window.DiisooWA */
 (function () {
   "use strict";
@@ -36,33 +36,16 @@
     tags: TAGS,
     lien: lien,
     ouvrir: ouvrir,
-    paiementLocal: function (o) {   /* o : {offre, prix, mode:"Wave"|"Orange Money"|"Free Money"} */
-      o = o || {};
-      ouvrir("PAIEMENT-LOCAL", ["Bonjour ABC-GLOBAL,", "Je souhaite activer : " + (o.offre || "offre Diisoo") + (o.prix ? " (" + o.prix + ")" : ""),
-        o.mode ? "Paiement : " + o.mode : ""].concat(lignesCommunes(), ["Merci de m'envoyer les instructions de paiement."]));
-    },
-    paiementInternational: function (o) {
-      o = o || {};
-      ouvrir("PAIEMENT-INTERNATIONAL", ["Bonjour ABC-GLOBAL,", "J'ai besoin d'aide pour un paiement par carte bancaire.",
-        o.offre ? "Offre : " + o.offre : "", o.probleme ? "Problème : " + o.probleme : ""].concat(lignesCommunes()));
-    },
-    examensVisas: function (o) {
-      o = o || {};
-      ouvrir("EXAMENS-VISAS", ["Bonjour ABC-GLOBAL,", "Ma question porte sur : " + (o.sujet || "examen / entretien") + ".", o.details || ""].concat(lignesCommunes()));
-    },
-    problemePaiement: function (o) {   /* lien sous les moyens de paiement de Premium */
-      o = o || {};
-      ouvrir("PAIEMENT-LOCAL", ["Bonjour ABC-GLOBAL,", "J'ai un problème de paiement (Wave / Orange Money).", o.offre ? "Offre : " + o.offre : ""].concat(lignesCommunes(), ["Merci de m'aider."]));
-    },
-    aide: function () {   /* bouton flottant */
-      ouvrir("SUPPORT-TECH", ["Bonjour ABC-GLOBAL,", "J'ai besoin d'aide sur Diisoo : (écris ta question ici)"].concat(lignesCommunes()));
-    },
-    supportTech: function (o) {
-      o = o || {};
-      ouvrir("SUPPORT-TECH", ["Bonjour ABC-GLOBAL,", "Problème technique : " + (o.probleme || "à préciser"),
-        "Appareil : " + (navigator.userAgent || "").slice(0, 120), "Réseau : " + (navigator.onLine ? "en ligne" : "hors ligne"),
-        "Mode : " + ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) ? "application installée" : "navigateur")].concat(lignesCommunes()));
-    },
+    /* WhatsApp ne sert qu'a deux cas, avec un message simple (textes dans diisoo-config.js) */
+    msgPaiement: function () { return (window.DIISOO_CONFIG || {}).msgPaiement || "Bonjour Diisoo, j'ai un problème de paiement."; },
+    msgServices: function () { return (window.DIISOO_CONFIG || {}).msgServices || "Bonjour Diisoo, je suis intéressé par vos services."; },
+    simple: function (texte) { window.open("https://wa.me/" + CFG.numero + "?text=" + encodeURIComponent(texte), "_blank", "noopener"); },
+    paiementLocal: function () { WA.simple(WA.msgPaiement()); },
+    paiementInternational: function () { WA.simple(WA.msgPaiement()); },
+    problemePaiement: function () { WA.simple(WA.msgPaiement()); },   /* lien sous les moyens de paiement de Premium */
+    examensVisas: function () { WA.simple(WA.msgServices()); },
+    supportTech: function () { WA.simple(WA.msgServices()); },
+    aide: function () { choix(); },   /* bouton flottant : deux choix */
 
     /* Multi-devises : encaissement toujours en FCFA, affichage indicatif EUR/USD hors Afrique */
     devise: function () {
@@ -105,6 +88,26 @@
       }
     }
   };
+  function choix() {
+    var vieux = document.getElementById("dii-wa-choix"); if (vieux) { vieux.remove(); return; }
+    var f = document.createElement("div");
+    f.id = "dii-wa-choix"; f.setAttribute("role", "dialog"); f.setAttribute("aria-label", "Écrire sur WhatsApp");
+    f.style.cssText = "position:fixed;inset:0;z-index:8100;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
+    var st = "display:block;width:100%;margin-top:10px;padding:14px;border-radius:12px;font-weight:800;font-size:15px;border:0;cursor:pointer";
+    f.innerHTML = '<div style="width:100%;max-width:440px;background:#141B2E;border:1px solid #2A3550;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));color:#F4EEDF">' +
+      '<b style="font-size:16px">Écrire sur WhatsApp</b>' +
+      '<button type="button" data-c="p" style="' + st + ';background:#25D366;color:#0B1220">💳 J\'ai un problème de paiement</button>' +
+      '<button type="button" data-c="s" style="' + st + ';background:#F0A34F;color:#0B1220">🤝 Je suis intéressé par vos services</button>' +
+      '<button type="button" data-c="x" style="' + st + ';background:transparent;color:#C9BFA8;border:1px solid #2A3550">Fermer</button></div>';
+    f.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-c]");
+      if (!b && e.target !== f) return;
+      var c = b ? b.getAttribute("data-c") : "x";
+      f.remove();
+      if (c === "p") WA.simple(WA.msgPaiement()); else if (c === "s") WA.simple(WA.msgServices());
+    });
+    document.body.appendChild(f);
+  }
   window.DiisooWA = WA;
 
   /* Boutons declaratifs : <button data-wa="EXAMENS-VISAS" data-wa-text="IELTS">...</button> */
@@ -112,11 +115,9 @@
     var b = e.target.closest && e.target.closest("[data-wa]");
     if (!b) return;
     e.preventDefault();
-    var cat = b.getAttribute("data-wa"), t = b.getAttribute("data-wa-text") || "";
-    if (cat === "PAIEMENT-LOCAL") { if (b.getAttribute("data-wa-mode") === "probleme") WA.problemePaiement({ offre: t }); else WA.paiementLocal({ offre: t, mode: b.getAttribute("data-wa-mode") || "" }); }
-    else if (cat === "PAIEMENT-INTERNATIONAL") WA.paiementInternational({ offre: t });
-    else if (cat === "EXAMENS-VISAS") WA.examensVisas({ sujet: t });
-    else if (cat === "SUPPORT-TECH") WA.supportTech({ probleme: t });
+    var cat = b.getAttribute("data-wa") || "";
+    if (/^PAIEMENT/.test(cat)) WA.simple(WA.msgPaiement());
+    else WA.simple(WA.msgServices());
   });
 
   /* Branche les offres Premium deja presentes : numero unique + balise [PAIEMENT-LOCAL] */
@@ -124,7 +125,7 @@
     try { if (typeof PREMIUM_CONFIG === "object" && PREMIUM_CONFIG) PREMIUM_CONFIG.whatsapp = CFG.numero; } catch (e) {}
     var orig = window.premiumMessage;
     if (typeof orig === "function" && !orig.__dii) {
-      var f = function (o) { return "[PAIEMENT-LOCAL]\n" + orig(o) + "\nRéf : " + ref(); };
+      var f = function () { return WA.msgServices(); };
       f.__dii = true;
       window.premiumMessage = f;
     }

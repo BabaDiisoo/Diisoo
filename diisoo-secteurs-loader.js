@@ -348,7 +348,7 @@
     ie6.src = "diisoo-ielts-p6.js";
     (document.head || document.documentElement).appendChild(ie6);
     var ieb = document.createElement("script");
-    ieb.src = "diisoo-ielts-b2.js?v=20261218a";
+    ieb.src = "diisoo-ielts-b2.js?v=20261218b";
     (document.head || document.documentElement).appendChild(ieb);
     var tf = document.createElement("script");
     tf.src = "diisoo-toefl.js";

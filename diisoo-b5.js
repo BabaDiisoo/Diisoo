@@ -1328,7 +1328,7 @@ try{
         var p = lire("diisoo_profile", {}) || {};
         var m = "Bonjour Diisoo, ma récompense de parrainage n'est pas activée. J'ai invité " + n + " amis. Mon code : " + code() + (p.phone ? ". Mon numéro WhatsApp : " + p.phone : "") +
           ". Récompense attendue : " + (palier >= 10 ? "le Pack Commerçants" : "1 mois Premium") + ".";
-        window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(m), "_blank", "noopener");
+        window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(((window.DIISOO_CONFIG || {}).msgPaiement || "Bonjour Diisoo, j'ai un problème de paiement.")), "_blank", "noopener");
         ecrire("diisoo_ref_reclame", palier);
         setTimeout(dessiner, 500);
       };

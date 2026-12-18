@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://jkwtyoefqvafnlqkhium.supabase.co" crossorigin>
-    <script src="diisoo-config.js?v=1"></script>
+    <script src="diisoo-config.js?v=2"></script>
     <script src="diisoo-secteurs-loader.js"></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://query.wikidata.org https://cdn.jsdelivr.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -505,8 +505,8 @@ button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:trans
                         <button type="button" onclick="toggleBurgerMenu();showTutorial()" role="menuitem" class="block w-full text-left px-4 py-3 text-xs text-[#C9BFA8] hover:bg-[#1E2740] active:bg-[#1E2740]">❓ Comment ça marche</button>
                         <button type="button" onclick="toggleBurgerMenu();openFeedback()" role="menuitem" class="block w-full text-left px-4 py-3 text-xs text-[#C9BFA8] hover:bg-[#1E2740] active:bg-[#1E2740]">💬 Donner mon avis</button>
                         <p class="px-4 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#8C8064]">ABC-GLOBAL</p>
-                        <a href="https://wa.me/221768426961?text=2" target="_blank" rel="noopener" role="menuitem" class="block w-full text-left px-4 py-3 text-xs text-[#C9BFA8] hover:bg-[#1E2740] active:bg-[#1E2740]">👑 ABC Leaders</a>
-                        <a href="https://wa.me/221768426961?text=Bonjour%2C%20je%20souhaite%20contacter%20l%27agence%20ABC-GLOBAL." target="_blank" rel="noopener" role="menuitem" class="block w-full text-left px-4 py-3 text-xs text-[#C9BFA8] hover:bg-[#1E2740] active:bg-[#1E2740]">📞 Contacter ABC-GLOBAL</a>
+                        <a href="https://wa.me/221768426961?text=Bonjour%20Diisoo%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20vos%20services." target="_blank" rel="noopener" role="menuitem" class="block w-full text-left px-4 py-3 text-xs text-[#C9BFA8] hover:bg-[#1E2740] active:bg-[#1E2740]">👑 ABC Leaders</a>
+                        <a href="https://wa.me/221768426961?text=Bonjour%20Diisoo%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20vos%20services." target="_blank" rel="noopener" role="menuitem" class="block w-full text-left px-4 py-3 text-xs text-[#C9BFA8] hover:bg-[#1E2740] active:bg-[#1E2740]">📞 Contacter ABC-GLOBAL</a>
                         <div id="menu-session" class="mt-2 border-t border-[#1E2740]"></div>
                     </div>
                 </div>
@@ -1532,7 +1532,7 @@ function premiumMessage(o) {
     return m;
 }
 function premiumLien(o) {
-    return "https://wa.me/" + PREMIUM_CONFIG.whatsapp + "?text=" + encodeURIComponent(premiumMessage(o));
+    return "https://wa.me/" + PREMIUM_CONFIG.whatsapp + "?text=" + encodeURIComponent(((window.DIISOO_CONFIG || {}).msgServices || "Bonjour Diisoo, je suis intéressé par vos services."));
 }
 function renderPremium() {
     $("premium-test-note").textContent = new Date() < FIN_TEST ? "Gratuit jusqu'au " + PREMIUM_CONFIG.finTest + ". Après cette date, les leçons de base restent gratuites pour toujours. Diisoo Plus reste payant." : "Les leçons de base sont gratuites pour toujours. Diisoo Plus reste payant.";
