@@ -14919,6 +14919,7 @@ try{
       "#dsn .dsn-x{min-height:44px;min-width:44px;border-radius:14px;background:#141A2B;border:1px solid #1E2740;color:#C9BFA8;font-size:13px;padding:0 14px}" +
       "#dsn .dsn-bar{flex:1;height:8px;border-radius:99px;background:#1E2740;overflow:hidden}#dsn .dsn-bar i{display:block;height:100%;background:linear-gradient(90deg,#F3A94E,#E1693F);width:0;transition:width .4s}" +
       "#dsn .dsn-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:10px 0}" +
+      "@media (max-height:620px){#dsn:has(#dsn-avis){padding-top:20px}#dsn:has(#dsn-avis) .dsn-c{gap:6px;padding:4px 0}}" + /* ecran final : tient sans defiler sur 568 px */
       "#dsn .dsn-lab{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8C8064}" +
       "#dsn .dsn-big{font-size:34px;font-weight:900;line-height:1.15;max-width:320px}" +
       "#dsn .dsn-wo{font-size:26px;font-weight:800;color:#5FC98F}" +
