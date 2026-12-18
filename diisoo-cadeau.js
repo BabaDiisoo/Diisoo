@@ -135,11 +135,13 @@
   /* Le bouton, sous les packs de l'ecran Premium (redessine par diisoo-premium.js) */
   function poser() {
     var box = $("premium-offers"); if (!box || $("dii-cadeau-b")) return;
-    var pc = box.querySelector(".dp-pc"); if (!pc) return;
-    var carte = pc.closest(".dp-t") || pc.parentNode;
+    var slot = $("dp-cad-slot"), pc = box.querySelector(".dp-pc");
+    if (!slot && !pc) return;
     var b = document.createElement("button"); b.type = "button"; b.id = "dii-cadeau-b";
     b.textContent = "🎁 Offrir Diisoo Plus à un proche au Sénégal";
     b.onclick = ouvrir;
+    if (slot) { slot.appendChild(b); return; }   /* place prevue par diisoo-premium.js v4 */
+    var carte = pc.closest(".dp-t") || pc.parentNode;
     carte.parentNode.insertBefore(b, carte.nextSibling);
   }
   setInterval(function () { try { poser(); } catch (e) {} }, 700);

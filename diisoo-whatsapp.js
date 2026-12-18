@@ -158,5 +158,6 @@
     }
     setInterval(maj, 800); maj();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", creerBoutonAide); else creerBoutonAide();
+  /* 18/12 : plus de bouton flottant (demande de Babacar). WhatsApp reste seulement dans la fenetre Premium. */
+  try { var vieuxB = document.getElementById("dii-wa-aide"); if (vieuxB) vieuxB.remove(); document.body && document.body.classList.remove("dii-wa-on"); } catch (e) {}
 })();
