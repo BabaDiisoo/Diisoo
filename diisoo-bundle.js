@@ -15278,7 +15278,7 @@ try{
     var aInstaller = !!(window.DiisooInstallerApp && window.DiisooInstallerApp.possible());
     if (/musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "")) {
       var rpz = $("dsn-rappel"), sns = $("dsn-sans");
-      if (rpz) rpz.innerHTML = '<div class="dsn-lab" style="margin-top:14px">' + (EN ? "🔔 Reminders work in Chrome." : "🔔 Les rappels marchent dans Chrome.") + (aInstaller ? " " + (EN ? "Next, I help you open Diisoo there." : "À l\'étape suivante, je t\'aide à l\'ouvrir.") : "") + '</div>';
+      if (rpz) rpz.innerHTML = '<div class="dsn-msg" style="margin-top:14px;font-size:16px;line-height:1.4">' + (EN ? "🔔 Reminders work in Chrome." : "🔔 Les rappels marchent dans Chrome.") + (aInstaller ? " " + (EN ? "Next, I help you open Diisoo there." : "À l\'étape suivante, je t\'aide à l\'ouvrir.") : "") + '</div>';
       if (sns) sns.textContent = EN ? "Continue" : "Continuer";
       trace("rappel_social_vu", S.id + "|" + (aInstaller ? "inst" : "sans"));
     }
