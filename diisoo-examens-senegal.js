@@ -1,0 +1,552 @@
+/* diisoo-examens-senegal.js v1 : « Examens au Sénégal » (anglais du BFEM et du Bac).
+ * Écran en 4 blocs comme les autres examens : 1 Comprendre, 2 Mon niveau, 3 S'entraîner (Écoute, Lecture, Langue, Écriture, Oral), 4 Me tester.
+ * Formats : Bac d'après les sujets officiels de l'Office du Bac (LV1 2026, LV2 2025) ; BFEM d'après d'anciens sujets (2003, 2004), à confirmer.
+ * Textes et exercices écrits par Diisoo (aucun sujet officiel recopié).
+ * Phase de test : le bouton n'apparaît dans le hub Examens qu'avec ?examsn=1 (gardé pour la session). Ouverture directe : window.DiisooExamensSenegal.ouvrir().
+ * « Mes fautes » : les réponses fausses sont gardées sur le téléphone (localStorage diisoo_sn_fautes). Aucune IA ici. */
+(function () {
+  "use strict";
+  if (window.DiisooExamensSenegal) return;
+
+  /* ---------------- Contenu ---------------- */
+  var FORMATS = {
+    bac: {
+      titre: "Bac : épreuve d'anglais",
+      source: "D'après les sujets officiels de l'Office du Bac (LV1 2026 et LV2 2025).",
+      lignes: [
+        ["Durée", "3 heures"],
+        ["Note", "sur 20 : Lecture 8, Langue 6, Écriture 6"],
+        ["Écriture", "environ 200 mots en LV1, 150 mots en LV2"]
+      ],
+      parties: [
+        { nom: "I. Reading comprehension (8 points)", ex: [
+          "A. Trouver dans le texte les synonymes ou équivalents de mots donnés.",
+          "B. Compléter un tableau avec des informations du texte.",
+          "C. Justifier des phrases (toutes vraies ou toutes fausses) avec un passage du texte.",
+          "D. Compléter une phrase, ou donner l'équivalent anglais d'une expression.",
+          "E. Dire à qui ou à quoi renvoient des mots du texte (it, they, she...)."] },
+        { nom: "II. Linguistic and communicative competence (6 points)", ex: [
+          "F. Prépositions à choisir dans une boîte (une ne sert pas).",
+          "G. Former le bon mot à partir du mot entre parenthèses (use → useful).",
+          "H. Compléter un dialogue, ou reconnaître la notion d'une phrase (conseil, mise en garde, suggestion, regret...)."] },
+        { nom: "III. Writing (6 points)", ex: [
+          "Un sujet au choix parmi deux : e-mail, lettre, dialogue, discours...",
+          "Notation : présentation, compréhension du sujet, cohérence, pertinence des idées, correction de la langue, originalité."] }
+      ]
+    },
+    bfem: {
+      titre: "BFEM : épreuve d'anglais",
+      source: "Format habituel vu sur d'anciens sujets (2003 et 2004). Il a pu changer : demande confirmation à ton professeur.",
+      lignes: [
+        ["Durée", "2 heures (écrit, coefficient 2)"],
+        ["Note", "sur 20 : Compréhension 8, Langue 7, Écriture 5"],
+        ["Écriture", "environ 100 mots (10 lignes)"],
+        ["Oral", "il existe aussi un oral d'anglais (coefficient 1)"]
+      ],
+      parties: [
+        { nom: "I. Reading comprehension (8 points)", ex: [
+          "Vrai ou faux avec justification tirée du texte.",
+          "Questions sur le texte, choix d'un titre, sens des mots."] },
+        { nom: "II. Linguistic competence (7 points)", ex: [
+          "Bonne forme du verbe, pronoms relatifs (who, which, where...), prépositions.",
+          "Transformer ou corriger une phrase."] },
+        { nom: "III. Writing (5 points)", ex: [
+          "Un sujet au choix : décrire, raconter, écrire une lettre ou un dialogue."] }
+      ]
+    }
+  };
+
+  var METHODE = [
+    ["Lis les questions avant le texte", "Tu sais ce que tu cherches et tu gagnes du temps."],
+    ["Respecte les paragraphes indiqués", "La réponse est presque toujours dans le paragraphe cité par la consigne."],
+    ["Justifier = recopier", "Pour C, recopie le passage exact entre guillemets, sans le changer."],
+    ["Reference : remplace et relis", "Remplace le mot (it, they) par ta réponse et relis la phrase : elle doit garder son sens."],
+    ["Écriture : un plan simple", "Introduction, deux ou trois idées avec un exemple, conclusion. Compte tes mots."],
+    ["Garde 10 minutes", "Relis tes verbes (s à la 3e personne, temps du passé) et ton orthographe."]
+  ];
+
+  /* Types d'items : c = choix (o = options, a = index juste), t = texte libre (ok = réponses acceptées), s = auto-évaluation (m = modèle). */
+  var NIVEAU = [
+    { k: "Fatou ___ fish at the market every morning.", o: ["sell", "sells", "selling"], a: 1, why: "3e personne au présent : sells." },
+    { k: "Last year, we ___ a garden behind our school.", o: ["create", "created", "creating"], a: 1, why: "Last year : passé simple, created." },
+    { k: "Mr Diouf is the teacher ___ had the idea.", o: ["which", "who", "where"], a: 1, why: "Pour une personne : who." },
+    { k: "She pays her supplier ___ phone.", o: ["by", "in", "at"], a: 0, why: "Payer par téléphone : by phone." },
+    { k: "Mobile money is very ___ (use) for traders.", o: ["useless", "useful", "usage"], a: 1, why: "Adjectif positif : useful." },
+    { k: "« Crooks » means :", o: ["dishonest people", "farmers", "customers"], a: 0, why: "Crooks = des escrocs." },
+    { k: "« You'd better call the customer service. » expresses :", o: ["advice", "regret", "warning"], a: 0, why: "You'd better = conseil (advice)." },
+    { k: "« I wish I hadn't given my code. » expresses :", o: ["suggestion", "regret", "obligation"], a: 1, why: "I wish + had + participe = regret." },
+    { k: "If I ___ rich, I would build a library.", o: ["am", "were", "will be"], a: 1, why: "Condition imaginaire : If I were..." },
+    { k: "We have lived in Thiès ___ 2020.", o: ["for", "since", "during"], a: 1, why: "Point de départ précis : since." }
+  ];
+
+  var ECOUTE = [
+    { en: "You'd better save some money for the rainy season.", k: "Que fait la personne ?", o: ["Elle donne un conseil", "Elle exprime un regret", "Elle refuse"], a: 0 },
+    { en: "Don't give your secret code to anybody, or you will lose your money.", k: "Quelle notion ?", o: ["Une mise en garde", "Une suggestion", "Un remerciement"], a: 0 },
+    { en: "Why don't we study together after school?", k: "Quelle notion ?", o: ["Une suggestion", "Une obligation", "Un reproche"], a: 0 },
+    { en: "I wish I had revised my English lessons.", k: "Quelle notion ?", o: ["Un regret", "Un conseil", "Une promesse"], a: 0 },
+    { en: "The bus to Kaolack leaves at seven in the morning.", k: "À quelle heure part le bus ?", o: ["7 h", "11 h", "17 h"], a: 0 },
+    { en: "My sister is a nurse at the hospital of Ziguinchor.", k: "Que fait la sœur ?", o: ["Infirmière", "Enseignante", "Commerçante"], a: 0 },
+    { en: "You must wear your school uniform every day.", k: "Quelle notion ?", o: ["Une obligation", "Une possibilité", "Un regret"], a: 0 },
+    { en: "I will call you as soon as I get the results.", k: "Quand appellera-t-il ?", o: ["Dès qu'il aura les résultats", "Demain matin", "Avant l'examen"], a: 0 }
+  ];
+
+  var TEXTE_PRATIQUE = {
+    titre: "Ousmane's app",
+    niveau: "Bac",
+    p: [
+      "Ousmane Faye grew up in a village near Thiès, where his parents grow onions and cassava. Every year, he saw the same problem: after the harvest, traders came from the city and paid very low prices. The farmers had no choice, because they did not know the prices in other markets.",
+      "After his degree in computer science, Ousmane decided to solve this problem. With two friends, he created a simple phone application. Farmers can see the prices of vegetables in different markets every morning, and they can contact buyers directly.",
+      "The beginning was difficult. Many farmers could not read well, so the team added voice messages in Wolof and Pulaar. They also visited villages to train young people, who then helped the older farmers.",
+      "Today, more than two thousand farmers use the app. “My parents now sell their onions at a fair price,” Ousmane says proudly. His next dream is to help farmers in other West African countries."
+    ],
+    items: [
+      { part: "A", k: "Paragraph 1 : the time when crops are collected", t: 1, ok: ["harvest", "the harvest"] },
+      { part: "A", k: "Paragraph 2 : to find an answer to a problem", t: 1, ok: ["solve", "to solve"] },
+      { part: "A", k: "Paragraph 4 : honest, correct", t: 1, ok: ["fair"] },
+      { part: "B", k: "Ousmane's parents grow onions and ___.", t: 1, ok: ["cassava"] },
+      { part: "B", k: "Ousmane studied ___ (paragraph 2).", t: 1, ok: ["computer science"] },
+      { part: "C", k: "FALSE : « The farmers knew the prices in other markets. » Justify.", s: 1, m: "“they did not know the prices in other markets”" },
+      { part: "C", k: "FALSE : « The app was easy to use for everybody from the start. » Justify.", s: 1, m: "“The beginning was difficult. Many farmers could not read well”" },
+      { part: "E", k: "« they » (paragraph 1, last sentence) refers to :", o: ["the traders", "the farmers", "the markets"], a: 1 },
+      { part: "E", k: "« who » (paragraph 3) refers to :", o: ["young people", "the team", "older farmers"], a: 0 },
+      { part: "E", k: "« His » (paragraph 4) refers to :", o: ["Ousmane's father", "Ousmane", "a farmer"], a: 1 }
+    ]
+  };
+
+  var LANGUE = [
+    { cat: "Prépositions", k: "She arrives ___ the market at six.", o: ["at", "on", "for"], a: 0, why: "Arriver à un lieu précis : arrive at." },
+    { cat: "Prépositions", k: "My brother lives ___ Saint-Louis.", o: ["at", "in", "on"], a: 1, why: "Ville : in." },
+    { cat: "Prépositions", k: "We have English classes ___ Monday.", o: ["in", "on", "at"], a: 1, why: "Jour : on Monday." },
+    { cat: "Prépositions", k: "This book belongs ___ my sister.", o: ["to", "of", "for"], a: 0, why: "Belong to." },
+    { cat: "Prépositions", k: "He is interested ___ computers.", o: ["on", "in", "by"], a: 1, why: "Interested in." },
+    { cat: "Formation des mots", k: "The ___ (secure) of your account depends on you.", o: ["secure", "security", "securely"], a: 1, why: "Après « The », un nom : security." },
+    { cat: "Formation des mots", k: "Never share your code with a ___ (strange).", o: ["stranger", "strangely", "strangeness"], a: 0, why: "Une personne : stranger." },
+    { cat: "Formation des mots", k: "Users need more ___ (inform) about fraud.", o: ["informed", "information", "informative"], a: 1, why: "Nom : information." },
+    { cat: "Formation des mots", k: "Smoking is ___ (danger) for your health.", o: ["dangerous", "danger", "dangerously"], a: 0, why: "Adjectif après is : dangerous." },
+    { cat: "Formation des mots", k: "Our team won thanks to its ___ (strong).", o: ["strongly", "strength", "stronger"], a: 1, why: "Nom : strength." },
+    { cat: "Notions", k: "« You should drink more water. »", o: ["advice", "regret", "deduction"], a: 0, why: "Should = conseil." },
+    { cat: "Notions", k: "« She must be tired : she worked all night. »", o: ["obligation", "deduction", "warning"], a: 1, why: "Must be + adjectif après un indice = déduction." },
+    { cat: "Notions", k: "« You shouldn't have shouted at your brother. »", o: ["reproach", "suggestion", "promise"], a: 0, why: "Shouldn't have + participe = reproche." },
+    { cat: "Notions", k: "« I'm determined to pass my exam this year. »", o: ["determination", "regret", "advice"], a: 0, why: "Determined = détermination." },
+    { cat: "Notions", k: "« Let's go to the library. »", o: ["suggestion", "obligation", "warning"], a: 0, why: "Let's = suggestion." },
+    { cat: "Temps des verbes", k: "Every day, Khady ___ (water) the plants.", o: ["water", "waters", "watered"], a: 1, why: "Habitude, 3e personne : waters." },
+    { cat: "Temps des verbes", k: "Tomorrow, we ___ (sell) our vegetables.", o: ["sold", "will sell", "sells"], a: 1, why: "Futur : will sell." },
+    { cat: "Temps des verbes", k: "We ___ in the garden since October.", o: ["work", "have worked", "worked"], a: 1, why: "Since : present perfect." },
+    { cat: "Temps des verbes", k: "When I arrived, my mother ___ dinner.", o: ["was cooking", "cooks", "has cooked"], a: 0, why: "Action en cours dans le passé : was cooking." },
+    { cat: "Pronoms relatifs", k: "This is the school ___ I studied.", o: ["who", "where", "which"], a: 1, why: "Un lieu : where." },
+    { cat: "Pronoms relatifs", k: "The books ___ we bought are new.", o: ["who", "which", "where"], a: 1, why: "Une chose : which (ou that)." },
+    { cat: "Dialogue", k: "Awa : « You look worried. ___ » Modou : « I lost my phone. »", o: ["What's the matter?", "How old are you?", "Where do you live?"], a: 0, why: "On demande ce qui ne va pas." },
+    { cat: "Dialogue", k: "Modou : « Should I buy a new one? » Awa : « ___ »", o: ["No, I'm not.", "First, go to the police station.", "Yes, it is."], a: 1, why: "Réponse qui donne un conseil logique." }
+  ];
+
+  var ECRITURE = {
+    plans: [
+      ["E-mail ou lettre", "Salutation (Dear Fatou,) / raison du message / 2 ou 3 idées / conclusion / formule (Best wishes, + prénom)."],
+      ["Dialogue", "Noms des personnes devant chaque réplique, 8 à 12 répliques, une idée par réplique, une fin claire."],
+      ["Discours", "Salutation du public (Ladies and gentlemen,) / sujet / arguments avec exemples / appel final / remerciements."],
+      ["Rédaction (essay)", "Introduction qui reprend le sujet / pour / contre ou exemples / ton avis en conclusion."]
+    ],
+    sujets: [
+      { niv: "Bac", x: "Your little brother has just got his first phone. Write him an e-mail (about 200 words) to explain how to use mobile money safely." },
+      { niv: "Bac", x: "Write a conversation (about 200 words) between a shopkeeper who only accepts cash and a customer who wants to pay by phone." },
+      { niv: "Bac", x: "You are the head of your school's environment club. Write the speech you will give to convince students to keep the school clean." },
+      { niv: "BFEM", x: "Describe a project you would like to start in your school (about 100 words)." },
+      { niv: "BFEM", x: "Write a letter to a pen friend in Ghana to present your town (about 100 words)." }
+    ],
+    criteres: ["Présentation (salutation, paragraphes, formule finale)", "J'ai bien répondu au sujet demandé", "Mes idées s'enchaînent (first, then, however, finally)", "Mes idées sont utiles et précises", "Mes verbes et mon orthographe sont relus", "J'ai au moins une idée personnelle"],
+    modele: {
+      titre: "Exemple court (e-mail, niveau BFEM)",
+      x: "Dear Kofi,\nI hope you are fine. I want to tell you about my town, Thiès. It is about seventy kilometres from Dakar. People call it the city of the railway. There is a big market where you can buy fruit, fabrics and shoes. On Sundays, I play football with my friends near the stadium. The food is delicious : you must taste our thiéboudienne! I hope you will visit me one day.\nBest wishes,\nAmy"
+    }
+  };
+
+  var ORAL = [
+    { en: "Can you introduce yourself, please?", modele: "My name is Awa Fall. I am fifteen years old and I live in Thiès." },
+    { en: "Where do you study?", modele: "I study at a middle school in Thiès. I am in the third form." },
+    { en: "Tell me about your family.", modele: "There are six people in my family. My father is a driver and my mother sells clothes." },
+    { en: "What do you do in your free time?", modele: "In my free time, I play football and I help my mother at home." },
+    { en: "What is your favourite subject and why?", modele: "My favourite subject is English because I want to travel and meet people." },
+    { en: "What job would you like to do in the future?", modele: "I would like to be a doctor because I want to help sick people." },
+    { en: "Describe your town.", modele: "My town is big and busy. There is a market, a stadium and many schools." },
+    { en: "What did you do last weekend?", modele: "Last weekend, I visited my grandmother and I revised my lessons." }
+  ];
+
+  var BLANCS = {
+    bac: {
+      titre: "Bac blanc : Mobile money",
+      duree: "3 heures conseillées",
+      texte: [
+        "Fatou Ndiaye sells fish at the market of Joal. Five years ago, she kept all her money in a small box under her bed. When her son, a student in Saint-Louis, needed money for his rent, she had to travel to a transfer agency in Mbour and pay high fees. Today, everything has changed. With a few taps on her phone, she sends money to her son in seconds, and the fees are low.",
+        "Fatou is not an exception. All over the country, mobile money has become part of daily life. Taxi drivers, shopkeepers and street vendors accept payments by phone. Families in the diaspora use it to support their relatives at home. For many people who have never opened a bank account, the phone has become their first wallet.",
+        "However, this revolution also has its dangers. Every week, people lose money because of fraud. Some crooks call their victims and pretend to work for a mobile money company. They ask for a secret code, and a few minutes later, the account is empty. Others send false messages saying that money was sent by mistake and must be returned.",
+        "Experts give simple advice to stay safe : never share your secret code, read every message carefully, and call the official customer service if you have a doubt. “Mobile money is a great tool,” says a young engineer from Dakar, “but users must be careful and well informed.”"
+      ],
+      items: [
+        { part: "A", pts: 0.5, k: "Paragraph 1 : money paid for a service", t: 1, ok: ["fees", "high fees"] },
+        { part: "A", pts: 0.5, k: "Paragraph 2 : members of the family", t: 1, ok: ["relatives", "their relatives"] },
+        { part: "A", pts: 0.5, k: "Paragraph 3 : dishonest people", t: 1, ok: ["crooks", "some crooks"] },
+        { part: "A", pts: 0.5, k: "Paragraph 3 : to act as if", t: 1, ok: ["pretend", "to pretend"] },
+        { part: "B", pts: 0.5, k: "Fatou's job (paragraph 1)", t: 1, ok: ["she sells fish", "sells fish", "fish seller", "she is a fish seller", "a fish seller"] },
+        { part: "B", pts: 0.5, k: "Town where Fatou works", t: 1, ok: ["joal"] },
+        { part: "B", pts: 0.5, k: "Town where her son studies", t: 1, ok: ["saint-louis", "saint louis"] },
+        { part: "B", pts: 0.5, k: "Town of the transfer agency", t: 1, ok: ["mbour"] },
+        { part: "C", pts: 1, k: "FALSE : « Sending money to her son was cheap five years ago. » Justify.", s: 1, m: "“she had to travel to a transfer agency in Mbour and pay high fees”" },
+        { part: "C", pts: 1, k: "FALSE : « Only people with a bank account use mobile money. » Justify.", s: 1, m: "“For many people who have never opened a bank account, the phone has become their first wallet.”" },
+        { part: "D", pts: 1, k: "Paragraph 3 : complete. « A few minutes after crooks get the secret code, ... »", s: 1, m: "the account is empty." },
+        { part: "E", pts: 0.5, k: "« it » (paragraph 2, « use it to support ») refers to :", o: ["the phone", "mobile money", "the diaspora"], a: 1 },
+        { part: "E", pts: 0.5, k: "« They » (paragraph 3, « They ask for a secret code ») refers to :", o: ["the victims", "some crooks", "the experts"], a: 1 },
+        { part: "F", pts: 0.5, k: "Fatou arrives ___ the market at six. (to, by, at, in, for)", o: ["to", "by", "at", "in", "for"], a: 2 },
+        { part: "F", pts: 0.5, k: "She pays her supplier ___ phone.", o: ["to", "by", "at", "in", "for"], a: 1 },
+        { part: "F", pts: 0.5, k: "Then she sends money ___ her son.", o: ["to", "by", "at", "in", "for"], a: 0 },
+        { part: "F", pts: 0.5, k: "He lives ___ Saint-Louis.", o: ["to", "by", "at", "in", "for"], a: 3 },
+        { part: "G", pts: 0.5, k: "Mobile money is very ___ (use) for traders.", t: 1, ok: ["useful"] },
+        { part: "G", pts: 0.5, k: "The ___ (secure) of your account depends on you.", t: 1, ok: ["security"] },
+        { part: "G", pts: 0.5, k: "Never share your code with a ___ (strange).", t: 1, ok: ["stranger"] },
+        { part: "G", pts: 0.5, k: "Users need more ___ (inform) about fraud.", t: 1, ok: ["information"] },
+        { part: "H", pts: 0.5, k: "« You'd better call the customer service. »", o: ["advice", "warning", "suggestion", "regret", "obligation"], a: 0 },
+        { part: "H", pts: 0.5, k: "« Don't share your code, or you will lose your money! »", o: ["advice", "warning", "suggestion", "regret", "obligation"], a: 1 },
+        { part: "H", pts: 0.5, k: "« Why don't we open an account together? »", o: ["advice", "warning", "suggestion", "regret", "obligation"], a: 2 },
+        { part: "H", pts: 0.5, k: "« I wish I hadn't given my code to that man. »", o: ["advice", "warning", "suggestion", "regret", "obligation"], a: 3 }
+      ],
+      ecriture: 6,
+      sujets: [0, 1]
+    },
+    bfem: {
+      titre: "BFEM blanc : The school garden",
+      duree: "2 heures conseillées",
+      texte: [
+        "My name is Khady Sarr. I am fifteen and I am in the third form at a middle school in Thiès. Last year, our English teacher, Mr Diouf, had an idea : to create a garden behind our classroom. At first, many students laughed. “We are pupils, not farmers!” they said.",
+        "But Mr Diouf did not give up. Every Wednesday afternoon, a group of twelve students came to work in the garden. We dug the soil, planted onions, tomatoes and mint, and watered them before going home.",
+        "After three months, the results were amazing. We sold our vegetables to the teachers and to people in the neighbourhood. With the money, we bought books for the school library.",
+        "Today, the garden is the pride of our school. Students who laughed now want to join the group. I have learnt that hard work and team spirit can change things."
+      ],
+      items: [
+        { part: "Vrai/Faux", pts: 1, k: "« Khady goes to school in Dakar. » Vrai ou faux ? Justifie.", s: 1, m: "FALSE : “I am in the third form at a middle school in Thiès.”" },
+        { part: "Vrai/Faux", pts: 1, k: "« All the students liked the idea at first. » Vrai ou faux ? Justifie.", s: 1, m: "FALSE : “At first, many students laughed.”" },
+        { part: "Vrai/Faux", pts: 1, k: "« The money was used to buy books. » Vrai ou faux ? Justifie.", s: 1, m: "TRUE : “With the money, we bought books for the school library.”" },
+        { part: "Questions", pts: 1, k: "Who had the idea of the garden?", o: ["Khady", "Mr Diouf", "the head teacher"], a: 1 },
+        { part: "Questions", pts: 1, k: "When did the students work in the garden?", o: ["every Wednesday afternoon", "every morning", "on Sundays"], a: 0 },
+        { part: "Vocabulaire", pts: 1, k: "« give up » (paragraph 2) means :", o: ["stop trying", "start again", "go home"], a: 0 },
+        { part: "Vocabulaire", pts: 1, k: "« amazing » (paragraph 3) means :", o: ["very surprising and good", "very bad", "very small"], a: 0 },
+        { part: "Vocabulaire", pts: 1, k: "« neighbourhood » (paragraph 3) means :", o: ["the area around a place", "a school subject", "a market day"], a: 0 },
+        { part: "Verbes", pts: 1, k: "Last year, our teacher ___ (have) an idea.", o: ["has", "had", "will have"], a: 1 },
+        { part: "Verbes", pts: 1, k: "Every day, Khady ___ (water) the plants.", o: ["water", "waters", "watering"], a: 1 },
+        { part: "Verbes", pts: 1, k: "Next year, we ___ (sell) more vegetables.", o: ["sold", "will sell", "sells"], a: 1 },
+        { part: "Relatifs", pts: 1, k: "Mr Diouf is the teacher ___ created the garden.", o: ["who", "which", "where"], a: 0 },
+        { part: "Relatifs", pts: 1, k: "This is the garden ___ we planted mint.", o: ["who", "which", "where"], a: 2 },
+        { part: "Prépositions", pts: 1, k: "The garden is ___ our classroom.", o: ["behind", "on", "at"], a: 0 },
+        { part: "Prépositions", pts: 1, k: "We work in the garden ___ Wednesday afternoon.", o: ["in", "on", "at"], a: 1 }
+      ],
+      ecriture: 5,
+      sujets: [3, 4]
+    }
+  };
+
+  /* ---------------- Fautes (sur le téléphone) ---------------- */
+  var LSF = "diisoo_sn_fautes";
+  function fautes() { try { return JSON.parse(localStorage.getItem(LSF) || "[]"); } catch (e) { return []; } }
+  function noterFaute(enonce, donne, juste) {
+    try {
+      var f = fautes().filter(function (x) { return x.k !== enonce; });
+      f.unshift({ k: enonce, d: donne, j: juste, t: Date.now() });
+      localStorage.setItem(LSF, JSON.stringify(f.slice(0, 60)));
+    } catch (e) {}
+  }
+  function oublierFaute(enonce) { try { localStorage.setItem(LSF, JSON.stringify(fautes().filter(function (x) { return x.k !== enonce; }))); } catch (e) {} }
+
+  /* ---------------- Interface ---------------- */
+  var CSS =
+    "#sn-ov{position:fixed;inset:0;z-index:99999;background:#0B0F1C;color:#F6F1E7;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(14px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));font-family:inherit}" +
+    "#sn-ov .sn-w{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}" +
+    "#sn-ov h2{font-size:20px;font-weight:800;margin:0}#sn-ov h3{font-size:15px;font-weight:800;margin:6px 0 0;color:#F0906B}" +
+    "#sn-ov p{margin:0;font-size:14px;line-height:1.45;color:#C9BFA8}" +
+    "#sn-ov .sn-top{position:sticky;top:0;z-index:3;background:#0B0F1C;padding:4px 0 8px;margin-top:-4px;display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+    "#sn-ov button{font:inherit;color:inherit;text-align:left;border-radius:16px;border:1px solid #1E2740;background:#141A2B;padding:12px 14px;min-height:48px}" +
+    "#sn-ov button:active{border-color:#E1693F}" +
+    "#sn-ov .sn-x{min-height:44px;padding:8px 14px;text-align:center;white-space:nowrap;flex-shrink:0}" +
+    "#sn-ov .sn-p{background:linear-gradient(135deg,#C2542D,#E1693F);border:0;font-weight:800;text-align:center}" +
+    "#sn-ov .sn-n{font-weight:800;font-size:15px}#sn-ov .sn-s{font-size:12.5px;color:#A69C86;font-weight:500;margin-top:2px}" +
+    "#sn-ov .sn-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
+    "#sn-ov .sn-box{background:#141A2B;border:1px solid #1E2740;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}" +
+    "#sn-ov .sn-txt{background:#10251A;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.55;color:#E4DCC9}" +
+    "#sn-ov .sn-txt p{color:#E4DCC9;margin:0 0 8px}#sn-ov .sn-txt p:last-child{margin:0}" +
+    "#sn-ov .sn-o{display:flex;flex-wrap:wrap;gap:6px}#sn-ov .sn-o button{min-height:42px;padding:8px 12px;border-radius:12px}" +
+    "#sn-ov .sn-ok{border-color:#3FAE74!important;background:rgba(63,174,116,.15)!important}" +
+    "#sn-ov .sn-ko{border-color:#E1693F!important;background:rgba(225,105,63,.15)!important}" +
+    "#sn-ov input,#sn-ov textarea{font:inherit;color:#F6F1E7;background:#0E1424;border:1px solid #2A3454;border-radius:12px;padding:10px 12px;width:100%;box-sizing:border-box}" +
+    "#sn-ov .sn-note{font-size:12px;color:#8C8064;line-height:1.4}" +
+    "#sn-ov .sn-why{font-size:13px;color:#A69C86}" +
+    "#sn-ov .sn-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#2A3454;color:#F0906B}" +
+    "#sn-ov .sn-row{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid #1E2740;padding:6px 0}" +
+    "#sn-ov .sn-big{font-size:28px;font-weight:800;text-align:center}" +
+    ".xh-sn{border-color:#3FAE74!important;width:100%}";
+
+  var ov = null, w = null, pile = [];
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function norm(s) { return String(s || "").toLowerCase().replace(/[’']/g, "'").replace(/[.,!?;:“”"«»]/g, " ").replace(/\s+/g, " ").trim(); }
+  function lire(t) { try { if (typeof speak === "function") return speak(t, "en-GB", 0.85); } catch (e) {} try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = 0.85; speechSynthesis.speak(u); } catch (e) {} }
+
+  function ouvrirEcran() {
+    if (!document.getElementById("sn-css")) { var st = el("style"); st.id = "sn-css"; st.textContent = CSS; document.head.appendChild(st); }
+    if (!ov) { ov = el("div"); ov.id = "sn-ov"; w = el("div", "sn-w"); ov.appendChild(w); document.body.appendChild(ov); }
+    ov.style.display = "block"; document.documentElement.style.overflow = "hidden";
+  }
+  function fermer() { if (ov) ov.style.display = "none"; document.documentElement.style.overflow = ""; pile = []; try { speechSynthesis.cancel(); } catch (e) {} }
+  function ecran(titre, sous, fn) {
+    pile.push(fn); w.innerHTML = ""; ov.scrollTop = 0;
+    var top = el("div", "sn-top"), h = el("h2", null, esc(titre));
+    var r = el("button", "sn-x", "← Retour"); r.type = "button";
+    r.onclick = function () { pile.pop(); var prec = pile.pop(); if (prec) prec(); else fermer(); };
+    top.appendChild(h); top.appendChild(r); w.appendChild(top);
+    if (sous) w.appendChild(el("p", null, esc(sous)));
+  }
+  function bouton(parent, nom, sous, fn, cls) {
+    var b = el("button", cls || "", '<div class="sn-n">' + nom + "</div>" + (sous ? '<div class="sn-s">' + esc(sous) + "</div>" : "")); b.type = "button"; b.onclick = fn; parent.appendChild(b); return b;
+  }
+
+  function accueil() {
+    ecran("Examens au Sénégal", "Anglais du BFEM et du Bac : comprendre, se tester, s'entraîner.", accueil);
+    var n = fautes().length;
+    bouton(w, "1. Comprendre", "Format des épreuves et méthode", comprendre);
+    bouton(w, "2. Mon niveau", "Test de 10 questions", function () { quiz("Mon niveau", NIVEAU, true); });
+    bouton(w, "3. S'entraîner", "Écoute, lecture, langue, écriture, oral", entrainer);
+    bouton(w, "4. Me tester", "Examen blanc BFEM ou Bac" + (n ? " · " + n + " faute(s) à revoir" : ""), tester, "sn-p");
+    w.appendChild(el("p", "sn-note", "Textes et exercices écrits par Diisoo pour s'entraîner. Ce ne sont pas des sujets officiels."));
+  }
+
+  function comprendre() {
+    ecran("Comprendre", null, comprendre);
+    bouton(w, "🎓 Le Bac", "3 h · Lecture 8 · Langue 6 · Écriture 6", function () { format("bac"); });
+    bouton(w, "📘 Le BFEM", "2 h · Compréhension 8 · Langue 7 · Écriture 5", function () { format("bfem"); });
+    bouton(w, "🧭 La méthode", "6 conseils pour gagner des points", methode);
+  }
+  function format(cle) {
+    var F = FORMATS[cle];
+    ecran(F.titre, null, function () { format(cle); });
+    var b = el("div", "sn-box");
+    F.lignes.forEach(function (l) { b.appendChild(el("div", "sn-row", "<span>" + esc(l[0]) + "</span><b>" + esc(l[1]) + "</b>")); });
+    w.appendChild(b);
+    F.parties.forEach(function (p) {
+      w.appendChild(el("h3", null, esc(p.nom)));
+      p.ex.forEach(function (x) { w.appendChild(el("p", null, "• " + esc(x))); });
+    });
+    w.appendChild(el("p", "sn-note", esc(F.source)));
+  }
+  function methode() {
+    ecran("La méthode", null, methode);
+    METHODE.forEach(function (m) { var b = el("div", "sn-box"); b.appendChild(el("div", "sn-n", esc(m[0]))); b.appendChild(el("p", null, esc(m[1]))); w.appendChild(b); });
+  }
+
+  function entrainer() {
+    ecran("S'entraîner", null, entrainer);
+    var g = el("div", "sn-g"); w.appendChild(g);
+    bouton(g, "🎧 Écoute", "Notions et détails", ecoute);
+    bouton(g, "📖 Lecture", "Texte et exercices A à E", function () { exercice(TEXTE_PRATIQUE.titre, TEXTE_PRATIQUE.p, TEXTE_PRATIQUE.items, null); });
+    bouton(g, "🧩 Langue", "Prépositions, mots, notions", langue);
+    bouton(g, "✍️ Écriture", "Plans, sujets, grille", ecriture);
+    bouton(w, "🗣️ Oral du BFEM", "Questions fréquentes, écoute et réponds", oral);
+  }
+
+  /* Un item à choix, texte libre ou auto-évaluation. rapport(score sur 1) appelé une seule fois. */
+  function item(parent, it, num, rapport) {
+    var b = el("div", "sn-box"), fini = false;
+    function fin(v, donne, juste) { if (fini) return; fini = true; var lib = it.lib || it.k; if (v < 1 && lib) noterFaute(lib, donne, juste); else if (lib) oublierFaute(lib); if (rapport) rapport(v); }
+    b.appendChild(el("div", null, (it.part ? '<span class="sn-tag">' + esc(it.part) + "</span> " : "") + "<b>" + (num ? num + ". " : "") + esc(it.k) + "</b>"));
+    var why = el("div", "sn-why");
+    if (it.o) {
+      var o = el("div", "sn-o");
+      it.o.forEach(function (txt, i) {
+        var x = el("button", null, esc(txt)); x.type = "button";
+        x.onclick = function () {
+          if (fini) return;
+          o.querySelectorAll("button")[it.a].classList.add("sn-ok");
+          if (i !== it.a) x.classList.add("sn-ko");
+          if (it.why) why.textContent = it.why;
+          fin(i === it.a ? 1 : 0, txt, it.o[it.a]);
+        };
+        o.appendChild(x);
+      });
+      b.appendChild(o);
+    } else if (it.t) {
+      var inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "off"); b.appendChild(inp);
+      var v = el("button", null, "Vérifier"); v.type = "button";
+      v.onclick = function () {
+        if (fini) return;
+        var r = norm(inp.value), ok = it.ok.some(function (a) { return norm(a) === r; });
+        inp.classList.add(ok ? "sn-ok" : "sn-ko"); why.textContent = ok ? "Juste." : "Réponse attendue : " + it.ok[0];
+        fin(ok ? 1 : 0, inp.value, it.ok[0]);
+      };
+      b.appendChild(v);
+    } else if (it.s) {
+      var ta = el("textarea"); ta.rows = 2; b.appendChild(ta);
+      var voir = el("button", null, "Voir la réponse"); voir.type = "button";
+      voir.onclick = function () {
+        voir.remove(); why.innerHTML = "Réponse modèle : <b>" + esc(it.m) + "</b><br>Ta réponse est-elle juste ?";
+        var o2 = el("div", "sn-o"), oui = el("button", null, "Oui"), non = el("button", null, "Non");
+        oui.type = non.type = "button";
+        oui.onclick = function () { oui.classList.add("sn-ok"); fin(1, ta.value, it.m); };
+        non.onclick = function () { non.classList.add("sn-ko"); fin(0, ta.value, it.m); };
+        o2.appendChild(oui); o2.appendChild(non); b.appendChild(o2);
+      };
+      b.appendChild(voir);
+    }
+    b.appendChild(why); parent.appendChild(b); return b;
+  }
+
+  function quiz(titre, items, niveau) {
+    ecran(titre, niveau ? "Réponds sans aide. Le résultat te dit par où commencer." : null, function () { quiz(titre, items, niveau); });
+    var score = 0, faits = 0, res = el("div", "sn-box");
+    items.forEach(function (it, i) {
+      item(w, it, i + 1, function (v) {
+        score += v; faits++;
+        if (faits === items.length) {
+          var msg = !niveau ? "" : score >= 8 ? "Très bon niveau : passe aux examens blancs." : score >= 5 ? "Niveau moyen : travaille la Langue puis fais un examen blanc." : "Commence par la Méthode et la Langue.";
+          res.innerHTML = '<div class="sn-big">' + score + " / " + items.length + "</div><p>" + esc(msg) + "</p>";
+          w.appendChild(res); res.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    });
+  }
+
+  function ecoute() {
+    ecran("Écoute", "Appuie sur Écouter, puis réponds. Le texte apparaît après ta réponse.", ecoute);
+    ECOUTE.forEach(function (it, i) {
+      var b = el("div", "sn-box");
+      var l = el("button", "sn-p", "🔊 Écouter " + (i + 1)); l.type = "button"; l.onclick = function () { lire(it.en); };
+      b.appendChild(l);
+      var sous = { k: it.k, o: it.o, a: it.a, lib: "Écoute : « " + it.en + " » " + it.k };
+      var box = item(b, sous, null, function () { box.appendChild(el("div", "sn-why", "« " + esc(it.en) + " »")); });
+      w.appendChild(b);
+    });
+  }
+
+  function langue() {
+    ecran("Langue", "Choisis un thème.", langue);
+    var cats = [];
+    LANGUE.forEach(function (x) { if (cats.indexOf(x.cat) < 0) cats.push(x.cat); });
+    cats.forEach(function (c) {
+      var lot = LANGUE.filter(function (x) { return x.cat === c; });
+      bouton(w, esc(c), lot.length + " questions", function () { quiz(c, lot, false); });
+    });
+  }
+
+  function ecriture() {
+    ecran("Écriture", null, ecriture);
+    w.appendChild(el("h3", null, "Les plans"));
+    ECRITURE.plans.forEach(function (p) { var b = el("div", "sn-box"); b.appendChild(el("div", "sn-n", esc(p[0]))); b.appendChild(el("p", null, esc(p[1]))); w.appendChild(b); });
+    w.appendChild(el("h3", null, "Sujets pour t'entraîner"));
+    ECRITURE.sujets.forEach(function (s) { w.appendChild(el("div", "sn-box", '<span class="sn-tag">' + esc(s.niv) + "</span><p>" + esc(s.x) + "</p>")); });
+    w.appendChild(el("h3", null, esc(ECRITURE.modele.titre)));
+    w.appendChild(el("div", "sn-txt", esc(ECRITURE.modele.x).replace(/\n/g, "<br>")));
+    w.appendChild(el("h3", null, "Ma grille de relecture"));
+    grille(w, null);
+  }
+  function grille(parent, sur) {
+    var b = el("div", "sn-box"), n = 0, out = el("div", "sn-n");
+    ECRITURE.criteres.forEach(function (c) {
+      var x = el("button", null, "☐ " + esc(c)); x.type = "button"; var on = false;
+      x.onclick = function () { on = !on; n += on ? 1 : -1; x.innerHTML = (on ? "☑ " : "☐ ") + esc(c); x.classList.toggle("sn-ok", on); maj(); };
+      b.appendChild(x);
+    });
+    function maj() { out.textContent = sur ? "Estimation : " + Math.round(n / ECRITURE.criteres.length * sur * 2) / 2 + " / " + sur : n + " / " + ECRITURE.criteres.length + " points vérifiés"; }
+    maj(); b.appendChild(out); parent.appendChild(b);
+    return function () { return sur ? Math.round(n / ECRITURE.criteres.length * sur * 2) / 2 : n; };
+  }
+
+  function oral() {
+    ecran("Oral du BFEM", "Écoute la question, réponds à voix haute, puis compare avec l'exemple.", oral);
+    ORAL.forEach(function (q, i) {
+      var b = el("div", "sn-box");
+      b.appendChild(el("div", "sn-n", (i + 1) + ". " + esc(q.en)));
+      var o = el("div", "sn-o"), l = el("button", null, "🔊 Question"), m = el("button", null, "Voir l'exemple");
+      l.type = m.type = "button";
+      l.onclick = function () { lire(q.en); };
+      m.onclick = function () { m.remove(); var r = el("p", null, "« " + esc(q.modele) + " »"); b.appendChild(r); var e2 = el("button", null, "🔊 Exemple"); e2.type = "button"; e2.onclick = function () { lire(q.modele); }; o.appendChild(e2); };
+      o.appendChild(l); o.appendChild(m); b.appendChild(o); w.appendChild(b);
+    });
+  }
+
+  function tester() {
+    ecran("Me tester", null, tester);
+    bouton(w, "🎓 Bac blanc", BLANCS.bac.titre.replace("Bac blanc : ", "") + " · " + BLANCS.bac.duree, function () { blanc("bac"); }, "sn-p");
+    bouton(w, "📘 BFEM blanc", BLANCS.bfem.titre.replace("BFEM blanc : ", "") + " · " + BLANCS.bfem.duree, function () { blanc("bfem"); }, "sn-p");
+    var n = fautes().length;
+    bouton(w, "📝 Mes fautes", n ? n + " question(s) à revoir" : "Aucune faute gardée pour l'instant", mesFautes);
+  }
+
+  function exercice(titre, paras, items, fini) {
+    ecran(titre, null, function () { exercice(titre, paras, items, fini); });
+    var t = el("div", "sn-txt");
+    paras.forEach(function (p, i) { t.appendChild(el("p", null, "<b>" + (i + 1) + ".</b> " + esc(p))); });
+    w.appendChild(t);
+    var total = 0, score = 0, faits = 0;
+    items.forEach(function (it) { total += it.pts || 1; });
+    items.forEach(function (it, i) {
+      item(w, it, i + 1, function (v) { score += v * (it.pts || 1); faits++; if (faits === items.length && fini) fini(score, total); });
+    });
+    if (!fini) w.appendChild(el("p", "sn-note", "Tes réponses fausses vont dans « Mes fautes » (Me tester)."));
+    return function () { return { score: score, total: total, faits: faits }; };
+  }
+
+  function blanc(cle) {
+    var B = BLANCS[cle];
+    var etat = exercice(B.titre, B.texte, B.items, null);
+    w.appendChild(el("h3", null, "Writing (" + B.ecriture + " points) : choisis un sujet"));
+    B.sujets.forEach(function (i) { w.appendChild(el("div", "sn-box", "<p>" + esc(ECRITURE.sujets[i].x) + "</p>")); });
+    var ta = el("textarea"); ta.rows = 8; ta.placeholder = "Écris ton texte ici (il reste sur ton téléphone)."; w.appendChild(ta);
+    var cpt = el("div", "sn-note", "0 mot"); w.appendChild(cpt);
+    ta.addEventListener("input", function () { var n = (ta.value.match(/\S+/g) || []).length; cpt.textContent = n + " mot" + (n > 1 ? "s" : ""); });
+    w.appendChild(el("p", null, "Relis ton texte avec la grille :"));
+    var noteEcrit = grille(w, B.ecriture);
+    var fin = el("button", "sn-p", "Voir ma note"); fin.type = "button";
+    var res = el("div", "sn-box");
+    fin.onclick = function () {
+      var e = etat(), ecrit = noteEcrit(), total = e.total + B.ecriture, note = Math.round((e.score + ecrit) / total * 20 * 2) / 2;
+      res.innerHTML = '<div class="sn-big">' + note + " / 20</div>" +
+        "<p>Questions : " + e.score + " / " + e.total + (e.faits < B.items.length ? " (" + (B.items.length - e.faits) + " sans réponse)" : "") + " · Écriture (estimée) : " + ecrit + " / " + B.ecriture + "</p>" +
+        '<p class="sn-note">Note indicative. Ton professeur reste le meilleur juge de ton écriture.</p>';
+      if (!res.parentNode) w.appendChild(res);
+      res.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    w.appendChild(fin);
+  }
+
+  function mesFautes() {
+    ecran("Mes fautes", null, mesFautes);
+    var f = fautes();
+    if (!f.length) { w.appendChild(el("p", null, "Aucune faute gardée. Fais un exercice ou un examen blanc.")); return; }
+    f.forEach(function (x) {
+      var b = el("div", "sn-box");
+      b.appendChild(el("div", "sn-n", esc(x.k)));
+      if (x.d) b.appendChild(el("p", null, "Ta réponse : " + esc(x.d)));
+      b.appendChild(el("p", null, "Réponse attendue : <b>" + esc(x.j) + "</b>"));
+      var ok = el("button", null, "C'est compris, retirer"); ok.type = "button";
+      ok.onclick = function () { oublierFaute(x.k); b.remove(); };
+      b.appendChild(ok); w.appendChild(b);
+    });
+  }
+
+  /* ---------------- Bouton dans le hub Examens (phase de test : ?examsn=1) ---------------- */
+  var visible = false;
+  try {
+    var qs = new URLSearchParams(location.search).get("examsn");
+    if (qs === "1") sessionStorage.setItem("diisoo_examsn", "1");
+    if (qs === "0") sessionStorage.removeItem("diisoo_examsn");
+    visible = sessionStorage.getItem("diisoo_examsn") === "1";
+  } catch (e) {}
+  function ajouterBouton() {
+    if (!visible) return;
+    var h = document.getElementById("xh-hub");
+    if (!h || h.querySelector(".xh-sn")) return;
+    var b = el("button", "xh-sn", '<span class="xh-i">🇸🇳</span><span class="xh-n">Examens au Sénégal<small>BFEM · Bac</small></span>');
+    b.type = "button";
+    b.addEventListener("click", function (ev) { ev.preventDefault(); window.DiisooExamensSenegal.ouvrir(); });
+    var grille_ = h.querySelector(".xh-g");
+    if (grille_ && grille_.nextSibling) h.insertBefore(b, grille_.nextSibling); else h.appendChild(b);
+  }
+  try { new MutationObserver(ajouterBouton).observe(document.documentElement, { childList: true, subtree: true }); ajouterBouton(); } catch (e) {}
+
+  window.DiisooExamensSenegal = { ouvrir: function () { ouvrirEcran(); pile = []; accueil(); }, fermer: fermer, fautes: fautes };
+  try { if (new URLSearchParams(location.search).get("examsn") === "1" && location.hash === "#senegal") setTimeout(function () { window.DiisooExamensSenegal.ouvrir(); }, 800); } catch (e) {}
+})();
