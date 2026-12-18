@@ -314,7 +314,9 @@
     }
 
     function zoneReponse(w, continu, onInput) {
-      var ta = el("textarea", "", ""); ta.rows = continu ? 6 : 4; ta.placeholder = SRctor() ? "Parle avec le micro : ton texte s'affiche ici (tu peux le corriger)." : "Réponds en anglais (le micro n'est pas disponible sur cet appareil).";
+      var SOC = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
+      if (SOC) { var hint = document.createElement("div"); hint.textContent = "🎤 Pour parler avec le micro, ouvre Diisoo dans Chrome. Ici, réponds en écrivant."; hint.style.cssText = "font-size:13px;line-height:1.35;color:#F5B942;margin:0 0 8px"; w.appendChild(hint); }
+      var ta = el("textarea", "", ""); ta.rows = continu ? 6 : 4; ta.placeholder = (SRctor() && !SOC) ? "Parle avec le micro : ton texte s'affiche ici (tu peux le corriger)." : "Réponds en anglais (le micro n'est pas disponible sur cet appareil).";
       ta.style.cssText = "width:100%;box-sizing:border-box;border-radius:14px;border:1px solid #1E2740;background:#141A2B;color:#F6F1E7;padding:12px;font:inherit;font-size:16px";
       if (onInput) ta.addEventListener("input", onInput);
       w.appendChild(ta); return ta;

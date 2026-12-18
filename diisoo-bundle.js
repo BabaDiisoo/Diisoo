@@ -2475,6 +2475,7 @@ try{
     if (ev.target.closest("#dsn button, #dpe button")) { jeton++; arreter(); bulle.style.display = "none"; }
   }, true);
 
+  var SOCIAL = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
   function phrasesEcran() {
     if (NOUV) { var p = parcours(); if (p) return p.l.length ? p : null; }
     if (visible("dii-passage")) return { sig: "passage", l: [P.passage] };
@@ -2483,16 +2484,16 @@ try{
       var key = visible("screen-general") ? "general" : "wolof";
       if (pickerVisible(key)) return { sig: key + ":niveau", l: [P.niveau] };
       if (document.getElementById("step-" + key)) return { sig: key + ":theme", l: [P.theme] };
-      return { sig: key + ":mots", l: [P.micro] };
+      return SOCIAL ? null : { sig: key + ":mots", l: [P.micro] };
     }
     if (visible("screen-business")) {
       if (pickerVisible("business")) return { sig: "business:niveau", l: [P.niveau] };
-      return visible("business-content") ? { sig: "biz:mots", l: [P.micro] } : { sig: "biz:theme", l: [P.theme] };
+      return visible("business-content") ? (SOCIAL ? null : { sig: "biz:mots", l: [P.micro] }) : { sig: "biz:theme", l: [P.theme] };
     }
     if (visible("screen-test-simulation")) {
       if (visible("exam-grid")) return { sig: "exam:liste", l: [P.examen] };
       if (visible("exam-tests")) return { sig: "exam:tests", l: [P.test] };
-      return { sig: "exam:live", l: [P.micro] };
+      return SOCIAL ? null : { sig: "exam:live", l: [P.micro] };
     }
     return null;
   }
@@ -15275,6 +15276,12 @@ try{
       });
     };
     var aInstaller = !!(window.DiisooInstallerApp && window.DiisooInstallerApp.possible());
+    if (/musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "")) {
+      var rpz = $("dsn-rappel"), sns = $("dsn-sans");
+      if (rpz) rpz.innerHTML = '<div class="dsn-lab" style="margin-top:14px">' + (EN ? "🔔 Reminders work in Chrome." : "🔔 Les rappels marchent dans Chrome.") + (aInstaller ? " " + (EN ? "Next, I help you open Diisoo there." : "À l\'étape suivante, je t\'aide à l\'ouvrir.") : "") + '</div>';
+      if (sns) sns.textContent = EN ? "Continue" : "Continuer";
+      trace("rappel_social_vu", S.id + "|" + (aInstaller ? "inst" : "sans"));
+    }
     var suite2 = function () { var s = $(aInstaller ? "dsn-inst" : "dsn-suite"), r = $("dsn-sans-rang"), h = $("dsn-rappel"), nm = $("dsn-nom"); if (nm) nm.style.display = "none"; if (s) s.style.display = "flex"; if (r) r.style.display = "none"; if (h) h.style.display = "none"; if (aInstaller) window.DiisooInstallerApp.voix(); else avis1(); };
     /* Le prénom se demande ici, une seule fois, quand la personne a déjà goûté à Diisoo (« Plus tard » possible) */
     var suite = function () {

@@ -161,6 +161,7 @@
     if (ev.target.closest("#dsn button, #dpe button")) { jeton++; arreter(); bulle.style.display = "none"; }
   }, true);
 
+  var SOCIAL = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
   function phrasesEcran() {
     if (NOUV) { var p = parcours(); if (p) return p.l.length ? p : null; }
     if (visible("dii-passage")) return { sig: "passage", l: [P.passage] };
@@ -169,16 +170,16 @@
       var key = visible("screen-general") ? "general" : "wolof";
       if (pickerVisible(key)) return { sig: key + ":niveau", l: [P.niveau] };
       if (document.getElementById("step-" + key)) return { sig: key + ":theme", l: [P.theme] };
-      return { sig: key + ":mots", l: [P.micro] };
+      return SOCIAL ? null : { sig: key + ":mots", l: [P.micro] };
     }
     if (visible("screen-business")) {
       if (pickerVisible("business")) return { sig: "business:niveau", l: [P.niveau] };
-      return visible("business-content") ? { sig: "biz:mots", l: [P.micro] } : { sig: "biz:theme", l: [P.theme] };
+      return visible("business-content") ? (SOCIAL ? null : { sig: "biz:mots", l: [P.micro] }) : { sig: "biz:theme", l: [P.theme] };
     }
     if (visible("screen-test-simulation")) {
       if (visible("exam-grid")) return { sig: "exam:liste", l: [P.examen] };
       if (visible("exam-tests")) return { sig: "exam:tests", l: [P.test] };
-      return { sig: "exam:live", l: [P.micro] };
+      return SOCIAL ? null : { sig: "exam:live", l: [P.micro] };
     }
     return null;
   }

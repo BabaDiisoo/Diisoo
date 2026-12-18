@@ -467,6 +467,12 @@
       });
     };
     var aInstaller = !!(window.DiisooInstallerApp && window.DiisooInstallerApp.possible());
+    if (/musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "")) {
+      var rpz = $("dsn-rappel"), sns = $("dsn-sans");
+      if (rpz) rpz.innerHTML = '<div class="dsn-lab" style="margin-top:14px">' + (EN ? "🔔 Reminders work in Chrome." : "🔔 Les rappels marchent dans Chrome.") + (aInstaller ? " " + (EN ? "Next, I help you open Diisoo there." : "À l\'étape suivante, je t\'aide à l\'ouvrir.") : "") + '</div>';
+      if (sns) sns.textContent = EN ? "Continue" : "Continuer";
+      trace("rappel_social_vu", S.id + "|" + (aInstaller ? "inst" : "sans"));
+    }
     var suite2 = function () { var s = $(aInstaller ? "dsn-inst" : "dsn-suite"), r = $("dsn-sans-rang"), h = $("dsn-rappel"), nm = $("dsn-nom"); if (nm) nm.style.display = "none"; if (s) s.style.display = "flex"; if (r) r.style.display = "none"; if (h) h.style.display = "none"; if (aInstaller) window.DiisooInstallerApp.voix(); else avis1(); };
     /* Le prénom se demande ici, une seule fois, quand la personne a déjà goûté à Diisoo (« Plus tard » possible) */
     var suite = function () {
