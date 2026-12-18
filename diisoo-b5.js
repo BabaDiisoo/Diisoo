@@ -1261,7 +1261,7 @@ try{
 try{
 /* ---- diisoo-parrainage.js ---- */
 /* diisoo-parrainage.js v1 : parrainage plus parlant
-   - Carte d'accueil : barre de progression vers 3 amis (1 mois Premium) puis 10 amis (Diisoo Pro)
+   - Carte d'accueil : barre de progression vers 3 amis (1 mois Premium) puis 10 amis (Business à vie)
    - Partage en un geste (menu de partage du téléphone, sinon WhatsApp), message adapté à l'objectif et à la série
    - Ami invité : message d'accueil « un ami t'invite », qui explique que son premier exercice récompense son parrain
    - Palier atteint : bouton « Réclamer ma récompense » qui ouvre WhatsApp avec un message prêt (code + numéro)
@@ -1327,7 +1327,7 @@ try{
         ev.stopPropagation();
         var p = lire("diisoo_profile", {}) || {};
         var m = "Bonjour Diisoo, ma récompense de parrainage n'est pas activée. J'ai invité " + n + " amis. Mon code : " + code() + (p.phone ? ". Mon numéro WhatsApp : " + p.phone : "") +
-          ". Récompense attendue : " + (palier >= 10 ? "Diisoo Pro" : "1 mois Premium") + ".";
+          ". Récompense attendue : " + (palier >= 10 ? "le Business à vie" : "1 mois Premium") + ".";
         window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(((window.DIISOO_CONFIG || {}).msgPaiement || "Bonjour Diisoo, j'ai un problème de paiement.")), "_blank", "noopener");
         ecrire("diisoo_ref_reclame", palier);
         setTimeout(dessiner, 500);
@@ -1827,7 +1827,7 @@ try{
       b.innerHTML = dense ? nom + num : num + nom;
       b.title = t.titre; b.setAttribute("aria-label", "Test " + (i + 1) + " : " + t.titre);
       b.onclick = function () {
-        if (verrou) { try { toast("Ce test est réservé aux abonnés Diisoo Plus."); openPremium(); } catch (e) {} return; }
+        if (verrou) { try { toast("Ce test est réservé aux abonnés Diisoo Pro."); openPremium(); } catch (e) {} return; }
         lancer(cle, i);
       };
       grille.appendChild(b);
@@ -2376,7 +2376,7 @@ try{
 
 try{
 /* ---- diisoo-premium.js ---- */
-/* diisoo-premium.js v4 : ecran Premium court, detail au toucher (Gratuit / Diisoo Plus / services ABC-GLOBAL). Prix : voir PRIX. */
+/* diisoo-premium.js v5 : ecran Premium court, une seule offre Diisoo Pro (tout compris), detail au toucher. Prix : voir PRIX. */
 (function () {
   "use strict";
 
@@ -2387,11 +2387,11 @@ try{
   };
 
   var NEUF = [
-    { id: "plus30", icone: "⭐", titre: "Diisoo Plus · 30 jours", prix: PRIX.plus30, dispo: true,
-      texte: "Tout est débloqué. Pas de renouvellement automatique." },
-    { id: "plus90", icone: "⭐", titre: "Diisoo Plus · 90 jours", prix: PRIX.plus90, dispo: true,
+    { id: "plus30", icone: "⭐", titre: "Diisoo Pro · 30 jours", prix: PRIX.plus30, dispo: true,
+      texte: "Tout est débloqué : anglais général, Business et examens. Pas de renouvellement automatique." },
+    { id: "plus90", icone: "⭐", titre: "Diisoo Pro · 90 jours", prix: PRIX.plus90, dispo: true,
       texte: "Le même accès pendant 3 mois." },
-    { id: "plus365", icone: "🏆", titre: "Diisoo Plus · 1 an", prix: PRIX.plus365, dispo: true,
+    { id: "plus365", icone: "🏆", titre: "Diisoo Pro · 1 an", prix: PRIX.plus365, dispo: true,
       texte: "Un an d'accès complet." }
   ];
 
@@ -2412,7 +2412,7 @@ try{
   var choix = "plus90";
   var DUREES = [
     { id: "plus30", court: "30 jours", prix: PRIX.plus30, note: "" },
-    { id: "plus90", court: "90 jours", prix: PRIX.plus90, note: "-20 %" },
+    { id: "plus90", court: "90 jours", prix: PRIX.plus90, note: "-20 %", badge: "Le plus choisi" },
     { id: "plus365", court: "1 an", prix: PRIX.plus365, note: "-33 %" }
   ];
   function el(html, css) {
@@ -2430,7 +2430,7 @@ try{
   var BTN = "display:block;width:100%;min-height:44px;border:0;border-radius:12px;font-size:14px;font-weight:800;color:#1a1206;background:linear-gradient(90deg,#F3A94E,#E2703E)";
   var SOUS = "font-size:11px;color:#A69C86;line-height:1.45;margin-top:6px;text-align:center";
   var DETAIL = "font-size:11px;color:#A69C86;line-height:1.5;padding:2px 0 8px";
-  /* v4 (18/12) : fenetre courte, sans defilement. Seul l'utile est affiche (Diisoo Plus : durees + Payer) ;
+  /* v4 (18/12) : fenetre courte, sans defilement. Seul l'utile est affiche (Diisoo Pro : durees + Payer) ;
      le detail d'un forfait s'ouvre quand on le touche. WhatsApp : seulement ici, pour 2 cas. */
   var css = document.createElement("style");
   css.textContent =
@@ -2463,13 +2463,14 @@ try{
       var vieux = box.parentNode && box.parentNode.querySelector("p.text-\\[10px\\]");
       if (vieux && /Après votre message WhatsApp/.test(vieux.textContent)) vieux.remove();
 
-      var plus = el('<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:15px;font-weight:800;color:#F6F1E7">⭐ Diisoo Plus</div>' +
+      var plus = el('<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:15px;font-weight:800;color:#F6F1E7">⭐ Diisoo Pro</div>' +
         '<div style="font-size:10px;color:#5FC98F">Sans renouvellement auto</div></div>' +
-        '<div class="dp-seg" style="display:flex;gap:6px;margin-top:8px"></div>' +
+        '<div class="dp-seg" style="display:flex;gap:6px;margin-top:14px"></div>' +
         '<button type="button" class="dp-pay" style="margin-top:8px;' + BTN + '"></button>' +
         '<div style="' + SOUS + '">Wave, Orange Money, Visa, Mastercard. Activation immédiate.</div>' +
-        '<div class="dp-mini" style="margin-top:2px">' + ligne("Ce que contient Diisoo Plus", "Voir",
-          "Tout est débloqué : simulateur IELTS complet, tests de format réel (TOEFL, TOEIC, Cambridge, Duolingo, PTE), niveaux Intermédiaire et Avancé du Business." +
+        '<div class="dp-mini" style="margin-top:2px">' + ligne("Ce que contient Diisoo Pro", "Voir",
+          "Tout est débloqué : anglais général, Business de tous les secteurs (pièces détachées, mode, électronique, import Chine) aux niveaux Intermédiaire et Avancé, simulateur IELTS complet et tests de format réel (TOEFL, TOEIC, Cambridge, Duolingo, PTE)." +
+          (function () { try { return lireAcces().commercants ? " Ton accès Business à vie reste à toi." : ""; } catch (e) { return ""; } })() +
           (new Date() < new Date("2027-01-01T00:00:00") ? " Si tu paies avant, tes jours commencent le 1er janvier 2027." : "")) + '</div>', "margin-top:0");
       var seg = plus.querySelector(".dp-seg"), pay = plus.querySelector(".dp-pay");
       function maj() {
@@ -2484,9 +2485,10 @@ try{
       DUREES.forEach(function (d) {
         var b = document.createElement("button");
         b.type = "button"; b.setAttribute("data-id", d.id);
-        b.style.cssText = "flex:1;min-height:50px;border:1.5px solid #1E2740;border-radius:12px;color:#F6F1E7;padding:4px 2px;font-size:12px;line-height:1.25";
+        b.style.cssText = "position:relative;flex:1;min-height:50px;border:1.5px solid #1E2740;border-radius:12px;color:#F6F1E7;padding:4px 2px;font-size:12px;line-height:1.25";
         b.innerHTML = "<b>" + d.court + "</b><br><span style=\"font-size:11px;color:#F0906B\">" + d.prix.replace(" FCFA", " F") + "</span>" +
-          (d.note ? " <span style=\"font-size:10px;color:#5FC98F\">" + d.note + "</span>" : "");
+          (d.note ? " <span style=\"font-size:10px;color:#5FC98F\">" + d.note + "</span>" : "") +
+          (d.badge ? "<span style=\"position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;font-weight:800;padding:1px 7px;border-radius:999px;background:#F3A94E;color:#1a1206\">⭐ " + d.badge + "</span>" : "");
         b.onclick = function () { choix = d.id; maj(); };
         seg.appendChild(b);
       });
@@ -2495,10 +2497,11 @@ try{
       box.appendChild(plus);
 
       /* Les autres forfaits : une ligne chacun, le detail au toucher */
-      var c = offre("commercants"), prixC = (c && c.prix) || "5 000 FCFA";
-      var html = ligne("🧰 Diisoo Pro", prixC.replace(" FCFA", " F"),
-        "Anglais de tous les secteurs : pièces détachées, mode, électronique, import Chine. Achat unique, accès à vie." +
-        '<button type="button" class="dp-pc" style="margin-top:8px;' + BTN + '">💳 Payer ' + prixC + '</button>', true);   /* ouvert d'office (maquette validee le 18/12) */
+      /* 18/12 : une seule offre Diisoo Pro (tout compris). Le pack a vie 5 000 F n'est plus vendu ;
+         ceux qui l'ont deja achete gardent le Business a vie (acces "commercants" inchange). */
+      var html = ligne("🏢 Entreprise : former tout un groupe", "Voir",
+        "Tu veux former tes vendeurs ou toute ton équipe ? On te fait un prix pour le groupe." +
+        '<button type="button" class="dp-wa-s" style="display:block;width:100%;min-height:40px;margin-top:8px;border:0;border-radius:12px;background:#25D366;color:#0B1220;font-size:13px;font-weight:800">💬 Je suis intéressé (WhatsApp)</button>');
       var serv = ["visa", "coaching", "pro"].map(function (id) {
         var o = offre(id); if (!o) return "";
         return '<div style="margin-top:6px"><b style="color:#F6F1E7">' + o.icone + " " + o.titre + '</b> <span style="color:#F0906B;white-space:nowrap">' + o.prix + '</span><br>' + o.texte + '</div>';
@@ -2506,7 +2509,6 @@ try{
       if (serv) html += ligne("🤝 Services ABC-GLOBAL", "Voir", "Un accompagnement humain, en plus de l'appli." + serv +
         '<button type="button" class="dp-wa-s" style="display:block;width:100%;min-height:40px;margin-top:8px;border:0;border-radius:12px;background:#25D366;color:#0B1220;font-size:13px;font-weight:800">💬 Je suis intéressé (WhatsApp)</button>');
       var liste = el(html, "padding:2px 12px");
-      liste.querySelector(".dp-pc").onclick = function () { payer("commercants"); };
       Array.prototype.forEach.call(liste.querySelectorAll(".dp-wa-s"), function (b) {
         b.onclick = function () { wa(msg("msgServices", "Bonjour Diisoo, je suis intéressé par vos services.")); };
       });

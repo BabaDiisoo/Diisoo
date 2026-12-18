@@ -343,7 +343,7 @@
       b.innerHTML = dense ? nom + num : num + nom;
       b.title = t.titre; b.setAttribute("aria-label", "Test " + (i + 1) + " : " + t.titre);
       b.onclick = function () {
-        if (verrou) { try { toast("Ce test est réservé aux abonnés Diisoo Plus."); openPremium(); } catch (e) {} return; }
+        if (verrou) { try { toast("Ce test est réservé aux abonnés Diisoo Pro."); openPremium(); } catch (e) {} return; }
         lancer(cle, i);
       };
       grille.appendChild(b);

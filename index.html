@@ -127,7 +127,7 @@
             }
           ],
           "areaServed": { "@type": "Country", "name": "Sénégal" },
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "XOF", "validThrough": "2027-01-01", "description": "Gratuit jusqu'au 1er janvier 2027, puis Diisoo Plus et packs métiers" },
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "XOF", "validThrough": "2027-01-01", "description": "Gratuit jusqu'au 1er janvier 2027, puis Diisoo Pro métiers" },
           "publisher": { "@id": "https://diisoo.sn/#org" },
           "isPartOf": { "@id": "https://diisoo.sn/#website" }
         }
@@ -145,7 +145,7 @@
     <script src="diisoo-step4.js" defer></script>
     <script src="diisoo-field.js" defer></script>
     <script src="diisoo-whatsapp.js?v=2" defer></script>
-    <script src="diisoo-cadeau.js?v=2" defer></script>
+    <script src="diisoo-cadeau.js?v=3" defer></script>
     <script src="diisoo-autoupdate.js" defer></script>
     <script src="diisoo-focus.js" defer></script>
 <script src="diisoo-exams.js" defer></script>
@@ -1513,7 +1513,7 @@ const PREMIUM_CONFIG = {
     offres: [
         { id: "visa", icone: "✈️", titre: "Pack Mobilité + Anglais", prix: "35 000 FCFA", dispo: true,
           texte: "Préparation IELTS Life Skills et aux entretiens, avec les conseils de l'agence ABC-GLOBAL. Aucune garantie de résultat." },
-        { id: "commercants", icone: "🧰", titre: "Diisoo Pro", prix: "5 000 FCFA", dispo: true,
+        { id: "commercants", icone: "🧰", titre: "Business à vie (ancien pack)", prix: "5 000 FCFA", dispo: false,
           texte: "Niveaux Intermédiaire et Avancé de tous les secteurs : pièces détachées, mode, électronique, import Chine. Paiement unique, accès à vie." },
         { id: "coaching", icone: "🎧", titre: "Coaching accompagné", prix: "15 000 FCFA / mois", dispo: true,
           texte: "Vos enregistrements vocaux sont écoutés et corrigés chaque semaine." },
@@ -1534,11 +1534,11 @@ function premiumLien(o) {
     return "https://wa.me/" + PREMIUM_CONFIG.whatsapp + "?text=" + encodeURIComponent(((window.DIISOO_CONFIG || {}).msgServices || "Bonjour Diisoo, je suis intéressé par vos services."));
 }
 function renderPremium() {
-    $("premium-test-note").textContent = new Date() < FIN_TEST ? "Gratuit jusqu'au " + PREMIUM_CONFIG.finTest + ". Après cette date, les leçons de base restent gratuites pour toujours. Diisoo Plus reste payant." : "Les leçons de base sont gratuites pour toujours. Diisoo Plus reste payant.";
+    $("premium-test-note").textContent = new Date() < FIN_TEST ? "Gratuit jusqu'au " + PREMIUM_CONFIG.finTest + ". Après cette date, les leçons de base restent gratuites pour toujours. Diisoo Pro reste payant." : "Les leçons de base sont gratuites pour toujours. Diisoo Pro reste payant.";
     const dessiner = () => {
         const ac = lireAcces();
         const t = $("premium-test-note");
-        if (t && (ac.premium || ac.commercants)) t.textContent = "✅ Ton accès : " + [ac.premium ? "Premium" : "", ac.commercants ? "Diisoo Pro" : ""].filter(Boolean).join(" et ") + " actif.";
+        if (t && (ac.premium || ac.commercants)) t.textContent = "✅ Ton accès : " + [ac.premium ? "Diisoo Pro" : "", ac.commercants ? "Business à vie" : ""].filter(Boolean).join(" et ") + " actif.";
         $("premium-offers").innerHTML = PREMIUM_CONFIG.offres.map(o => {
             const actif = (o.id === "premium" && ac.premium) || (o.id === "commercants" && ac.commercants);
             const badge = actif ? "Actif ✅" : (o.dispo ? o.prix : "Bientôt");
@@ -1718,7 +1718,7 @@ async function majCompteurParrainage() {
             if (r && !r.error && typeof r.data === "number") { n = r.data; store.set("diisoo_ref_nb", n); }
         } catch (e) {}
     }
-    if (n >= 10) el.textContent = "🎁 " + n + " amis invités : Diisoo Pro offert !";
+    if (n >= 10) el.textContent = "🎁 " + n + " amis invités : Business à vie offert !";
     else el.textContent = "Amis invités : " + n;
 }
 (function () {
@@ -1771,11 +1771,10 @@ const IELTS_TESTS_GRATUITS = 3; /* nombre de tests IELTS gratuits ; mettre 0 pou
 function verrouBiz(mod, v, i) {
     if (aAcces("commercants") || aAcces("premium") || v.niveau === "debutant") return null;
     if (!(i === 0 || mod.vocab[i - 1].niveau !== v.niveau)) return "";
-    const off = PREMIUM_CONFIG.offres.find(o => o.id === "commercants") || {};
     return '<p class="text-[11px] font-bold text-[#C99CEA] pt-2">' + (NIVEAUX_BIZ[v.niveau] || "") + '</p>' +
         '<button type="button" onclick="openPremium()" class="w-full text-left bg-[#141A2B] border border-[#C99CEA]/40 rounded-xl p-3">' +
-            '<p class="text-sm font-bold text-[#F6F1E7]">🔒 Réservé à Diisoo Plus ou à Diisoo Pro</p>' +
-            '<p class="text-[11px] text-[#A69C86]">Diisoo Pro : ' + (off.prix || "") + ', paiement unique, accès à vie. Appuie pour voir les offres.</p>' +
+            '<p class="text-sm font-bold text-[#F6F1E7]">🔒 Réservé à Diisoo Pro</p>' +
+            '<p class="text-[11px] text-[#A69C86]">Diisoo Pro : dès 2 500 F, tout est débloqué. Appuie pour voir les offres.</p>' +
         '</button>';
 }
 window.addEventListener("online", majStatutAcces);

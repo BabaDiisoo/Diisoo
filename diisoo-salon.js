@@ -146,8 +146,8 @@
     var serie = txt("streak-counter") || "🔥 1 jour", niveau = txt("xp-label");
     var avant = new Date() < new Date("2027-01-01T00:00:00");
     var gr = EN
-      ? (avant ? ["⭐ Free until 1 January 2027", "After that, the basic lessons stay free forever. Diisoo Plus stays paid."] : ["⭐ Basic lessons are free forever", "Diisoo Plus stays paid."])
-      : (avant ? ["⭐ Gratuit jusqu'au 1er janvier 2027", "Après cette date, les leçons de base restent gratuites pour toujours. Diisoo Plus reste payant."] : ["⭐ Leçons de base gratuites pour toujours", "Diisoo Plus reste payant."]);
+      ? (avant ? ["⭐ Free until 1 January 2027", "After that, the basic lessons stay free forever. Diisoo Pro stays paid."] : ["⭐ Basic lessons are free forever", "Diisoo Pro stays paid."])
+      : (avant ? ["⭐ Gratuit jusqu'au 1er janvier 2027", "Après cette date, les leçons de base restent gratuites pour toujours. Diisoo Pro reste payant."] : ["⭐ Leçons de base gratuites pour toujours", "Diisoo Pro reste payant."]);
     var pe = function (v) { return Math.round(v * 100); };
     var aEn = fait / Math.max(1, liste.length) , aWo = avanceGlobal("wo:", totalWolof()), aBz = avanceGlobal("biz:", totalBiz());
     aEn = avanceGlobal("gen:", EN ? 0 : liste.reduce(function (s, t) { return s + t.cles.length; }, 0));
@@ -182,8 +182,7 @@
     var pack = "";
     try {
       var ac = (typeof lireAcces === "function" && lireAcces()) || {};
-      var of = (PREMIUM_CONFIG.offres || []).filter(function (o) { return o.id === "commercants"; })[0];
-      if (!EN && of && !ac.commercants) pack = '<button type="button" class="ds-pack" data-a="pack"><i><b>🧰 Diisoo Pro - ' + esc(String(of.prix || "").replace(" FCFA", " F")) + ', accès à vie</b><u>Voir le pack</u></i><small>Apprends l\'anglais pour ton business : pièces détachées, mode, électronique, import Chine.</small></button>';
+      if (!EN && !ac.premium) pack = '<button type="button" class="ds-pack" data-a="pack"><i><b>🧰 Diisoo Pro - dès 2 500 F, tout compris</b><u>Voir l\'offre</u></i><small>L\'anglais pour ton business (pièces détachées, mode, électronique, import Chine), plus les examens.</small></button>';
     } catch (e) {}
     var html =
       '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
@@ -193,7 +192,7 @@
       '<button type="button" class="ds-chip" data-a="dis" style="width:100%">🎙️ <span>' + T.dis + '</span></button>' +
       '<div class="ds-g">' + tuiles + '</div>' +
       (nbTk ? tk : "") + pack +
-      '<button type="button" class="ds-plus" data-a="plus"><i><b>' + esc(gr[0]) + '</b><span>Diisoo Plus</span></i><small>' + esc(gr[1]) + '</small></button>' +
+      '<button type="button" class="ds-plus" data-a="plus"><i><b>' + esc(gr[0]) + '</b><span>Diisoo Pro</span></i><small>' + esc(gr[1]) + '</small></button>' +
       '<p class="ds-foot">' + T.foot + '</p>';
 
     var wa = $("wa-capture"); if (wa) wa.classList.toggle("ds-keep", !wa.classList.contains("hidden"));

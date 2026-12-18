@@ -1,8 +1,8 @@
-/* diisoo-cadeau.js : « Offrir Diisoo Plus a un proche au Senegal » (ecran Premium, sous les packs).
+/* diisoo-cadeau.js : « Offrir Diisoo Pro a un proche au Senegal » (ecran Premium, sous les packs).
  * L'acheteur choisit la duree, entre le numero WhatsApp du proche, puis paie sur la page securisee PayTech
  * (carte Visa / Mastercard ; Wave et Orange Money y sont aussi proposes).
  * Aucun nouveau circuit de paiement : la fonction serveur existante « bright-action » recoit le numero du PROCHE,
- * le montant est fixe cote serveur selon le pack, et la confirmation PayTech active Diisoo Plus sur ce numero.
+ * le montant est fixe cote serveur selon le pack, et la confirmation PayTech active Diisoo Pro sur ce numero.
  * Le proche se connecte a Diisoo avec ce numero WhatsApp. Au retour, l'acheteur peut le prevenir sur WhatsApp.
  * Fichier autonome. Interrupteur : ?cadeau=0 */
 (function () {
@@ -52,9 +52,9 @@
   function ouvrir() {
     fermer();
     var choix = "plus90", numero = null;
-    var o = document.createElement("div"); o.id = "dii-cad"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Offrir Diisoo Plus");
-    o.innerHTML = '<div class="cb"><h3>🎁 Offrir Diisoo Plus</h3>' +
-      '<p>Tu paies par carte (Visa, Mastercard), d\'où que tu sois. Diisoo Plus s\'active sur le numéro WhatsApp de ton proche au Sénégal.</p>' +
+    var o = document.createElement("div"); o.id = "dii-cad"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Offrir Diisoo Pro");
+    o.innerHTML = '<div class="cb"><h3>🎁 Offrir Diisoo Pro</h3>' +
+      '<p>Tu paies par carte (Visa, Mastercard), d\'où que tu sois. Diisoo Pro s\'active sur le numéro WhatsApp de ton proche au Sénégal.</p>' +
       '<div class="cl">1. La durée</div><div class="cs"></div>' +
       '<div class="cl">2. Le numéro WhatsApp de ton proche</div>' +
       '<div class="ct"><b>🇸🇳 +221</b><input type="tel" inputmode="tel" autocomplete="off" placeholder="77 123 45 67" aria-label="Numéro WhatsApp du proche"></div>' +
@@ -84,7 +84,7 @@
         if (!t.ok) { err.textContent = t.erreur; return; }
         numero = t.e164;
         var p = pack();
-        rec.innerHTML = "Vérifie bien :<br><b>Diisoo Plus " + p.nom + "</b> pour le <b>" + joli(numero) + "</b><br>Montant : <b>" + p.prix + "</b>";
+        rec.innerHTML = "Vérifie bien :<br><b>Diisoo Pro " + p.nom + "</b> pour le <b>" + joli(numero) + "</b><br>Montant : <b>" + p.prix + "</b>";
         rec.hidden = false;
         go.textContent = "💳 Payer " + p.prix + " par carte";
         return;
@@ -121,10 +121,10 @@
     setTimeout(function () {
       fermer();
       var o = document.createElement("div"); o.id = "dii-cad"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
-      var msg = "Salaam ! Je t'ai offert Diisoo Plus (" + p.nom + ") pour apprendre l'anglais. Ouvre https://diisoo.sn et entre ce numéro WhatsApp : " + joli(c.n) + ".";
+      var msg = "Salaam ! Je t'ai offert Diisoo Pro (" + p.nom + ") pour apprendre l'anglais. Ouvre https://diisoo.sn et entre ce numéro WhatsApp : " + joli(c.n) + ".";
       var wa = "https://wa.me/" + String(c.n).replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
       o.innerHTML = '<div class="cb"><h3>🎁 Merci pour ton cadeau !</h3>' +
-        '<p>Dès que PayTech confirme le paiement, Diisoo Plus ' + p.nom + ' est activé sur le <b>' + joli(c.n) + '</b>. Ton proche se connecte à Diisoo avec ce numéro WhatsApp.</p>' +
+        '<p>Dès que PayTech confirme le paiement, Diisoo Pro ' + p.nom + ' est activé sur le <b>' + joli(c.n) + '</b>. Ton proche se connecte à Diisoo avec ce numéro WhatsApp.</p>' +
         '<a class="cp" style="text-align:center;line-height:50px;text-decoration:none" href="' + wa + '" target="_blank" rel="noopener">Prévenir mon proche sur WhatsApp</a>' +
         '<button type="button" class="cn">Fermer</button></div>';
       document.body.appendChild(o);
@@ -138,7 +138,7 @@
     var slot = $("dp-cad-slot"), pc = box.querySelector(".dp-pc");
     if (!slot && !pc) return;
     var b = document.createElement("button"); b.type = "button"; b.id = "dii-cadeau-b";
-    b.textContent = "🎁 Offrir Diisoo Plus à un proche au Sénégal";
+    b.textContent = "🎁 Offrir Diisoo Pro à un proche au Sénégal";
     b.onclick = ouvrir;
     if (slot) { slot.appendChild(b); return; }   /* place prevue par diisoo-premium.js v4 */
     var carte = pc.closest(".dp-t") || pc.parentNode;
