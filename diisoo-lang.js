@@ -128,6 +128,7 @@
     "Question surprise": "Surprise question",
     "Écoute + micro": "Listening + mic", "Life Skills A1": "Life Skills A1", "Simulation pro": "Business simulation",
     "S'entraîner avant": "Warm up first", "Parle": "Speak", "Seul, avec correction": "Solo, with feedback",
+    "Examens officiels": "Official exams", "Entraînements": "Practice", "Entretiens": "Interviews", "Études, bourse, visa": "Studies, scholarship, visa",
     "Écoute": "Listen", "Comprendre": "Understanding", "Retour à l'accueil": "Back to home",
     "Préparation indépendante. Diisoo n'est affilié ni aux organismes d'examen ni aux ambassades. Aucune promesse de visa.": "Independent preparation. Diisoo is not affiliated with any exam organisation or embassy. No visa is promised.",
     /* wolof */

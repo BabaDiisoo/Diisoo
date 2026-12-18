@@ -150,6 +150,7 @@
     w.appendChild(el("p", "", "Test sur ordinateur, environ 2 heures, noté par ordinateur. Suis les 3 étapes."));
     w.appendChild(el("p", "ie-n", "Étape 1 · Comprendre le test"));
     w.appendChild(ui.bouton("ie-p", "Voir le format officiel", format));
+    if (K.entree) w.appendChild(ui.bouton("", '<span class="ie-n">🧭 Test d\'entrée · 12 questions</span><div class="ie-s">' + (K.entreeNiv ? K.entreeNiv("pte") : "5 minutes · connais ton niveau de départ") + "</div>", function () { K.entree("pte", accueil); }));
     w.appendChild(el("p", "ie-n", "Étape 2 · S'entraîner par type de question"));
     [["W", "✍️ Writing"], ["R", "📖 Reading"], ["L", "🎧 Listening"]].forEach(function (g) {
       w.appendChild(el("p", "ie-note", g[1]));
