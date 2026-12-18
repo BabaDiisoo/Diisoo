@@ -15496,15 +15496,18 @@ try{
     if (!S || mon !== S.jeton) return; /* v3 : la seance a pu etre fermee pendant la preparation du quiz */
     S.quiz = Qs;
     var dus = court ? [] : motsDus(key, th);
+    /* Navigateur de TikTok, Instagram, Facebook : le micro ne s'y debloque pas. On le dit des le depart et on passe directement en ecoute + choix. */
+    var social = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
     ov.classList.remove("hidden");
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Séance guidée</div><div class="dsn-big">' + esc(th.titre) + '</div>' +
       '<div class="dsn-fr">' + 'environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min</div>' +
-      '<div class="dsn-fr">' + (repWo() ? "Listen and repeat the Wolof out loud. I move to the next word myself." : "Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.") + '</div>' +
+      '<div class="dsn-fr">' + (repWo() ? (social ? "Listen, then pick the right answer. I move to the next word myself." : "Listen and repeat the Wolof out loud. I move to the next word myself.") : (social ? "Écoute, puis choisis la bonne réponse. Je passe seul au mot suivant." : "Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.")) + '</div>' +
       (dus.length ? '<div class="dsn-fr" style="color:#5FC98F">🧠 D\'abord ' + dus.length + (dus.length > 1 ? ' mots' : ' mot') + ' à revoir</div>' : "") +
-      (court ? '<div class="dsn-fr" style="color:#F3A94E">Ton téléphone va demander le micro : touche « Autoriser ».</div>' : "") + '</div>' +
+      (court ? '<div class="dsn-fr" style="color:#F3A94E">' + (social ? "Ici, pas besoin de micro : tu écoutes et tu choisis." : "Ton téléphone va demander le micro : touche « Autoriser ».") + '</div>' : "") + '</div>' +
       '<div class="dsn-row" style="flex-direction:column"><button class="dsn-b p" type="button" id="dsn-go">' + (court ? "▶️ C\'est parti" : "▶️ Commencer") + '</button>' +
       '<button class="dsn-b" type="button" id="dsn-muet">🤫 Je ne peux pas parler maintenant</button></div>';
     liens();
+    if (social) { S.muet = true; S.micOff = true; S.sansOral = true; trace("seance_sans_parler", S.id + "|social"); var mt = $("dsn-muet"); if (mt) mt.style.display = "none"; }
     /* Le toucher « Commencer » autorise le son et le micro du navigateur */
     $("dsn-muet").onclick = function () { S.muet = true; S.micOff = true; S.sansOral = true; trace("seance_sans_parler", S.id); $("dsn-go").onclick(); };
     $("dsn-go").onclick = function () {
@@ -19088,6 +19091,7 @@ try{
   );
   Object.assign(T, {
     "Ton téléphone va demander le micro : touche « Autoriser ».": "Your phone will ask for the microphone: tap “Allow”.",
+    "Ici, pas besoin de micro : tu écoutes et tu choisis.": "No microphone needed here: you listen and you choose.",
     "C'est parti": "Let's go", "Je ne peux pas parler maintenant": "I can't speak right now",
     "Écoute, puis répète dans ta tête": "Listen, then repeat in your head",
     "Je te rappelle demain à quelle heure ?": "What time should I remind you tomorrow?",

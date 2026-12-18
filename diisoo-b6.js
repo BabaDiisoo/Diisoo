@@ -3450,6 +3450,7 @@ try{
   );
   Object.assign(T, {
     "Ton téléphone va demander le micro : touche « Autoriser ».": "Your phone will ask for the microphone: tap “Allow”.",
+    "Ici, pas besoin de micro : tu écoutes et tu choisis.": "No microphone needed here: you listen and you choose.",
     "C'est parti": "Let's go", "Je ne peux pas parler maintenant": "I can't speak right now",
     "Écoute, puis répète dans ta tête": "Listen, then repeat in your head",
     "Je te rappelle demain à quelle heure ?": "What time should I remind you tomorrow?",
