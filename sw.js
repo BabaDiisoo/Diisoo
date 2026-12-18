@@ -92,16 +92,41 @@ const INUTILES_IOS = ["./diisoo-bundle.js", "https://cdn.jsdelivr.net/npm/@supab
 function liste() {
   return IOS_SW ? SHELL.filter((u) => !INUTILES_IOS.includes(u)) : SHELL;
 }
-async function prechargerParLots(c, urls, taille) {
-  for (let i = 0; i < urls.length; i += taille) {
+/* Mise a jour par fichiers changes : on repart de la copie de la version precedente et on ne telecharge que ce qui a change.
+   Pour chaque fichier on redemande a l'hebergeur avec l'ETag garde (304 = identique : on recopie ; 200 = nouveau : on le range).
+   Sans copie precedente, ou sans ETag, on telecharge en entier comme avant. La version reste ATOMIQUE : rien n'est servi
+   tant que la nouvelle version n'est pas complete (voir plus bas). */
+async function versionPrecedente() {
+  try {
+    const ks = (await caches.keys()).filter((k) => /^diisoo-cache-v\d+$/.test(k) && k !== VERSION);
+    ks.sort((a, b) => parseInt(b.slice(14), 10) - parseInt(a.slice(14), 10));
+    return ks.length ? await caches.open(ks[0]) : null;
+  } catch (x) { return null; }
+}
+async function ranger(c, vieux, u) {
+  try {
+    const ancien = vieux ? await vieux.match(u) : null;
+    const etag = ancien && ancien.headers.get("etag"), lm = ancien && ancien.headers.get("last-modified");
+    if (ancien && (etag || lm)) {
+      const h = new Headers();
+      if (etag) h.set("If-None-Match", etag); else h.set("If-Modified-Since", lm);
+      const r = await fetch(new Request(u, { headers: h, cache: "no-store" }));
+      if (r.status === 304) { await c.put(u, ancien.clone()); return; }
+      if (r.ok) { await c.put(u, r); return; }
+    }
     /* cache: "reload" : on ne reprend jamais une copie ancienne gardee par le navigateur (10 minutes chez l'hebergeur) */
-    await Promise.all(urls.slice(i, i + taille).map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {})));
+    await c.add(new Request(u, { cache: "reload" }));
+  } catch (x) {}
+}
+async function prechargerParLots(c, urls, taille, vieux) {
+  for (let i = 0; i < urls.length; i += taille) {
+    await Promise.all(urls.slice(i, i + taille).map((u) => ranger(c, vieux, u)));
   }
 }
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(VERSION).then((c) => prechargerParLots(c, liste(), IOS_SW ? 6 : 12)).then(() => self.skipWaiting())
+    Promise.all([caches.open(VERSION), versionPrecedente()]).then(([c, vieux]) => prechargerParLots(c, liste(), IOS_SW ? 6 : 12, vieux)).then(() => self.skipWaiting())
   );
 });
 
