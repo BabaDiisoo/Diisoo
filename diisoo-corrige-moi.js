@@ -28,14 +28,14 @@
   }
 
 
-  /* Test côte à côte (compte admin seulement, ?comparer=1) : 10 phrases fixes passées dans Gemma 4 et dans Gemini Flash Lite.
+  /* Test côte à côte (compte admin seulement, ?comparer=1) : 10 phrases fixes passées dans Gemma 4 26B, Gemma 4 31B et Gemini Flash Lite.
      Rien n'est enregistré dans les fautes des élèves. */
   function zoneComparer() {
     var ok = false;
     try { ok = new URLSearchParams(location.search).get("comparer") === "1"; } catch (e) {}
     if (!ok) return null;
     var z = el("div", "space-y-2 border-t border-[#2A3149] pt-3");
-    var b = el("button", "w-full py-2 bg-[#0B0F1C] border border-[#7FC8A9]/50 text-[#7FC8A9] rounded-xl text-xs font-bold", "⚖️ Comparer Gemma 4 et Flash Lite (10 phrases)");
+    var b = el("button", "w-full py-2 bg-[#0B0F1C] border border-[#7FC8A9]/50 text-[#7FC8A9] rounded-xl text-xs font-bold", "⚖️ Comparer Gemma 26B, Gemma 31B et Flash Lite (10 phrases)");
     b.type = "button";
     var res = el("div", "space-y-2 text-[11px]");
     z.appendChild(b); z.appendChild(res);
@@ -50,7 +50,7 @@
           var bloc = el("div", "bg-[#0B0F1C] rounded-xl p-2 space-y-1");
           bloc.appendChild(el("p", "font-bold text-[#F6F1E7]", "« " + l.phrase + " »"));
           mods.forEach(function (m) {
-            var x = l[m] || {}, nom = /gemma/.test(m) ? "Gemma 4" : "Flash Lite";
+            var x = l[m] || {}, nom = /31b/.test(m) ? "Gemma 4 31B" : /gemma/.test(m) ? "Gemma 4 26B" : "Flash Lite";
             tot[nom] = (tot[nom] || 0) + (x.ms || 0);
             var t = x.erreur ? "pas de réponse" : ((x.correcte ? "✅ juste" : "👉 " + x.correction) + " | " + (x.positif || "") + " " + (x.explication || ""));
             bloc.appendChild(el("p", "text-[#C9BFA8]", nom + " (" + ((x.ms || 0) / 1000).toFixed(1) + " s) : " + t));
@@ -60,7 +60,7 @@
         var n = (d.lignes || []).length || 1;
         res.insertBefore(el("p", "font-bold text-[#7FC8A9]", Object.keys(tot).map(function (k) { return k + " : " + (tot[k] / n / 1000).toFixed(1) + " s en moyenne"; }).join(" · ")), res.firstChild);
       } catch (e) { res.appendChild(el("p", "text-[#C9BFA8]", "Le test n'a pas pu tourner.")); }
-      finally { b.disabled = false; b.textContent = "⚖️ Comparer Gemma 4 et Flash Lite (10 phrases)"; }
+      finally { b.disabled = false; b.textContent = "⚖️ Comparer Gemma 26B, Gemma 31B et Flash Lite (10 phrases)"; }
     };
     return z;
   }
