@@ -605,7 +605,7 @@ try{
 
 try{
 /* ---- diisoo-examens-hub.js ---- */
-/* diisoo-examens-hub.js v1 : nouveau hub "Examens & Mobilite academique" (remplace l'ancien simulateur) */
+/* diisoo-examens-hub.js v2 (deux parties : Examens officiels, Entraînements). v1 : nouveau hub "Examens & Mobilite academique" (remplace l'ancien simulateur) */
 (function () {
   "use strict";
   var CSS =
@@ -631,6 +631,7 @@ try{
     "#xh-hub .xh-big{min-height:64px;border:2px solid #F0906B;background:linear-gradient(135deg,#C2542D,#E1693F);box-shadow:0 6px 18px rgba(226,105,63,.3)}" +
     "#xh-hub .xh-big .xh-n small{color:#FFE7DA}" +
     "#xh-hub .xh-biz{border-color:#25D366}" +
+    "#xh-hub .xh-ent{border-color:#F0906B}" +
     "#xh-hub .xh-l{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F0906B;margin-top:2px}" +
     "#xh-hub .xh-d{font-size:12px;color:#8C8064;text-align:center;line-height:1.35;margin-top:2px}";
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
@@ -655,19 +656,18 @@ try{
     if (h) { return; }
     h = document.createElement("div"); h.id = "xh-hub";
     h.innerHTML = "<h2>Examens &amp; Mobilité académique</h2><p class='xh-s'>Format réel, avec ta voix. Choisis ton examen.</p>";
-    var big = btn("xh-big", "🎙️", "Préparation aux entretiens", "Mobilité académique : études et bourse", function () {
-      ouv("visa");
-    });
-    h.appendChild(big);
-    if (/[?&]tous=1(&|$)/.test(location.search)) {
-      big.querySelector(".xh-n").innerHTML = "Entretien consulaire<small>Simulation réservée aux clients de l'agence</small>";
-    }
+    /* Deux parties : les examens officiels, puis les entraînements (entretiens, business, parler, écouter) */
+    var l1 = document.createElement("div"); l1.className = "xh-l"; l1.textContent = "Examens officiels"; h.appendChild(l1);
     var g = document.createElement("div"); g.className = "xh-g";
     /* Tous les examens sont visibles d'un coup : rien a derouler */
-    EX.forEach(function (e) { g.appendChild(btn(e[0] === "business" ? "xh-biz" : "", e[1], e[2], e[3], function () { ouv(e[0]); })); });
+    EX.forEach(function (e) { if (e[0] !== "business") g.appendChild(btn("", e[1], e[2], e[3], function () { ouv(e[0]); })); });
     h.appendChild(g);
-    var l = document.createElement("div"); l.className = "xh-l"; l.textContent = "S'entraîner avant"; h.appendChild(l);
+    var l = document.createElement("div"); l.className = "xh-l"; l.textContent = "Entraînements"; h.appendChild(l);
     var g2 = document.createElement("div"); g2.className = "xh-g";
+    var big = btn("xh-ent", "🎙️", "Entretiens", "Études, bourse, visa", function () { ouv("visa"); });
+    if (/[?&]tous=1(&|$)/.test(location.search)) big.querySelector(".xh-n").innerHTML = "Entretien consulaire<small>Réservé aux clients de l'agence</small>";
+    g2.appendChild(big);
+    g2.appendChild(btn("xh-biz", "🎯", "Business", "Simulation pro", function () { ouv("business"); }));
     g2.appendChild(btn("", "🗣️", "Parle", "Seul, avec correction", function () { ouv("parle"); }));
     g2.appendChild(btn("", "👂", "Écoute", "Comprendre", function () { try { openListeningModule(); } catch (e) {} }));
     h.appendChild(g2);
@@ -3362,6 +3362,7 @@ try{
     "Question surprise": "Surprise question",
     "Écoute + micro": "Listening + mic", "Life Skills A1": "Life Skills A1", "Simulation pro": "Business simulation",
     "S'entraîner avant": "Warm up first", "Parle": "Speak", "Seul, avec correction": "Solo, with feedback",
+    "Examens officiels": "Official exams", "Entraînements": "Practice", "Entretiens": "Interviews", "Études, bourse, visa": "Studies, scholarship, visa",
     "Écoute": "Listen", "Comprendre": "Understanding", "Retour à l'accueil": "Back to home",
     "Préparation indépendante. Diisoo n'est affilié ni aux organismes d'examen ni aux ambassades. Aucune promesse de visa.": "Independent preparation. Diisoo is not affiliated with any exam organisation or embassy. No visa is promised.",
     /* wolof */

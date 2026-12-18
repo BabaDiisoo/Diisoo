@@ -1,4 +1,4 @@
-/* diisoo-examen-accueil.js v1 : un seul écran d'accueil pour TOUS les examens (IELTS, TOEFL, TOEIC, Cambridge, Duolingo, PTE).
+/* diisoo-examen-accueil.js v2 (4 blocs : Comprendre, Mon niveau, S'entraîner, Me tester ; ?rangement=0 = ancien affichage). v1 : un seul écran d'accueil pour TOUS les examens (IELTS, TOEFL, TOEIC, Cambridge, Duolingo, PTE).
  * Les écrans « ton parcours » (longue liste à faire défiler, titres d'étapes, textes d'introduction) deviennent une grille de grosses tuiles :
  * un bouton principal en haut, puis des tuiles avec icône, titre court, une ligne d'explication, et un numéro de couleur pour l'étape (1 commencer, 2 s'entraîner, 3 se tester).
  * Les boutons sont les mêmes qu'avant (mêmes actions), seul l'affichage change. Interrupteur : ?examen2=0. Fichier autonome. */
@@ -193,13 +193,176 @@
     if (c) exercices(c); else cartes();
   }
 
+  /* ---------- v2 : le même écran pour chaque examen, en 4 blocs (Comprendre, Mon niveau, S'entraîner, Me tester).
+     Les boutons d'origine sont gardés (mêmes actions), seulement rangés et renommés. Interrupteur : ?rangement=0 ---------- */
+  var RANGER = true;
+  try { if (new URLSearchParams(location.search).get("rangement") === "0") RANGER = false; } catch (e) {}
+  var CSS2 =
+    "#ie-ov .ie-w.xr{gap:6px}" +
+    "#ie-ov .xr-b{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#D9CFB8;margin-top:4px}" +
+    "#ie-ov .xr-b b{width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#0B0F1C;letter-spacing:0}" +
+    "#ie-ov .xr-b em{font-style:normal;font-weight:600;text-transform:none;letter-spacing:0;color:#A69C86;font-size:11.5px;margin-left:auto}" +
+    "#ie-ov .xr-g{display:grid;grid-template-columns:1fr 1fr;gap:6px}" +
+    "#ie-ov .xr-g>button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:52px;padding:6px 9px 6px 11px;border-left:4px solid var(--xc,#2A3454);text-align:left;font-weight:400}" +
+    "#ie-ov .xr-g>button.ie-p{border-left:0;text-align:left}" +
+    "#ie-ov .xr-g>button:only-child,#ie-ov .xr-g>button.xr-large{grid-column:1/-1}" +
+    "#ie-ov .xr-t{font-size:14px;font-weight:800;line-height:1.15;color:#F6F1E7}" +
+    "#ie-ov .xr-t small{font-size:11px;font-weight:600;color:#A69C86;margin-left:5px}" +
+    "#ie-ov .ie-p .xr-t small{color:#FFE7DA}" +
+    "#ie-ov .xr-s{font-size:11.5px;color:#A69C86;line-height:1.25;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}" +
+    "#ie-ov .ie-p .xr-s{color:#FFE7DA}" +
+    "#ie-ov .xr-ret{min-height:44px!important;font-weight:800;color:#7FD9A8;border:1px solid #3FAE74!important;background:#10251A!important}" +
+    "#ie-ov .xr-info{font-size:11.5px;color:#A69C86}" +
+    "#ie-ov .xr-info summary{cursor:pointer;min-height:28px;display:flex;align-items:center}" +
+    "#ie-ov .xr-info .ie-note{display:block!important;margin-top:4px}" +
+    "#ie-ov .ie-w.xr>button.ie-x{min-height:44px;padding:8px 12px}";
+  var BLOCS = [[1, "Comprendre", "#6FB4F0"], [2, "Mon niveau", "#F0A24B"], [3, "S'entraîner", "#C79BF0"], [4, "Me tester", "#5FC98F"]];
+  /* toujours le même ordre : Écoute, Lecture, Écriture, Oral */
+  var SKILLS = [["Écoute", "Listening", "🎧"], ["Lecture", "Reading", "📖"], ["Écriture", "Writing", "✍️"], ["Oral", "Speaking", "🎤"]];
+  var ouvert2 = {};
+  function nettoyer(t) { t = t.replace(/^[^\wÀ-ÿ(]+/u, "").trim(); return t; }
+  function blocDe(t) {
+    if (/positionnement|test d.entr[ée]e|changer de niveau/i.test(t)) return 2;
+    if (/life skills|blanc|test complet|mock/i.test(t)) return 4;
+    if (/format|m[ée]thode|objectif|examens\b|catalogue/i.test(t)) return 1;
+    return 3;
+  }
+  function skillDe(b, t) {
+    var g = b.getAttribute("data-g"); if (g && /^(Écoute|Lecture|Écriture|Oral)$/.test(g)) return g;
+    if (/écoute et lecture|listening|écoute|🎧/i.test(t)) return "Écoute";
+    if (/reading|lecture|📖|texte à trous|use of english/i.test(t)) return "Lecture";
+    if (/writing|écriture|✍️|essay|email/i.test(t)) return "Écriture";
+    if (/speaking|oral|🎤|speak/i.test(t)) return "Oral";
+    return "Autre";
+  }
+  function renommer(t, bloc) {
+    var x = nettoyer(t), sous = "";
+    var m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(x); if (m) { x = m[1]; sous = m[2]; }
+    x = x.replace(/\s*·\s*12 questions/i, "");
+    if (/positionnement|test d.entr/i.test(x)) x = "Test d'entrée";
+    else if (/changer de niveau/i.test(x)) x = "Changer de niveau";
+    else if (/format officiel/i.test(x)) x = "Format officiel";
+    else if (/^m[ée]thode/i.test(x)) x = "Méthode";
+    else if (/test complet/i.test(x)) x = "Test complet";
+    else if (/^(examen|test) blanc$/i.test(x)) x = "Examen blanc";
+    return { t: x, p: sous };
+  }
+  function tuile(b, titre, petit, sous, coul, primaire) {
+    b.innerHTML = "";
+    var t = document.createElement("span"); t.className = "xr-t"; t.textContent = titre;
+    if (petit) { var sm = document.createElement("small"); sm.textContent = petit; t.appendChild(sm); }
+    b.appendChild(t);
+    if (sous) { var s = document.createElement("span"); s.className = "xr-s"; s.textContent = sous; b.appendChild(s); }
+    if (primaire) b.classList.add("ie-p"); else { b.classList.remove("ie-p"); b.style.setProperty("--xc", coul); }
+    return b;
+  }
+  function ranger(w) {
+    var top = w.querySelector(".ie-top"), h2 = top && top.querySelector("h2");
+    if (!h2 || !/parcours/i.test(h2.textContent)) return;
+    var cle = h2.textContent.replace(/\s*:\s*ton parcours/i, "").trim();
+    var boutons = [], pied = [], notes = [], niveau = "", dernier = "";
+    Array.prototype.slice.call(w.children).forEach(function (c) {
+      if (c === top) return;
+      var t = texte(c), mn;
+      if (c.tagName === "BUTTON" && c.classList.contains("ie-x")) { if (/changer de niveau/i.test(t)) boutons.push(c); else pied.push(c); return; }
+      if (c.tagName === "BUTTON") { boutons.push(c); return; }
+      if (/^Dernier (examen|test) blanc/i.test(t)) { dernier = t; c.remove(); return; }
+      if (c.classList.contains("ie-note") || c.classList.contains("ie-warn")) { if (t.length >= 25) notes.push(c); else c.remove(); return; }
+      if ((mn = /niveau estim[ée]\s*:?\s*([A-Za-z0-9+ ]{1,12})/i.exec(t))) niveau = mn[1].replace(/[.\s]+$/, "");
+      c.remove();
+    });
+    if (boutons.length < 2) return;
+    h2.textContent = cle;
+    w.classList.add("xr");
+    var marq = document.createElement("i"); marq.className = "xo-done"; marq.style.display = "none"; w.appendChild(marq);
+
+    var items = boutons.map(function (b) {
+      var titre = texte(b.querySelector(".ie-n")) || texte(b), sous = texte(b.querySelector(".ie-s"));
+      if (b.classList.contains("ie-x")) { b.classList.remove("ie-x"); sous = "A2 · B1 · B2 First"; }
+      var bloc = blocDe(titre), r = renommer(titre, bloc);
+      if (!niveau) { var mn = /niveau estim[ée]\s*:?\s*([A-Za-z0-9+ ]{1,12})/i.exec(sous); if (mn) niveau = mn[1].replace(/[.\s]+$/, ""); }
+      return { b: b, titre: titre, nom: r.t, sous: (r.p ? r.p + (sous ? " · " + sous : "") : sous), bloc: bloc, skill: bloc === 3 ? skillDe(b, titre) : "" };
+    });
+    var corps = document.createElement("div"); corps.className = "xr-corps"; corps.style.cssText = "display:flex;flex-direction:column;gap:6px";
+    w.insertBefore(corps, top.nextSibling);
+
+    function entete(n, nom, coul, droite) {
+      var d = document.createElement("div"); d.className = "xr-b";
+      d.innerHTML = '<b style="background:' + coul + '">' + n + "</b>" + nom;
+      if (droite) { var e = document.createElement("em"); e.textContent = droite; d.appendChild(e); }
+      corps.appendChild(d);
+    }
+    function grille() { var g = document.createElement("div"); g.className = "xr-g"; corps.appendChild(g); return g; }
+    function skillsDe() {
+      var p = {}; items.forEach(function (x) { if (x.bloc === 3) (p[x.skill] = p[x.skill] || []).push(x); }); return p;
+    }
+    function principal() {
+      corps.innerHTML = "";
+      var paquets = skillsDe();
+      BLOCS.forEach(function (B) {
+        var l = items.filter(function (x) { return x.bloc === B[0]; });
+        if (B[0] === 3) {
+          var cles = SKILLS.filter(function (s) { return paquets[s[0]]; }).concat(paquets.Autre ? [["Autre", "", "▶️"]] : []);
+          if (!cles.length) return;
+          entete(B[0], B[1], B[2]); var g3 = grille();
+          cles.forEach(function (s) {
+            var lst = paquets[s[0]], carte;
+            if (lst.length === 1) {
+              carte = lst[0].b;
+              var seul = nettoyer(lst[0].titre).replace(/^(Reading|Listening|Writing|Speaking)\s*·?\s*/i, "");
+              var autreNom = /écoute et lecture/i.test(lst[0].titre) ? "Écoute et Lecture" : s[0];
+              tuile(carte, s[2] + " " + autreNom, s[1], seul && !/^(Reading|Listening|Writing|Speaking|Oral|Écriture|Écoute|Lecture)$/i.test(seul) && seul.indexOf(autreNom) < 0 ? seul : lst[0].sous, B[2]);
+            } else {
+              carte = document.createElement("button"); carte.type = "button"; carte.setAttribute("data-comp", s[0]);
+              tuile(carte, s[2] + " " + s[0], s[1], lst.length + " exercices", B[2]);
+              carte.onclick = function () { ouvert2[cle] = s[0]; liste(s); };
+            }
+            g3.appendChild(carte);
+          });
+          return;
+        }
+        if (!l.length) return;
+        entete(B[0], B[1], B[2], B[0] === 2 && niveau ? "Niveau estimé : " + niveau : (B[0] === 4 && dernier ? dernier.replace(/^Dernier (examen|test) blanc\s*:\s*/i, "Dernier : ") : ""));
+        var g = grille();
+        l.forEach(function (x) {
+          var prim = B[0] === 2 && /^Test d'entrée$/.test(x.nom) && !niveau;
+          var nom = x.nom, petit = "";
+          if (/life skills/i.test(x.titre)) { nom = "Life Skills"; petit = "visa familial"; }
+          tuile(x.b, nom, petit, x.sous, B[2], prim);
+          g.appendChild(x.b);
+        });
+      });
+      if (notes.length) {
+        var d = document.createElement("details"); d.className = "xr-info";
+        var s = document.createElement("summary"); s.textContent = "ℹ️ À savoir"; d.appendChild(s);
+        notes.forEach(function (n) { d.appendChild(n); });
+        corps.appendChild(d);
+      }
+    }
+    function liste(s) {
+      corps.innerHTML = "";
+      var ret = document.createElement("button"); ret.type = "button"; ret.className = "xr-ret"; ret.textContent = "← Tout le parcours";
+      ret.onclick = function () { delete ouvert2[cle]; principal(); };
+      corps.appendChild(ret);
+      entete(3, "S'entraîner · " + s[2] + " " + s[0], BLOCS[2][2], s[1]);
+      var g = grille();
+      skillsDe()[s[0]].forEach(function (x) {
+        var nom = nettoyer(x.titre).replace(/^(Reading|Listening|Writing|Speaking)\s*·\s*/i, "");
+        tuile(x.b, nom, "", x.sous, BLOCS[2][2]); g.appendChild(x.b);
+      });
+    }
+    pied.forEach(function (p) { w.appendChild(p); });
+    var o = SKILLS.filter(function (s) { return s[0] === ouvert2[cle]; })[0], pq = skillsDe();
+    if (o && pq[o[0]] && pq[o[0]].length > 1) liste(o); else principal();
+  }
+
   function passe() {
     var ov = document.getElementById("ie-ov"); if (!ov) return;
     var w = ov.querySelector(".ie-w"); if (!w || w.querySelector(".xo-done")) return;
-    try { transformer(w); } catch (e) { console.warn("[diisoo] examen-accueil", e); }
+    try { if (RANGER) ranger(w); else transformer(w); } catch (e) { console.warn("[diisoo] examen-accueil", e); }
   }
 
-  var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+  var st = document.createElement("style"); st.textContent = CSS + (RANGER ? CSS2 : ""); document.head.appendChild(st);
   var obs = null, essais = 0;
   var t = setInterval(function () {
     var ov = document.getElementById("ie-ov"); essais++;
@@ -208,5 +371,5 @@
       passe(); clearInterval(t);
     } else if (essais > 600) clearInterval(t);
   }, 500);
-  window.DiisooExamAccueil = { version: 1 };
+  window.DiisooExamAccueil = { version: 2 };
 })();
