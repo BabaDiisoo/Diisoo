@@ -20,5 +20,11 @@ jobs:
         run: |
           npm install --no-save playwright@1.47.2
           npx playwright install --with-deps chromium
-      - name: Contrôler l'audio et les écrans
-        run: node scripts/controle-qualite.js
+      - name: Tous les contrôles (branche de travail)
+        run: |
+          ko=""
+          for c in qualite accueil examens business wolof rubriques conformite mobilite referencement doublons repetition voix; do
+            echo "=== $c"; node scripts/controle-$c.js > /tmp/out-$c.txt 2>&1 || true; tail -5 /tmp/out-$c.txt
+            grep -qi "tout est bon" /tmp/out-$c.txt || ko="$ko $c"
+          done
+          echo "ECHECS:$ko"; test -z "$ko"
