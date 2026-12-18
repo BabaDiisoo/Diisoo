@@ -754,6 +754,8 @@
       carte(String(n), plein ? "" : "o", plein ? "Bonne longueur" : "Développe un peu", "mots en " + Math.round(dur) + " s" + (wpm ? " · " + wpm + " mots/min" : "") + " · objectif ~" + objectif);
       }
       entendu();
+      /* reponse gardee pour « Comprendre mes fautes » apres le bilan (ne change pas la note) */
+      try { (bilan.textes = bilan.textes || []).push(texte.slice(0, 300)); } catch (z) {}
       if (ty === "retell" && e.item.cles) {
         var dit = texte.toLowerCase(), trouves = e.item.cles.filter(function (c) { return dit.indexOf(c.toLowerCase()) > -1; });
         bilan.cles.push(trouves.length / e.item.cles.length);
@@ -824,6 +826,7 @@
       var faible = sk.slice().sort(function (a, b) { return a.v - b.v; })[0];
       var g = el("div", "fm-sug"); g.appendChild(el("b", null, "Ton objectif pour la prochaine fois")); g.appendChild(el("div", null, "🎯 " + faible.n + " : " + faible.c)); box.appendChild(g);
     }
+    try { if (window.DiisooExamIA) window.DiisooExamIA.ajouter(box, bilan.textes || [], cle); } catch (e) {}
     var uniq = []; bilan.mots.forEach(function (w) { if (uniq.indexOf(w) < 0) uniq.push(w); });
     if (uniq.length) {
       box.appendChild(el("div", "fm-hr", "📌 Mots à revoir (enregistrés) : touche pour écouter"));

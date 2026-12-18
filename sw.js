@@ -10,6 +10,7 @@ const SHELL = [
   "./diisoo-update.js",
   "./diisoo-correction.js",
   "./diisoo-corrige-moi.js",
+  "./diisoo-examen-ia.js",
   "./diisoo-b1.js",
   "./diisoo-b2.js",
   "./diisoo-b3.js",
