@@ -15195,8 +15195,31 @@ try{
       '<button class="dsn-b" type="button" id="dsn-end">' + (EN ? "📚 All topics" : "📚 Tous les thèmes") + '</button>' +
       '<button class="dsn-b" type="button" id="dsn-p-inst" style="display:none">📲 Installer Diisoo</button></div>';
     liens();
+    /* Avis en un geste, une seule fois : 3 visages, rien a ecrire (table avis + suivi anonyme) */
+    var avis1 = function () {
+      try { if (localStorage.getItem("diisoo_avis_1re")) return; } catch (e) { return; }
+      var c = ov.querySelector(".dsn-c"); if (!c || $("dsn-avis")) return;
+      var a = document.createElement("div"); a.id = "dsn-avis"; a.style.cssText = "width:100%;margin-top:14px";
+      a.innerHTML = '<div class="dsn-lab">' + (EN ? "How was your first lesson?" : "Ta première leçon, c\'était comment ?") + '</div>' +
+        '<div class="dsn-row" style="margin-top:8px"><button class="dsn-b" type="button" data-n="1" style="font-size:30px" aria-label="' + (EN ? "Not good" : "Pas bien") + '">😕</button><button class="dsn-b" type="button" data-n="3" style="font-size:30px" aria-label="' + (EN ? "OK" : "Moyen") + '">😐</button><button class="dsn-b" type="button" data-n="5" style="font-size:30px" aria-label="' + (EN ? "Great" : "Super") + '">😍</button></div>';
+      c.appendChild(a);
+      if (window.innerHeight < 700) { var st = ov.querySelector(".dsn-stars"), fr = ov.querySelector(".dsn-fr"); if (st) st.style.display = "none"; if (fr) fr.style.display = "none"; } /* petit ecran : on garde le tout sans defiler */
+      Array.prototype.forEach.call(a.querySelectorAll("button"), function (bt) {
+        bt.onclick = function () {
+          var n = +bt.getAttribute("data-n");
+          try { localStorage.setItem("diisoo_avis_1re", String(n)); } catch (e) {}
+          a.innerHTML = '<div class="dsn-lab" style="font-size:16px">' + (EN ? "Thank you 🙏" : "Merci 🙏") + '</div>';
+          try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "avis_1re", String(n)); } catch (e) {}
+          try {
+            var pr = {}; try { pr = JSON.parse(localStorage.getItem("diisoo_profile") || "{}") || {}; } catch (e2) {}
+            var pn = String(pr.first_name || "").trim(); if (pn === "Ami") pn = "";
+            if (typeof db !== "undefined" && db) db.from("avis").insert({ rating: n, comment: "[1re leçon]", first_name: pn || null, created_at: new Date().toISOString() }).then(function () {}, function () {});
+          } catch (e) {}
+        };
+      });
+    };
     var aInstaller = !!(window.DiisooInstallerApp && window.DiisooInstallerApp.possible());
-    var suite2 = function () { var s = $(aInstaller ? "dsn-inst" : "dsn-suite"), r = $("dsn-sans-rang"), h = $("dsn-rappel"), nm = $("dsn-nom"); if (nm) nm.style.display = "none"; if (s) s.style.display = "flex"; if (r) r.style.display = "none"; if (h) h.style.display = "none"; if (aInstaller) window.DiisooInstallerApp.voix(); };
+    var suite2 = function () { var s = $(aInstaller ? "dsn-inst" : "dsn-suite"), r = $("dsn-sans-rang"), h = $("dsn-rappel"), nm = $("dsn-nom"); if (nm) nm.style.display = "none"; if (s) s.style.display = "flex"; if (r) r.style.display = "none"; if (h) h.style.display = "none"; if (aInstaller) window.DiisooInstallerApp.voix(); else avis1(); };
     /* Le prénom se demande ici, une seule fois, quand la personne a déjà goûté à Diisoo (« Plus tard » possible) */
     var suite = function () {
       var p = {}; try { p = JSON.parse(localStorage.getItem("diisoo_profile") || "{}") || {}; } catch (e) {}
@@ -15218,7 +15241,7 @@ try{
       var inp = $("dsn-nom-in"); if (inp) inp.onkeydown = function (e) { if (e.key === "Enter") ok(); };
     };
     $("dsn-installer").onclick = function () { window.DiisooInstallerApp.lancer(); };
-    $("dsn-inst-non").onclick = function () { aInstaller = false; var b = $("dsn-inst"), c = $("dsn-suite"); if (b) b.style.display = "none"; if (c) c.style.display = "flex"; };
+    $("dsn-inst-non").onclick = function () { aInstaller = false; var b = $("dsn-inst"), c = $("dsn-suite"); if (b) b.style.display = "none"; if (c) c.style.display = "flex"; avis1(); };
     $("dsn-sans").onclick = suite;
     ["dsn-h1", "dsn-h2", "dsn-h3"].forEach(function (id) {
       var bt = $(id); if (!bt) return;
