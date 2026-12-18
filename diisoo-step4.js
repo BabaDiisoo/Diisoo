@@ -173,9 +173,31 @@
   });
   window.DiisooBack = { retour: retour, creer: function (box) { var b = el("button", "btn-back dii4-back", "← Retour"); b.type = "button"; b.setAttribute("aria-label", "Retour"); box.appendChild(b); return b; } };
 
+  /* La fenetre « Ouvrir dans Safari » n'arrive plus avant l'accueil (tapis rouge d'abord).
+     TikTok, Instagram, Facebook, Snapchat, Google : le bandeau « Garde Diisoo » (diisoo-installer.js) dit deja la meme chose apres la 1re lecon.
+     Les autres fenetres (WhatsApp...) : la fenetre s'ouvre une fois, apres la 1re lecon, quand rien d'autre n'est ouvert. */
+  function safariPlusTard() {
+    if (/musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat|GSA\//i.test(ua)) return;
+    function occupe() {
+      var l = document.querySelectorAll("#dtp, #dpe, #dsn:not(.hidden), #dcv:not(.hidden), #dii-fmt, #dar, #dsr, #dii-obj, #dii-defi, .dii4-ov, [role='dialog'], [aria-modal='true']");
+      for (var i = 0; i < l.length; i++) { if (l[i].getClientRects().length) return true; }
+      return false;
+    }
+    var t = setInterval(function () {
+      try {
+        if (localStorage.getItem("diisoo_premiere_faite") !== "1" || occupe()) return;
+        clearInterval(t);
+        if (sessionStorage.getItem("dii4_safari")) return;
+        sessionStorage.setItem("dii4_safari", "1");
+        modaleSafari();
+        try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "safari_modale", "apres_1re"); } catch (e) {}
+      } catch (e) { clearInterval(t); }
+    }, 4000);
+  }
+
   /* ---------- Démarrage ---------- */
   function init() {
-    if (enWebViewIOS()) { try { if (!sessionStorage.getItem("dii4_safari")) { sessionStorage.setItem("dii4_safari", "1"); modaleSafari(); } } catch (e) { modaleSafari(); } return; }
+    if (enWebViewIOS()) { safariPlusTard(); return; }
     /* le bouton « Installer » est pose par pwa-install.js */
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
