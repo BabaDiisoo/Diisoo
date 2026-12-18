@@ -152,7 +152,7 @@
   /* Accueil unique des examens (grille de tuiles, sans defilement) : fichier autonome. Interrupteur : ?examen2=0 */
   try {
     var xa = document.createElement("script");
-    xa.src = "diisoo-examen-accueil.js?v=20261218b";
+    xa.src = "diisoo-examen-accueil.js?v=20261218c";
     (document.head || document.documentElement).appendChild(xa);
   } catch (e) {}
 

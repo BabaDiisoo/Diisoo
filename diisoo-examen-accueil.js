@@ -215,7 +215,17 @@
     "#ie-ov .xr-info{font-size:11.5px;color:#A69C86}" +
     "#ie-ov .xr-info summary{cursor:pointer;min-height:28px;display:flex;align-items:center}" +
     "#ie-ov .xr-info .ie-note{display:block!important;margin-top:4px}" +
-    "#ie-ov .ie-w.xr>button.ie-x{min-height:44px;padding:8px 12px}";
+    "#ie-ov .ie-w.xr>button.ie-x{min-height:44px;padding:8px 12px}" +
+    "#ie-ov .xr-g.xr-1{grid-template-columns:1fr}" +
+    "#ie-ov .xr-h{font-size:17px;font-weight:800;color:#F6F1E7;margin:2px 0 0}" +
+    "#ie-ov .xr-h small{font-size:12px;font-weight:600;color:#A69C86;margin-left:6px}" +
+    "#ie-ov .xr-m,#dii-fmt .xr-m{font-size:13px;color:#D9CFB8;line-height:1.35;background:#141B2E;border-radius:10px;padding:8px 10px}" +
+    "#dii-fmt .xr-b{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#D9CFB8;margin:10px 0 6px;align-self:stretch}" +
+    "#dii-fmt .xr-b b{width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#0B0F1C;letter-spacing:0}" +
+    "#dii-fmt .xr-ret{display:block;width:100%;min-height:44px;margin:2px 0 8px;border-radius:12px;font-weight:800;color:#7FD9A8;border:1px solid #3FAE74;background:#10251A;font-size:14px;cursor:pointer}" +
+    "#dii-fmt .xr-plus{margin-top:8px;font-size:13px;color:#D9CFB8}" +
+    "#dii-fmt .xr-plus summary{cursor:pointer;min-height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #2A3454;border-radius:10px}" +
+    "#dii-fmt .fm-tc small i{display:block;font-style:normal;font-size:10.5px;color:#A69C86;font-weight:500}";
   var BLOCS = [[1, "Comprendre", "#6FB4F0"], [2, "Mon niveau", "#F0A24B"], [3, "S'entraîner", "#C79BF0"], [4, "Me tester", "#5FC98F"]];
   /* toujours le même ordre : Écoute, Lecture, Écriture, Oral */
   var SKILLS = [["Écoute", "Listening", "🎧"], ["Lecture", "Reading", "📖"], ["Écriture", "Writing", "✍️"], ["Oral", "Speaking", "🎤"]];
@@ -256,6 +266,76 @@
     if (primaire) b.classList.add("ie-p"); else { b.classList.remove("ie-p"); b.style.setProperty("--xc", coul); }
     return b;
   }
+
+  /* ---------- intérieur d'une compétence : toujours 1 Comprendre, 2 S'entraîner, 3 Me tester ---------- */
+  var MARCHE = {
+    "Écoute": "Tu écoutes un audio, puis tu réponds. À l'examen, tu n'entends l'audio qu'une fois.",
+    "Lecture": "Tu lis un texte, puis tu réponds aux questions. Lis d'abord la question, puis cherche la réponse.",
+    "Écriture": "Tu écris un texte court sur un sujet. Diisoo vérifie ta réponse et te montre quoi améliorer.",
+    "Oral": "Tu parles au micro. Diisoo écoute ta voix et te dit quoi corriger."
+  };
+  var EN2SK = { Listening: "Écoute", Reading: "Lecture", Writing: "Écriture", Speaking: "Oral" };
+  var TRAD = {
+    "Complete the Words": "Compléter les mots", "Read in Daily Life": "Lire un texte de tous les jours", "Read an Academic Passage": "Lire un texte universitaire",
+    "Listen and Choose a Response": "Écouter et choisir la bonne réponse", "Listen to a Conversation": "Écouter une conversation",
+    "Listen to an Announcement": "Écouter une annonce", "Listen to an Academic Talk": "Écouter un cours",
+    "Build a Sentence": "Construire une phrase", "Write an Email": "Écrire un e-mail", "Write for an Academic Discussion": "Écrire pour un débat en classe",
+    "Neighbours": "Les voisins", "My Family": "Ma famille", "Free Time": "Le temps libre", "Work": "Le travail", "Shopping": "Les courses",
+    "Travel": "Les voyages", "Health": "La santé", "Food": "La nourriture", "Shopping & Food": "Courses et nourriture",
+    "Transport & Travelling": "Transport et voyages", "Health & Emergencies": "Santé et urgences", "Family Reunification": "Regroupement familial",
+    "My Home": "Ma maison", "Home & Housing": "Maison et logement", "Daily Routine": "Ma journée", "Weather & Seasons": "Météo et saisons",
+    "Holidays": "Les vacances", "Holidays & Weather": "Vacances et météo", "Learning English": "Apprendre l'anglais", "Town & Directions": "En ville, demander son chemin",
+    "At the Airport": "À l'aéroport", "Hotel & Accommodation": "Hôtel et logement", "Money & Prices": "Argent et prix", "Money & Banks": "Argent et banque",
+    "Clothes": "Les vêtements", "Friends": "Les amis", "Phone & Internet": "Téléphone et internet", "Phones & Internet": "Téléphone et internet",
+    "Jobs & Professions": "Les métiers", "At the Restaurant": "Au restaurant", "Weekend Plans": "Projets de week-end",
+    "Festivals & Traditions": "Fêtes et traditions", "Farming & Animals": "Agriculture et animaux", "Bank & Post Office": "Banque et poste",
+    "School & Learning": "École et études"
+  };
+  function tete(parent, n, nom, coul) {
+    var d = document.createElement("div"); d.className = "xr-b";
+    d.innerHTML = '<b style="background:' + coul + '">' + n + "</b>" + nom; parent.appendChild(d); return d;
+  }
+  function ligne(parent, txt) { var p = document.createElement("div"); p.className = "xr-m"; p.textContent = txt; parent.appendChild(p); return p; }
+  function grilleDans(parent, une) { var g = document.createElement("div"); g.className = "xr-g" + (une ? " xr-1" : ""); parent.appendChild(g); return g; }
+  /* revient au parcours (bouton Retour de l'en-tête), puis ouvre le bouton qui correspond */
+  function versParcours(re) {
+    var ov = document.getElementById("ie-ov"), r = ov && ov.querySelector(".ie-top button");
+    if (r) r.click();
+    var w = ov && ov.querySelector(".ie-w"); if (!w) return;
+    var b = Array.prototype.filter.call(w.querySelectorAll("button"), function (x) { return re.test(texte(x)); })[0];
+    if (b) b.click();
+  }
+  /* écran « Choisis une tâche » d'un examen (TOEFL, IELTS Writing...) */
+  function tache(w) {
+    var top = w.querySelector(".ie-top"), h2 = top && top.querySelector("h2");
+    var intro = Array.prototype.filter.call(w.children, function (c) { return c.tagName === "P" && /^Choisis une tâche/i.test(texte(c)); })[0];
+    if (!h2 || !intro) return;
+    var m = /^(.*?)\s*·\s*(Listening|Reading|Writing|Speaking)\b/i.exec(texte(h2)); if (!m) return;
+    var sk = EN2SK[m[2].charAt(0).toUpperCase() + m[2].slice(1).toLowerCase()];
+    var boutons = Array.prototype.filter.call(w.children, function (c) { return c.tagName === "BUTTON"; });
+    if (!boutons.length) return;
+    w.classList.add("xr");
+    var marq = document.createElement("i"); marq.className = "xo-done"; marq.style.display = "none"; w.appendChild(marq);
+    var ic = (SKILLS.filter(function (x) { return x[0] === sk; })[0] || [])[2] || "";
+    h2.textContent = m[1] + " · " + sk;
+    var corps = document.createElement("div"); corps.className = "xr-corps"; corps.style.cssText = "display:flex;flex-direction:column;gap:6px";
+    w.insertBefore(corps, intro); intro.remove();
+    tete(corps, 1, "Comprendre", BLOCS[0][2]);
+    ligne(corps, MARCHE[sk] + (/pas de chrono/i.test(texte(intro)) ? " Ici, pas de chrono : prends ton temps." : ""));
+    tete(corps, 2, "S'entraîner", BLOCS[2][2]);
+    var g = grilleDans(corps, true);
+    boutons.forEach(function (b) {
+      var t = texte(b.querySelector(".ie-n")) || texte(b), so = texte(b.querySelector(".ie-s"));
+      tuile(b, (ic ? ic + " " : "") + t, "", TRAD[t] || so, BLOCS[2][2]); g.appendChild(b);
+    });
+    if (!/IELTS/i.test(m[1])) {
+      tete(corps, 3, "Me tester", BLOCS[3][2]);
+      var g3 = grilleDans(corps, true), bt = document.createElement("button"); bt.type = "button";
+      tuile(bt, "Examen blanc", "", "En conditions réelles, quand tu es prêt", BLOCS[3][2]);
+      bt.onclick = function () { versParcours(/examen blanc|test blanc/i); };
+      g3.appendChild(bt);
+    }
+  }
   function ranger(w) {
     var top = w.querySelector(".ie-top"), h2 = top && top.querySelector("h2");
     if (!h2 || !/parcours/i.test(h2.textContent)) return;
@@ -287,6 +367,7 @@
       ss = ss.charAt(0).toUpperCase() + ss.slice(1);
       return { b: b, titre: titre, nom: r.t, sous: ss, bloc: bloc, skill: bloc === 3 ? skillDe(b, titre) : "" };
     });
+    items.forEach(function (x) { if (x.skill === "Oral") x.b.addEventListener("click", function () { RETOUR_ORAL = { nom: cle, t: Date.now() }; }, true); });
     /* les boutons sont détachés puis remis à leur place dans les blocs */
     items.forEach(function (x) { if (x.b.parentNode) x.b.parentNode.removeChild(x.b); });
     var corps = document.createElement("div"); corps.className = "xr-corps"; corps.style.cssText = "display:flex;flex-direction:column;gap:6px";
@@ -349,15 +430,27 @@
     }
     function liste(s) {
       corps.innerHTML = "";
-      var ret = document.createElement("button"); ret.type = "button"; ret.className = "xr-ret"; ret.textContent = "← Tout le parcours";
+      var ret = document.createElement("button"); ret.type = "button"; ret.className = "xr-ret"; ret.textContent = "← " + cle;
       ret.onclick = function () { delete ouvert2[cle]; principal(); };
       corps.appendChild(ret);
-      entete(3, "S'entraîner · " + s[2] + " " + s[0], BLOCS[2][2], s[1]);
-      var g = grille();
+      var h = document.createElement("div"); h.className = "xr-h"; h.textContent = s[2] + " " + s[0];
+      if (s[1]) { var sm = document.createElement("small"); sm.textContent = s[1]; h.appendChild(sm); }
+      corps.appendChild(h);
+      if (MARCHE[s[0]]) { tete(corps, 1, "Comprendre", BLOCS[0][2]); ligne(corps, MARCHE[s[0]]); }
+      tete(corps, 2, "S'entraîner", BLOCS[2][2]);
+      var g = grilleDans(corps, true);
       skillsDe()[s[0]].forEach(function (x) {
         var nom = nettoyer(x.titre).replace(/^(Reading|Listening|Writing|Speaking)\s*·\s*/i, "");
-        tuile(x.b, nom, "", x.sous, BLOCS[2][2]); g.appendChild(x.b);
+        tuile(x.b, nom, "", TRAD[nom] || x.sous, BLOCS[2][2]); g.appendChild(x.b);
       });
+      var blanc = items.filter(function (x) { return x.bloc === 4 && /blanc/i.test(x.titre); })[0];
+      if (blanc) {
+        tete(corps, 3, "Me tester", BLOCS[3][2]);
+        var bt = document.createElement("button"); bt.type = "button";
+        tuile(bt, blanc.nom, "", "En conditions réelles, quand tu es prêt", BLOCS[3][2]);
+        bt.onclick = function () { blanc.b.click(); };
+        grilleDans(corps, true).appendChild(bt);
+      }
     }
     pied.forEach(function (p) { w.appendChild(p); });
     var o = SKILLS.filter(function (s) { return s[0] === ouvert2[cle]; })[0], pq = skillsDe();
@@ -367,7 +460,7 @@
   function passe() {
     var ov = document.getElementById("ie-ov"); if (!ov) return;
     var w = ov.querySelector(".ie-w"); if (!w || w.querySelector(".xo-done")) return;
-    try { if (RANGER) ranger(w); else transformer(w); } catch (e) { console.warn("[diisoo] examen-accueil", e); }
+    try { if (RANGER) { ranger(w); if (!w.querySelector(".xo-done")) tache(w); } else transformer(w); } catch (e) { console.warn("[diisoo] examen-accueil", e); }
   }
 
   var st = document.createElement("style"); st.textContent = CSS + (RANGER ? CSS2 : ""); document.head.appendChild(st);
@@ -379,5 +472,67 @@
       passe(); clearInterval(t);
     } else if (essais > 600) clearInterval(t);
   }, 500);
-  window.DiisooExamAccueil = { version: 2 };
+
+  /* ---------- écran Oral (format réel) : même rangement, et retour au parcours de l'examen ---------- */
+  var RETOUR_ORAL = null;
+  var EXAMS_ORAL = /^(ielts|toefl|toeic|duolingo|pte|cambridge_a2|cambridge_b1|cambridge_b2)$/;
+  function rouvrir(nom) {
+    var n = nom || "", c = /\b(A2|B1|B2)\b/i.exec(n);
+    if (/IELTS/i.test(n) && window.DiisooIelts) return window.DiisooIelts.ouvrir();
+    if (/TOEFL/i.test(n) && window.DiisooToefl) return window.DiisooToefl.ouvrir();
+    if (/TOEIC/i.test(n) && window.DiisooToeic) return window.DiisooToeic.ouvrir();
+    if (/Duolingo/i.test(n) && window.DiisooDuolingo) return window.DiisooDuolingo.ouvrir();
+    if (/PTE/i.test(n) && window.DiisooPte) return window.DiisooPte.ouvrir();
+    if (/Cambridge/i.test(n) && window.DiisooCambridge) return c ? window.DiisooCambridge.ouvrir(c[1].toLowerCase()) : window.DiisooCambridge.choix();
+  }
+  function oral(box) {
+    if (!box || box.querySelector(".xo-done")) return;
+    var h3 = box.querySelector("h3"), grille = box.querySelector(".fm-grid"); if (!h3 || !grille) return;
+    var reg = null; try { reg = window.DiisooExams2.registre(); } catch (e) {}
+    if (!reg || !reg.examens) return;
+    var cleEx = Object.keys(reg.examens).filter(function (k) { return EXAMS_ORAL.test(k) && reg.examens[k].nom === texte(h3); })[0];
+    if (!cleEx) return;
+    var ex = reg.examens[cleEx];
+    var marq = document.createElement("i"); marq.className = "xo-done"; marq.style.display = "none"; box.appendChild(marq);
+    if (RETOUR_ORAL && Date.now() - RETOUR_ORAL.t < 3 * 3600 * 1000) {
+      var nom = RETOUR_ORAL.nom, ret = document.createElement("button"); ret.type = "button"; ret.className = "xr-ret"; ret.textContent = "← " + nom;
+      ret.onclick = function () { var x = box.querySelector(".fm-x"); if (x) x.click(); rouvrir(nom); };
+      box.insertBefore(ret, h3);
+    }
+    var st = box.querySelector(".fm-st");
+    var t1 = tete(box, 1, "Comprendre", BLOCS[0][2]); box.insertBefore(t1, st || h3.nextSibling);
+    var l1 = ligne(box, MARCHE.Oral); box.insertBefore(l1, st || t1.nextSibling);
+    var hr = Array.prototype.filter.call(box.querySelectorAll(".fm-hr"), function (d) { return /Choisis un test/i.test(texte(d)); })[0];
+    var rep = Array.prototype.filter.call(box.querySelectorAll("button.fm-b"), function (b) { return /^▶ Reprendre/.test(texte(b)); })[0];
+    var avant = rep || hr || grille;
+    var t2 = tete(box, 2, "S'entraîner", BLOCS[2][2]); box.insertBefore(t2, avant);
+    if (hr) hr.textContent = "Choisis un thème. Chaque thème est un test complet.";
+    var bts = Array.prototype.slice.call(grille.children);
+    var plus = document.createElement("div"); plus.className = grille.className;
+    bts.forEach(function (b, i) {
+      var t = ex.tests[i]; if (!t) return;
+      var sm = b.querySelector("small"), fr = TRAD[t.titre];
+      if (sm && fr) { var it = document.createElement("i"); it.textContent = fr; sm.appendChild(it); }
+      if (/^(x|ie)-/.test(t.id || "")) plus.appendChild(b);
+    });
+    if (plus.children.length) {
+      var d = document.createElement("details"); d.className = "xr-plus";
+      var su = document.createElement("summary"); su.textContent = "Plus de thèmes : la vie de tous les jours"; d.appendChild(su);
+      d.appendChild(plus);
+      grille.parentNode.insertBefore(d, grille.nextSibling);
+      if (!grille.children.length) { d.open = true; }
+    }
+  }
+  var obsO = null;
+  function surveillerOral() {
+    var ov = document.getElementById("dii-fmt");
+    if (!ov) { if (obsO) { obsO.disconnect(); obsO = null; } return; }
+    if (obsO && obsO.__ov === ov) return;
+    if (obsO) obsO.disconnect();
+    obsO = new MutationObserver(function () { try { oral(ov.querySelector(".fm-box")); } catch (e) { console.warn("[diisoo] oral", e); } });
+    obsO.__ov = ov; obsO.observe(ov, { childList: true, subtree: true });
+    try { oral(ov.querySelector(".fm-box")); } catch (e) {}
+  }
+  if (RANGER) { new MutationObserver(surveillerOral).observe(document.body, { childList: true }); }
+  window.DiisooExamAccueil = { version: 3 };
 })();
