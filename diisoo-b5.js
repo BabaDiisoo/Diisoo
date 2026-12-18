@@ -2427,6 +2427,15 @@ try{
       texte: "Group training with learner follow-up, from 10 learners." }
   };
   function enAnglais() { return document.documentElement.getAttribute("data-lang") === "en"; }
+  /* Version anglaise : equivalent en euros et dollars a cote du FCFA (taux dans diisoo-config.js).
+     Affichage seulement : le montant paye reste en FCFA, rien ne change pour PayTech. */
+  function environ(fcfa) {
+    var c = window.DIISOO_CONFIG || {}, taux = Number(c.eur) || 655.957, usd = Number(c.usd) || 0;
+    var e = fcfa / taux;
+    var eTxt = e < 100 ? (Math.round(e * 20) / 20).toFixed(2) : String(Math.round(e));
+    return "about €" + eTxt + (usd ? " / $" + Math.round(e * usd) : "");
+  }
+  function nombre(prix) { return Number(String(prix).replace(/\D/g, "")) || 0; }
   function el(html, css) {
     var d = document.createElement("div");
     d.className = "dp-t bg-[#0B0F1C]/60 border border-[#1E2740] rounded-2xl p-3";
@@ -2486,6 +2495,7 @@ try{
         '<div style="font-size:10px;color:#5FC98F">' + t("Sans renouvellement auto", "No auto-renewal") + '</div></div>' +
         '<div class="dp-seg" style="display:flex;gap:6px;margin-top:14px"></div>' +
         '<button type="button" class="dp-pay" style="margin-top:8px;' + BTN + '"></button>' +
+        (EN ? '<div class="dp-env" style="font-size:11px;font-weight:700;color:#F3C77A;text-align:center;margin-top:5px"></div>' : "") +
         '<div style="' + SOUS + '">Wave, Orange Money, Visa, Mastercard.' +
           (new Date() < new Date("2027-01-01T00:00:00") ? t(" Tes jours commencent le 1er janvier 2027.", " Your days start on January 1, 2027.") : t(" Activation immédiate.", " Instant activation.")) +
           (function () { try { return lireAcces().commercants ? t(" Ton Business à vie reste à toi.", " Your lifetime Business access stays yours.") : ""; } catch (e) { return ""; } })() +
@@ -2502,6 +2512,8 @@ try{
           b.style.background = on ? "#2A2113" : "#0B0F1C";
         });
         pay.textContent = t("💳 Payer ", "💳 Pay ") + d.prix;
+        var env = plus.querySelector(".dp-env");
+        if (env) env.textContent = environ(nombre(d.prix));
       }
       DUREES.forEach(function (d) {
         var b = document.createElement("button");
@@ -2526,7 +2538,8 @@ try{
       var serv = ["visa", "coaching", "pro"].map(function (id) {
         var o = offre(id); if (!o) return "";
         var e = (EN && SERV_EN[id]) || o;
-        return '<div style="margin-top:6px"><b style="color:#F6F1E7">' + o.icone + " " + e.titre + '</b> <span style="color:#F0906B;white-space:nowrap">' + e.prix + '</span><br>' + e.texte + '</div>';
+        return '<div style="margin-top:6px"><b style="color:#F6F1E7">' + o.icone + " " + e.titre + '</b> <span style="color:#F0906B;white-space:nowrap">' + e.prix + '</span>' +
+          (EN ? ' <span style="color:#F3C77A;white-space:nowrap">(' + environ(nombre(e.prix.split("/")[0])) + ')</span>' : "") + '<br>' + e.texte + '</div>';
       }).join("");
       if (serv) html += ligne("🤝 " + t(NOM_SERVICES.fr, NOM_SERVICES.en), t("Voir", "See"), t("Un accompagnement humain, en plus de l'appli.", "Human support, on top of the app.") + serv + BTN_WA);
       var liste = el(html, "padding:2px 12px");
