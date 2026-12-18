@@ -429,7 +429,7 @@
           [1, 2, 3, 4, 5].map(function (k) { return '<button class="dsn-b" type="button" data-n="' + k + '" role="radio" aria-checked="false" aria-label="' + k + (EN ? " star" : " étoile") + (k > 1 ? "s" : "") + '" style="font-size:26px;min-height:50px;padding:0;color:#F3A94E">☆</button>'; }).join("") + '</div>' +
           '<div class="dsn-row" style="margin-top:8px"><button class="dsn-b p" type="button" id="dsn-avis-ok" disabled style="opacity:.5">' + (EN ? "Leave a review" : "Laisser un avis") + '</button></div>';
         c.appendChild(a);
-        if (window.innerHeight < 700) { var st = ov.querySelector(".dsn-stars"), fr = ov.querySelector(".dsn-fr"); if (st) st.style.display = "none"; if (fr) fr.style.display = "none"; } /* petit ecran : on garde le tout sans defiler */
+        if (window.innerHeight < 700) { var st = ov.querySelector(".dsn-stars"), fr = ov.querySelector(".dsn-fr"); if (st) st.style.display = "none"; if (fr) fr.style.display = "none"; Array.prototype.forEach.call(a.querySelectorAll("[data-n]"), function (x) { x.style.minHeight = "44px"; }); } /* petit ecran : on garde le tout sans defiler */
         var note = 0, ok = $("dsn-avis-ok"), etoiles = a.querySelectorAll("[data-n]");
         Array.prototype.forEach.call(etoiles, function (bt) {
           bt.onclick = function () {
@@ -469,7 +469,7 @@
     var aInstaller = !!(window.DiisooInstallerApp && window.DiisooInstallerApp.possible());
     var social = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
     var rappelPossible = function () { try { return !social && !!(window.DiisooRappel && DiisooRappel.ok && DiisooRappel.ok()); } catch (e) { return false; } };
-    var etapeFin = function () { ["dsn-nom", "dsn-inst", "dsn-rappel", "dsn-sans-rang"].forEach(function (id) { var x = $(id); if (x) x.style.display = "none"; }); var s = $("dsn-suite"); if (s) s.style.display = "flex"; avis1(); };
+    var etapeFin = function () { ["dsn-nom", "dsn-inst", "dsn-rappel", "dsn-sans-rang"].forEach(function (id) { var x = $(id); if (x) x.style.display = "none"; }); var s = $("dsn-suite"); if (s) s.style.display = "flex"; var hm = $("dsn-hmsg"); if (hm && !String(hm.textContent || "").trim()) hm.style.display = "none"; /* ligne vide de 44 px */ avis1(); };
     var etapeRappel = function () { if (!rappelPossible()) return etapeFin(); var b = $("dsn-inst"), h = $("dsn-rappel"), r = $("dsn-sans-rang"); if (b) b.style.display = "none"; if (h) h.style.display = ""; if (r) r.style.display = "flex"; trace("bravo_etape", "rappel"); };
     var suite2 = function () {
       var nm = $("dsn-nom"); if (nm) nm.style.display = "none";
