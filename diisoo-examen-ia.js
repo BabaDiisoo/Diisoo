@@ -57,9 +57,41 @@
     zone.appendChild(c);
   }
 
+  /* Réponses déjà corrigées pendant l'examen : pas redemandées dans « Comprendre mes fautes ». */
+  var faits = {};
+  function cleTexte(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim(); }
+
+  /* Correction tout de suite de ce que l'élève vient de dire (une réponse libre). Renvoie true si une correction est demandée. */
+  function direct(box, texte, cle) {
+    if (!actif() || !box) return false;
+    var t = String(texte || "").trim();
+    if (t.split(/\s+/).length < 2) return false;
+    var sb = client(); if (!sb || !sb.functions) return false;
+    var zone = el("div", "fm-ia");
+    var att = el("div", "fm-hr", "⏳ Je regarde ta phrase…");
+    zone.appendChild(att); box.appendChild(zone);
+    sb.functions.invoke("corrige-moi", { body: { phrase: "examen", niveau: ("examen:" + (cle || "")).slice(0, 40), reponses: [t.slice(0, 300)] } }).then(function (r) {
+      var x = r && r.data && r.data.lignes && r.data.lignes[0];
+      if (r && r.error) {
+        var st = r.error.context && r.error.context.status;
+        att.textContent = st === 429 ? "Tu as utilisé tes corrections du jour. Reviens demain." : st === 401 ? "Connecte-toi pour avoir la correction de ta phrase." : "Pas de correction pour cette phrase, continue.";
+        return;
+      }
+      if (!x || x.erreur) { att.textContent = "Pas de correction pour cette phrase, continue."; return; }
+      faits[cleTexte(t)] = 1;
+      att.remove();
+      if (x.correcte) {
+        var c = el("div", "fm-sug"); c.appendChild(el("b", null, "Ta phrase"));
+        c.appendChild(el("div", null, "👍 " + (x.positif || "Ta phrase est correcte.")));
+        zone.appendChild(c);
+      } else ligne(zone, x);
+    }, function () { att.textContent = "Pas de correction pour cette phrase, continue."; });
+    return true;
+  }
+
   function ajouter(box, textes, cle) {
     if (!actif() || !box || !textes || !textes.length) return;
-    var reps = textes.filter(function (t) { return t && String(t).trim().split(/\s+/).length >= 2; }).slice(-5);
+    var reps = textes.filter(function (t) { return t && String(t).trim().split(/\s+/).length >= 2 && !faits[cleTexte(t)]; }).slice(-5);
     if (!reps.length) return;
     var zone = el("div", "fm-ia");
     zone.appendChild(el("div", "fm-hr", "💡 Envie de comprendre tes fautes ? Ta note ne change pas."));
@@ -88,5 +120,5 @@
     zone.appendChild(bt); zone.appendChild(res);
     box.appendChild(zone);
   }
-  window.DiisooExamIA = { ajouter: ajouter, actif: actif };
+  window.DiisooExamIA = { ajouter: ajouter, direct: direct, actif: actif };
 })();

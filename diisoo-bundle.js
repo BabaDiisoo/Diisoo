@@ -14116,6 +14116,8 @@ try{
       entendu();
       /* reponse gardee pour « Comprendre mes fautes » apres le bilan (ne change pas la note) */
       try { (bilan.textes = bilan.textes || []).push(texte.slice(0, 300)); } catch (z) {}
+      /* mode test : Gemma corrige tout de suite ce que l'eleve vient de dire (reponses libres, sans attendu) ; la note ne change pas */
+      var nIA = 0; try { if (window.DiisooExamIA && window.DiisooExamIA.direct && !(e.item && e.item.attendu)) nIA = window.DiisooExamIA.direct(box, texte, cle) ? 3 : 0; } catch (z) {}
       if (ty === "retell" && e.item.cles) {
         var dit = texte.toLowerCase(), trouves = e.item.cles.filter(function (c) { return dit.indexOf(c.toLowerCase()) > -1; });
         bilan.cles.push(trouves.length / e.item.cles.length);
@@ -14151,7 +14153,7 @@ try{
         var mR = jeton; setTimeout(function () { if (mR === jeton) { try { speak(e.item.rep, "en-US", 0.95); } catch (x) {} } }, 900);
       }
       if (e.item && (e.item.attendu || e.item.rep)) rejouer();
-      suite(nS, !!(e.item && (e.item.attendu || e.item.rep)));
+      suite(nS + nIA, !!(e.item && (e.item.attendu || e.item.rep)));
     }
     function noter(e, ty, v, dur, n) {
       if (ty === "repeat" || ty === "readaloud") bilan.precision.push(v);
