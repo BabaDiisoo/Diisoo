@@ -3438,7 +3438,7 @@ try{
     var social = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
     var rappelPossible = function () { try { return !social && !!(window.DiisooRappel && DiisooRappel.ok && DiisooRappel.ok()); } catch (e) { return false; } };
     var etapeFin = function () { ["dsn-nom", "dsn-inst", "dsn-rappel", "dsn-sans-rang"].forEach(function (id) { var x = $(id); if (x) x.style.display = "none"; }); var s = $("dsn-suite"); if (s) s.style.display = "flex"; var hm = $("dsn-hmsg"); if (hm && !String(hm.textContent || "").trim()) hm.style.display = "none"; /* ligne vide de 44 px */ avis1(); };
-    var etapeRappel = function () { if (!rappelPossible()) return etapeFin(); var b = $("dsn-inst"), h = $("dsn-rappel"), r = $("dsn-sans-rang"); if (b) b.style.display = "none"; if (h) h.style.display = ""; if (r) r.style.display = "flex"; trace("bravo_etape", "rappel"); };
+    var etapeRappel = function () { if (!rappelPossible()) return etapeFin(); var b = $("dsn-inst"), h = $("dsn-rappel"), r = $("dsn-sans-rang"); if (b) b.style.display = "none"; if (h) h.style.display = ""; if (r) r.style.display = "flex"; trace("bravo_etape", "rappel"); try { localStorage.setItem("diisoo_obj_plus", new Date().toISOString().slice(0, 10)); } catch (e) {} /* question deja posee : pas de 2e fois sur l'accueil aujourd'hui */ };
     var suite2 = function () {
       var nm = $("dsn-nom"); if (nm) nm.style.display = "none";
       if (!aInstaller) return etapeRappel();
