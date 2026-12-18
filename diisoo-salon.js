@@ -54,6 +54,12 @@
     ".ds-st{min-height:50px!important;padding:6px 10px!important;gap:5px!important;border-color:#2F7D55;background:#10261A}.ds-st.cur{border-color:#F3A94E;background:#241D0C;box-shadow:0 0 0 1px rgba(243,169,78,.55)}.ds-st.ok{border-color:#2F7D55;background:#123222}.ds-st b{flex-direction:row!important;align-items:center!important;gap:8px!important;font-size:14px!important}.ds-st b u{font-size:17px!important}.ds-st .ds-bar,.ds-st .ds-bar>span{height:4px!important}.ds-st .ds-bar>span{background:#1FB46A}.ds-st.cur .ds-bar>span{background:#F3A94E}" +
     "@media (max-height:700px){.ds-en .ds-path{display:none}.ds-en .ds-g{grid-auto-rows:minmax(44px,1fr)}.ds-en .ds-st{min-height:44px!important;padding:4px 10px!important}.ds-en .ds-all{min-height:42px}}" +
     "@media (max-width:420px){.ds-pill>span:nth-of-type(2){display:none}}" +
+    "#ds-panel.ds .ds-t.ds-t4{justify-content:center!important;gap:4px!important;padding:8px 10px!important;min-height:56px!important}" +
+    "#ds-panel.ds .ds-t.ds-t4 b{flex-direction:row!important;align-items:center!important;gap:7px!important;font-size:14px!important;white-space:nowrap}" +
+    "#ds-panel.ds .ds-t.ds-t4 b u{font-size:20px!important;line-height:1!important;flex-shrink:0}" +
+    "#ds-panel.ds .ds-t.ds-t4 small{font-size:10.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    "#ds-panel.ds .ds-t.ds-t4 .ds-bar.vide{visibility:hidden}" +
+    "@media (max-height:620px){#ds-panel.ds .ds-t.ds-t4{min-height:0!important;padding:5px 10px!important;gap:3px!important}#ds-panel.ds .ds-t.ds-t4 small{display:none}#ds-panel.ds .ds-t.ds-t4 .ds-bar.vide{display:none}}" +
     ".ds-all{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;border:0;background:#0E8A4A;color:#fff;font-size:15px;font-weight:800;box-shadow:0 2px 0 #086b39}.ds-all .dflag{font-size:20px}" +
     ".ds-plus{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid #6B5A2A;background:#241D0C;color:#F3C77A;font-size:12px;font-weight:800;text-align:left}" +
     ".ds-plus span{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(243,199,122,.16);flex-shrink:0}" +
@@ -176,10 +182,10 @@
     var tuiles = EN
       ? autres.map(function (t, k) { var av = part(t, vu); return '<button type="button" class="ds-t ds-st' + (av >= 1 ? " ok" : "") + (autres.length % 2 === 1 && k === autres.length - 1 ? " ds-wide" : "") + '" data-a="etape" data-id="' + esc(t.id) + '"><b><u>' + (av >= 1 ? "✅" : String(ici.indexOf(t) + 1)) + '</u>' + esc(t.titre) + '</b><span class="ds-bar"><span style="width:' + pe(av) + '%"></span></span></button>'; }).join("") +
         '<button type="button" class="ds-all" data-a="wo">🇸🇳 ' + T.tous + ' ›</button>'
-      : '<button type="button" class="ds-t" data-a="bz"><b><u>💼</u>Business</b><span class="ds-bar"><span style="width:' + pe(aBz) + '%"></span></span></button>' +
-        '<button type="button" class="ds-t" data-a="ex"><b><u>✈️</u>Examens</b><small>IELTS · TOEFL · TOEIC</small></button>' +
-        '<button type="button" class="ds-t" data-a="en"><b><u>📚</u>Anglais</b><span class="ds-bar"><span style="width:' + pe(aEn) + '%"></span></span></button>' +
-        '<button type="button" class="ds-t" data-a="wo"><b><u>🇸🇳</u>' + T.wo + '</b><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>';
+      : '<button type="button" class="ds-t ds-t4" data-a="bz"><b><u>💼</u>Business</b><small>Pour ton commerce</small><span class="ds-bar"><span style="width:' + pe(aBz) + '%"></span></span></button>' +
+        '<button type="button" class="ds-t ds-t4" data-a="ex"><b><u>✈️</u>Examens</b><small>IELTS · TOEFL · TOEIC</small><span class="ds-bar vide"></span></button>' +
+        '<button type="button" class="ds-t ds-t4" data-a="en"><b><u>📚</u>Anglais</b><small>Leçons de base</small><span class="ds-bar"><span style="width:' + pe(aEn) + '%"></span></span></button>' +
+        '<button type="button" class="ds-t ds-t4" data-a="wo"><b><u>🇸🇳</u>' + T.wo + '</b><small>Mots du quotidien</small><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>';
     var pack = "";
     try {
       var ac = (typeof lireAcces === "function" && lireAcces()) || {};
