@@ -1,4 +1,4 @@
-/* diisoo-corrige-moi.js v2 : « Corrige-moi » en coach (professeur IA) dans Anglais Général.
+/* diisoo-corrige-moi.js v3 : « Corrige-moi » en coach (professeur IA) dans Anglais Général.
    L'élève connecté écrit une phrase en anglais. La fonction Supabase « corrige-moi » (Gemma 4) répond en coach :
    d'abord ce qui est juste, puis UNE seule faute, en 2 lignes maximum, en français. La phrase corrigée peut être écoutée.
    Place : à la fin du Dialogue et à la fin du Jeu de rôle (là où l'élève écrit vraiment), pas sur les cartes Mots. Pas de lien WhatsApp ici (réservé au paiement et aux services).
@@ -27,6 +27,44 @@
     } catch (e) {}
   }
 
+
+  /* Test côte à côte (compte admin seulement, ?comparer=1) : 10 phrases fixes passées dans Gemma 4 et dans Gemini Flash Lite.
+     Rien n'est enregistré dans les fautes des élèves. */
+  function zoneComparer() {
+    var ok = false;
+    try { ok = new URLSearchParams(location.search).get("comparer") === "1"; } catch (e) {}
+    if (!ok) return null;
+    var z = el("div", "space-y-2 border-t border-[#2A3149] pt-3");
+    var b = el("button", "w-full py-2 bg-[#0B0F1C] border border-[#7FC8A9]/50 text-[#7FC8A9] rounded-xl text-xs font-bold", "⚖️ Comparer Gemma 4 et Flash Lite (10 phrases)");
+    b.type = "button";
+    var res = el("div", "space-y-2 text-[11px]");
+    z.appendChild(b); z.appendChild(res);
+    b.onclick = async function () {
+      var sb = client(); if (!sb) return;
+      b.disabled = true; b.textContent = "Test en cours (environ 1 minute)…"; res.innerHTML = "";
+      try {
+        var r = await sb.functions.invoke("corrige-moi", { body: { phrase: "test", niveau: "comparer", comparer: true } });
+        if (r.error) { res.appendChild(el("p", "text-[#C9BFA8]", (r.error.context && r.error.context.status === 403) ? "Réservé aux comptes admin." : "Le test n'a pas pu tourner.")); return; }
+        var d = r.data || {}, mods = d.modeles || [], tot = {};
+        (d.lignes || []).forEach(function (l) {
+          var bloc = el("div", "bg-[#0B0F1C] rounded-xl p-2 space-y-1");
+          bloc.appendChild(el("p", "font-bold text-[#F6F1E7]", "« " + l.phrase + " »"));
+          mods.forEach(function (m) {
+            var x = l[m] || {}, nom = /gemma/.test(m) ? "Gemma 4" : "Flash Lite";
+            tot[nom] = (tot[nom] || 0) + (x.ms || 0);
+            var t = x.erreur ? "pas de réponse" : ((x.correcte ? "✅ juste" : "👉 " + x.correction) + " | " + (x.positif || "") + " " + (x.explication || ""));
+            bloc.appendChild(el("p", "text-[#C9BFA8]", nom + " (" + ((x.ms || 0) / 1000).toFixed(1) + " s) : " + t));
+          });
+          res.appendChild(bloc);
+        });
+        var n = (d.lignes || []).length || 1;
+        res.insertBefore(el("p", "font-bold text-[#7FC8A9]", Object.keys(tot).map(function (k) { return k + " : " + (tot[k] / n / 1000).toFixed(1) + " s en moyenne"; }).join(" · ")), res.firstChild);
+      } catch (e) { res.appendChild(el("p", "text-[#C9BFA8]", "Le test n'a pas pu tourner.")); }
+      finally { b.disabled = false; b.textContent = "⚖️ Comparer Gemma 4 et Flash Lite (10 phrases)"; }
+    };
+    return z;
+  }
+
   function carte(id) {
     var c = el("div", "bg-[#141A2B] rounded-2xl p-4 space-y-3 border border-[#C2542D]/40 mt-3");
     c.id = id;
@@ -39,6 +77,7 @@
     bouton.type = "button";
     var sortie = el("div", "space-y-2 text-sm");
     c.appendChild(champ); c.appendChild(bouton); c.appendChild(sortie);
+    if (id === "corrige-moi-dlg") { var zc = zoneComparer(); if (zc) c.appendChild(zc); }
 
     function message(txt) { sortie.innerHTML = ""; sortie.appendChild(el("p", "text-xs text-[#C9BFA8]", txt)); }
 
