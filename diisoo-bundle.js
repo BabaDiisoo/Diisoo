@@ -14993,13 +14993,18 @@ try{
       var orb = $("dsn-orb"), msg = $("dsn-msg"), skip = $("dsn-skip");
       var rang = skip && skip.parentNode; if (!rang) { res("suite"); return; }
       if (orb) { orb.textContent = "🔇"; orb.className = "dsn-orb"; }
-      if (msg) msg.textContent = absent ? "Ce navigateur ne permet pas le micro." : "Micro bloqué. Autorise-le (cadenas à côté de l'adresse), puis réessaie.";
+      /* Navigateur de TikTok, Instagram, Facebook... : le micro ne se debloque pas (pas de cadenas). On continue sans parler, sans impasse. */
+      var social = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
+      var sans = !!absent || social;
+      if (msg) msg.textContent = sans ? "Pas de micro ici : on continue sans parler." : "Micro bloqué. Autorise-le (cadenas à côté de l'adresse), ou continue sans parler.";
       rang.style.flexDirection = "column";
-      rang.innerHTML = (absent ? "" : '<button class="dsn-b p" type="button" id="dsn-micro-oui">🎙️ Réessayer le micro</button>') +
-        '<button class="dsn-b' + (absent ? " p" : "") + '" type="button" id="dsn-micro-non">Continuer sans parler</button>';
+      rang.innerHTML = '<button class="dsn-b p" type="button" id="dsn-micro-non">▶️ Continuer sans parler</button>' + (sans ? "" : '<button class="dsn-b" type="button" id="dsn-micro-oui">🎙️ Réessayer le micro</button>');
       var ok = function (v) { return function () { res((!S || mon !== S.jeton) ? "stop" : v); }; };
-      if (!absent) $("dsn-micro-oui").onclick = ok("encore");
-      $("dsn-micro-non").onclick = function () { if (S) { S.muet = true; S.sansOral = true; } trace("seance_sans_parler", S && S.id); ok("suite")(); };
+      var fait = false;
+      var go = function (auto) { if (fait) return; fait = true; if (S) { S.muet = true; S.sansOral = true; } trace("seance_sans_parler", (S && S.id) + (auto === true ? "|auto" : "")); ok("suite")(); };
+      if ($("dsn-micro-oui")) $("dsn-micro-oui").onclick = function () { if (fait) return; fait = true; ok("encore")(); };
+      $("dsn-micro-non").onclick = function () { go(); };
+      if (sans) setTimeout(function () { if (!fait && S && mon === S.jeton) go(true); }, 2200);
     });
   }
   function carte(w, i, essai, mon) {
