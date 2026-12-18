@@ -65,6 +65,7 @@
     ".ds-plus{flex-direction:column;align-items:stretch;gap:2px}.ds-plus,.ds-pack{flex:none;min-height:0}@media (max-height:699px){.ds-pack{padding:4px 12px}.ds-pack small{display:none}#ds-panel:has(.ds-pack) .ds-t{min-height:44px!important;padding:4px 10px!important}}"+
     "#ds-panel:has(.ds-pack) .ds-t{padding:7px 12px!important;gap:4px!important}#ds-panel:has(.ds-pack) .ds-t b{gap:3px!important}#ds-panel:has(.ds-pack) .ds-t b u{font-size:24px!important}"+
     "body.dii-wa-on #ds-panel .ds-foot{margin-left:58px!important;max-width:calc(100% - 70px)!important}" +
+    "@media (max-height:699px){body:has(#dii-installer) #ds-panel .ds-plus small{display:none}body:has(#dii-installer) #ds-panel .ds-foot{max-width:calc(100% - 132px)!important}#dii-installer{padding:9px 14px!important;font-size:14px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}}" +
     ".ds-foot a{color:#F0906B;text-decoration:underline}" +
     ".ds-foot{margin:0;align-self:flex-start;width:fit-content;max-width:100%;text-align:left;font-size:10.5px;font-weight:700;color:#8C8064}";
   document.head.appendChild(st);
