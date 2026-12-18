@@ -1,16 +1,17 @@
-/* diisoo-corrige-moi.js v3 : « Corrige-moi » en coach (professeur IA) dans Anglais Général.
+/* diisoo-corrige-moi.js v5 : « Corrige-moi » en coach (professeur IA) dans Anglais Général.
    L'élève connecté écrit une phrase en anglais. La fonction Supabase « corrige-moi » (Gemma 4) répond en coach :
    d'abord ce qui est juste, puis UNE seule faute, en 2 lignes maximum, en français. La phrase corrigée peut être écoutée.
    Place : à la fin du Dialogue et à la fin du Jeu de rôle (là où l'élève écrit vraiment), pas sur les cartes Mots. Pas de lien WhatsApp ici (réservé au paiement et aux services).
-   Phase de test : caché par défaut. ?corrige=1 l'affiche sur cet appareil, ?corrige=0 le cache. */
+   Phase de test : caché par défaut, visible en mode test (diisoo-mode-test.js : lien ?corrige=1 ou compte admin). */
 (function () {
   "use strict";
-  try {
-    var q = new URLSearchParams(location.search).get("corrige");
-    if (q === "1") localStorage.setItem("diisoo_corrige_moi", "1");
-    if (q === "0") localStorage.removeItem("diisoo_corrige_moi");
-    if (localStorage.getItem("diisoo_corrige_moi") !== "1") return;
-  } catch (e) { return; }
+  /* Mode test (diisoo-mode-test.js) : lien ?corrige=1 sur cet appareil, ou compte admin connecté. */
+  function actif(nom) {
+    try {
+      if (window.DiisooTest) return window.DiisooTest.actif(nom);
+      return localStorage.getItem(nom === "comparer" ? "diisoo_comparer" : "diisoo_corrige_moi") === "1";
+    } catch (e) { return false; }
+  }
 
   /* Deux places : [id du conteneur, id de la carte] */
   var PLACES = [["dlg-fil", "corrige-moi-dlg"], ["jdr-zone", "corrige-moi-jdr"]];
@@ -31,9 +32,7 @@
   /* Test côte à côte (compte admin seulement, ?comparer=1) : 10 phrases fixes passées dans Gemma 4 26B, Gemma 4 31B et Gemini Flash Lite.
      Rien n'est enregistré dans les fautes des élèves. */
   function zoneComparer() {
-    var ok = false;
-    try { ok = new URLSearchParams(location.search).get("comparer") === "1"; } catch (e) {}
-    if (!ok) return null;
+    if (!actif("comparer")) return null;
     var z = el("div", "space-y-2 border-t border-[#2A3149] pt-3");
     var b = el("button", "w-full py-2 bg-[#0B0F1C] border border-[#7FC8A9]/50 text-[#7FC8A9] rounded-xl text-xs font-bold", "⚖️ Comparer Gemma 26B, Gemma 31B et Flash Lite (10 phrases)");
     b.type = "button";
@@ -153,9 +152,12 @@
     if (c.style.display !== v) c.style.display = v;
   }
 
+  var lance = false;
   function demarrer() {
+    if (lance || !actif("corrige")) return;
     var box = document.getElementById("general-content");
     if (!box) return;
+    lance = true;
     placer(); visibilite();
     /* Le dialogue et le jeu de rôle sont redessinés souvent : on remet la carte si elle a disparu */
     new MutationObserver(function () {
@@ -166,5 +168,7 @@
     }).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
   }
 
+  /* Le compte admin est reconnu après l'ouverture : on démarre à ce moment-là. */
+  window.addEventListener("diisoo-mode-test", demarrer);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer); else demarrer();
 })();

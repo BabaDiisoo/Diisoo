@@ -9,7 +9,9 @@
     if (q === "1") localStorage.setItem(CLE, "1");
     if (q === "0") localStorage.removeItem(CLE);
   } catch (e) {}
-  function actif() { try { return localStorage.getItem(CLE) === "1"; } catch (e) { return false; } }
+  function actif() {
+    try { if (window.DiisooTest) return window.DiisooTest.actif("examia"); return localStorage.getItem(CLE) === "1"; } catch (e) { return false; }
+  }
   function el(t, c, txt) { var n = document.createElement(t); if (c) n.className = c; if (txt != null) n.textContent = txt; return n; }
   function ecouter(t) {
     try { if (typeof speak === "function") return speak(t, "en-GB", 0.85); } catch (e) {}
