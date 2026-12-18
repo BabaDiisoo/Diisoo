@@ -1,6 +1,7 @@
-/* diisoo-corrige-moi.js v1 : bouton « Corrige-moi » (professeur IA) dans Anglais Général.
-   L'élève connecté écrit une phrase en anglais. La fonction Supabase « corrige-moi » (Gemma 4)
-   renvoie la phrase corrigée et une explication courte en français, et garde la faute pour suivre l'élève.
+/* diisoo-corrige-moi.js v2 : « Corrige-moi » en coach (professeur IA) dans Anglais Général.
+   L'élève connecté écrit une phrase en anglais. La fonction Supabase « corrige-moi » (Gemma 4) répond en coach :
+   d'abord ce qui est juste, puis UNE seule faute, en 2 lignes maximum, en français. La phrase corrigée peut être écoutée.
+   Place : à la fin du Dialogue et à la fin du Jeu de rôle (là où l'élève écrit vraiment), pas sur les cartes Mots.
    Phase de test : caché par défaut. ?corrige=1 l'affiche sur cet appareil, ?corrige=0 le cache. */
 (function () {
   "use strict";
@@ -11,25 +12,56 @@
     if (localStorage.getItem("diisoo_corrige_moi") !== "1") return;
   } catch (e) { return; }
 
-  var ID = "corrige-moi-carte";
+  /* Deux places : [id du conteneur, id de la carte] */
+  var PLACES = [["dlg-fil", "corrige-moi-dlg"], ["jdr-zone", "corrige-moi-jdr"]];
 
   function client() { try { return (typeof db !== "undefined" && db && db.functions) ? db : null; } catch (e) { return null; } }
   function niveau() { try { return "general:" + (typeof generalThemeId !== "undefined" ? generalThemeId : ""); } catch (e) { return "general"; } }
   function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt) x.textContent = txt; return x; }
 
-  function carte() {
-    var c = el("div", "bg-[#141A2B] rounded-2xl p-4 space-y-3 border border-[#C2542D]/40");
-    c.id = ID;
+  /* Même voix que le bouton Écouter du dialogue */
+  function ecouter(texte) {
+    try {
+      if (typeof speak === "function") return speak(texte, "en-GB", 0.85);
+      if (window.Diisoo && window.Diisoo.voix && window.Diisoo.voix.jouer) return window.Diisoo.voix.jouer(texte, "en");
+    } catch (e) {}
+  }
+
+  function lienSouci() {
+    try {
+      if (!window.DiisooWA || typeof window.DiisooWA.lien !== "function") return null;
+      var a = el("a", "block text-center text-[11px] text-[#A69C86] underline", "Un souci avec Corrige-moi ? Écris-nous sur WhatsApp");
+      a.href = window.DiisooWA.lien("SUPPORT-TECH", ["Corrige-moi (Anglais Général, " + niveau() + ")", "Mon souci : "]);
+      a.target = "_blank"; a.rel = "noopener";
+      return a;
+    } catch (e) { return null; }
+  }
+
+  function carte(id) {
+    var c = el("div", "bg-[#141A2B] rounded-2xl p-4 space-y-3 border border-[#C2542D]/40 mt-3");
+    c.id = id;
     c.appendChild(el("p", "text-sm font-bold text-[#F6F1E7]", "✍️ Corrige-moi"));
-    c.appendChild(el("p", "text-xs text-[#A69C86]", "Écris une phrase en anglais. Le professeur Diisoo la corrige et t'explique ta faute en français."));
+    c.appendChild(el("p", "text-xs text-[#A69C86]", "Écris une phrase en anglais, même avec des fautes. Ton coach Diisoo t'aide à la rendre parfaite."));
     var champ = el("textarea", "w-full rounded-xl p-3 text-sm bg-[#0B0F1C] text-[#F6F1E7] border border-[#2A3149]");
     champ.rows = 2; champ.maxLength = 300; champ.placeholder = "Ex. : She have two brothers";
     champ.setAttribute("autocapitalize", "sentences"); champ.setAttribute("spellcheck", "false");
     var bouton = el("button", "w-full py-3 bg-[#C2542D] text-white rounded-xl text-sm font-bold", "Corrige-moi");
-    var sortie = el("div", "space-y-1 text-sm");
+    bouton.type = "button";
+    var sortie = el("div", "space-y-2 text-sm");
     c.appendChild(champ); c.appendChild(bouton); c.appendChild(sortie);
+    var souci = lienSouci(); if (souci) c.appendChild(souci);
 
-    function message(txt, couleur) { sortie.innerHTML = ""; sortie.appendChild(el("p", "text-xs " + (couleur || "text-[#C9BFA8]"), txt)); }
+    function message(txt) { sortie.innerHTML = ""; sortie.appendChild(el("p", "text-xs text-[#C9BFA8]", txt)); }
+
+    function actions(phraseBonne) {
+      var ligne = el("div", "grid grid-cols-2 gap-2");
+      var b1 = el("button", "py-2 bg-[#0B0F1C] border border-[#3FAE74]/50 text-[#5FC98F] rounded-xl text-xs font-bold", "🔊 Écoute");
+      b1.type = "button"; b1.onclick = function () { ecouter(phraseBonne); };
+      var b2 = el("button", "py-2 bg-[#0B0F1C] border border-[#C2542D]/50 text-[#F0906B] rounded-xl text-xs font-bold", "↺ Réessaie");
+      b2.type = "button"; b2.onclick = function () { champ.value = ""; sortie.innerHTML = ""; try { champ.focus(); } catch (e) {} };
+      ligne.appendChild(b1); ligne.appendChild(b2);
+      return ligne;
+    }
 
     bouton.onclick = async function () {
       var phrase = champ.value.replace(/\s+/g, " ").trim();
@@ -41,28 +73,34 @@
         if (!s || !s.data || !s.data.session) { message("Connecte-toi à ton compte Diisoo pour utiliser Corrige-moi."); return; }
       } catch (e) { message("Connecte-toi à ton compte Diisoo pour utiliser Corrige-moi."); return; }
 
-      bouton.disabled = true; bouton.textContent = "Le professeur lit ta phrase…";
+      bouton.disabled = true; bouton.textContent = "Ton coach lit ta phrase…";
       try {
         var r = await sb.functions.invoke("corrige-moi", { body: { phrase: phrase, niveau: niveau() } });
         if (r.error) {
           var st = r.error.context && r.error.context.status;
-          if (st === 429) message("Tu as utilisé toutes tes corrections pour aujourd'hui. Reviens demain !");
+          if (st === 429) message("Tu as bien travaillé aujourd'hui ! Tes corrections reviennent demain.");
           else if (st === 401) message("Connecte-toi à ton compte Diisoo pour utiliser Corrige-moi.");
-          else message("Le professeur n'a pas pu répondre. Réessaie dans un instant.");
+          else message("Ton coach n'a pas pu répondre. Réessaie dans un instant.");
           return;
         }
         var d = r.data || {};
-        if (!d.explication) { message("Le professeur n'a pas pu répondre. Réessaie dans un instant."); return; }
+        if (!d.correction) { message("Ton coach n'a pas pu répondre. Réessaie dans un instant."); return; }
         sortie.innerHTML = "";
+        /* 1) d'abord le positif */
+        var pos = d.positif || (d.correcte ? d.explication : "");
+        if (pos) sortie.appendChild(el("p", "text-xs font-semibold text-[#7FC8A9]", "👍 " + pos));
+        /* 2) la phrase juste, puis UNE explication courte */
         if (d.correcte) {
-          sortie.appendChild(el("p", "font-bold text-[#7FC8A9]", "✅ " + phrase));
+          sortie.appendChild(el("p", "font-bold text-[#F6F1E7]", "✅ " + phrase));
         } else {
-          sortie.appendChild(el("p", "text-xs text-[#A69C86] line-through", phrase));
-          sortie.appendChild(el("p", "font-bold text-[#F6F1E7]", "✅ " + d.correction));
+          sortie.appendChild(el("p", "text-[11px] text-[#A69C86]", "Tu as écrit : " + phrase));
+          sortie.appendChild(el("p", "font-bold text-[#F6F1E7]", "👉 " + d.correction));
+          if (d.explication && d.explication !== pos) sortie.appendChild(el("p", "text-xs text-[#C9BFA8]", d.explication));
         }
-        sortie.appendChild(el("p", "text-xs text-[#C9BFA8]", d.explication));
+        /* 3) toujours une suite : écouter ou réessayer */
+        sortie.appendChild(actions(d.correcte ? phrase : d.correction));
       } catch (e) {
-        message("Le professeur n'a pas pu répondre. Réessaie dans un instant.");
+        message("Ton coach n'a pas pu répondre. Réessaie dans un instant.");
       } finally {
         bouton.disabled = false; bouton.textContent = "Corrige-moi";
       }
@@ -71,16 +109,33 @@
   }
 
   function placer() {
-    var box = document.getElementById("general-content");
-    if (!box || document.getElementById(ID)) return;
-    box.appendChild(carte());
+    PLACES.forEach(function (p) {
+      var hote = document.getElementById(p[0]);
+      if (hote && !document.getElementById(p[1])) hote.appendChild(carte(p[1]));
+    });
+  }
+
+  /* Dans le Dialogue, les répliques s'affichent une par une : la carte n'apparaît qu'à la dernière réplique. */
+  function visibilite() {
+    var c = document.getElementById("corrige-moi-dlg"), fil = document.getElementById("dlg-fil");
+    if (!c || !fil) return;
+    var b = fil.querySelectorAll(".dlg-bulle"), der = b.length ? b[b.length - 1] : null;
+    var voir = !der || der.style.display !== "none";
+    var v = voir ? "" : "none";
+    if (c.style.display !== v) c.style.display = v;
   }
 
   function demarrer() {
     var box = document.getElementById("general-content");
     if (!box) return;
-    placer();
-    new MutationObserver(function () { if (!document.getElementById(ID)) placer(); }).observe(box, { childList: true });
+    placer(); visibilite();
+    /* Le dialogue et le jeu de rôle sont redessinés souvent : on remet la carte si elle a disparu */
+    new MutationObserver(function () {
+      for (var i = 0; i < PLACES.length; i++) {
+        if (document.getElementById(PLACES[i][0]) && !document.getElementById(PLACES[i][1])) { placer(); break; }
+      }
+      visibilite();
+    }).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer); else demarrer();
