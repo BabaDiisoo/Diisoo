@@ -285,7 +285,7 @@
   /* Accueil « salon d'honneur » sur un seul ecran : fichier autonome. Interrupteur : ?salon=0 */
   try {
     var sl = document.createElement("script");
-    sl.src = "diisoo-salon.js?v=20261218c";
+    sl.src = "diisoo-salon.js?v=20261218en";
     (document.head || document.documentElement).appendChild(sl);
   } catch (e) {}
 

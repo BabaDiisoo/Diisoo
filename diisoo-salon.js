@@ -182,7 +182,9 @@
     var pack = "";
     try {
       var ac = (typeof lireAcces === "function" && lireAcces()) || {};
-      if (!EN && !ac.premium) pack = '<button type="button" class="ds-pack" data-a="pack"><i><b>🧰 Diisoo Pro - dès 2 500 F, tout compris</b><u>Voir l\'offre</u></i><small>L\'anglais pour ton business (pièces détachées, mode, électronique, import Chine), plus les examens.</small></button>';
+      if (!ac.premium) pack = EN
+        ? '<button type="button" class="ds-pack" data-a="pack"><i><b>🧰 Diisoo Pro - from 2 500 F, all included</b><u>See the offer</u></i><small>English for your business (spare parts, fashion, electronics, China import), plus the exams.</small></button>'
+        : '<button type="button" class="ds-pack" data-a="pack"><i><b>🧰 Diisoo Pro - dès 2 500 F, tout compris</b><u>Voir l\'offre</u></i><small>L\'anglais pour ton business (pièces détachées, mode, électronique, import Chine), plus les examens.</small></button>';
     } catch (e) {}
     var html =
       '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +

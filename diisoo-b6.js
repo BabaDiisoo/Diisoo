@@ -3324,6 +3324,7 @@ try{
     /* menu */
     "Invité": "Guest", "🟢 Connecté · progression sauvegardée": "🟢 Signed in · progress saved",
     "Mon espace": "My space", "Ma progression": "My progress", "Premium & packs": "Premium & packs",
+    "Tout Diisoo, sans limite.": "All of Diisoo, no limits.", "Les leçons de base restent gratuites.": "Basic lessons stay free.",
     "Faire connaître": "Spread the word", "Partager Diisoo": "Share Diisoo", "Aide": "Help",
     "Comment ça marche": "How it works", "Donner mon avis": "Give feedback", "Connexion": "Sign in", "Déconnexion": "Sign out",
     /* examens */
@@ -3416,6 +3417,7 @@ try{
     [/^(\d+) jours?\b(.*)$/, "$1 day(s)$2"],
     [/^Niv\. (\d+)$/, "Lvl $1"],
     [/^Gratuit jusqu'au 1er janvier 2027.*$/, "Free until January 1, 2027"],
+    [/^Ton accès : (.+) actif\.$/, function (m, a) { return "Your access: " + a.replace("Business à vie", "lifetime Business").replace(" et ", " and ") + " active."; }],
     [/^Leçons de base gratuites pour toujours.*$/, "Basic lessons are free forever"],
     [/^(.+) · Leçon\s(\d+)\s\/\s(\d+) · environ (\d+) min$/, function (m, t, a, b, c) { return (T[t] || t) + " · Lesson " + a + " / " + b + " · about " + c + " min"; }],
     [/^Invite tes amis.*$/, "Invite your friends"],

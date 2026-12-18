@@ -2376,7 +2376,7 @@ try{
 
 try{
 /* ---- diisoo-premium.js ---- */
-/* diisoo-premium.js v6 : ecran Premium court, une seule offre Diisoo Pro (tout compris), detail au toucher. Prix : voir PRIX. */
+/* diisoo-premium.js v7 : ecran Premium court, une seule offre Diisoo Pro (tout compris), detail au toucher. Prix : voir PRIX. */
 (function () {
   "use strict";
 
@@ -2411,10 +2411,22 @@ try{
   var WA = String((window.DIISOO_CONFIG || {}).whatsapp || "").replace(/\D/g, "");   /* diisoo-config.js */
   var choix = "plus90";
   var DUREES = [
-    { id: "plus30", court: "30 jours", prix: PRIX.plus30, note: "" },
-    { id: "plus90", court: "90 jours", prix: PRIX.plus90, note: "soit 2 000 F/mois", badge: "Le plus choisi" },
-    { id: "plus365", court: "1 an", prix: PRIX.plus365, note: "soit 1 667 F/mois" }
+    { id: "plus30", court: "30 jours", courtEn: "30 days", prix: PRIX.plus30, note: "", noteEn: "" },
+    { id: "plus90", court: "90 jours", courtEn: "90 days", prix: PRIX.plus90, note: "soit 2 000 F/mois", noteEn: "≈ 2 000 F/month", badge: "Le plus choisi", badgeEn: "Most popular" },
+    { id: "plus365", court: "1 an", courtEn: "1 year", prix: PRIX.plus365, note: "soit 1 667 F/mois", noteEn: "≈ 1 667 F/month" }
   ];
+  /* Nom du bouton des services : a changer ICI seulement (FR et EN). */
+  var NOM_SERVICES = { fr: "Services ABC-GLOBAL", en: "ABC-GLOBAL Services" };
+  /* Version anglaise des services ABC-GLOBAL (memes prix et contenu que PREMIUM_CONFIG dans index.html) */
+  var SERV_EN = {
+    visa: { titre: "Mobility Pack + English", prix: "50 000 FCFA",
+      texte: "8 one-hour sessions: IELTS Life Skills and visa interview, with advice from the ABC-GLOBAL agency. Exam fee not included. No guarantee of results." },
+    coaching: { titre: "Guided coaching", prix: "15 000 FCFA / month",
+      texte: "4 corrected voice recordings and 1 thirty-minute call per month." },
+    pro: { titre: "Schools, NGOs and companies", prix: "10 000 FCFA / learner / month",
+      texte: "Group training with learner follow-up, from 10 learners." }
+  };
+  function enAnglais() { return document.documentElement.getAttribute("data-lang") === "en"; }
   function el(html, css) {
     var d = document.createElement("div");
     d.className = "dp-t bg-[#0B0F1C]/60 border border-[#1E2740] rounded-2xl p-3";
@@ -2458,6 +2470,8 @@ try{
     if (!box.children.length) return;
     enCours = true;
     try {
+      var EN = enAnglais();
+      var t = function (fr, en) { return EN ? en : fr; };
       box.innerHTML = "";
       /* Phrase statique de l'ancienne commande par WhatsApp : contredit le paiement PayTech */
       var vieux = box.parentNode && box.parentNode.querySelector("p.text-\\[10px\\]");
@@ -2465,21 +2479,21 @@ try{
 
       var COCHE = "display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#F6F1E7";
       var plus = el('<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px 8px">' +
-        ["Anglais général", "Business", "Examens", "Corrige-moi"].map(function (t) {
-          return '<div style="' + COCHE + '"><span style="color:#5FC98F;font-weight:900">✓</span>' + t + '</div>';
+        (EN ? ["General English", "Business", "Exams", "Correct me"] : ["Anglais général", "Business", "Examens", "Corrige-moi"]).map(function (c) {
+          return '<div style="' + COCHE + '"><span style="color:#5FC98F;font-weight:900">✓</span>' + c + '</div>';
         }).join("") + '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #1E2740"><div style="font-size:13px;font-weight:800;color:#F6F1E7">Choisis ta durée</div>' +
-        '<div style="font-size:10px;color:#5FC98F">Sans renouvellement auto</div></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #1E2740"><div style="font-size:13px;font-weight:800;color:#F6F1E7">' + t("Choisis ta durée", "Choose your duration") + '</div>' +
+        '<div style="font-size:10px;color:#5FC98F">' + t("Sans renouvellement auto", "No auto-renewal") + '</div></div>' +
         '<div class="dp-seg" style="display:flex;gap:6px;margin-top:14px"></div>' +
         '<button type="button" class="dp-pay" style="margin-top:8px;' + BTN + '"></button>' +
         '<div style="' + SOUS + '">Wave, Orange Money, Visa, Mastercard.' +
-          (new Date() < new Date("2027-01-01T00:00:00") ? " Tes jours commencent le 1er janvier 2027." : " Activation immédiate.") +
-          (function () { try { return lireAcces().commercants ? " Ton Business à vie reste à toi." : ""; } catch (e) { return ""; } })() +
-          (WA ? ' <button type="button" class="dp-pb" style="background:none;border:0;padding:0;color:#5FC98F;font-size:11px;text-decoration:underline">Un souci de paiement ? WhatsApp</button>' : "") + '</div>', "margin-top:0");
+          (new Date() < new Date("2027-01-01T00:00:00") ? t(" Tes jours commencent le 1er janvier 2027.", " Your days start on January 1, 2027.") : t(" Activation immédiate.", " Instant activation.")) +
+          (function () { try { return lireAcces().commercants ? t(" Ton Business à vie reste à toi.", " Your lifetime Business access stays yours.") : ""; } catch (e) { return ""; } })() +
+          (WA ? ' <button type="button" class="dp-pb" style="background:none;border:0;padding:0;color:#5FC98F;font-size:11px;text-decoration:underline">' + t("Un souci de paiement ? WhatsApp", "Payment problem? WhatsApp") + '</button>' : "") + '</div>', "margin-top:0");
       var seg = plus.querySelector(".dp-seg"), pay = plus.querySelector(".dp-pay");
       /* 18/12 (retour de Babacar) : seul lien WhatsApp paiement, discret sous le bouton Payer */
       var pb = plus.querySelector(".dp-pb");
-      if (pb) pb.onclick = function () { wa(msg("msgPaiement", "Bonjour Diisoo, j'ai un problème de paiement.")); };
+      if (pb) pb.onclick = function () { wa(EN ? "Hello Diisoo, I have a payment problem." : msg("msgPaiement", "Bonjour Diisoo, j'ai un problème de paiement.")); };
       function maj() {
         var d = DUREES.filter(function (x) { return x.id === choix; })[0];
         Array.prototype.forEach.call(seg.children, function (b) {
@@ -2487,15 +2501,15 @@ try{
           b.style.borderColor = on ? "#F3A94E" : "#1E2740";
           b.style.background = on ? "#2A2113" : "#0B0F1C";
         });
-        pay.textContent = "💳 Payer " + d.prix;
+        pay.textContent = t("💳 Payer ", "💳 Pay ") + d.prix;
       }
       DUREES.forEach(function (d) {
         var b = document.createElement("button");
         b.type = "button"; b.setAttribute("data-id", d.id);
         b.style.cssText = "position:relative;flex:1;min-height:58px;border:1.5px solid #1E2740;border-radius:12px;color:#F6F1E7;padding:4px 2px;font-size:12px;line-height:1.25";
-        b.innerHTML = "<b>" + d.court + "</b><br><span style=\"font-size:11px;color:#F0906B\">" + d.prix.replace(" FCFA", " F") + "</span>" +
-          "<br><span style=\"font-size:10px;color:#5FC98F\">" + (d.note || "&nbsp;") + "</span>" +
-          (d.badge ? "<span style=\"position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;font-weight:800;padding:1px 7px;border-radius:999px;background:#F3A94E;color:#1a1206\">⭐ " + d.badge + "</span>" : "");
+        b.innerHTML = "<b>" + t(d.court, d.courtEn) + "</b><br><span style=\"font-size:11px;color:#F0906B\">" + d.prix.replace(" FCFA", " F") + "</span>" +
+          "<br><span style=\"font-size:10px;color:#5FC98F\">" + (t(d.note, d.noteEn) || "&nbsp;") + "</span>" +
+          (d.badge ? "<span style=\"position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;font-weight:800;padding:1px 7px;border-radius:999px;background:#F3A94E;color:#1a1206\">⭐ " + t(d.badge, d.badgeEn) + "</span>" : "");
         b.onclick = function () { choix = d.id; maj(); };
         seg.appendChild(b);
       });
@@ -2506,18 +2520,18 @@ try{
       /* Les autres forfaits : une ligne chacun, le detail au toucher */
       /* 18/12 : une seule offre Diisoo Pro (tout compris). Le pack a vie 5 000 F n'est plus vendu ;
          ceux qui l'ont deja achete gardent le Business a vie (acces "commercants" inchange). */
-      var html = ligne("🏢 Entreprise : former tout un groupe", "Voir",
-        "Tu veux former tes vendeurs ou toute ton équipe ? On te fait un prix pour le groupe." +
-        '<button type="button" class="dp-wa-s" style="display:block;width:100%;min-height:40px;margin-top:8px;border:0;border-radius:12px;background:#25D366;color:#0B1220;font-size:13px;font-weight:800">💬 Je suis intéressé (WhatsApp)</button>');
+      var BTN_WA = '<button type="button" class="dp-wa-s" style="display:block;width:100%;min-height:40px;margin-top:8px;border:0;border-radius:12px;background:#25D366;color:#0B1220;font-size:13px;font-weight:800">' + t("💬 Je suis intéressé (WhatsApp)", "💬 I'm interested (WhatsApp)") + '</button>';
+      var html = ligne(t("🏢 Entreprise : former tout un groupe", "🏢 Companies: train a whole group"), t("Voir", "See"),
+        t("Tu veux former tes vendeurs ou toute ton équipe ? On te fait un prix pour le groupe.", "Want to train your sellers or your whole team? We'll give you a group price.") + BTN_WA);
       var serv = ["visa", "coaching", "pro"].map(function (id) {
         var o = offre(id); if (!o) return "";
-        return '<div style="margin-top:6px"><b style="color:#F6F1E7">' + o.icone + " " + o.titre + '</b> <span style="color:#F0906B;white-space:nowrap">' + o.prix + '</span><br>' + o.texte + '</div>';
+        var e = (EN && SERV_EN[id]) || o;
+        return '<div style="margin-top:6px"><b style="color:#F6F1E7">' + o.icone + " " + e.titre + '</b> <span style="color:#F0906B;white-space:nowrap">' + e.prix + '</span><br>' + e.texte + '</div>';
       }).join("");
-      if (serv) html += ligne("🤝 Services ABC-GLOBAL", "Voir", "Un accompagnement humain, en plus de l'appli." + serv +
-        '<button type="button" class="dp-wa-s" style="display:block;width:100%;min-height:40px;margin-top:8px;border:0;border-radius:12px;background:#25D366;color:#0B1220;font-size:13px;font-weight:800">💬 Je suis intéressé (WhatsApp)</button>');
+      if (serv) html += ligne("🤝 " + t(NOM_SERVICES.fr, NOM_SERVICES.en), t("Voir", "See"), t("Un accompagnement humain, en plus de l'appli.", "Human support, on top of the app.") + serv + BTN_WA);
       var liste = el(html, "padding:2px 12px");
       Array.prototype.forEach.call(liste.querySelectorAll(".dp-wa-s"), function (b) {
-        b.onclick = function () { wa(msg("msgServices", "Bonjour Diisoo, je suis intéressé par vos services.")); };
+        b.onclick = function () { wa(EN ? "Hello Diisoo, I'm interested in your services." : msg("msgServices", "Bonjour Diisoo, je suis intéressé par vos services.")); };
       });
       box.appendChild(liste);
       /* un seul forfait ouvert a la fois, pour rester sans defilement */
@@ -2548,7 +2562,7 @@ try{
   } catch (e) {}
   ajuster();
 
-  window.DiisooPremium = { version: 6, prix: PRIX };
+  window.DiisooPremium = { version: 7, prix: PRIX };
 })();
 
 }catch(e){console.error("Diisoo : erreur dans diisoo-premium.js",e);}
