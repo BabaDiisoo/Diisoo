@@ -281,8 +281,14 @@
       if (b.classList.contains("ie-x")) { b.classList.remove("ie-x"); sous = "A2 · B1 · B2 First"; }
       var bloc = blocDe(titre), r = renommer(titre, bloc);
       if (!niveau) { var mn = /niveau estim[ée]\s*:?\s*([A-Za-z0-9+ ]{1,12})/i.exec(sous); if (mn) niveau = mn[1].replace(/[.\s]+$/, ""); }
-      return { b: b, titre: titre, nom: r.t, sous: (r.p ? r.p + (sous ? " · " + sous : "") : sous), bloc: bloc, skill: bloc === 3 ? skillDe(b, titre) : "" };
+      if (bloc === 4 && /test complet/i.test(titre)) { var rest = nettoyer(titre).replace(/^test complet\s*(modèle)?\s*/i, ""); if (rest) r.p = rest + (r.p ? " · " + r.p : ""); }
+      var ss = bloc === 3 ? sous : (r.p ? r.p + (sous ? " · " + sous : "") : sous);
+      if (!ss && r.t === "Format officiel") ss = "Durée, parties et questions";
+      ss = ss.charAt(0).toUpperCase() + ss.slice(1);
+      return { b: b, titre: titre, nom: r.t, sous: ss, bloc: bloc, skill: bloc === 3 ? skillDe(b, titre) : "" };
     });
+    /* les boutons sont détachés puis remis à leur place dans les blocs */
+    items.forEach(function (x) { if (x.b.parentNode) x.b.parentNode.removeChild(x.b); });
     var corps = document.createElement("div"); corps.className = "xr-corps"; corps.style.cssText = "display:flex;flex-direction:column;gap:6px";
     w.insertBefore(corps, top.nextSibling);
 
@@ -309,9 +315,9 @@
             var lst = paquets[s[0]], carte;
             if (lst.length === 1) {
               carte = lst[0].b;
-              var seul = nettoyer(lst[0].titre).replace(/^(Reading|Listening|Writing|Speaking)\s*·?\s*/i, "");
+              var seul = nettoyer(lst[0].titre).replace(/^(Reading|Listening|Writing|Speaking)\s*(&\s*(Reading|Listening|Writing|Speaking))?\s*·?\s*/i, "").replace(/\s*\((Reading|Listening|Writing|Speaking)\)\s*$/i, "");
               var autreNom = /écoute et lecture/i.test(lst[0].titre) ? "Écoute et Lecture" : s[0];
-              tuile(carte, s[2] + " " + autreNom, s[1], seul && !/^(Reading|Listening|Writing|Speaking|Oral|Écriture|Écoute|Lecture)$/i.test(seul) && seul.indexOf(autreNom) < 0 ? seul : lst[0].sous, B[2]);
+              tuile(carte, s[2] + " " + autreNom, s[1], seul.length > 2 && !/^(Reading|Listening|Writing|Speaking|Oral|Écriture|Écoute|Lecture|Écoute et Lecture)$/i.test(seul) ? seul : lst[0].sous, B[2]);
             } else {
               carte = document.createElement("button"); carte.type = "button"; carte.setAttribute("data-comp", s[0]);
               tuile(carte, s[2] + " " + s[0], s[1], lst.length + " exercices", B[2]);
