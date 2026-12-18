@@ -13137,7 +13137,7 @@ try{
 try{
 /* ---- diisoo-parrainage.js ---- */
 /* diisoo-parrainage.js v1 : parrainage plus parlant
-   - Carte d'accueil : barre de progression vers 3 amis (1 mois Premium) puis 10 amis (Pack Commerçants)
+   - Carte d'accueil : barre de progression vers 3 amis (1 mois Premium) puis 10 amis (Diisoo Pro)
    - Partage en un geste (menu de partage du téléphone, sinon WhatsApp), message adapté à l'objectif et à la série
    - Ami invité : message d'accueil « un ami t'invite », qui explique que son premier exercice récompense son parrain
    - Palier atteint : bouton « Réclamer ma récompense » qui ouvre WhatsApp avec un message prêt (code + numéro)
@@ -13203,7 +13203,7 @@ try{
         ev.stopPropagation();
         var p = lire("diisoo_profile", {}) || {};
         var m = "Bonjour Diisoo, ma récompense de parrainage n'est pas activée. J'ai invité " + n + " amis. Mon code : " + code() + (p.phone ? ". Mon numéro WhatsApp : " + p.phone : "") +
-          ". Récompense attendue : " + (palier >= 10 ? "le Pack Commerçants" : "1 mois Premium") + ".";
+          ". Récompense attendue : " + (palier >= 10 ? "Diisoo Pro" : "1 mois Premium") + ".";
         window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(((window.DIISOO_CONFIG || {}).msgPaiement || "Bonjour Diisoo, j'ai un problème de paiement.")), "_blank", "noopener");
         ecrire("diisoo_ref_reclame", palier);
         setTimeout(dessiner, 500);
@@ -14372,7 +14372,7 @@ try{
 
       /* Les autres forfaits : une ligne chacun, le detail au toucher */
       var c = offre("commercants"), prixC = (c && c.prix) || "5 000 FCFA";
-      var html = ligne("🧰 Pack Commerçants", prixC.replace(" FCFA", " F"),
+      var html = ligne("🧰 Diisoo Pro", prixC.replace(" FCFA", " F"),
         "Anglais de tous les secteurs : pièces détachées, mode, électronique, import Chine. Achat unique, accès à vie." +
         '<button type="button" class="dp-pc" style="margin-top:8px;' + BTN + '">💳 Payer ' + prixC + '</button>', true);   /* ouvert d'office (maquette validee le 18/12) */
       var serv = ["visa", "coaching", "pro"].map(function (id) {

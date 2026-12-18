@@ -183,7 +183,7 @@
     try {
       var ac = (typeof lireAcces === "function" && lireAcces()) || {};
       var of = (PREMIUM_CONFIG.offres || []).filter(function (o) { return o.id === "commercants"; })[0];
-      if (!EN && of && !ac.commercants) pack = '<button type="button" class="ds-pack" data-a="pack"><i><b>🧰 Pack Commerçants - ' + esc(String(of.prix || "").replace(" FCFA", " F")) + ', accès à vie</b><u>Voir le pack</u></i><small>Apprends l\'anglais pour ton business : pièces détachées, mode, électronique, import Chine.</small></button>';
+      if (!EN && of && !ac.commercants) pack = '<button type="button" class="ds-pack" data-a="pack"><i><b>🧰 Diisoo Pro - ' + esc(String(of.prix || "").replace(" FCFA", " F")) + ', accès à vie</b><u>Voir le pack</u></i><small>Apprends l\'anglais pour ton business : pièces détachées, mode, électronique, import Chine.</small></button>';
     } catch (e) {}
     var html =
       '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
@@ -219,7 +219,7 @@
     else if (a === "bz") appeler("openBusinessModule");
     else if (a === "ex") appeler("startTestSimulation");
     else if (a === "plus") appeler("openPremium");
-    else if (a === "pack") { appeler("openPremium"); setTimeout(function () { try { var h = Array.prototype.filter.call(document.querySelectorAll("#screen-premium *"), function (e) { return !e.children.length && /Pack Commerçants/.test(e.textContent); })[0]; if (h) h.scrollIntoView({ block: "center" }); } catch (e) {} }, 450); }
+    else if (a === "pack") { appeler("openPremium"); setTimeout(function () { try { var h = Array.prototype.filter.call(document.querySelectorAll("#screen-premium *"), function (e) { return !e.children.length && /Diisoo Pro/.test(e.textContent); })[0]; if (h) h.scrollIntoView({ block: "center" }); } catch (e) {} }, 450); }
     else if (a === "rang") { try { window.DiisooLigue.ouvrir(); } catch (e) {} }
     else if (/^tk[0-2]$/.test(a)) { try { var o = $("dii-auj").querySelectorAll("button")[+a.slice(2)]; if (o) o.click(); } catch (e) {} }
   });

@@ -118,7 +118,7 @@
 
       /* Les autres forfaits : une ligne chacun, le detail au toucher */
       var c = offre("commercants"), prixC = (c && c.prix) || "5 000 FCFA";
-      var html = ligne("🧰 Pack Commerçants", prixC.replace(" FCFA", " F"),
+      var html = ligne("🧰 Diisoo Pro", prixC.replace(" FCFA", " F"),
         "Anglais de tous les secteurs : pièces détachées, mode, électronique, import Chine. Achat unique, accès à vie." +
         '<button type="button" class="dp-pc" style="margin-top:8px;' + BTN + '">💳 Payer ' + prixC + '</button>', true);   /* ouvert d'office (maquette validee le 18/12) */
       var serv = ["visa", "coaching", "pro"].map(function (id) {
