@@ -67,7 +67,7 @@
   };
   $("dd-envoi").onclick = function () {
     var l = []; Object.keys(R).forEach(function (k) { l.push(k + " : " + R[k]); });
-    window.open("https://wa.me/221772882109?text=" + encodeURIComponent("Test Diisoo\n" + l.join("\n")), "_blank");
+    window.open("https://wa.me/" + ((window.DIISOO_CONFIG || {}).whatsapp || "221768426961") + "?text=" + encodeURIComponent("Test Diisoo\n" + l.join("\n")), "_blank");
   };
   $("dd-fermer").onclick = function () { location.href = location.pathname; };
   info();

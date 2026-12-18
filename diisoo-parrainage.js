@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var WA = "221772882109";
+  var WA = String(((window.DIISOO_CONFIG || {}).whatsapp || "221768426961")).replace(/\D/g, "");   /* diisoo-config.js */
   function $(id) { return document.getElementById(id); }
   function lire(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function ecrire(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }

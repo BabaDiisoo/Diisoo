@@ -168,8 +168,8 @@
       }
     } catch (e) {}
     var T = EN
-      ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", nom: "Wolof", etape: "Lesson ", sur: " / ", chemin: "Your Wolof path", etapes: " lessons", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", tous: "All Wolof lessons", foot: '© Diisoo - ABC-GLOBAL, Dakar, Senegal · <a href="/about">About</a>' }
-      : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", nom: "Anglais", etape: "Leçon ", sur: " / ", chemin: "Ton parcours Anglais", etapes: " leçons", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", tous: "", foot: '© Diisoo - ABC-GLOBAL, Dakar, Sénégal · <a href="/a-propos">À propos</a>' };
+      ? { hello: "Hello", debut: "To begin", suite: "Your next lesson", nom: "Wolof", etape: "Lesson ", sur: " / ", chemin: "Your Wolof path", etapes: " lessons", rev: "Review my words", dis: "Tell me what you want to study", wo: "Wolof", tous: "All Wolof lessons", foot: '© Diisoo - ABC-GLOBAL, Thiès, Senegal · <a href="/about">About</a>' }
+      : { hello: "Bonjour", debut: "Pour commencer", suite: "Ta prochaine leçon", nom: "Anglais", etape: "Leçon ", sur: " / ", chemin: "Ton parcours Anglais", etapes: " leçons", rev: "Réviser mes mots", dis: "Dis-moi ce que tu veux étudier", wo: "Wolof ↔ Anglais", tous: "", foot: '© Diisoo - ABC-GLOBAL, Thiès, Sénégal · <a href="/a-propos">À propos</a>' };
     var autres = ici.filter(function (t) { return t !== suite; });
     var tuiles = EN
       ? autres.map(function (t, k) { var av = part(t, vu); return '<button type="button" class="ds-t ds-st' + (av >= 1 ? " ok" : "") + (autres.length % 2 === 1 && k === autres.length - 1 ? " ds-wide" : "") + '" data-a="etape" data-id="' + esc(t.id) + '"><b><u>' + (av >= 1 ? "✅" : String(ici.indexOf(t) + 1)) + '</u>' + esc(t.titre) + '</b><span class="ds-bar"><span style="width:' + pe(av) + '%"></span></span></button>'; }).join("") +

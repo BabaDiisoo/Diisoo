@@ -162,7 +162,7 @@
     var nom = ""; try { var p = JSON.parse(localStorage.getItem("diisoo_profile") || "{}"); nom = p.first_name || ""; } catch (e) {}
     var ep = sec === "listening" ? "Écoute" : "Lecture";
     var msg = "Bonjour, je suis " + (nom || "un apprenant Diisoo") + ". Je prépare l'IELTS Academic. Je viens de faire le test " + T.niv.toUpperCase() + " sur diisoo.sn : " + ep + " " + sc + "/40 (" + pc + " %). Je voudrais être accompagné(e). Pouvez-vous me proposer un plan et un tarif ?";
-    return "https://wa.me/221772882109?text=" + encodeURIComponent(msg);
+    return "https://wa.me/" + ((window.DIISOO_CONFIG || {}).whatsapp || "221768426961") + "?text=" + encodeURIComponent(msg);
   }
   function terminer() {
     if (T.fin) return; T.fin = true; fermerTout();

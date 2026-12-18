@@ -31,7 +31,7 @@
       (function (cc) {
         d.querySelector("button").onclick = function () {
           noter("abc_" + cc.cle);
-          window.open("https://wa.me/221772882109?text=" + encodeURIComponent(cc.m), "_blank");
+          window.open("https://wa.me/" + ((window.DIISOO_CONFIG || {}).whatsapp || "221768426961") + "?text=" + encodeURIComponent(cc.m), "_blank");
         };
       })(c);
       o.insertBefore(d, x);

@@ -1432,7 +1432,7 @@ try{
         ps[k].setAttribute("data-abc", "1"); ps[k].style.cursor = "pointer"; ps[k].style.textDecoration = "underline";
         ps[k].onclick = function () {
           noter("abc_pied");
-          window.open("https://wa.me/221772882109?text=" + encodeURIComponent("Bonjour ABC-GLOBAL, je viens de l'application Diisoo. Je voudrais des informations sur vos services."), "_blank");
+          window.open("https://wa.me/" + ((window.DIISOO_CONFIG || {}).whatsapp || "221768426961") + "?text=" + encodeURIComponent("Bonjour ABC-GLOBAL, je viens de l'application Diisoo. Je voudrais des informations sur vos services."), "_blank");
         };
       }
     }
@@ -1559,7 +1559,7 @@ try{
   };
   $("dd-envoi").onclick = function () {
     var l = []; Object.keys(R).forEach(function (k) { l.push(k + " : " + R[k]); });
-    window.open("https://wa.me/221772882109?text=" + encodeURIComponent("Test Diisoo\n" + l.join("\n")), "_blank");
+    window.open("https://wa.me/" + ((window.DIISOO_CONFIG || {}).whatsapp || "221768426961") + "?text=" + encodeURIComponent("Test Diisoo\n" + l.join("\n")), "_blank");
   };
   $("dd-fermer").onclick = function () { location.href = location.pathname; };
   info();
@@ -2050,7 +2050,7 @@ try{
       (function (cc) {
         d.querySelector("button").onclick = function () {
           noter("abc_" + cc.cle);
-          window.open("https://wa.me/221772882109?text=" + encodeURIComponent(cc.m), "_blank");
+          window.open("https://wa.me/" + ((window.DIISOO_CONFIG || {}).whatsapp || "221768426961") + "?text=" + encodeURIComponent(cc.m), "_blank");
         };
       })(c);
       o.insertBefore(d, x);
