@@ -403,7 +403,7 @@
       '</div>' +
       '<div class="dsn-row" id="dsn-sans-rang" style="flex-direction:column"><button class="dsn-b" type="button" id="dsn-sans">Sans rappel, continuer</button></div>' +
       '<div class="dsn-row" id="dsn-inst" style="flex-direction:column;display:none">' +
-      '<div style="text-align:center;font-size:16px;font-weight:700">Pour retrouver Diisoo demain</div>' +
+      '<div id="dsn-inst-t" style="text-align:center;font-size:16px;font-weight:700">Pour retrouver Diisoo demain</div>' +
       '<button class="dsn-b p" type="button" id="dsn-installer" style="min-height:68px;font-size:19px">📲 Installer Diisoo</button>' +
       '<button class="dsn-b" type="button" id="dsn-inst-non" style="background:none;border:0;font-size:14px">Plus tard</button></div>' +
       '<div class="dsn-row" id="dsn-suite" style="flex-direction:column;display:none">' +
@@ -467,13 +467,18 @@
       });
     };
     var aInstaller = !!(window.DiisooInstallerApp && window.DiisooInstallerApp.possible());
-    if (/musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "")) {
-      var rpz = $("dsn-rappel"), sns = $("dsn-sans");
-      if (rpz) rpz.innerHTML = '<div class="dsn-msg" style="margin-top:14px;font-size:16px;line-height:1.4">' + (EN ? "🔔 Reminders work in Chrome." : "🔔 Les rappels marchent dans Chrome.") + (aInstaller ? " " + (EN ? "Next, I help you open Diisoo there." : "À l\'étape suivante, je t\'aide à l\'ouvrir.") : "") + '</div>';
-      if (sns) sns.textContent = EN ? "Continue" : "Continuer";
-      trace("rappel_social_vu", S.id + "|" + (aInstaller ? "inst" : "sans"));
-    }
-    var suite2 = function () { var s = $(aInstaller ? "dsn-inst" : "dsn-suite"), r = $("dsn-sans-rang"), h = $("dsn-rappel"), nm = $("dsn-nom"); if (nm) nm.style.display = "none"; if (s) s.style.display = "flex"; if (r) r.style.display = "none"; if (h) h.style.display = "none"; if (aInstaller) window.DiisooInstallerApp.voix(); else avis1(); };
+    var social = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
+    var rappelPossible = function () { try { return !social && !!(window.DiisooRappel && DiisooRappel.ok && DiisooRappel.ok()); } catch (e) { return false; } };
+    var etapeFin = function () { ["dsn-nom", "dsn-inst", "dsn-rappel", "dsn-sans-rang"].forEach(function (id) { var x = $(id); if (x) x.style.display = "none"; }); var s = $("dsn-suite"); if (s) s.style.display = "flex"; avis1(); };
+    var etapeRappel = function () { if (!rappelPossible()) return etapeFin(); var b = $("dsn-inst"), h = $("dsn-rappel"), r = $("dsn-sans-rang"); if (b) b.style.display = "none"; if (h) h.style.display = ""; if (r) r.style.display = "flex"; trace("bravo_etape", "rappel"); };
+    var suite2 = function () {
+      var nm = $("dsn-nom"); if (nm) nm.style.display = "none";
+      if (!aInstaller) return etapeRappel();
+      var pr = {}; try { pr = JSON.parse(localStorage.getItem("diisoo_profile") || "{}") || {}; } catch (e) {}
+      var pnm = String(pr.first_name || "").trim(), tt = $("dsn-inst-t");
+      if (tt && pnm && pnm !== "Ami") tt.textContent = pnm + (EN ? ", to find Diisoo again tomorrow" : ", pour retrouver Diisoo demain");
+      var s = $("dsn-inst"); if (s) s.style.display = "flex"; trace("bravo_etape", "installer"); window.DiisooInstallerApp.voix();
+    };
     /* Le prénom se demande ici, une seule fois, quand la personne a déjà goûté à Diisoo (« Plus tard » possible) */
     var suite = function () {
       var p = {}; try { p = JSON.parse(localStorage.getItem("diisoo_profile") || "{}") || {}; } catch (e) {}
@@ -495,15 +500,15 @@
       var inp = $("dsn-nom-in"); if (inp) inp.onkeydown = function (e) { if (e.key === "Enter") ok(); };
     };
     $("dsn-installer").onclick = function () { window.DiisooInstallerApp.lancer(); };
-    $("dsn-inst-non").onclick = function () { aInstaller = false; var b = $("dsn-inst"), c = $("dsn-suite"); if (b) b.style.display = "none"; if (c) c.style.display = "flex"; avis1(); };
-    $("dsn-sans").onclick = suite;
+    $("dsn-inst-non").onclick = function () { aInstaller = false; etapeRappel(); };
+    $("dsn-sans").onclick = etapeFin;
     ["dsn-h1", "dsn-h2", "dsn-h3"].forEach(function (id) {
       var bt = $(id); if (!bt) return;
       bt.onclick = function () {
-        var h = bt.getAttribute("data-h"); suite();
+        var h = bt.getAttribute("data-h"); etapeFin();
         try { var o = JSON.parse(localStorage.getItem("diisoo_obj") || "null") || {}; o.heure = h; if (!o.debut) o.debut = new Date().toISOString().slice(0, 10); localStorage.setItem("diisoo_obj", JSON.stringify(o)); } catch (e) {}
         var m = $("dsn-hmsg"); if (m) m.textContent = "⏳ Un instant…";
-        var fini = function (bon) { var mm = $("dsn-hmsg"); if (mm) mm.textContent = bon ? "✅ C'est noté : rappel à " + h.replace(":", "h") : "Autorise les notifications pour recevoir le rappel."; var rr = $("dsn-rappel"); if (!bon && rr) rr.style.display = ""; };
+        var fini = function (bon) { var mm = $("dsn-hmsg"); if (mm) mm.textContent = bon ? "✅ C'est noté : rappel à " + h.replace(":", "h") : "Autorise les notifications pour recevoir le rappel."; };
         try { if (window.DiisooRappel && DiisooRappel.activer) DiisooRappel.activer({ heure: h }).then(fini); else fini(false); } catch (e) { fini(false); }
       };
     });
@@ -511,6 +516,8 @@
     if (window.DiisooInstallerApp && window.DiisooInstallerApp.possible()) $("dsn-p-inst").style.display = "";
     $("dsn-p-inst").onclick = function () { window.DiisooInstallerApp.lancer(); };
     $("dsn-p-en").onclick = function () { fin(); demarrer(key); };
+    var h0 = $("dsn-rappel"), r0 = $("dsn-sans-rang"); if (h0) h0.style.display = "none"; if (r0) r0.style.display = "none";
+    trace("bravo_etape", "prenom"); suite();
     try { if (typeof speak === "function") speak("Bravo", "en-US"); } catch (e) {}
   }
   function bilan() {
