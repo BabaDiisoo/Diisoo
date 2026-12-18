@@ -53,7 +53,8 @@
       var k = keyOf(st.els[0]);
       if (k && statDone(stats, k)) done[i] = true; else if (start < 0) start = i;
     });
-    if (start < 0) start = n && afterAll < steps.length ? afterAll : 0;
+    /* Tous les mots deja reussis : on rouvre quand meme sur Mots (1er mot), jamais directement sur Dialogue. */
+    if (start < 0) start = 0;
     return { start: start, done: done };
   }
   function enOf(card) {
