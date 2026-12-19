@@ -51,7 +51,7 @@ Dernière mise à jour : 19 décembre 2026. Cette page remplace les descriptions
 - Open https://diisoo.sn/?lang=en : the whole interface switches to English and the first course is Wolof (greetings, numbers, family, market, food, getting around)
 - Voice-first: you hear real Wolof, repeat aloud, and get corrected. No account needed to start
 - Free to start. No App Store or Google Play: install from the browser (Android: Chrome menu, Install app; iPhone: Safari, Share, Add to Home Screen)
-- Free guides: https://diisoo.sn/learn-wolof and https://diisoo.sn/wolof-greetings
+- Free guides: https://diisoo.sn/learn-wolof and https://diisoo.sn/wolof-greetings, plus https://diisoo.sn/common-wolof-words and https://diisoo.sn/wolof-alphabet-and-pronunciation
 
 ## 中文简介
 - Diisoo 是一款在手机上学习沃洛夫语（Wolof）和英语的网页应用，用语音练习，免费开始，无需应用商店，直接在浏览器中安装。适合在达喀尔做生意的中国商人学习做生意用语。网址：https://diisoo.sn
