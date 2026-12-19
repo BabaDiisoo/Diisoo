@@ -242,6 +242,145 @@
     }
   };
 
+  /* Bac blancs sur le modèle des sujets officiels LV1 1er groupe 2024, 2025, 2026 (Office du Bac) :
+     mêmes thèmes, mêmes types d'exercices et même barème, textes et questions écrits par Diisoo.
+     Le sujet et le corrigé officiels sont donnés en lien. */
+  var BAC_MODELES = {
+    bac2026: {
+      titre: "Bac blanc 2026 : New Deal Technologique",
+      duree: "3 heures conseillées",
+      modele: "Sur le modèle du sujet officiel Bac 2026, LV1, 1er groupe : même thème, mêmes exercices, même barème. Texte et questions écrits par Diisoo.",
+      officiel: { sujet: "https://officedubac.sn/wp-content/uploads/2026/06/ANGLAIS-LV-1-1ER-GR-2026.pdf", corrige: "https://officedubac.sn/wp-content/uploads/2026/06/CORRIGE-ANG-LV1-1ER-GR-26.pdf" },
+      texte: [
+        "In 2025, Senegal launched an ambitious digital strategy called the “New Deal Technologique”. Its aim is simple to state but hard to achieve : to turn the country into a regional and international technology hub by 2034. The plan is expected to cost about 1.7 billion US dollars.",
+        "The strategy rests on four priorities. The first is digital sovereignty, which means that Senegal wants to control its own data and infrastructure. The second is the digitisation of public services, so that citizens can get their documents without queuing for hours. The third is the growth of the digital economy, and the fourth is to make Senegal a leader of Africa's tech industry.",
+        "To reach these goals, the authorities have drawn up a Digital Master Plan made up of twelve major programmes and fifty key projects. Some of them concern internet coverage in rural areas, others the training of young people in digital skills and the support of start-ups.",
+        "Many young Senegalese welcome the plan. “If it works, I won't need to go abroad to build my career,” says Aïssatou, a computer science student in Thiès. Others remain cautious. They remind the government that the success of such a programme will depend on electricity, on affordable internet and on the honesty of those who manage the money."
+      ],
+      items: [
+        { part: "A", pts: 0.5, k: "Paragraph 1 : a centre of activity", t: 1, ok: ["hub", "a hub", "technology hub"] },
+        { part: "A", pts: 0.5, k: "Paragraph 1 : to reach, to accomplish", t: 1, ok: ["achieve", "to achieve"] },
+        { part: "A", pts: 0.5, k: "Paragraph 2 : waiting in a line", t: 1, ok: ["queuing", "queueing"] },
+        { part: "A", pts: 0.5, k: "Paragraph 4 : careful, not fully convinced", t: 1, ok: ["cautious"] },
+        { part: "B", pts: 0.5, k: "Name of the strategy (paragraph 1)", t: 1, ok: ["new deal technologique", "the new deal technologique"] },
+        { part: "B", pts: 0.5, k: "Target year (paragraph 1)", t: 1, ok: ["2034", "by 2034"] },
+        { part: "B", pts: 0.5, k: "Expected cost (paragraph 1)", o: ["about 1.7 billion US dollars", "about 17 billion US dollars", "about 1.7 million US dollars"], a: 0 },
+        { part: "B", pts: 0.5, k: "Second priority (paragraph 2)", o: ["digital sovereignty", "the digitisation of public services", "the growth of the digital economy"], a: 1 },
+        { part: "C", pts: 1, k: "TRUE : « The government wants to make administrative procedures easier for citizens. » Justify.", s: 1, m: "“so that citizens can get their documents without queuing for hours”" },
+        { part: "C", pts: 1, k: "TRUE : « Not everybody is sure that the plan will succeed. » Justify.", s: 1, m: "“Others remain cautious.”" },
+        { part: "D", pts: 1, k: "Paragraph 3 : complete. « The Digital Master Plan is made up of ... »", s: 1, m: "twelve major programmes and fifty key projects." },
+        { part: "E", pts: 0.5, k: "« Its » (paragraph 1, « Its aim ») refers to :", o: ["the country", "the New Deal Technologique", "the year 2034"], a: 1 },
+        { part: "E", pts: 0.5, k: "« them » (paragraph 3, « Some of them ») refers to :", o: ["the programmes and projects", "the authorities", "the rural areas"], a: 0 },
+        { part: "F", pts: 0.5, k: "Young people are trained ___ digital skills. (to, in, on, for, by)", o: ["to", "in", "on", "for", "by"], a: 1 },
+        { part: "F", pts: 0.5, k: "The success of the plan depends ___ electricity.", o: ["to", "in", "on", "for", "by"], a: 2 },
+        { part: "F", pts: 0.5, k: "Senegal wants to become a tech hub ___ 2034.", o: ["to", "in", "on", "for", "by"], a: 4 },
+        { part: "F", pts: 0.5, k: "Fibre will bring the internet ___ rural villages.", o: ["to", "in", "on", "for", "by"], a: 0 },
+        { part: "G", pts: 0.5, k: "Senegal wants to reduce its ___ (rely) on foreign companies.", t: 1, ok: ["reliance"] },
+        { part: "G", pts: 0.5, k: "Many public services will soon be available ___ (digital).", t: 1, ok: ["digitally"] },
+        { part: "G", pts: 0.5, k: "The plan aims to ___ (strong) the national economy.", t: 1, ok: ["strengthen"] },
+        { part: "G", pts: 0.5, k: "Senegal hopes to become a ___ (technology) leader in Africa.", t: 1, ok: ["technological"] },
+        { part: "H", pts: 0.5, k: "Ngagne : « Have you heard about the New Deal Technologique? » Mbène : « ___ »", o: ["Yes, it's the government's new digital plan.", "No, I'm fine, thank you.", "Yes, I'm a student."], a: 0 },
+        { part: "H", pts: 0.5, k: "Ngagne : « What will it change for us? » Mbène : « ___ »", o: ["It changed yesterday.", "It should improve public services and create jobs.", "I don't like tea."], a: 1 },
+        { part: "H", pts: 0.5, k: "Ngagne : « ___ » Mbène : « By 2034. »", o: ["How much does it cost?", "Who are you?", "When should the goals be reached?"], a: 2 },
+        { part: "H", pts: 0.5, k: "Ngagne : « Do you think it will succeed? » Mbène : « ___ »", o: ["Maybe, if the money is well managed.", "Yes, I do it every day.", "No, it's raining."], a: 0 }
+      ],
+      ecriture: 6,
+      sujetsX: [
+        "The Minister of Education has banned mobile phones in schools. Write him an e-mail (about 200 words) to explain how phones can help students learn.",
+        "Two students disagree about the use of artificial intelligence at school. Write their conversation (about 200 words)."
+      ]
+    },
+    bac2025: {
+      titre: "Bac blanc 2025 : les marchands ambulants",
+      duree: "3 heures conseillées",
+      modele: "Sur le modèle du sujet officiel Bac 2025, LV1, 1er groupe : même thème, mêmes types d'exercices, même barème. Texte et questions écrits par Diisoo.",
+      officiel: { sujet: "https://officedubac.sn/wp-content/uploads/2025/07/anglais-lv1.pdf", corrige: "" },
+      texte: [
+        "Early in the morning, bulldozers arrived in a busy market street of Dakar. Within hours, dozens of wooden stalls were destroyed. The authorities explained that the pavements had to be freed for pedestrians and that the city needed to be cleaner, as part of the national “Zero Waste” programme.",
+        "For the vendors, the shock was terrible. Most of them sell clothes, phones, fruit or food, and the street is their only source of income. “I have three children to feed. Where am I supposed to go now?” asked Fatou, who had sold vegetables at the same spot for twelve years.",
+        "The government says that new places have been prepared for the traders in modern markets. But many vendors complain that these places are too far from their customers and that the rent is too expensive. Others say that they were never informed before the operation.",
+        "The question of compensation divides the two sides. The authorities claim that the vendors occupied the public space illegally and therefore have no right to be paid. Associations of traders reply that they paid daily taxes to the municipality for years.",
+        "Many observers agree that a clean city and decent jobs can go together. They call for dialogue between the state, the city councils and the vendors, so that solutions are negotiated rather than imposed."
+      ],
+      items: [
+        { part: "A", pts: 0.5, k: "Machines used by the authorities (paragraph 1)", t: 1, ok: ["bulldozers", "the bulldozers"] },
+        { part: "A", pts: 0.5, k: "Name of the national programme (paragraph 1)", t: 1, ok: ["zero waste", "the zero waste programme", "zero waste programme"] },
+        { part: "A", pts: 0.5, k: "What Fatou sold (paragraph 2)", t: 1, ok: ["vegetables"] },
+        { part: "A", pts: 0.5, k: "Number of years Fatou spent at the same spot", o: ["two", "twelve", "twenty"], a: 1 },
+        { part: "B", pts: 0.5, k: "Paragraph 1 : sidewalks", t: 1, ok: ["pavements", "the pavements"] },
+        { part: "B", pts: 0.5, k: "Paragraph 2 : money that you earn", t: 1, ok: ["income"] },
+        { part: "B", pts: 0.5, k: "Paragraph 4 : money paid to make up for a loss", t: 1, ok: ["compensation"] },
+        { part: "B", pts: 0.5, k: "Paragraph 5 : decided through discussion", t: 1, ok: ["negotiated"] },
+        { part: "C", pts: 1, k: "Paragraph 4 : English equivalent of « Les commerçants disent qu'ils ont payé des taxes journalières à la mairie pendant des années. »", s: 1, m: "“they paid daily taxes to the municipality for years”" },
+        { part: "D", pts: 1, k: "FALSE : « The vendors were happy with the operation. » Justify.", s: 1, m: "“For the vendors, the shock was terrible.”" },
+        { part: "D", pts: 1, k: "FALSE : « All the vendors were warned before the operation. » Justify.", s: 1, m: "“Others say that they were never informed before the operation.”" },
+        { part: "E", pts: 0.5, k: "« Most of them » (paragraph 2) refers to :", o: ["the vendors", "the authorities", "the pedestrians"], a: 0 },
+        { part: "E", pts: 0.5, k: "« They » (paragraph 5, « They call for dialogue ») refers to :", o: ["the city councils", "many observers", "the traders"], a: 1 },
+        { part: "F", pts: 0.5, k: "The ___ (destroy) of the stalls shocked the vendors.", t: 1, ok: ["destruction"] },
+        { part: "F", pts: 0.5, k: "The vendors felt ___ (help) in front of the bulldozers.", t: 1, ok: ["helpless"] },
+        { part: "F", pts: 0.5, k: "Street trading is an important ___ (economy) activity.", t: 1, ok: ["economic"] },
+        { part: "F", pts: 0.5, k: "The traders asked for a ___ (peace) solution.", t: 1, ok: ["peaceful"] },
+        { part: "G", pts: 0.5, k: "Journalist : « Good morning, madam. Can I ask you a few questions? » Vendor : « ___ »", o: ["I'm sixty years old.", "Yes, of course, go ahead.", "It's very cheap."], a: 1 },
+        { part: "G", pts: 0.5, k: "Journalist : « ___ » Vendor : « I have been selling here for twelve years. »", o: ["How long have you been selling here?", "Where do you live?", "Do you like rice?"], a: 0 },
+        { part: "G", pts: 0.5, k: "Journalist : « What will you do now? » Vendor : « ___ »", o: ["I did it yesterday.", "Yes, I can.", "I don't know. I have nowhere else to go."], a: 2 },
+        { part: "G", pts: 0.5, k: "Journalist : « What do you expect from the authorities? » Vendor : « ___ »", o: ["I expect them to talk with us and find a fair solution.", "I expect it will be sunny.", "Nothing, I'm hungry."], a: 0 },
+        { part: "H", pts: 0.5, k: "The stalls were set up ___ the pavement. (on, from, to, for, in)", o: ["on", "from", "to", "for", "in"], a: 0 },
+        { part: "H", pts: 0.5, k: "Vendors want to stay close ___ their customers.", o: ["on", "from", "to", "for", "in"], a: 2 },
+        { part: "H", pts: 0.5, k: "Fatou has sold vegetables here ___ twelve years.", o: ["on", "from", "to", "for", "in"], a: 3 },
+        { part: "H", pts: 0.5, k: "The new market is far ___ the city centre.", o: ["on", "from", "to", "for", "in"], a: 1 }
+      ],
+      ecriture: 6,
+      sujetsX: [
+        "Write a conversation (about 200 words) between a taxi driver who supports the eviction of street vendors and a vendor who is against it.",
+        "Are you for or against the eviction of street vendors from city streets? Give your arguments (about 200 words)."
+      ]
+    },
+    bac2024: {
+      titre: "Bac blanc 2024 : la route du Nicaragua",
+      duree: "3 heures conseillées",
+      modele: "Sur le modèle du sujet officiel Bac 2024, LV1, 1er groupe : même thème, mêmes types d'exercices, même barème. Texte et questions écrits par Diisoo.",
+      officiel: { sujet: "https://officedubac.sn/wp-content/uploads/2024/07/anglais-lv1-1er-gr-.pdf", corrige: "https://officedubac.sn/wp-content/uploads/2024/07/corrige-ang-lv1-1er-gr.pdf" },
+      texte: [
+        "In recent years, a new migration route has attracted thousands of young Senegalese. Instead of risking their lives in canoes to reach Spain, they fly to Nicaragua, a Central American country that does not ask Senegalese travellers for a visa. From there, they travel north by bus and on foot to the border between Mexico and the United States.",
+        "The journey costs a lot of money, often several million CFA francs. Families sell land, cattle or jewellery to pay for the trip. Some travel agents openly advertise the route on social media, especially TikTok and WhatsApp, and promise an easy passage.",
+        "But the road is far from easy. Migrants cross several countries, pay smugglers at every step and are sometimes robbed or arrested. Many arrive in the United States exhausted and in debt.",
+        "Even after crossing the border, their future is uncertain. They must ask for asylum, and many are sent back home. “I lost everything,” says Modou, a 27-year-old man from Kaolack who was deported after eight months in a detention centre.",
+        "For the authorities, the solution lies at home. They encourage young people to train for jobs in agriculture, fishing and digital services, and they warn families against the promises they see on social media."
+      ],
+      items: [
+        { part: "A", pts: 0.5, k: "Country reached by plane (paragraph 1)", t: 1, ok: ["nicaragua"] },
+        { part: "A", pts: 0.5, k: "Travel document not required there (paragraph 1)", t: 1, ok: ["visa", "a visa"] },
+        { part: "A", pts: 0.5, k: "Social networks used by travel agents (paragraph 2)", o: ["Facebook and Instagram", "TikTok and WhatsApp", "X and YouTube"], a: 1 },
+        { part: "A", pts: 0.5, k: "Final destination of the migrants (paragraph 1)", o: ["Spain", "Mexico", "the United States"], a: 2 },
+        { part: "B", pts: 0.5, k: "Paragraph 1 : long narrow boats", t: 1, ok: ["canoes"] },
+        { part: "B", pts: 0.5, k: "Paragraph 3 : people paid to take migrants across borders illegally", t: 1, ok: ["smugglers"] },
+        { part: "B", pts: 0.5, k: "Paragraph 3 : extremely tired", t: 1, ok: ["exhausted"] },
+        { part: "B", pts: 0.5, k: "Paragraph 4 : sent back to his country by force", t: 1, ok: ["deported"] },
+        { part: "C", pts: 1, k: "Paragraph 2 : English equivalent of « Certaines agences de voyage font ouvertement la publicité de cette route sur les réseaux sociaux. »", s: 1, m: "“Some travel agents openly advertise the route on social media”" },
+        { part: "D", pts: 1, k: "FALSE : « The trip to the United States is cheap. » Justify.", s: 1, m: "“The journey costs a lot of money, often several million CFA francs.”" },
+        { part: "D", pts: 1, k: "FALSE : « Migrants can always stay once they have crossed the border. » Justify.", s: 1, m: "“many are sent back home”" },
+        { part: "E", pts: 0.5, k: "« they » (paragraph 1, « they fly to Nicaragua ») refers to :", o: ["the travel agents", "young Senegalese", "the Spanish"], a: 1 },
+        { part: "E", pts: 0.5, k: "« who » (paragraph 4) refers to :", o: ["Modou", "the authorities", "the smugglers"], a: 0 },
+        { part: "F", pts: 1, k: "Your friend wants to sell his father's land to pay for the trip. Advise him with « should not ».", s: 1, m: "You should not sell your father's land." },
+        { part: "F", pts: 1, k: "Modou regrets leaving Senegal. Express his regret with « wish ».", s: 1, m: "I wish I hadn't left Senegal." },
+        { part: "G", pts: 0.5, k: "Crossing a border without papers is ___ (legal).", t: 1, ok: ["illegal"] },
+        { part: "G", pts: 0.5, k: "A visa is not ___ (require) for Senegalese travellers in Nicaragua.", t: 1, ok: ["required"] },
+        { part: "G", pts: 0.5, k: "The families expressed their ___ (angry) against the travel agents.", t: 1, ok: ["anger"] },
+        { part: "G", pts: 0.5, k: "The flight is ___ (relative) cheap compared with the whole journey.", t: 1, ok: ["relatively"] },
+        { part: "H", pts: 0.5, k: "Son : « Mum, I want to go to America through Nicaragua. » Mother : « ___ »", o: ["Are you serious? It's very dangerous.", "Yes, I'm fifty years old.", "Good morning, my son."], a: 0 },
+        { part: "H", pts: 0.5, k: "Son : « But my friend made it. » Mother : « ___ »", o: ["Your friend is very tall.", "Many others lost everything on the road.", "Let's eat now."], a: 1 },
+        { part: "H", pts: 0.5, k: "Son : « ___ » Mother : « You could train in solar energy here in Thiès. »", o: ["Where is my phone?", "How old are you?", "So what can I do here?"], a: 2 },
+        { part: "H", pts: 0.5, k: "Son : « Thank you, Mum. I'll think about it. » Mother : « ___ »", o: ["That's all I ask, my son.", "It's eight o'clock.", "No, I don't."], a: 0 }
+      ],
+      ecriture: 6,
+      sujetsX: [
+        "Your cousin plans to travel illegally to the United States. Write the conversation in which you persuade him not to go (about 200 words).",
+        "Why do so many young Senegalese want to emigrate at any cost? Give the causes, the consequences and some solutions (about 200 words)."
+      ]
+    }
+  };
+  for (var _k in BAC_MODELES) BLANCS[_k] = BAC_MODELES[_k];
+
   /* ---------------- Fautes (sur le téléphone) ---------------- */
   var LSF = "diisoo_sn_fautes";
   function fautes() { try { return JSON.parse(localStorage.getItem(LSF) || "[]"); } catch (e) { return []; } }
@@ -311,7 +450,7 @@
     bouton(w, "1. Comprendre", "Format des épreuves et méthode", comprendre);
     bouton(w, "2. Mon niveau", "Test de 10 questions", function () { quiz("Mon niveau", NIVEAU, true); });
     bouton(w, "3. S'entraîner", "Écoute, lecture, langue, écriture, oral", entrainer);
-    bouton(w, "4. Me tester", "Examen blanc BFEM ou Bac" + (n ? " · " + n + " faute(s) à revoir" : ""), tester, "sn-p");
+    bouton(w, "4. Me tester", "Examens blancs BFEM et Bac (2024 à 2026)" + (n ? " · " + n + " faute(s) à revoir" : ""), tester, "sn-p");
     w.appendChild(el("p", "sn-note", "Textes et exercices écrits par Diisoo pour s'entraîner. Ce ne sont pas des sujets officiels."));
   }
 
@@ -471,6 +610,11 @@
     ecran("Me tester", null, tester);
     bouton(w, "🎓 Bac blanc", BLANCS.bac.titre.replace("Bac blanc : ", "") + " · " + BLANCS.bac.duree, function () { blanc("bac"); }, "sn-p");
     bouton(w, "📘 BFEM blanc", BLANCS.bfem.titre.replace("BFEM blanc : ", "") + " · " + BLANCS.bfem.duree, function () { blanc("bfem"); }, "sn-p");
+    w.appendChild(el("h3", null, "Sur le modèle des sujets officiels"));
+    ["bac2026", "bac2025", "bac2024"].forEach(function (c) {
+      var B = BLANCS[c];
+      bouton(w, "🎓 " + esc(B.titre.split(" : ")[0]), B.titre.split(" : ")[1] + " · même format que le sujet officiel", function () { blanc(c); });
+    });
     var n = fautes().length;
     bouton(w, "📝 Mes fautes", n ? n + " question(s) à revoir" : "Aucune faute gardée pour l'instant", mesFautes);
   }
@@ -492,8 +636,16 @@
   function blanc(cle) {
     var B = BLANCS[cle];
     var etat = exercice(B.titre, B.texte, B.items, null);
+    if (B.modele) {
+      var info = el("div", "sn-box");
+      info.appendChild(el("p", "sn-note", esc(B.modele)));
+      var liens = '<a href="' + esc(B.officiel.sujet) + '" target="_blank" rel="noopener" style="color:#F0906B">Sujet officiel (PDF)</a>';
+      if (B.officiel.corrige) liens += ' · <a href="' + esc(B.officiel.corrige) + '" target="_blank" rel="noopener" style="color:#F0906B">Corrigé officiel</a>';
+      info.appendChild(el("p", null, liens));
+      w.insertBefore(info, w.children[1] || null);
+    }
     w.appendChild(el("h3", null, "Writing (" + B.ecriture + " points) : choisis un sujet"));
-    B.sujets.forEach(function (i) { w.appendChild(el("div", "sn-box", "<p>" + esc(ECRITURE.sujets[i].x) + "</p>")); });
+    (B.sujetsX || B.sujets.map(function (i) { return ECRITURE.sujets[i].x; })).forEach(function (x) { w.appendChild(el("div", "sn-box", "<p>" + esc(x) + "</p>")); });
     var ta = el("textarea"); ta.rows = 8; ta.placeholder = "Écris ton texte ici (il reste sur ton téléphone)."; w.appendChild(ta);
     var cpt = el("div", "sn-note", "0 mot"); w.appendChild(cpt);
     ta.addEventListener("input", function () { var n = (ta.value.match(/\S+/g) || []).length; cpt.textContent = n + " mot" + (n > 1 ? "s" : ""); });
