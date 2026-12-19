@@ -24,7 +24,7 @@
     ".ds button{font-family:inherit;margin:0;cursor:pointer}" +
     ".ds-hello{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
     ".ds-hello>div:first-child{min-width:0;flex:1 1 auto}.ds-hello b{display:block;font-size:17px;line-height:1.15;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-hello small{display:block;font-size:11px;color:#C9BFA8;font-weight:700;letter-spacing:.02em}" +
-    ".ds-pill{display:flex;gap:5px;flex:none}.ds-pill span,.ds-pill button{font-size:11px;font-weight:700;color:#A69C86;padding:4px 8px;border-radius:999px;border:1px solid #25304F;white-space:nowrap;background:none}" +
+    ".ds-pill{display:flex;gap:5px;flex:none}.ds-pill button{position:relative}.ds-pill button::after{content:\"\";position:absolute;left:-4px;right:-4px;top:-9px;bottom:-9px}.ds-pill span,.ds-pill button{min-height:0;font-size:11px;font-weight:700;color:#A69C86;padding:4px 8px;border-radius:999px;border:1px solid #25304F;white-space:nowrap;background:none}" +
     ".ds-pill button.ds-rang{color:#F3A94E;border-color:rgba(243,169,78,.45);background:rgba(243,169,78,.08);font-weight:800}" +
     ".ds-go{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;border:0;border-radius:18px;padding:10px 14px;background:linear-gradient(135deg,#E1693F,#F3A94E);color:#1A0F06;text-align:left}" +
     ".ds-go i{width:42px;height:42px;flex:none;border-radius:999px;background:#0B0F1C;color:#F6F1E7;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px}" +
@@ -53,7 +53,7 @@
     ".ds-bar{display:block;height:4px;border-radius:4px;background:#2A3450;overflow:hidden}.ds-bar>span{display:block;height:4px;background:#F3A94E}" +
     ".ds-st{min-height:50px!important;padding:6px 10px!important;gap:5px!important;border-color:#2F7D55;background:#10261A}.ds-st.cur{border-color:#F3A94E;background:#241D0C;box-shadow:0 0 0 1px rgba(243,169,78,.55)}.ds-st.ok{border-color:#2F7D55;background:#123222}.ds-st b{flex-direction:row!important;align-items:center!important;gap:8px!important;font-size:14px!important}.ds-st b u{font-size:17px!important}.ds-st .ds-bar,.ds-st .ds-bar>span{height:4px!important}.ds-st .ds-bar>span{background:#1FB46A}.ds-st.cur .ds-bar>span{background:#F3A94E}" +
     "@media (max-height:700px){.ds-en .ds-path{display:none}.ds-en .ds-g{grid-auto-rows:minmax(44px,1fr)}.ds-en .ds-st{min-height:44px!important;padding:4px 10px!important}.ds-en .ds-all{min-height:42px}}" +
-    "@media (max-width:420px){.ds-pill>span:nth-of-type(2){display:none}}" +
+    "@media (max-width:420px){.ds-pill>span:nth-of-type(1){display:none}}" +
     "#ds-panel.ds .ds-t.ds-t4{justify-content:center!important;gap:4px!important;padding:8px 10px!important;min-height:56px!important}" +
     "#ds-panel.ds .ds-t.ds-t4 b{flex-direction:row!important;align-items:center!important;gap:7px!important;font-size:14px!important;white-space:nowrap}" +
     "#ds-panel.ds .ds-t.ds-t4 b u{font-size:20px!important;line-height:1!important;flex-shrink:0}" +
@@ -194,7 +194,7 @@
     } catch (e) {}
     var html =
       '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
-      '<div class="ds-pill"><button type="button" class="ds-rang" data-a="rang" aria-label="' + (EN ? "Weekly ranking" : "Classement de la semaine") + '">' + rangTxt + '</button><span>' + esc(serie) + '</span>' + (niveau ? '<span>' + esc(niveau) + '</span>' : "") + '</div></div>' +
+      '<div class="ds-pill"><button type="button" class="ds-rang" data-a="rang" aria-label="' + (EN ? "Weekly ranking" : "Classement de la semaine") + '">' + rangTxt + '</button><button type="button" class="ds-serie" data-a="serie" aria-label="' + (EN ? "What is my streak?" : "C'est quoi ma série ?") + '">' + esc(serie) + '</button>' + (niveau ? '<span>' + esc(niveau) + '</span>' : "") + '</div></div>' +
       '<button type="button" class="ds-go" data-a="suite"><i>▶</i><span><small>' + (debut && fait === 0 ? T.debut : T.suite) + '</small><b>' + esc(suite.titre) + '</b><em>' + T.nom + ' · ' + T.etape + rang + T.sur + ici.length + ' · ' + esc(nomNiv) + '</em></span></button>' +
       '<div class="ds-path"><p>' + T.chemin + ' <span>' + fait + ' / ' + ici.length + T.etapes + '</span></p><div class="ds-seg">' + seg + '</div></div>' +
       '<button type="button" class="ds-chip" data-a="dis" style="width:100%">🎙️ <span>' + T.dis + '</span></button>' +
@@ -214,6 +214,24 @@
     document.body.classList.add("ds-on");
   }
 
+  function aideSerie() {
+    var gel = /\u2744/.test(txt("streak-counter")), en = enAnglais(), ex = $("ds-aide");
+    if (ex) ex.remove();
+    var T = en
+      ? ["\uD83D\uDD25 Your streak", "Every day you come to Diisoo, your streak grows by one day.", gel ? "\u2744\uFE0F Your grace day is ready: if you miss one day, it saves your streak. It comes back 7 days after it was used." : "Your grace day was used. It comes back 7 days later.", "OK"]
+      : ["\uD83D\uDD25 Ta série", "Chaque jour où tu viens sur Diisoo, ta série grandit d'un jour.", gel ? "\u2744\uFE0F Ton jour de grâce est prêt : si tu rates un jour, il sauve ta série. Il revient 7 jours après avoir servi." : "Ton jour de grâce a servi. Il revient 7 jours après.", "OK"];
+    var d = document.createElement("div"); d.id = "ds-aide"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
+    d.style.cssText = "position:fixed;left:0;right:0;top:0;bottom:0;z-index:2147482000;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,8,16,.72);padding:0 12px calc(12px + env(safe-area-inset-bottom))";
+    d.innerHTML = '<div style="width:100%;max-width:420px;background:#141A2B;border:1px solid #25304F;border-radius:18px;padding:18px 16px;color:#F6F1E7;text-align:left">' +
+      '<b style="display:block;font-size:17px;margin-bottom:10px">' + T[0] + '</b>' +
+      '<p style="margin:0 0 8px;font-size:14px;line-height:1.45">' + T[1] + '</p>' +
+      '<p style="margin:0 0 14px;font-size:14px;line-height:1.45;color:#C9BFA8">' + T[2] + '</p>' +
+      '<button type="button" id="ds-aide-ok" style="width:100%;min-height:46px;border:0;border-radius:14px;background:#F3A94E;color:#1A1204;font-size:15px;font-weight:800">' + T[3] + '</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) { if (e.target === d || e.target.id === "ds-aide-ok") d.remove(); });
+    try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "serie_aide", gel ? "gel" : "sans_gel"); } catch (e) {}
+  }
+
   document.addEventListener("click", function (ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest("#ds-panel [data-a]") : null; if (!b) return;
     var a = b.getAttribute("data-a");
@@ -227,6 +245,7 @@
     else if (a === "ex") appeler("startTestSimulation");
     else if (a === "plus") appeler("openPremium");
     else if (a === "pack") { appeler("openPremium"); setTimeout(function () { try { var h = Array.prototype.filter.call(document.querySelectorAll("#screen-premium *"), function (e) { return !e.children.length && /Diisoo Pro/.test(e.textContent); })[0]; if (h) h.scrollIntoView({ block: "center" }); } catch (e) {} }, 450); }
+    else if (a === "serie") aideSerie();
     else if (a === "rang") { try { window.DiisooLigue.ouvrir(); } catch (e) {} }
     else if (/^tk[0-2]$/.test(a)) { try { var o = $("dii-auj").querySelectorAll("button")[+a.slice(2)]; if (o) o.click(); } catch (e) {} }
   });
