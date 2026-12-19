@@ -4,7 +4,11 @@
  * Textes et exercices écrits par Diisoo (aucun sujet officiel recopié).
  * Ouvert à tous depuis le 19 déc. 2026 (décision de Babacar) : bouton toujours visible dans le hub Examens. ?examsn=0 le retire pour la session. Ouverture directe : window.DiisooExamensSenegal.ouvrir().
  * « Mes fautes » : les réponses fausses sont gardées sur le téléphone (localStorage diisoo_sn_fautes). Aucune IA ici.
- * GRATUIT POUR TOUT LE MONDE (décision de Babacar, 19 déc. 2026) : examens nationaux (Bac, BFEM, concours) hors Diisoo Pro. Ne jamais ajouter de verrou aAcces("premium") ici. */
+ * GRATUIT / DIISOO PRO (plan validé par Babacar le 19 déc. 2026 au soir, remplace la gratuité totale du matin) :
+ *   gratuit = 1 examen blanc par examen (Bac blanc et BFEM blanc) et 20 questions d'entraînement par jour ;
+ *   Diisoo Pro = tous les examens blancs, questions sans limite, « Mes fautes ».
+ *   Décidé par aAcces("premium") : tout reste ouvert pendant la période gratuite du site (jusqu'au 1er janvier 2027).
+ *   Aperçu de la version gratuite : ?gratuit=1 (voir aAcces dans index.html), ?gratuit=0 pour revenir. */
 (function () {
   "use strict";
   if (window.DiisooExamensSenegal) return;
@@ -393,9 +397,30 @@
   }
   function oublierFaute(enonce) { try { localStorage.setItem(LSF, JSON.stringify(fautes().filter(function (x) { return x.k !== enonce; }))); } catch (e) {} }
 
+  /* ---------------- Gratuit / Diisoo Pro ---------------- */
+  var MAX_JOUR = 20, LSQ = "diisoo_sn_jour";
+  function pro() { try { return typeof aAcces !== "function" || aAcces("premium"); } catch (e) { return true; } }
+  function aujourdhui() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function faitsJour() { try { var q = JSON.parse(localStorage.getItem(LSQ) || "{}"); return q.d === aujourdhui() ? q.n || 0 : 0; } catch (e) { return 0; } }
+  function compterJour() { try { localStorage.setItem(LSQ, JSON.stringify({ d: aujourdhui(), n: faitsJour() + 1 })); } catch (e) {} }
+  function offre() { try { fermer(); if (typeof openPremium === "function") openPremium(); } catch (e) {} }
+  /* Bloc « Réservé à Diisoo Pro » ; texte : pourquoi c'est fermé. */
+  function boitePro(parent, texte) {
+    var b = el("button", "sn-box sn-pro"); b.type = "button";
+    b.innerHTML = "<b>⭐ Réservé à Diisoo Pro</b><p>" + esc(texte) + "</p><p class='sn-note'>Dès 2 500 F. Appuie pour voir les offres.</p>";
+    b.onclick = offre; parent.appendChild(b); return b;
+  }
+  /* Une question d'entraînement de plus ? Le jour où les 20 sont faites, le bloc Pro remplace la question. */
+  function peutRepondre(box, libre) {
+    if (libre || pro() || faitsJour() < MAX_JOUR) return true;
+    if (!box.querySelector(".sn-pro")) boitePro(box, "Tu as fait tes " + MAX_JOUR + " questions gratuites d'aujourd'hui. Reviens demain, ou passe à Diisoo Pro pour t'entraîner sans limite.");
+    return false;
+  }
+
   /* ---------------- Interface ---------------- */
   var CSS =
     "#sn-ov{position:fixed;inset:0;z-index:99999;background:#0B0F1C;color:#F6F1E7;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(14px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));font-family:inherit}" +
+    "#sn-ov .sn-pro{display:block;width:100%;text-align:left;border-color:#C99CEA;color:#F6F1E7}#sn-ov .sn-pro p{margin:4px 0 0}" +
     "#sn-ov .sn-w{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}" +
     "#sn-ov h2{font-size:20px;font-weight:800;margin:0}#sn-ov h3{font-size:15px;font-weight:800;margin:6px 0 0;color:#F0906B}" +
     "#sn-ov p{margin:0;font-size:14px;line-height:1.45;color:#C9BFA8}" +
@@ -445,7 +470,7 @@
   }
 
   function accueil() {
-    ecran("Examens au Sénégal", "Anglais du BFEM et du Bac : comprendre, se tester, s'entraîner. Gratuit pour tout le monde.", accueil);
+    ecran("Examens au Sénégal", "Anglais du BFEM et du Bac : comprendre, se tester, s'entraîner.", accueil);
     var n = fautes().length;
     bouton(w, "1. Comprendre", "Format des épreuves et méthode", comprendre);
     bouton(w, "2. Mon niveau", "Test de 10 questions", function () { quiz("Mon niveau", NIVEAU, true); });
@@ -488,9 +513,9 @@
   }
 
   /* Un item à choix, texte libre ou auto-évaluation. rapport(score sur 1) appelé une seule fois. */
-  function item(parent, it, num, rapport) {
+  function item(parent, it, num, rapport, libre) {
     var b = el("div", "sn-box"), fini = false;
-    function fin(v, donne, juste) { if (fini) return; fini = true; var lib = it.lib || it.k; if (v < 1 && lib) noterFaute(lib, donne, juste); else if (lib) oublierFaute(lib); if (rapport) rapport(v); }
+    function fin(v, donne, juste) { if (fini) return; fini = true; if (!libre && !pro()) compterJour(); var lib = it.lib || it.k; if (v < 1 && lib) noterFaute(lib, donne, juste); else if (lib) oublierFaute(lib); if (rapport) rapport(v); }
     b.appendChild(el("div", null, (it.part ? '<span class="sn-tag">' + esc(it.part) + "</span> " : "") + "<b>" + (num ? num + ". " : "") + esc(it.k) + "</b>"));
     var why = el("div", "sn-why");
     if (it.o) {
@@ -498,7 +523,7 @@
       it.o.forEach(function (txt, i) {
         var x = el("button", null, esc(txt)); x.type = "button";
         x.onclick = function () {
-          if (fini) return;
+          if (fini || !peutRepondre(b, libre)) return;
           o.querySelectorAll("button")[it.a].classList.add("sn-ok");
           if (i !== it.a) x.classList.add("sn-ko");
           if (it.why) why.textContent = it.why;
@@ -511,7 +536,7 @@
       var inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "off"); b.appendChild(inp);
       var v = el("button", null, "Vérifier"); v.type = "button";
       v.onclick = function () {
-        if (fini) return;
+        if (fini || !peutRepondre(b, libre)) return;
         var r = norm(inp.value), ok = it.ok.some(function (a) { return norm(a) === r; });
         inp.classList.add(ok ? "sn-ok" : "sn-ko"); why.textContent = ok ? "Juste." : "Réponse attendue : " + it.ok[0];
         fin(ok ? 1 : 0, inp.value, it.ok[0]);
@@ -521,6 +546,7 @@
       var ta = el("textarea"); ta.rows = 2; b.appendChild(ta);
       var voir = el("button", null, "Voir la réponse"); voir.type = "button";
       voir.onclick = function () {
+        if (!peutRepondre(b, libre)) return;
         voir.remove(); why.innerHTML = "Réponse modèle : <b>" + esc(it.m) + "</b><br>Ta réponse est-elle juste ?";
         var o2 = el("div", "sn-o"), oui = el("button", null, "Oui"), non = el("button", null, "Non");
         oui.type = non.type = "button";
@@ -611,23 +637,25 @@
     bouton(w, "🎓 Bac blanc", BLANCS.bac.titre.replace("Bac blanc : ", "") + " · " + BLANCS.bac.duree, function () { blanc("bac"); }, "sn-p");
     bouton(w, "📘 BFEM blanc", BLANCS.bfem.titre.replace("BFEM blanc : ", "") + " · " + BLANCS.bfem.duree, function () { blanc("bfem"); }, "sn-p");
     w.appendChild(el("h3", null, "Sur le modèle des sujets officiels"));
+    var p = pro();
     ["bac2026", "bac2025", "bac2024"].forEach(function (c) {
       var B = BLANCS[c];
-      bouton(w, "🎓 " + esc(B.titre.split(" : ")[0]), B.titre.split(" : ")[1] + " · même format que le sujet officiel", function () { blanc(c); });
+      bouton(w, (p ? "🎓 " : "⭐ ") + esc(B.titre.split(" : ")[0]), B.titre.split(" : ")[1] + " · " + (p ? "même format que le sujet officiel" : "réservé à Diisoo Pro"), p ? function () { blanc(c); } : offre);
     });
     var n = fautes().length;
-    bouton(w, "📝 Mes fautes", n ? n + " question(s) à revoir" : "Aucune faute gardée pour l'instant", mesFautes);
+    bouton(w, (p ? "📝 " : "⭐ ") + "Mes fautes", !p ? "Réservé à Diisoo Pro" : n ? n + " question(s) à revoir" : "Aucune faute gardée pour l'instant", p ? mesFautes : offre);
+    if (!p) w.appendChild(el("p", "sn-note", "Gratuit : 1 Bac blanc, 1 BFEM blanc et " + MAX_JOUR + " questions d'entraînement par jour. Diisoo Pro débloque tout le reste."));
   }
 
-  function exercice(titre, paras, items, fini) {
-    ecran(titre, null, function () { exercice(titre, paras, items, fini); });
+  function exercice(titre, paras, items, fini, libre) {
+    ecran(titre, null, function () { exercice(titre, paras, items, fini, libre); });
     var t = el("div", "sn-txt");
     paras.forEach(function (p, i) { t.appendChild(el("p", null, "<b>" + (i + 1) + ".</b> " + esc(p))); });
     w.appendChild(t);
     var total = 0, score = 0, faits = 0;
     items.forEach(function (it) { total += it.pts || 1; });
     items.forEach(function (it, i) {
-      item(w, it, i + 1, function (v) { score += v * (it.pts || 1); faits++; if (faits === items.length && fini) fini(score, total); });
+      item(w, it, i + 1, function (v) { score += v * (it.pts || 1); faits++; if (faits === items.length && fini) fini(score, total); }, libre);
     });
     if (!fini) w.appendChild(el("p", "sn-note", "Tes réponses fausses vont dans « Mes fautes » (Me tester)."));
     return function () { return { score: score, total: total, faits: faits }; };
@@ -635,7 +663,7 @@
 
   function blanc(cle) {
     var B = BLANCS[cle];
-    var etat = exercice(B.titre, B.texte, B.items, null);
+    var etat = exercice(B.titre, B.texte, B.items, null, true);
     if (B.modele) {
       var info = el("div", "sn-box");
       info.appendChild(el("p", "sn-note", esc(B.modele)));

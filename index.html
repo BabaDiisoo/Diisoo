@@ -243,7 +243,7 @@
 <script src="diisoo-mode-test.js?v=3" defer></script>
 <script src="diisoo-corrige-moi.js?v=6" defer></script>
 <script src="diisoo-examen-ia.js?v=5" defer></script>
-<script src="diisoo-examens-senegal.js?v=4" defer></script>
+<script src="diisoo-examens-senegal.js?v=5" defer></script>
 <script src="diisoo-business-senegal.js?v=1" defer></script>
 <script src="diisoo-images.js" defer></script>
     <!-- Tailwind compile une fois (plus de CDN) -->
@@ -1862,8 +1862,17 @@ async function majStatutAcces() {
     } catch (e) {}
     return lireAcces();
 }
-function aAcces(type) { return enPeriodeTest() || !!lireAcces()[type]; }
-const IELTS_TESTS_GRATUITS = 3; /* nombre de tests IELTS gratuits ; mettre 0 pour tout verrouiller */
+/* Aperçu de la version gratuite (pour Babacar) : ?gratuit=1 fait comme si l'élève n'avait pas Diisoo Pro, pendant la session ; ?gratuit=0 revient à la normale. */
+function apercuGratuit() {
+    try {
+        const g = new URLSearchParams(location.search).get("gratuit");
+        if (g === "1") sessionStorage.setItem("diisoo_apercu_gratuit", "1");
+        if (g === "0") sessionStorage.removeItem("diisoo_apercu_gratuit");
+        return sessionStorage.getItem("diisoo_apercu_gratuit") === "1";
+    } catch (e) { return false; }
+}
+function aAcces(type) { if (apercuGratuit()) return false; return enPeriodeTest() || !!lireAcces()[type]; }
+const IELTS_TESTS_GRATUITS = 1; /* nombre de tests IELTS gratuits (plan du 19 déc. 2026 : 1 examen blanc gratuit par examen) ; mettre 0 pour tout verrouiller */
 function verrouBiz(mod, v, i) {
     if (aAcces("commercants") || aAcces("premium") || v.niveau === "debutant") return null;
     if (!(i === 0 || mod.vocab[i - 1].niveau !== v.niveau)) return "";
