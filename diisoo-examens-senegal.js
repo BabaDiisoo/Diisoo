@@ -3,7 +3,8 @@
  * Formats : Bac d'après les sujets officiels de l'Office du Bac (LV1 2026, LV2 2025) ; BFEM d'après d'anciens sujets (2003, 2004), à confirmer.
  * Textes et exercices écrits par Diisoo (aucun sujet officiel recopié).
  * Phase de test : le bouton n'apparaît dans le hub Examens qu'avec ?examsn=1 (gardé pour la session). Ouverture directe : window.DiisooExamensSenegal.ouvrir().
- * « Mes fautes » : les réponses fausses sont gardées sur le téléphone (localStorage diisoo_sn_fautes). Aucune IA ici. */
+ * « Mes fautes » : les réponses fausses sont gardées sur le téléphone (localStorage diisoo_sn_fautes). Aucune IA ici.
+ * GRATUIT POUR TOUT LE MONDE (décision de Babacar, 19 déc. 2026) : examens nationaux (Bac, BFEM, concours) hors Diisoo Pro. Ne jamais ajouter de verrou aAcces("premium") ici. */
 (function () {
   "use strict";
   if (window.DiisooExamensSenegal) return;
@@ -36,21 +37,21 @@
     },
     bfem: {
       titre: "BFEM : épreuve d'anglais",
-      source: "Format habituel vu sur d'anciens sujets (2003 et 2004). Il a pu changer : demande confirmation à ton professeur.",
+      source: "Format vu sur les sujets du BFEM depuis 2009 (avant, en 2003 et 2004 : 8, 7 et 5 points). Le texte officiel de 2016 sur le format n'a pas pu être lu.",
       lignes: [
         ["Durée", "2 heures (écrit, coefficient 2)"],
-        ["Note", "sur 20 : Compréhension 8, Langue 7, Écriture 5"],
-        ["Écriture", "environ 100 mots (10 lignes)"],
+        ["Note", "sur 20 : Compréhension 8, Langue 6, Écriture 6"],
+        ["Écriture", "80 à 120 mots, un sujet au choix"],
         ["Oral", "il existe aussi un oral d'anglais (coefficient 1)"]
       ],
       parties: [
         { nom: "I. Reading comprehension (8 points)", ex: [
           "Vrai ou faux avec justification tirée du texte.",
           "Questions sur le texte, choix d'un titre, sens des mots."] },
-        { nom: "II. Linguistic competence (7 points)", ex: [
+        { nom: "II. Linguistic competence (6 points)", ex: [
           "Bonne forme du verbe, pronoms relatifs (who, which, where...), prépositions.",
           "Transformer ou corriger une phrase."] },
-        { nom: "III. Writing (5 points)", ex: [
+        { nom: "III. Writing (6 points)", ex: [
           "Un sujet au choix : décrire, raconter, écrire une lettre ou un dialogue."] }
       ]
     }
@@ -150,8 +151,8 @@
       { niv: "Bac", x: "Your little brother has just got his first phone. Write him an e-mail (about 200 words) to explain how to use mobile money safely." },
       { niv: "Bac", x: "Write a conversation (about 200 words) between a shopkeeper who only accepts cash and a customer who wants to pay by phone." },
       { niv: "Bac", x: "You are the head of your school's environment club. Write the speech you will give to convince students to keep the school clean." },
-      { niv: "BFEM", x: "Describe a project you would like to start in your school (about 100 words)." },
-      { niv: "BFEM", x: "Write a letter to a pen friend in Ghana to present your town (about 100 words)." }
+      { niv: "BFEM", x: "Describe a project you would like to start in your school (80 to 120 words)." },
+      { niv: "BFEM", x: "Write a letter to a pen friend in Ghana to present your town (80 to 120 words)." }
     ],
     criteres: ["Présentation (salutation, paragraphes, formule finale)", "J'ai bien répondu au sujet demandé", "Mes idées s'enchaînent (first, then, however, finally)", "Mes idées sont utiles et précises", "Mes verbes et mon orthographe sont relus", "J'ai au moins une idée personnelle"],
     modele: {
@@ -234,10 +235,9 @@
         { part: "Verbes", pts: 1, k: "Next year, we ___ (sell) more vegetables.", o: ["sold", "will sell", "sells"], a: 1 },
         { part: "Relatifs", pts: 1, k: "Mr Diouf is the teacher ___ created the garden.", o: ["who", "which", "where"], a: 0 },
         { part: "Relatifs", pts: 1, k: "This is the garden ___ we planted mint.", o: ["who", "which", "where"], a: 2 },
-        { part: "Prépositions", pts: 1, k: "The garden is ___ our classroom.", o: ["behind", "on", "at"], a: 0 },
-        { part: "Prépositions", pts: 1, k: "We work in the garden ___ Wednesday afternoon.", o: ["in", "on", "at"], a: 1 }
+        { part: "Prépositions", pts: 1, k: "The garden is ___ our classroom.", o: ["behind", "on", "at"], a: 0 }
       ],
-      ecriture: 5,
+      ecriture: 6,
       sujets: [3, 4]
     }
   };
@@ -306,7 +306,7 @@
   }
 
   function accueil() {
-    ecran("Examens au Sénégal", "Anglais du BFEM et du Bac : comprendre, se tester, s'entraîner.", accueil);
+    ecran("Examens au Sénégal", "Anglais du BFEM et du Bac : comprendre, se tester, s'entraîner. Gratuit pour tout le monde.", accueil);
     var n = fautes().length;
     bouton(w, "1. Comprendre", "Format des épreuves et méthode", comprendre);
     bouton(w, "2. Mon niveau", "Test de 10 questions", function () { quiz("Mon niveau", NIVEAU, true); });
@@ -318,7 +318,7 @@
   function comprendre() {
     ecran("Comprendre", null, comprendre);
     bouton(w, "🎓 Le Bac", "3 h · Lecture 8 · Langue 6 · Écriture 6", function () { format("bac"); });
-    bouton(w, "📘 Le BFEM", "2 h · Compréhension 8 · Langue 7 · Écriture 5", function () { format("bfem"); });
+    bouton(w, "📘 Le BFEM", "2 h · Compréhension 8 · Langue 6 · Écriture 6", function () { format("bfem"); });
     bouton(w, "🧭 La méthode", "6 conseils pour gagner des points", methode);
   }
   function format(cle) {

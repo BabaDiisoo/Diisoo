@@ -1,4 +1,8 @@
-const VERSION = "diisoo-cache-v476";
+<<<<<<< HEAD
+const VERSION = "diisoo-cache-v478";
+=======
+const VERSION = "diisoo-cache-v478";
+>>>>>>> origin/main
 /* Liste allégée : ne pas y ajouter les fichiers déjà regroupés dans diisoo-b1.js à b6.js, sinon le téléphone les télécharge deux fois. */
 const SHELL = [
   "./",
@@ -99,7 +103,7 @@ function liste() {
    tant que la nouvelle version n'est pas complete (voir plus bas). */
 async function versionPrecedente() {
   try {
-    const ks = (await caches.keys()).filter((k) => /^diisoo-cache-v476\d+$/.test(k) && k !== VERSION);
+    const ks = (await caches.keys()).filter((k) => /^diisoo-cache-v478\d+$/.test(k) && k !== VERSION);
     ks.sort((a, b) => parseInt(b.slice(14), 10) - parseInt(a.slice(14), 10));
     return ks.length ? await caches.open(ks[0]) : null;
   } catch (x) { return null; }
