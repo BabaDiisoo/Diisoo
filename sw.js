@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 const VERSION = "diisoo-cache-v478";
-=======
-const VERSION = "diisoo-cache-v478";
->>>>>>> origin/main
 /* Liste allégée : ne pas y ajouter les fichiers déjà regroupés dans diisoo-b1.js à b6.js, sinon le téléphone les télécharge deux fois. */
 const SHELL = [
   "./",
