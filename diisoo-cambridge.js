@@ -209,7 +209,7 @@
     });
     if (!ta) return;
     h.setAttribute("data-cb", "1");
-    var nm = ta.querySelector(".xh-n"); if (nm) nm.innerHTML = "Cambridge<small>A2 · B1 · B2 First</small>";
+    var nm = ta.querySelector(".xh-n"); if (nm) nm.innerHTML = "Cambridge<small>Certificat A2 à B2</small>";
     var ic = ta.querySelector(".xh-i"); if (ic) ic.textContent = "📘";
     ta.addEventListener("click", function (ev) { ev.stopImmediatePropagation(); ev.preventDefault(); choix(); }, true);
     if (tb && tb.parentNode) tb.parentNode.removeChild(tb);

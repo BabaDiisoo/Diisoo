@@ -29,11 +29,12 @@
     "#xh-hub .xh-d{font-size:12px;color:#8C8064;text-align:center;line-height:1.35;margin-top:2px}";
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
 
+  /* Sous-titres au même format (19 déc. 2026) : à quoi sert l'examen, en 2 ou 3 mots */
   var EX = [
-    ["ielts", "🇬🇧", "IELTS", ""], ["toefl", "🎓", "TOEFL", "Écoute + micro"],
-    ["toeic", "💼", "TOEIC", "Speaking"], ["duolingo", "🦉", "Duolingo", "English Test"],
+    ["ielts", "🇬🇧", "IELTS", "Études et travail"], ["toefl", "🎓", "TOEFL", "Études aux États-Unis"],
+    ["toeic", "💼", "TOEIC", "Travail en entreprise"], ["duolingo", "🦉", "Duolingo", "Admission en ligne"],
     ["cambridge_a2", "📘", "Cambridge A2", "Key"], ["cambridge_b1", "📗", "Cambridge B1", "Preliminary"],
-    ["pte", "🧪", "PTE", "Academic"], ["business", "🎯", "Business", "Simulation pro"]
+    ["pte", "🧪", "PTE", "Études et visa"], ["business", "🎯", "Business", "Simulation pro"]
   ];
   function ouv(k) { try { window.DiisooExams2.ouvrir(k); } catch (e) { console.warn("[diisoo] hub", e); } }
   function btn(cls, ic, nm, sm, fn) {
@@ -61,7 +62,7 @@
     EX.forEach(function (e) {
       if (e[0] === "business") return;
       if (e[0] === "ielts") {
-        g.appendChild(btn("", "🇬🇧", "IELTS", "Academic et General", function () { ouv("ielts"); }));
+        g.appendChild(btn("", "🇬🇧", "IELTS", "Études et travail", function () { ouv("ielts"); }));
         g.appendChild(btn("xh-ls", "🏠", "IELTS Life Skills", "Visa familial", function () { ouv("ielts"); }));
         return;
       }

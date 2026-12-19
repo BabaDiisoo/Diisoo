@@ -60,6 +60,7 @@
     "#ds-panel.ds .ds-t.ds-t4 .ds-bar.vide{visibility:hidden}" +
     "@media (max-height:620px){#ds-panel.ds .ds-t.ds-t4{min-height:0!important;padding:5px 10px!important;gap:3px!important}#ds-panel.ds .ds-t.ds-t4 .ds-bar.vide{display:none}}" +
     ".ds-all{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;border:0;background:#0E8A4A;color:#fff;font-size:15px;font-weight:800;box-shadow:0 2px 0 #086b39}.ds-all .dflag{font-size:20px}" +
+    ".ds-t .ds-sub{display:block;margin-top:2px;font-size:11.5px;font-weight:600;line-height:1.25;color:#A69C86;text-align:left}" +
     ".ds-duo{display:flex;gap:8px;width:100%}.ds-duo>button{flex:1 1 0;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:6px 12px;white-space:nowrap}" +
     ".ds-fautes{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:8px 12px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;font-size:14px;font-weight:800}.ds-fautes small{font-size:12px;font-weight:700;color:#A69C86}" +
     ".ds-plus{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid #6B5A2A;background:#241D0C;color:#F3C77A;font-size:12px;font-weight:800;text-align:left}" +
@@ -183,10 +184,10 @@
     var tuiles = EN
       ? autres.map(function (t, k) { var av = part(t, vu); return '<button type="button" class="ds-t ds-st' + (av >= 1 ? " ok" : "") + (autres.length % 2 === 1 && k === autres.length - 1 ? " ds-wide" : "") + '" data-a="etape" data-id="' + esc(t.id) + '"><b><u>' + (av >= 1 ? "✅" : String(ici.indexOf(t) + 1)) + '</u>' + esc(t.titre) + '</b><span class="ds-bar"><span style="width:' + pe(av) + '%"></span></span></button>'; }).join("") +
         '<button type="button" class="ds-all" data-a="wo">🇸🇳 ' + T.tous + ' ›</button>'
-      : '<button type="button" class="ds-t ds-t4" data-a="bz"><b><u>💼</u>Business</b><span class="ds-bar"><span style="width:' + pe(aBz) + '%"></span></span></button>' +
-        '<button type="button" class="ds-t ds-t4" data-a="ex"><b><u>✈️</u>Examens</b><span class="ds-bar vide"></span></button>' +
-        '<button type="button" class="ds-t ds-t4" data-a="en"><b><u>📚</u>Anglais</b><span class="ds-bar"><span style="width:' + pe(aEn) + '%"></span></span></button>' +
-        '<button type="button" class="ds-t ds-t4" data-a="wo"><b><u>🇸🇳</u>' + T.wo + '</b><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>';
+      : '<button type="button" class="ds-t ds-t4" data-a="bz"><b><u>💼</u>Business</b><small class="ds-sub">' + nbSecteurs() + ' métiers et secteurs</small><span class="ds-bar"><span style="width:' + pe(aBz) + '%"></span></span></button>' +
+        '<button type="button" class="ds-t ds-t4" data-a="ex"><b><u>✈️</u>Examens</b><small class="ds-sub">BFEM, Bac, IELTS, TOEFL…</small><span class="ds-bar vide"></span></button>' +
+        '<button type="button" class="ds-t ds-t4" data-a="en"><b><u>📚</u>Anglais</b><small class="ds-sub">Leçons du débutant à l\'avancé</small><span class="ds-bar"><span style="width:' + pe(aEn) + '%"></span></span></button>' +
+        '<button type="button" class="ds-t ds-t4" data-a="wo"><b><u>🇸🇳</u>' + T.wo + '</b><small class="ds-sub">Mots et phrases du quotidien</small><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>';
     /* Rangement du 19 déc. 2026 : une seule entrée Diisoo Pro (la carte « Gratuit jusqu'au » est fondue dans la carte Pro) et une seule entrée « Mes fautes » */
     var fautesBtn = (!EN && window.DiisooExamensSenegal && window.DiisooExamensSenegal.ouvrirFautes) ? '<button type="button" class="ds-fautes" data-a="fautes"><span>📝 Mes fautes</span><small>' + esc(nbFautes()) + '</small></button>' : "";
     var pack = "";
@@ -218,6 +219,9 @@
     document.body.classList.add("ds-on");
   }
 
+  function nbSecteurs() {
+    try { return Object.keys(BUSINESS_SECTORS).filter(function (k) { return CHINA_TRADE_WOLOF[k] && CHINA_TRADE_WOLOF[k].vocab.length; }).length; } catch (e) { return ""; }
+  }
   function nbFautes() {
     try { var n = window.DiisooExamensSenegal.fautes().length; return n ? n + " à revoir" : "Aucune"; } catch (e) { return ""; }
   }

@@ -285,7 +285,7 @@
   /* Accueil « salon d'honneur » sur un seul ecran : fichier autonome. Interrupteur : ?salon=0 */
   try {
     var sl = document.createElement("script");
-    sl.src = "diisoo-salon.js?v=20261219r";
+    sl.src = "diisoo-salon.js?v=20261219s";
     (document.head || document.documentElement).appendChild(sl);
   } catch (e) {}
 
@@ -357,7 +357,7 @@
     tc.src = "diisoo-toeic.js";
     (document.head || document.documentElement).appendChild(tc);
     var cb = document.createElement("script");
-    cb.src = "diisoo-cambridge.js";
+    cb.src = "diisoo-cambridge.js?v=20261219";
     (document.head || document.documentElement).appendChild(cb);
     var dl = document.createElement("script");
     dl.src = "diisoo-duolingo.js";
