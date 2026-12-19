@@ -698,7 +698,7 @@ try{
     ".fx-em>.flex.justify-between.items-start .text-right>p:first-child{font-size:16px!important;color:#C9BFA8!important}" +
     ".fx-em .dl-sec{display:none!important}" +
     ".fx-em.dl-on .dl-sec{display:block!important}" +
-    ".fx-em .dl-plus{width:100%;min-height:40px;border-radius:12px;border:1px solid #1E2740;background:transparent;color:#A69C86;font-size:13px;font-weight:700}";
+    ".fx-em .dl-plus{width:100%;min-height:44px;border-radius:12px;border:1px solid #1E2740;background:transparent;color:#A69C86;font-size:13px;font-weight:700}";
   document.head.appendChild(st);
 
   function carte(c) {
@@ -751,7 +751,7 @@ try{
     "#xh-hub button{min-height:46px!important;padding:5px 9px!important}#xh-hub .xh-big{min-height:52px!important}" +
     "#xh-hub .xh-i{font-size:20px!important}#xh-hub .xh-d{font-size:11.5px!important;margin-top:0!important}" +
     ".fx-em{padding:10px!important}.fx-em>.flex.justify-between.items-start>p:first-child{font-size:20px!important}" +
-    ".fx-em .dl-plus{min-height:36px!important}.fx-em>div[data-em],.fx-em:before{font-size:30px!important}" +
+    ".fx-em .dl-plus{min-height:44px!important}.fx-em>div[data-em],.fx-em:before{font-size:30px!important}" +
     ".lvl-btn{min-height:54px!important;padding:6px 12px!important}.lvl-picker{gap:6px!important}" +
     "body.dnav-on [role=main]{padding-top:0!important;padding-bottom:0!important}" +
     "}" +

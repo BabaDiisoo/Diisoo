@@ -957,7 +957,7 @@ async function obtenirDonnees(cle, hash, langue, texte, voixNom) {
   }
   const gen = langue === "wo" ? await genererOolel(texte) : await genererAnglais(texte, voixNom);
   if (hash) idbPut(hash, gen);
-  if (langue === "wo") ecrireCache(cle, gen);
+  /* La voix reste sur cet appareil : l'ecriture dans la base partagee est fermee (securite, 14 dec.), la tenter ne produisait qu'une fausse "panne voix". */
   return gen;
 }
 async function bufferDeSecours(chemin) {

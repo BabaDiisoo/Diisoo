@@ -42,7 +42,7 @@
     "html body.bz-on #dii-aide-bulle{top:2px!important;transform:scale(.82);transform-origin:top right}";
   css += "html body #screen-general .ga-reg{display:none!important}" +
     "#screen-wolof:not(:has(#lexicon-container:not(.lvl-hide) .fx-nav))>.es-plus,#screen-business:not(:has(#business-content:not(.lvl-hide) .fx-nav))>.es-plus,#screen-general:not(:has(#general-content:not(.hidden):not(.lvl-hide) .fx-nav))>.es-plus{display:none!important}" +
-    ".es-plus{align-self:center;width:auto;min-height:36px;padding:0 12px;background:transparent;border:0;color:#A69C86;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}" +
+    ".es-plus{align-self:center;width:auto;min-height:44px;padding:0 12px;background:transparent;border:0;color:#A69C86;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}" +
     "#es-sheet{position:fixed;inset:0;z-index:10040;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}" +
     "#es-sheet .es-p{width:100%;max-height:82vh;overflow:auto;background:#141A2B;border-radius:22px 22px 0 0;padding:16px 14px 20px}" +
     "#es-sheet h3{font-size:16px;font-weight:800;color:#F6F1E7;margin:0 2px 12px}" +

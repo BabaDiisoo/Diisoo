@@ -9,7 +9,7 @@
     "#xh-hub button{min-height:46px!important;padding:5px 9px!important}#xh-hub .xh-big{min-height:52px!important}" +
     "#xh-hub .xh-i{font-size:20px!important}#xh-hub .xh-d{font-size:11.5px!important;margin-top:0!important}" +
     ".fx-em{padding:10px!important}.fx-em>.flex.justify-between.items-start>p:first-child{font-size:20px!important}" +
-    ".fx-em .dl-plus{min-height:36px!important}.fx-em>div[data-em],.fx-em:before{font-size:30px!important}" +
+    ".fx-em .dl-plus{min-height:44px!important}.fx-em>div[data-em],.fx-em:before{font-size:30px!important}" +
     ".lvl-btn{min-height:54px!important;padding:6px 12px!important}.lvl-picker{gap:6px!important}" +
     "body.dnav-on [role=main]{padding-top:0!important;padding-bottom:0!important}" +
     "}" +

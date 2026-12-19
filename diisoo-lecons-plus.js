@@ -9,7 +9,7 @@
     ".fx-em>.flex.justify-between.items-start .text-right>p:first-child{font-size:16px!important;color:#C9BFA8!important}" +
     ".fx-em .dl-sec{display:none!important}" +
     ".fx-em.dl-on .dl-sec{display:block!important}" +
-    ".fx-em .dl-plus{width:100%;min-height:40px;border-radius:12px;border:1px solid #1E2740;background:transparent;color:#A69C86;font-size:13px;font-weight:700}";
+    ".fx-em .dl-plus{width:100%;min-height:44px;border-radius:12px;border:1px solid #1E2740;background:transparent;color:#A69C86;font-size:13px;font-weight:700}";
   document.head.appendChild(st);
 
   function carte(c) {

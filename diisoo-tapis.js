@@ -72,6 +72,7 @@
   function montrer() {
     var st = document.createElement("style");
     st.textContent =
+      "html:has(#dtp),html:has(#dtp) body{overflow:hidden!important}" +
       "#dtp{position:fixed;inset:0;z-index:99995;background:linear-gradient(180deg,#0B0F1C,#1B1426);color:#F6F1E7;display:flex;flex-direction:column;align-items:center;padding:24px 22px calc(24px + env(safe-area-inset-bottom));text-align:center}" +
       "#dtp .g{flex:1;width:100%;max-width:340px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(150px,190px);align-content:center;gap:12px;padding:16px 0}" +
       "#dtp .g button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#141A2B;border:2px solid #2A3454;color:#F6F1E7;padding:10px 6px}" +
