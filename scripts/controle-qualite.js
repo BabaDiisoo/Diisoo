@@ -19,6 +19,13 @@ let echec = false;
 
 /* ---------- 1. audio ---------- */
 function audit() {
+  /* Garde du service worker : un remplacement de numero de version trop large a deja abime cette ligne (v472 a v479),
+     ce qui desactivait la mise a jour par fichiers changes sans aucune erreur visible. */
+  const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  if (!/\/\^diisoo-cache-v\\d\+\$\//.test(sw) || (sw.match(/const VERSION = "diisoo-cache-v\d+"/g) || []).length !== 1) {
+    log("❌ sw.js : la ligne qui retrouve la version precedente doit rester /^diisoo-cache-v\\d+$/ (ne changer le numero que dans const VERSION).");
+    echec = true;
+  }
   const cles = new Set(Object.keys(lire("audio-en/index.json").i || {}));
   Object.keys(lire("audio-en/index-f.json").i || {}).forEach((k) => cles.add(k));
   const m = new Set(Object.keys(lire("audio-en/index-m.json")).map(norm));
