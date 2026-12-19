@@ -1,4 +1,4 @@
-/* diisoo-examens-hub.js v2 (deux parties : Examens officiels, Entraînements). v1 : nouveau hub "Examens & Mobilite academique" (remplace l'ancien simulateur) */
+/* diisoo-examens-hub.js v3 (trois groupes : Sénégal, internationaux, entretiens ; 19 déc. 2026). v2 : deux parties. v1 : nouveau hub "Examens & Mobilite academique" (remplace l'ancien simulateur) */
 (function () {
   "use strict";
   var CSS =
@@ -49,21 +49,29 @@
     if (h) { return; }
     h = document.createElement("div"); h.id = "xh-hub";
     h.innerHTML = "<h2>Examens &amp; Mobilité académique</h2><p class='xh-s'>Format réel, avec ta voix. Choisis ton examen.</p>";
-    /* Deux parties : les examens officiels, puis les entraînements (entretiens, business, parler, écouter) */
-    var l1 = document.createElement("div"); l1.className = "xh-l"; l1.textContent = "Examens officiels"; h.appendChild(l1);
+    /* Rangement du 19 déc. 2026 (validé par Babacar) : 3 groupes, Sénégal en haut, puis internationaux, puis entretiens.
+       Business simulation pro : dans Business. Parle et Écoute : dans Anglais. */
+    var titre = function (t) { var l = document.createElement("div"); l.className = "xh-l"; l.textContent = t; h.appendChild(l); };
+    titre("Examens au Sénégal");
+    var sn = btn("xh-sn xh-big", "🇸🇳", "BFEM et Bac", "Comprendre, s'entraîner, examens blancs", function () { try { window.DiisooExamensSenegal.ouvrir(); } catch (e) {} });
+    h.appendChild(sn);
+    titre("Examens internationaux");
     var g = document.createElement("div"); g.className = "xh-g";
     /* Tous les examens sont visibles d'un coup : rien a derouler */
-    EX.forEach(function (e) { if (e[0] !== "business") g.appendChild(btn("", e[1], e[2], e[3], function () { ouv(e[0]); })); });
+    EX.forEach(function (e) {
+      if (e[0] === "business") return;
+      if (e[0] === "ielts") {
+        g.appendChild(btn("", "🇬🇧", "IELTS", "Academic et General", function () { ouv("ielts"); }));
+        g.appendChild(btn("xh-ls", "🏠", "IELTS Life Skills", "Visa familial", function () { ouv("ielts"); }));
+        return;
+      }
+      g.appendChild(btn("", e[1], e[2], e[3], function () { ouv(e[0]); }));
+    });
     h.appendChild(g);
-    var l = document.createElement("div"); l.className = "xh-l"; l.textContent = "Entraînements"; h.appendChild(l);
-    var g2 = document.createElement("div"); g2.className = "xh-g";
+    titre("Entretiens");
     var big = btn("xh-ent", "🎙️", "Entretiens", "Études, bourse, visa", function () { ouv("visa"); });
     if (/[?&]tous=1(&|$)/.test(location.search)) big.querySelector(".xh-n").innerHTML = "Entretien consulaire<small>Réservé aux clients de l'agence</small>";
-    g2.appendChild(big);
-    g2.appendChild(btn("xh-biz", "🎯", "Business", "Simulation pro", function () { ouv("business"); }));
-    g2.appendChild(btn("", "🗣️", "Parle", "Seul, avec correction", function () { ouv("parle"); }));
-    g2.appendChild(btn("", "👂", "Écoute", "Comprendre", function () { try { openListeningModule(); } catch (e) {} }));
-    h.appendChild(g2);
+    big.style.width = "100%"; h.appendChild(big);
     var q = btn("", "⬅️", "Retour à l'accueil", "", function () { try { quitTest(); } catch (e) {} });
     q.style.minHeight = "44px"; h.appendChild(q);
     var d = document.createElement("div"); d.className = "xh-d";

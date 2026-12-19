@@ -60,6 +60,8 @@
     "#ds-panel.ds .ds-t.ds-t4 .ds-bar.vide{visibility:hidden}" +
     "@media (max-height:620px){#ds-panel.ds .ds-t.ds-t4{min-height:0!important;padding:5px 10px!important;gap:3px!important}#ds-panel.ds .ds-t.ds-t4 .ds-bar.vide{display:none}}" +
     ".ds-all{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;border:0;background:#0E8A4A;color:#fff;font-size:15px;font-weight:800;box-shadow:0 2px 0 #086b39}.ds-all .dflag{font-size:20px}" +
+    ".ds-duo{display:flex;gap:8px;width:100%}.ds-duo>button{flex:1 1 0;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:6px 12px;white-space:nowrap}" +
+    ".ds-fautes{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:8px 12px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;font-size:14px;font-weight:800}.ds-fautes small{font-size:12px;font-weight:700;color:#A69C86}" +
     ".ds-plus{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid #6B5A2A;background:#241D0C;color:#F3C77A;font-size:12px;font-weight:800;text-align:left}" +
     ".ds-plus span{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(243,199,122,.16);flex-shrink:0}" +
     ".ds-plus b{display:block}.ds-plus small{display:block;margin-top:2px;font-size:10px;font-weight:600;line-height:1.3;color:#CDB783}" +
@@ -185,12 +187,14 @@
         '<button type="button" class="ds-t ds-t4" data-a="ex"><b><u>✈️</u>Examens</b><span class="ds-bar vide"></span></button>' +
         '<button type="button" class="ds-t ds-t4" data-a="en"><b><u>📚</u>Anglais</b><span class="ds-bar"><span style="width:' + pe(aEn) + '%"></span></span></button>' +
         '<button type="button" class="ds-t ds-t4" data-a="wo"><b><u>🇸🇳</u>' + T.wo + '</b><span class="ds-bar"><span style="width:' + pe(aWo) + '%"></span></span></button>';
+    /* Rangement du 19 déc. 2026 : une seule entrée Diisoo Pro (la carte « Gratuit jusqu'au » est fondue dans la carte Pro) et une seule entrée « Mes fautes » */
+    var fautesBtn = (!EN && window.DiisooExamensSenegal && window.DiisooExamensSenegal.ouvrirFautes) ? '<button type="button" class="ds-fautes" data-a="fautes"><span>📝 Mes fautes</span><small>' + esc(nbFautes()) + '</small></button>' : "";
     var pack = "";
     try {
       var ac = (typeof lireAcces === "function" && lireAcces()) || {};
       if (!ac.premium) pack = EN
-        ? (window.innerHeight < 700 ? "" : '<button type="button" class="ds-pack" data-a="pack"><i><b>🧰 Diisoo Pro - from 2 500 F, all included</b><u>See the offer</u></i><small>English for your business (spare parts, fashion, electronics, China import), plus the exams.</small></button>')
-        : '<button type="button" class="ds-pack" data-a="pack"><i><b>🧰 Diisoo Pro - dès 2 500 F, tout compris</b><u>Voir l\'offre</u></i><small>L\'anglais pour ton business (pièces détachées, mode, électronique, import Chine), plus les examens.</small></button>';
+        ? (window.innerHeight < 700 ? "" : '<button type="button" class="ds-pack ds-plus" data-a="pack"><i><b>🧰 Diisoo Pro - from 2 500 F, all included</b><u>See the offer</u></i><small>' + esc(gr[0].replace("⭐ ", "") + ". " + gr[1]) + '</small></button>')
+        : '<button type="button" class="ds-pack ds-plus" data-a="pack"><i><b>🧰 Diisoo Pro - dès 2 500 F, tout compris</b><u>Voir l\'offre</u></i><small>' + esc(gr[0].replace("⭐ ", "") + ". " + gr[1]) + '</small></button>';
     } catch (e) {}
     var html =
       '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
@@ -199,8 +203,8 @@
       '<div class="ds-path"><p>' + T.chemin + ' <span>' + fait + ' / ' + ici.length + T.etapes + '</span></p><div class="ds-seg">' + seg + '</div></div>' +
       '<button type="button" class="ds-chip" data-a="dis" style="width:100%">🎙️ <span>' + T.dis + '</span></button>' +
       '<div class="ds-g">' + tuiles + '</div>' +
-      (nbTk ? tk : "") + pack +
-      '<button type="button" class="ds-plus" data-a="plus"><i><b>' + esc(gr[0]) + '</b><span>Diisoo Pro</span></i><small>' + esc(gr[1]) + '</small></button>' +
+      (fautesBtn ? '<div class="ds-duo">' + (nbTk ? tk : "") + fautesBtn + '</div>' : (nbTk ? tk : "")) +
+      (pack || '<button type="button" class="ds-plus" data-a="plus"><i><b>' + esc(gr[0]) + '</b><span>Diisoo Pro</span></i><small>' + esc(gr[1]) + '</small></button>') +
       '<p class="ds-foot">' + T.foot + '</p>';
 
     var wa = $("wa-capture"); if (wa) wa.classList.toggle("ds-keep", !wa.classList.contains("hidden"));
@@ -212,6 +216,10 @@
     p.classList.toggle("ds-en", !!EN);
     p.dataset.suite = suite.id;
     document.body.classList.add("ds-on");
+  }
+
+  function nbFautes() {
+    try { var n = window.DiisooExamensSenegal.fautes().length; return n ? n + " à revoir" : "Aucune"; } catch (e) { return ""; }
   }
 
   function aideSerie() {
@@ -244,6 +252,7 @@
     else if (a === "bz") appeler("openBusinessModule");
     else if (a === "ex") appeler("startTestSimulation");
     else if (a === "plus") appeler("openPremium");
+    else if (a === "fautes") { try { window.DiisooExamensSenegal.ouvrirFautes(); } catch (e) {} }
     else if (a === "pack") { appeler("openPremium"); setTimeout(function () { try { var h = Array.prototype.filter.call(document.querySelectorAll("#screen-premium *"), function (e) { return !e.children.length && /Diisoo Pro/.test(e.textContent); })[0]; if (h) h.scrollIntoView({ block: "center" }); } catch (e) {} }, 450); }
     else if (a === "serie") aideSerie();
     else if (a === "rang") { try { window.DiisooLigue.ouvrir(); } catch (e) {} }

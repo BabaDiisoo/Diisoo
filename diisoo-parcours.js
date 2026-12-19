@@ -84,7 +84,7 @@
         .forEach(function (x) {
           [1, 2, 3].forEach(function (niv) {
             var v = CHINA_TRADE_WOLOF[x].vocab.filter(function (w) { return w.niveau === CODES[niv - 1]; });
-            if (v.length) out.push({ id: x, niv: niv, titre: BUSINESS_SECTORS[x].titre, icone: BUSINESS_SECTORS[x].icon, groupe: /^tour_/.test(x) ? "Tourisme" : "Commerce et logistique", cles: v.map(function (w) { return "biz:" + x + ":" + w.en; }) });
+            if (v.length) out.push({ id: x, niv: niv, titre: BUSINESS_SECTORS[x].titre, icone: BUSINESS_SECTORS[x].icon, groupe: /^tour_/.test(x) ? "Tourisme" : /^biz_/.test(x) ? "Métiers et entreprise" : "Commerce et logistique", cles: v.map(function (w) { return "biz:" + x + ":" + w.en; }) });
           });
         });
       return out;
@@ -177,6 +177,10 @@
     });
     if (k === "business" && $("fx-biz-btn")) h += '<button type="button" class="dp-plus" data-plus="simu">🎯 Simulation : vends, achète, négocie</button>';
     if (k === "business") h += '<button type="button" class="dp-plus" data-plus="marches">🛒 Anglais des marchés</button>';
+    /* Rangement du 19 déc. 2026 : la simulation pro (avant dans Examens) est dans Business ; Parle et Écoute (avant dans Examens) sont dans Anglais */
+    if (k === "business" && window.DiisooExams2) h += '<button type="button" class="dp-plus" data-plus="pro">🎙️ Simulation pro avec ta voix</button>';
+    if (k === "general" && window.DiisooExams2) h += '<button type="button" class="dp-plus" data-plus="parle">🗣️ Parle seul, avec correction</button>';
+    if (k === "general" && typeof openListeningModule === "function") h += '<button type="button" class="dp-plus" data-plus="ecoute">👂 Écoute : comprendre</button>';
     el.innerHTML = h;
 
     el.querySelectorAll("[data-niv]").forEach(function (b) {
@@ -193,6 +197,9 @@
     el.querySelectorAll("[data-plus]").forEach(function (b) {
       b.onclick = function () {
         if (b.getAttribute("data-plus") === "simu") { $("fx-biz-btn").click(); return; }
+        if (b.getAttribute("data-plus") === "pro") { try { window.DiisooExams2.ouvrir("business"); } catch (e) {} return; }
+        if (b.getAttribute("data-plus") === "parle") { try { window.DiisooExams2.ouvrir("parle"); } catch (e) {} return; }
+        if (b.getAttribute("data-plus") === "ecoute") { try { openListeningModule(); } catch (e) {} return; }
         var bn = boutonNiveau(k, niv); if (bn) bn.click();
         var m = tuileBiz(function (x) { return x.className === "bz-m"; }); if (m) m.click();
       };

@@ -642,8 +642,7 @@
       var B = BLANCS[c];
       bouton(w, (p ? "🎓 " : "⭐ ") + esc(B.titre.split(" : ")[0]), B.titre.split(" : ")[1] + " · " + (p ? "même format que le sujet officiel" : "réservé à Diisoo Pro"), p ? function () { blanc(c); } : offre);
     });
-    var n = fautes().length;
-    bouton(w, (p ? "📝 " : "⭐ ") + "Mes fautes", !p ? "Réservé à Diisoo Pro" : n ? n + " question(s) à revoir" : "Aucune faute gardée pour l'instant", p ? mesFautes : offre);
+    w.appendChild(el("p", "sn-note", "Tes réponses fausses vont dans « Mes fautes », sur l'accueil."));
     if (!p) w.appendChild(el("p", "sn-note", "Gratuit : 1 Bac blanc, 1 BFEM blanc et " + MAX_JOUR + " questions d'entraînement par jour. Diisoo Pro débloque tout le reste."));
   }
 
@@ -657,7 +656,7 @@
     items.forEach(function (it, i) {
       item(w, it, i + 1, function (v) { score += v * (it.pts || 1); faits++; if (faits === items.length && fini) fini(score, total); }, libre);
     });
-    if (!fini) w.appendChild(el("p", "sn-note", "Tes réponses fausses vont dans « Mes fautes » (Me tester)."));
+    if (!fini) w.appendChild(el("p", "sn-note", "Tes réponses fausses vont dans « Mes fautes » (sur l'accueil)."));
     return function () { return { score: score, total: total, faits: faits }; };
   }
 
@@ -693,7 +692,8 @@
   }
 
   function mesFautes() {
-    ecran("Mes fautes", null, mesFautes);
+    ecran("Mes fautes", "Les questions ratées dans les exercices et les examens blancs.", mesFautes);
+    if (!pro()) { boitePro(w, "« Mes fautes » garde tes questions ratées pour que tu les revoies."); return; }
     var f = fautes();
     if (!f.length) { w.appendChild(el("p", null, "Aucune faute gardée. Fais un exercice ou un examen blanc.")); return; }
     f.forEach(function (x) {
@@ -727,6 +727,7 @@
   }
   try { new MutationObserver(ajouterBouton).observe(document.documentElement, { childList: true, subtree: true }); ajouterBouton(); } catch (e) {}
 
-  window.DiisooExamensSenegal = { ouvrir: function () { ouvrirEcran(); pile = []; accueil(); }, fermer: fermer, fautes: fautes };
+  /* ouvrirFautes : seule entrée « Mes fautes », sur l'accueil (rangement du 19 déc. 2026). */
+  window.DiisooExamensSenegal = { ouvrir: function () { ouvrirEcran(); pile = []; accueil(); }, ouvrirFautes: function () { ouvrirEcran(); pile = []; mesFautes(); }, fermer: fermer, fautes: fautes };
   try { if (new URLSearchParams(location.search).get("examsn") === "1" && location.hash === "#senegal") setTimeout(function () { window.DiisooExamensSenegal.ouvrir(); }, 800); } catch (e) {}
 })();
