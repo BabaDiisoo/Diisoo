@@ -99,7 +99,7 @@ function liste() {
    tant que la nouvelle version n'est pas complete (voir plus bas). */
 async function versionPrecedente() {
   try {
-    const ks = (await caches.keys()).filter((k) => /^diisoo-cache-v478\d+$/.test(k) && k !== VERSION);
+    const ks = (await caches.keys()).filter((k) => /^diisoo-cache-v475\d+$/.test(k) && k !== VERSION);
     ks.sort((a, b) => parseInt(b.slice(14), 10) - parseInt(a.slice(14), 10));
     return ks.length ? await caches.open(ks[0]) : null;
   } catch (x) { return null; }
