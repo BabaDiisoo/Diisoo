@@ -9,7 +9,8 @@
   function actif(nom) {
     try {
       if (window.DiisooTest) return window.DiisooTest.actif(nom);
-      return localStorage.getItem(nom === "comparer" ? "diisoo_comparer" : "diisoo_corrige_moi") === "1";
+      if (nom === "comparer") return localStorage.getItem("diisoo_comparer") === "1";
+      return localStorage.getItem("diisoo_corrige_moi") !== "0"; /* ouvert à tous depuis le 19 déc. 2026 */
     } catch (e) { return false; }
   }
 

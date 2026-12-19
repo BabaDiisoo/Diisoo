@@ -1,16 +1,16 @@
 /* Diisoo : « Comprendre mes fautes » apres un examen (Gemma 4 via la fonction corrige-moi).
    Explique les reponses de l'eleve, ne change jamais la note.
-   Cache pour l'instant : visible seulement si localStorage diisoo_examia = 1 (?examia=1 pour l'activer, ?examia=0 pour le retirer). */
+   Ouvert à tous depuis le 19 déc. 2026 (décision de Babacar). ?examia=0 le retire sur un appareil, ?examia=1 le remet. */
 (function () {
   "use strict";
   var CLE = "diisoo_examia";
   try {
     var q = new URLSearchParams(location.search).get("examia");
     if (q === "1") localStorage.setItem(CLE, "1");
-    if (q === "0") localStorage.removeItem(CLE);
+    if (q === "0") localStorage.setItem(CLE, "0");
   } catch (e) {}
   function actif() {
-    try { if (window.DiisooTest) return window.DiisooTest.actif("examia"); return localStorage.getItem(CLE) === "1"; } catch (e) { return false; }
+    try { if (window.DiisooTest) return window.DiisooTest.actif("examia"); return localStorage.getItem(CLE) !== "0"; } catch (e) { return false; }
   }
   function el(t, c, txt) { var n = document.createElement(t); if (c) n.className = c; if (txt != null) n.textContent = txt; return n; }
   function ecouter(t) {

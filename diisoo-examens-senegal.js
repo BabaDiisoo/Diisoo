@@ -2,7 +2,7 @@
  * Écran en 4 blocs comme les autres examens : 1 Comprendre, 2 Mon niveau, 3 S'entraîner (Écoute, Lecture, Langue, Écriture, Oral), 4 Me tester.
  * Formats : Bac d'après les sujets officiels de l'Office du Bac (LV1 2026, LV2 2025) ; BFEM d'après d'anciens sujets (2003, 2004), à confirmer.
  * Textes et exercices écrits par Diisoo (aucun sujet officiel recopié).
- * Phase de test : le bouton n'apparaît dans le hub Examens qu'avec ?examsn=1 (gardé pour la session). Ouverture directe : window.DiisooExamensSenegal.ouvrir().
+ * Ouvert à tous depuis le 19 déc. 2026 (décision de Babacar) : bouton toujours visible dans le hub Examens. ?examsn=0 le retire pour la session. Ouverture directe : window.DiisooExamensSenegal.ouvrir().
  * « Mes fautes » : les réponses fausses sont gardées sur le téléphone (localStorage diisoo_sn_fautes). Aucune IA ici.
  * GRATUIT POUR TOUT LE MONDE (décision de Babacar, 19 déc. 2026) : examens nationaux (Bac, BFEM, concours) hors Diisoo Pro. Ne jamais ajouter de verrou aAcces("premium") ici. */
 (function () {
@@ -679,13 +679,13 @@
     });
   }
 
-  /* ---------------- Bouton dans le hub Examens (phase de test : ?examsn=1) ---------------- */
-  var visible = false;
+  /* ---------------- Bouton dans le hub Examens (ouvert à tous, ?examsn=0 pour le retirer) ---------------- */
+  var visible = true;
   try {
     var qs = new URLSearchParams(location.search).get("examsn");
     if (qs === "1") sessionStorage.setItem("diisoo_examsn", "1");
-    if (qs === "0") sessionStorage.removeItem("diisoo_examsn");
-    visible = sessionStorage.getItem("diisoo_examsn") === "1";
+    if (qs === "0") sessionStorage.setItem("diisoo_examsn", "0");
+    visible = sessionStorage.getItem("diisoo_examsn") !== "0";
   } catch (e) {}
   function ajouterBouton() {
     if (!visible) return;

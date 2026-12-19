@@ -9,6 +9,9 @@
   "use strict";
   var CLES = { corrige: "diisoo_corrige_moi", comparer: "diisoo_comparer", examia: "diisoo_examia" };
   var ADMIN = "diisoo_test_admin", OFF = "diisoo_test_off";
+  /* Ouverts à tous depuis le 19 déc. 2026 (décision de Babacar) : Corrige-moi et Comprendre mes fautes.
+     Le comparateur de modèles (comparer) reste réservé au mode test / compte admin. ?corrige=0 ou ?examia=0 les retire sur un appareil. */
+  var OUVERT = { corrige: true, examia: true };
   function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function ecrire(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 
@@ -17,7 +20,7 @@
     Object.keys(CLES).forEach(function (n) {
       var v = p.get(n);
       if (v === "1") ecrire(CLES[n], "1");
-      if (v === "0") ecrire(CLES[n], null);
+      if (v === "0") ecrire(CLES[n], OUVERT[n] ? "0" : null);
     });
     var t = p.get("test");
     if (t === "0") { ecrire(OFF, "1"); ecrire(ADMIN, null); }
@@ -25,8 +28,11 @@
   } catch (e) {}
 
   function admin() { return lire(ADMIN) === "1" && lire(OFF) !== "1"; }
-  function actif(nom) { return admin() || (CLES[nom] ? lire(CLES[nom]) === "1" : false); }
-  function unActif() { return admin() || Object.keys(CLES).some(function (n) { return lire(CLES[n]) === "1"; }); }
+  function actif(nom) {
+    if (OUVERT[nom]) return lire(CLES[nom]) !== "0";
+    return admin() || (CLES[nom] ? lire(CLES[nom]) === "1" : false);
+  }
+  function unActif() { return admin() || Object.keys(CLES).some(function (n) { return !OUVERT[n] && lire(CLES[n]) === "1"; }); }
 
   function badge() {
     if (!unActif() || !document.body || document.getElementById("diisoo-badge-test")) return;
