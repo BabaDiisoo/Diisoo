@@ -1,4 +1,4 @@
-/* diisoo-onglets.js v2 (bienvenue une fois, 🔊 wolof visible sur Apprendre) : barre d'onglets en bas, sur le modèle d'ELSA Speak et de Duolingo
+/* diisoo-onglets.js v3 (une seule sortie et pas d'aide wolof pendant les leçons ; bienvenue une fois, 🔊 wolof visible sur Apprendre) : barre d'onglets en bas, sur le modèle d'ELSA Speak et de Duolingo
  * (validé par Babacar le 20 déc. 2026 : « Oui » à 5 onglets).
  * Apprendre (parcours du jour, révision dedans) · Examens · IA Diisoo (au centre) · Business · Moi (compte, progrès, Pro, paramètres).
  * Remplace le menu ☰ et le bouton rond flottant. La barre se montre seulement sur les écrans de départ
@@ -44,6 +44,7 @@
     "#on-bar button.on-c span{color:#C9BFA8}" +
     "body.on-vis #xh-hub,body.on-vis .dp{padding-bottom:calc(" + H + " + 16px + env(safe-area-inset-bottom))}" +
     "body.on-tabs #burger-wrap,body.on-tabs #ia-btn,body.on-vis #dnav-back{display:none!important}" +
+    "body.en-lecon #dnav-back,body.en-lecon #dii-aide-wolof,body.en-lecon #dii-aide-bulle{display:none!important}" +
     "body.on-moi #on-bar{z-index:9001}body.on-moi #dii-aide-wolof,body.on-moi #dii-aide-bulle{display:none!important}" +
     "body.on-vis #dii-installer{bottom:calc(" + H + " + 12px + env(safe-area-inset-bottom))!important}" +
     "body.on-tabs #ds-panel [data-a=bz],body.on-tabs #ds-panel [data-a=ex]{display:none!important}" +
@@ -56,6 +57,18 @@
     "#on-moi.on{display:block}" +
     /* l'aide vocale en wolof reste visible sur Apprendre (pour ceux qui lisent mal) ; la bulle de texte, non */
     "body.on-tabs:has(#screen-dashboard:not(.hidden)) #dii-aide-wolof{display:flex!important}" +
+    /* accueil : objectif du jour et défi IA (à la place du grand vide) */
+    "#ds-panel .on-cartes{display:flex;flex-direction:column;gap:10px;margin-top:10px}" +
+    "#ds-panel .on-obj,#ds-panel .on-defi{display:block;width:100%;padding:14px 16px;border-radius:18px;border:1px solid #1E2740;background:#111727;color:#F6F1E7;font:inherit;text-align:left}" +
+    "#ds-panel .on-obj .on-l1{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;font-weight:800}" +
+    "#ds-panel .on-obj .on-l1 small{font-size:12.5px;font-weight:700;color:#F3A94E}" +
+    "#ds-panel .on-obj .on-pb{height:8px;border-radius:99px;background:#1E2740;margin:10px 0 12px;overflow:hidden}#ds-panel .on-obj .on-pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F3A94E,#E1693F)}" +
+    "#ds-panel .on-sem{display:flex;justify-content:space-between}#ds-panel .on-sem span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#7D8499}" +
+    "#ds-panel .on-sem i{width:26px;height:26px;border-radius:50%;border:2px solid #2A3654;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}" +
+    "#ds-panel .on-sem .ok i{background:#F3A94E;border-color:#F3A94E;color:#241505}#ds-panel .on-sem .auj{color:#F6F1E7}#ds-panel .on-sem .auj i{border-color:#F3A94E}" +
+    "#ds-panel .on-defi{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1A1530,#111727)}" +
+    "#ds-panel .on-defi u{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(from 210deg,#F3A94E,#E1693F,#C2418F,#5B6CF0,#2FB7A6,#F3A94E);text-decoration:none;font-size:19px}" +
+    "#ds-panel .on-defi b{display:block;font-size:14.5px}#ds-panel .on-defi small{display:block;font-size:12.5px;color:#A69C86;margin-top:2px;font-weight:600}" +
     /* message de bienvenue, une seule fois */
     "#on-neuf{position:fixed;left:12px;right:12px;bottom:calc(" + H + " + 14px + env(safe-area-inset-bottom));z-index:61;display:flex;align-items:center;gap:12px;" +
     "padding:14px 14px 14px 16px;border-radius:16px;background:#F6F1E7;color:#141A2B;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:14px;font-weight:700;line-height:1.35}" +
@@ -154,6 +167,47 @@
     b.appendChild(ok); document.body.appendChild(b);
   }
 
+  /* Accueil : 2 cartes utiles sous les tuiles. Objectif du jour (exercices faits / objectif, semaine cochée) et défi du jour avec IA Diisoo. */
+  var DEFIS = "Raconte ta journée en 3 phrases|Présente-toi comme à un entretien|Décris ce que tu as mangé aujourd'hui|Explique ton métier ou tes études|Dis ce que tu feras ce week-end|Négocie le prix d'un article au marché|Demande ton chemin pour aller à la gare".split("|");
+  function cartesAccueil() {
+    var p = $("ds-panel"); if (!p || en()) return;
+    var g = p.querySelector(".ds-g"); if (!g) return;
+    var c = p.querySelector(".on-cartes");
+    var fait = 0, but = 5;
+    try { fait = getDailyGoal().done || 0; } catch (e) {}
+    try { but = window.DiisooObjectif ? window.DiisooObjectif.cible() : (typeof DAILY_TARGET !== "undefined" ? DAILY_TARGET : 5); } catch (e) {}
+    var log = {}; try { log = JSON.parse(localStorage.getItem("diisoo_daily_xp") || "{}") || {}; } catch (e) {}
+    var J = "L|M|M|J|V|S|D".split("|"), auj = new Date(), lundi = new Date(auj); lundi.setDate(auj.getDate() - ((auj.getDay() + 6) % 7));
+    var sem = "", jIso = auj.toISOString().slice(0, 10);
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(lundi); d.setDate(lundi.getDate() + i); var iso = d.toISOString().slice(0, 10);
+      var ok = (log[iso] || 0) > 0;
+      sem += '<span class="' + (ok ? "ok" : "") + (iso === jIso ? " auj" : "") + '"><i>' + (ok ? "✓" : "") + "</i>" + J[i] + "</span>";
+    }
+    var defi = DEFIS[Math.floor(auj.getTime() / 86400000) % DEFIS.length];
+    var sig = fait + "|" + but + "|" + sem + "|" + defi;
+    if (c && c.getAttribute("data-sig") === sig && c.previousElementSibling === g) return;
+    if (!c) {
+      c = document.createElement("div"); c.className = "on-cartes";
+      c.addEventListener("click", function (ev) {
+        if (ev.target.closest(".on-defi")) { try { window.DiisooIA.ouvrir(); } catch (e) {} return; }
+        if (ev.target.closest(".on-obj")) {
+          var aObj = false; try { aObj = !!localStorage.getItem("diisoo_obj"); } catch (e) {}
+          if (!aObj && window.DiisooObjectif) { try { window.DiisooObjectif.fiche(true); } catch (e) {} }
+          else { var go = p.querySelector(".ds-go"); if (go) go.click(); }
+        }
+      });
+    }
+    if (c.previousElementSibling !== g) g.insertAdjacentElement("afterend", c);
+    c.setAttribute("data-sig", sig);
+    var pc = Math.max(0, Math.min(100, Math.round(fait / Math.max(1, but) * 100)));
+    c.innerHTML =
+      '<button type="button" class="on-obj"><div class="on-l1"><span>🎯 Objectif du jour</span><small>' + Math.min(fait, but) + " exercice" + (but > 1 ? "s" : "") + " sur " + but + "</small></div>" +
+      '<div class="on-pb"><i style="width:' + pc + '%"></i></div><div class="on-sem">' + sem + "</div></button>" +
+      '<button type="button" class="on-defi"><u>💬</u><span><b>Défi du jour avec IA Diisoo</b><small></small></span></button>';
+    c.querySelector(".on-defi small").textContent = defi + ".";
+  }
+
   function maj() {
     dessinerBarre();
     var o = actuel();
@@ -165,6 +219,9 @@
     if (moiOuvert && o !== "moi") fermerMoi();
     try { carteRevision(); } catch (e) {}
     try { bienvenue(o); } catch (e) {}
+    try { cartesAccueil(); } catch (e) {}
+    /* pendant une leçon guidée ou un test oral, la leçon a sa propre sortie (✕ Arrêter) et parle déjà */
+    try { document.body.classList.toggle("en-lecon", vis($("dsn")) || vis($("dii-fmt"))); } catch (e) {}
   }
 
   function monter() {

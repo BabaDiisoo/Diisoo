@@ -1540,6 +1540,8 @@ try{
     ".fx-reel small{display:block;font-size:11px;font-weight:600;opacity:.85}" +
     "#dii-fmt{position:fixed;inset:0;z-index:99980;background:rgba(5,8,18,.96);display:flex;align-items:flex-end;justify-content:center}" +
     "#dii-fmt .fm-box{width:100%;max-width:520px;max-height:96vh;overflow-y:auto;background:#0B0F1C;border:1px solid #1E2740;border-radius:22px 22px 0 0;padding:16px 16px 22px;color:#F6F1E7}" +
+    /* 20 déc. 2026 (Babacar : « le plein écran ») : le test prend tout l'écran, l'élève reste concentré */
+    "#dii-fmt{align-items:stretch!important;background:#0B0F1C!important}#dii-fmt .fm-box{max-height:none!important;height:100%;border:0!important;border-radius:0!important;padding-top:calc(16px + env(safe-area-inset-top))!important;padding-bottom:calc(22px + env(safe-area-inset-bottom))!important;display:flex;flex-direction:column}" +
     "#dii-fmt .fm-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}" +
     "#dii-fmt .fm-x{width:44px;height:44px;border-radius:50%;background:#141A2B;border:1px solid #1E2740;color:#A69C86;font-size:16px;flex:none}" +
     "#dii-fmt .fm-tt{flex:1;text-align:center;font-size:11px;font-weight:700;letter-spacing:.08em;color:#8C8064;text-transform:uppercase}" +
@@ -2084,11 +2086,17 @@ try{
       }
       puce(box, courte(e.tache.consigne));
       box.appendChild(el("div", "fm-ico on", "🔊"));
-      var deux = e.item && e.item.audio, etatE = el("div", "fm-state", deux ? "Écoute 1 sur 2" : "Écoute : une seule fois"); box.appendChild(etatE);
+      /* 20 déc. 2026 : au niveau Débutant de « Parle », la phrase à répéter passe 2 fois (une seule fois reste le vrai format ailleurs) */
+      var deuxFois = ty === "repeat" && /^p-d-/.test(String(test && test.id || ""));
+      var deux = e.item && e.item.audio, etatE = el("div", "fm-state", deux || deuxFois ? "Écoute 1 sur 2" : "Écoute : une seule fois"); box.appendChild(etatE);
       if (e.doc) support(box, e);
       var dit = function (t) { return Promise.race([Promise.resolve().then(function () { return e.mon === jeton ? speak(t, "en-US", 0.95) : null; }), attendre(40000)]); };
       var avant = deux ? dit(e.item.audio).then(function () { if (e.mon === jeton) etatE.textContent = "Écoute 2 sur 2"; return attendre(900); }).then(function () { return dit(e.item.audio); }).then(function () { if (e.mon === jeton) etatE.textContent = "La question"; return attendre(700); }) : Promise.resolve();
       avant.then(function () { return dit(texteDe(e)); }).then(function () {
+        if (!deuxFois || e.mon !== jeton) return;
+        etatE.textContent = "Écoute 2 sur 2";
+        return attendre(900).then(function () { return dit(texteDe(e)); });
+      }).then(function () {
         if (e.mon !== jeton) return;
         if (ty === "question") e.visible = texteDe(e);
         if (ty === "retell") e.visible = "";

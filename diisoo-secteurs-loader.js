@@ -299,7 +299,7 @@
   /* Ecran de lecon allege (Anglais, Wolof, Business) : fichier autonome. Interrupteur : ?simple=0 */
   try {
     var es = document.createElement("script");
-    es.src = "diisoo-ecran-simple.js?v=20261214a";
+    es.src = "diisoo-ecran-simple.js?v=20261220a";
     (document.head || document.documentElement).appendChild(es);
   } catch (e) {}
 

@@ -1,4 +1,4 @@
-/* diisoo-ecran-simple.js v1 : écran de leçon allégé (Anglais, Wolof, Business).
+/* diisoo-ecran-simple.js v2 (la carte de mots passe dans « Plus d'activités ») : écran de leçon allégé (Anglais, Wolof, Business).
  * Visible : le thème, « Séance guidée », la carte, Écouter, Maintiens, les flèches.
  * Le reste (IA, Mini-bilan, Mission, Dialogue, Jeu de rôle, Grammaire) est dans « Plus d'activités ». Auto, Pause et Micro restent dans « ⋯ ».
  * Les boutons d'origine sont conservés (cachés) : la feuille les actionne. Interrupteur : ?simple=0 */
@@ -40,6 +40,20 @@
       return en + base + "background:linear-gradient(135deg,#4C8DFF,#2456D6)!important}" + wo + base + "background:linear-gradient(135deg,#A66BFF,#6D35D9)!important}";
     })() +
     "html body.bz-on #dii-aide-bulle{top:2px!important;transform:scale(.82);transform-origin:top right}";
+  /* 20 déc. 2026 : la carte de mots (‹ ›, Écouter, Maintiens) ne se montre plus d'office : « Commencer ma leçon » en avant,
+     la carte s'ouvre par « Plus d'activités » > « Les mots un par un ». */
+  /* identifiants répétés : d'autres modules forcent display:flex sur ces blocs */
+  css += [["general", "general-content", "ga"], ["wolof", "lexicon-container", "wo"], ["business", "business-content", "bz"]].map(function (x) {
+    var e = "#screen-" + x[0], c = "#" + x[1], r = "html body " + e + e + e + e + e + ".es-mots.es-repli ";
+    return r + c + c + c + c + c + "," + r + ".fx-nav.fx-nav.fx-nav," + r + ">." + x[2] + "-row." + x[2] + "-row";
+  }).join(",") + "{display:none!important}";
+  /* à la place : la liste des mots de la leçon (pas de grand vide) */
+  css += ".es-apercu{display:none;margin:14px 0 0;padding:14px 16px;border-radius:18px;border:1px solid #1E2740;background:#111727;text-align:left;width:100%}" +
+    ".es-mots.es-repli>.es-apercu{display:block}" +
+    ".es-apercu h4{margin:0 0 8px;font-size:14px;font-weight:800;color:#F6F1E7}.es-apercu .es-n{font-style:normal;font-weight:600;color:#8C8064;margin-left:4px}" +
+    ".es-apercu ul{list-style:none;margin:0;padding:0}.es-apercu li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #1A2236;font-size:14px}" +
+    ".es-apercu li b{color:#F6F1E7;font-weight:700}.es-apercu li span{color:#A69C86;text-align:right}" +
+    ".es-apercu .es-tous{margin-top:8px;font-size:12.5px;color:#F3A94E;font-weight:700}";
   css += "html body #screen-general .ga-reg{display:none!important}" +
     "#screen-wolof:not(:has(#lexicon-container:not(.lvl-hide) .fx-nav))>.es-plus,#screen-business:not(:has(#business-content:not(.lvl-hide) .fx-nav))>.es-plus,#screen-general:not(:has(#general-content:not(.hidden):not(.lvl-hide) .fx-nav))>.es-plus{display:none!important}" +
     ".es-plus{align-self:center;width:auto;min-height:44px;padding:0 12px;background:transparent;border:0;color:#A69C86;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}" +
@@ -67,6 +81,43 @@
     return l;
   }
   function fermer() { var s = document.getElementById("es-sheet"); if (s) s.remove(); }
+  /* mots du thème affiché (mêmes données que la séance guidée) */
+  function motsTheme(p) {
+    try {
+      if (p === "ga" && typeof GENERAL_THEMES !== "undefined") {
+        var t = GENERAL_THEMES.filter(function (x) { return x.id === generalThemeId; })[0];
+        return t ? (t.vocab || []).map(function (v) { return [v.en, v.fr]; }) : [];
+      }
+      if (p === "bz" && typeof CHINA_TRADE_WOLOF !== "undefined" && window.DiisooBiz) {
+        var sk = DiisooBiz.secteur(), nv = DiisooBiz.niveau(), mod = sk && CHINA_TRADE_WOLOF[sk];
+        if (!mod || !nv) return [];
+        var code = ["debutant", "intermediaire", "avance"][nv - 1];
+        return mod.vocab.filter(function (v) { return v.niveau === code; }).map(function (v) { return [v.en, v.fr]; });
+      }
+      if (p === "wo" && typeof LEXICON !== "undefined") {
+        return LEXICON.filter(function (w) { return w.cat === wolofCat; }).map(function (w) { return [w.wo, w.en]; });
+      }
+    } catch (e) {}
+    return [];
+  }
+  function apercu(sc, p, apres) {
+    var a = sc.querySelector(":scope>.es-apercu");
+    var m = motsTheme(p);
+    if (!m.length) { if (a) a.remove(); return; }
+    var sig = p + "|" + m.length + "|" + m[0][0];
+    if (!a) {
+      a = document.createElement("button"); a.type = "button"; a.className = "es-apercu";
+      a.onclick = function () { sc.classList.remove("es-repli"); sc.dataset.esOuvert = "1"; };
+    }
+    if (a.previousElementSibling !== apres) apres.insertAdjacentElement("afterend", a);
+    if (a.getAttribute("data-sig") === sig) return;
+    a.setAttribute("data-sig", sig);
+    var h = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var n = Math.min(6, m.length);
+    a.innerHTML = "<h4>Dans cette leçon</h4><ul>" +
+      m.slice(0, n).map(function (x) { return "<li><b>" + h(x[0]) + "</b><span>" + h(x[1]) + "</span></li>"; }).join("") + "</ul>" +
+      '<div class="es-tous">' + (m.length > n ? "Voir les " + m.length + " mots un par un ›" : "Voir les mots un par un ›") + "</div>";
+  }
   function ouvrir(sc, p) {
     fermer();
     var ov = document.createElement("div"); ov.id = "es-sheet";
@@ -74,6 +125,11 @@
     var f = document.createElement("div"); f.className = "es-p"; ov.appendChild(f);
     var h = document.createElement("h3"); h.textContent = "Plus d'activités"; f.appendChild(h);
     var g = document.createElement("div"); g.className = "es-g"; f.appendChild(g);
+    if (sc.classList.contains("es-repli")) {
+      var mt = document.createElement("button"); mt.type = "button"; mt.textContent = "📖 Les mots un par un";
+      mt.onclick = function () { fermer(); sc.classList.remove("es-repli"); sc.dataset.esOuvert = "1"; };
+      g.appendChild(mt);
+    }
     choix(sc, p).forEach(function (x) {
       var b = document.createElement("button"); b.type = "button"; b.textContent = x[0];
       b.onclick = function () { fermer(); try { x[1].click(); } catch (e) {} };
@@ -99,8 +155,9 @@
     var actif = false;
     ECRANS.forEach(function (e) {
       var sc = document.getElementById(e[0]), p = e[1];
-      if (!sc || sc.classList.contains("hidden")) return;
+      if (!sc || sc.classList.contains("hidden")) { if (sc) { delete sc.dataset.esOuvert; sc.classList.add("es-repli"); } return; }
       actif = true;
+      if (!sc.dataset.esOuvert) sc.classList.add("es-repli");
       var top = sc.querySelector(":scope>." + p + "-top"); if (!top) return;
       var go = sc.querySelector("." + p + "-acts>." + p + "-g1");
       if (go && go.textContent !== LECON) go.textContent = LECON;
@@ -114,7 +171,8 @@
         plus.onclick = function () { ouvrir(sc, p); };
       }
       if (plus.previousElementSibling !== anc) anc.insertAdjacentElement("afterend", plus);
-      plus.hidden = !choix(sc, p).length;
+      plus.hidden = !choix(sc, p).length && !sc.classList.contains("es-repli");
+      apercu(sc, p, plus);
     });
     if (!actif) fermer();
   }
