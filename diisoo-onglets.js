@@ -96,9 +96,12 @@
     "#ds-panel .on-ami{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px auto 0;min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:none;color:#8FCBA8;font-size:13px}" +
     "#ds-panel .on-ami u{flex:none;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;text-decoration:none}#ds-panel .on-ami u svg{width:13px;height:13px;fill:#fff}" +
     "#ds-panel .on-ami b{font-size:13px;font-weight:700}#ds-panel .on-ami em{display:none}#ds-panel .on-ami:active{opacity:.7}" +
+    /* Haut de l'accueil allégé (20 déc. 2026, Babacar) : pastilles Pro et série plus petites et plus calmes */
+    "body.on-tabs .ds-pill{gap:6px}body.on-tabs .ds-pill .ds-pro,body.on-tabs .ds-pill .ds-rang.ds-une{min-height:30px!important;padding:0 10px!important;font-size:12px!important}" +
+    "body.on-tabs .ds-pill .ds-pro{background:rgba(225,105,63,.16)!important;color:#F3A94E!important;border-color:rgba(243,169,78,.55)!important}" +
     "body.on-vis #screen-dashboard{overflow-x:hidden!important;scrollbar-width:none}body.on-vis #screen-dashboard::-webkit-scrollbar{display:none;width:0;height:0}" +
     "#ds-panel .on-defi u{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(from 210deg,#F3A94E,#E1693F,#C2418F,#5B6CF0,#2FB7A6,#F3A94E);text-decoration:none;font-size:19px}" +
-    "#on-inst{position:fixed;top:calc(18px + env(safe-area-inset-top));right:14px;z-index:40;height:26px!important;min-height:0!important;line-height:24px;padding:0 10px;border-radius:999px;border:1px solid #2FA866;background:transparent;color:#7FD9A8;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}" +
+    "#on-inst{position:fixed;top:calc(18px + env(safe-area-inset-top));right:14px;z-index:40;height:24px!important;min-height:0!important;line-height:24px;padding:0 10px;border-radius:999px;border:1px solid #2FA866;background:transparent;color:#7FD9A8;font:inherit;font-size:11px;font-weight:700;white-space:nowrap}" +
     "#ds-panel .on-inst{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border-radius:18px;border:1px solid #1F5C3A;background:#0F2419;color:#E6F7EC;font:inherit;text-align:left}" +
     "#ds-panel .on-inst u{flex:none;font-size:22px;text-decoration:none}#ds-panel .on-inst b{display:block;font-size:14px}#ds-panel .on-inst small{display:block;font-size:12px;color:#8FD3AA;font-weight:600;margin-top:1px}" +
     "#ds-panel .on-defi b{display:block;font-size:14.5px}#ds-panel .on-defi small{display:block;font-size:12.5px;color:#A69C86;margin-top:2px;font-weight:600}" +
