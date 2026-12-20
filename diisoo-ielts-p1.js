@@ -114,7 +114,7 @@
     w.appendChild(carte("Test de positionnement", "12 questions, environ 5 minutes" + (etat.niveau ? ". Refaire le test" : ""), positionnement, !etat.niveau));
     w.appendChild(carte("Choisir mon objectif", "Études, travail, visa : quel examen te faut-il ?", objectifs));
     w.appendChild(carte("Format officiel", "Durée, questions et parties de chaque épreuve", formatOfficiel));
-    w.appendChild(carte("Voir les 7 examens", "Academic, General Training, UKVI, Life Skills", catalogue));
+    w.appendChild(carte("Les versions de l'IELTS", "Academic, General Training, UKVI, Life Skills", catalogue));
     section("Étape 2 · Académique : s'entraîner", "Académique : s'entraîner");
     if (I.entrainement) w.appendChild(carte("Écoute et Lecture", "Exercices corrigés avec explications", function () { I.entrainement(); }, !!etat.niveau));
     if (I.ecriture) w.appendChild(carte("Écriture (Writing)", "Task 1 et Task 2, retour automatique", function () { I.ecriture(); }));
@@ -149,7 +149,7 @@
       var ch = F.choix || { academic: "Études supérieures, certaines inscriptions professionnelles", general: "Migration, travail, formation" };
       w.appendChild(el("p", "", "<b>Lequel choisir ?</b> Academic : " + esc(ch.academic) + ". General Training : " + esc(ch.general) + ". Demande toujours l'exigence exacte à l'organisme qui te l'impose."));
       w.appendChild(el("div", "ie-note", "Source : British Council (page du format du test), vérifiée le " + esc(F.verifie_le || "2026-12-11") + ". Diisoo ne délivre aucun score officiel."));
-      w.appendChild(bouton("", "Voir les 7 examens", catalogue));
+      w.appendChild(bouton("", "Les versions de l'IELTS", catalogue));
       w.appendChild(bouton("ie-p", "Retour au parcours", accueil));
     });
   }

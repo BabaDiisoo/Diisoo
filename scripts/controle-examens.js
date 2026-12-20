@@ -13,7 +13,7 @@ const srv = http.createServer((q, r) => { let f = path.join(R, decodeURIComponen
   const ouvrir = async (...clics) => {
     await p.goto("http://localhost:8777/"); await p.waitForTimeout(3000);
     await p.evaluate(() => document.querySelector('[data-a="ex"]').click()); await p.waitForTimeout(900);
-    for (const t of clics) { await p.evaluate(x => { const e = [...document.querySelectorAll("button,a,[onclick],[data-a]")].find(e => e.offsetParent && e.innerText && e.innerText.includes(x)); if (e) e.click(); }, t); await p.waitForTimeout(t === "Voir les 7" ? 3800 : 1500); }
+    for (const t of clics) { await p.evaluate(x => { const e = [...document.querySelectorAll("button,a,[onclick],[data-a]")].find(e => e.offsetParent && e.innerText && e.innerText.includes(x)); if (e) e.click(); }, t); await p.waitForTimeout(t === "Les versions de l" ? 3800 : 1500); }
   };
   const etat = () => p.evaluate(() => { const o = document.getElementById("ie-ov"); if (!o || getComputedStyle(o).display === "none") return { visible: false };
     const bt = [...o.querySelectorAll("button")].find(x => /^← Retour$/.test(x.innerText.trim())), r = bt && bt.getBoundingClientRect();
@@ -26,15 +26,15 @@ const srv = http.createServer((q, r) => { let f = path.join(R, decodeURIComponen
     verifier(e.retourH >= 44 && e.retourDans, nom + " : le bouton Retour est absent, trop petit (" + e.retourH + " px) ou hors ecran");
   }
   /* la liste des 7 examens : jamais blanche meme sans reseau, retour visible */
-  await ouvrir("IELTS", "Voir les 7"); let e = await etat();
+  await ouvrir("IELTS", "Les versions de l"); let e = await etat();
   const cartes = await p.evaluate(() => (document.getElementById("ie-ov").innerText.match(/IELTS (Academic|General Training|for UKVI|Life Skills)/g) || []).length);
   verifier(cartes >= 7, "« Les 7 examens » reste vide ou incomplete (" + cartes + " examens affiches)");
   verifier(e.retourH >= 44 && e.retourDans, "« Les 7 examens » : Retour absent ou hors ecran");
-  /* "Tous les examens" ramene au menu Examens, pas au menu IELTS */
+  /* le seul bouton « Retour » de la fiche ramene au menu Examens, pas au menu IELTS */
   for (const nom of ["TOEFL", "TOEIC", "Duolingo", "PTE", "Cambridge"]) {
     await ouvrir(nom);
-    await p.evaluate(() => { const x = [...document.querySelectorAll("#ie-ov button")].filter(e => e.innerText.trim() === "← Tous les examens").pop(); if (x) x.click(); }); await p.waitForTimeout(700);
-    e = await etat(); verifier(!e.visible, "« Tous les examens » (" + nom + ") ouvre encore un autre ecran (" + (e.titre || "") + ") au lieu du menu Examens");
+    await p.evaluate(() => { const x = [...document.querySelectorAll("#ie-ov button")].filter(e => e.offsetParent && /^←\s*Retour$/.test(e.innerText.trim())).pop(); if (x) x.click(); }); await p.waitForTimeout(700);
+    e = await etat(); verifier(!e.visible, "« Retour » (" + nom + ") ouvre encore un autre ecran (" + (e.titre || "") + ") au lieu du menu Examens");
   }
   verifier(erreurs.length === 0, "erreurs de page : " + erreurs.join(" ; "));
   await b.close(); srv.close();

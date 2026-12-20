@@ -32,6 +32,9 @@
     "height:calc(" + H + " + env(safe-area-inset-bottom));padding:0 4px env(safe-area-inset-bottom);background:rgba(11,15,28,.97);" +
     "border-top:1px solid #1E2740;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}" +
     "body.on-vis #on-bar{display:flex}" +
+    "body.on-vis.dnav-on{padding-top:0!important}" +
+    "body.on-vis #dii-aide-bulle{top:auto!important;bottom:calc(" + H + " + 46px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%);max-width:280px!important;text-align:center}" +
+    "body.on-vis.dp-general [role=main],body.on-vis.dp-wolof [role=main],body.on-vis.dp-business [role=main]{padding-top:14px!important}" +
     "#on-bar button{flex:1 1 0;min-width:0;height:" + H + ";display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;" +
     "border:0;background:none;color:#E2E6EF;font:inherit;font-size:12px;font-weight:700;letter-spacing:.1px;-webkit-tap-highlight-color:transparent}" +
     "#on-bar button:not(.on-c) svg{width:27px;height:27px;padding:3px 15px;border-radius:15px;box-sizing:content-box;stroke-width:2.2}" +
@@ -264,6 +267,14 @@
   }
   function dejaVue() { try { return sessionStorage.getItem("diisoo_fen_unique") || ""; } catch (e) { return ""; } }
   function surveillerFenetres() {
+    /* une seule sortie dans la fiche d'un examen : « Retour » en haut suffit */
+    setInterval(function () {
+      var ov = document.getElementById("ie-ov"); if (!ov || ov.offsetParent === null && getComputedStyle(ov).display === "none") return;
+      var bs = ov.querySelectorAll("button"), haut = false, i;
+      for (i = 0; i < bs.length; i++) if (/^\s*←\s*Retour\s*$/.test(bs[i].textContent)) haut = true;
+      if (!haut) return;
+      for (i = 0; i < bs.length; i++) if (/Tous les examens/.test(bs[i].textContent)) bs[i].style.display = "none";
+    }, 400);
     new MutationObserver(function (muts) {
       muts.forEach(function (m) {
         [].forEach.call(m.addedNodes, function (n) {

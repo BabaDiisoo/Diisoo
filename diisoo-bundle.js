@@ -2480,13 +2480,18 @@ try{
     if (NOUV) { var p = parcours(); if (p) return p.l.length ? p : null; }
     if (visible("dii-passage")) return { sig: "passage", l: [P.passage] };
     if (visible("screen-dashboard")) return { sig: "menu", l: [P.menu] };
+    if (visible("xh-hub")) return { sig: "exam:hub", l: [P.examen] };
     if (visible("screen-general") || visible("screen-wolof")) {
       var key = visible("screen-general") ? "general" : "wolof";
+      var racine = document.querySelector("#screen-" + key + " .dp");
+      if (racine && racine.offsetParent !== null) return { sig: key + ":theme", l: [P.theme] };
       if (pickerVisible(key)) return { sig: key + ":niveau", l: [P.niveau] };
       if (document.getElementById("step-" + key)) return { sig: key + ":theme", l: [P.theme] };
       return SOCIAL ? null : { sig: key + ":mots", l: [P.micro] };
     }
     if (visible("screen-business")) {
+      var rb = document.querySelector("#screen-business .dp");
+      if (rb && rb.offsetParent !== null) return { sig: "biz:theme", l: [P.theme] };
       if (pickerVisible("business")) return { sig: "business:niveau", l: [P.niveau] };
       return visible("business-content") ? (SOCIAL ? null : { sig: "biz:mots", l: [P.micro] }) : { sig: "biz:theme", l: [P.theme] };
     }
