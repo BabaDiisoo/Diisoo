@@ -92,9 +92,10 @@
     "#ds-panel .on-sem i{width:26px;height:26px;border-radius:50%;border:2px solid #2A3654;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}" +
     "#ds-panel .on-sem .ok i{background:#F3A94E;border-color:#F3A94E;color:#241505}#ds-panel .on-sem .auj{color:#F6F1E7}#ds-panel .on-sem .auj i{border-color:#F3A94E}" +
     "#ds-panel .on-defi{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1A1530,#111727)}" +
-    "#ds-panel .on-ami{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;min-height:52px;padding:8px 14px;border-radius:16px;border:1px solid #1F4D33;background:#0F2219;color:#BFF0D2;text-align:left}" +
-    "#ds-panel .on-ami u{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;text-decoration:none}#ds-panel .on-ami u svg{width:20px;height:20px;fill:#fff}" +
-    "#ds-panel .on-ami b{font-size:14px;font-weight:800}#ds-panel .on-ami em{margin-left:auto;font-style:normal;font-size:22px;color:#7FD8A4}#ds-panel .on-ami:active{transform:scale(.98)}" +
+    /* « Inviter » discret (20 déc. 2026, Babacar) : un petit lien centré, sans cadre */
+    "#ds-panel .on-ami{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px auto 0;min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:none;color:#8FCBA8;font-size:13px}" +
+    "#ds-panel .on-ami u{flex:none;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;text-decoration:none}#ds-panel .on-ami u svg{width:13px;height:13px;fill:#fff}" +
+    "#ds-panel .on-ami b{font-size:13px;font-weight:700}#ds-panel .on-ami em{display:none}#ds-panel .on-ami:active{opacity:.7}" +
     "body.on-vis #screen-dashboard{overflow-x:hidden!important;scrollbar-width:none}body.on-vis #screen-dashboard::-webkit-scrollbar{display:none;width:0;height:0}" +
     "#ds-panel .on-defi u{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(from 210deg,#F3A94E,#E1693F,#C2418F,#5B6CF0,#2FB7A6,#F3A94E);text-decoration:none;font-size:19px}" +
     "#on-inst{position:fixed;top:calc(18px + env(safe-area-inset-top));right:14px;z-index:40;height:26px!important;min-height:0!important;line-height:24px;padding:0 10px;border-radius:999px;border:1px solid #2FA866;background:transparent;color:#7FD9A8;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}" +
@@ -255,7 +256,7 @@
     var a = p.querySelector(":scope > .on-ami");
     if (!a && typeof window.partagerDiisoo === "function") {
       a = document.createElement("button"); a.type = "button"; a.className = "on-ami"; a.setAttribute("aria-label", "Inviter un ami sur WhatsApp");
-      a.innerHTML = "<u>" + WA + "</u><b>Inviter un ami sur WhatsApp</b><em>›</em>";
+      a.innerHTML = "<u>" + WA + "</u><b>Inviter un ami</b>";
       a.onclick = function () { try { window.partagerDiisoo(); } catch (e) {} };
     }
     if (a && g.nextElementSibling !== a) g.insertAdjacentElement("afterend", a);
