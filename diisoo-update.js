@@ -6,7 +6,7 @@
     var avaitControleur = !!navigator.serviceWorker.controller;
     var rechargement = false;
     var INACTIF = 10 * 1000;
-    var dernier = Date.now();
+    var dernier = Date.now(), ouverture = Date.now();
 
     ["touchstart", "click", "keydown", "scroll", "pointerdown"].forEach(function (ev) {
         window.addEventListener(ev, function () { dernier = Date.now(); }, { passive: true, capture: true });
@@ -20,7 +20,10 @@
                 if (!ecrans[i].classList.contains("hidden")) visibles.push(ecrans[i].id);
             }
             /* tout ecran autre que l'accueil (test, coach vocal, revision, onboarding...) = occupe */
-            if (!visibles.length || !visibles.every(function (id) { return id === "screen-dashboard"; })) return true;
+            /* 20 déc. : les 5 écrans de la barre du bas comptent comme l'accueil (body.on-tabs), jamais une leçon ouverte */
+            if (document.body.classList.contains("en-lecon")) return true;
+            var surOnglet = document.body.classList.contains("on-vis");
+            if (!surOnglet && (!visibles.length || !visibles.every(function (id) { return id === "screen-dashboard"; }))) return true;
             var mic = document.getElementById("df-mic");
             if (mic && mic.classList.contains("on")) return true;
             if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) return true;
@@ -29,7 +32,8 @@
             var a = document.activeElement;
             if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
             if (document.visibilityState !== "visible") return true;
-            if (Date.now() - dernier < INACTIF) return true;
+            /* nouvelle version prête dans les 15 s après l'ouverture : on recharge tout de suite, avant que la personne commence */
+            if (Date.now() - ouverture > 15000 && Date.now() - dernier < INACTIF) return true;
             return false;
         } catch (e) { return true; }
     }

@@ -44,7 +44,7 @@
     ".dp-lock{width:100%;min-height:56px;text-align:left;border-radius:14px;border:1px dashed #3A456B;background:#0F1526;color:#A69C86;padding:10px 12px;display:flex;flex-direction:column;gap:2px}" +
     ".dp-lock b{font-size:13px;color:#C9BFA8}" +
     ".dp-lock small{font-size:11.5px;line-height:1.3;color:#8C8064}" +
-    ".dp-grp .dp-t{min-height:64px;font-size:14px}.dp-grp .dp-t:last-child:nth-child(odd){grid-column:1/-1}" +
+    ".dp-g.dp-grp{grid-template-columns:1fr}.dp-g.dp-grp .dp-t{flex-direction:row;align-items:center;justify-content:space-between;min-height:58px;font-size:15px;padding:8px 14px}.dp-grp .dp-t em{font-size:12px;white-space:nowrap;margin-left:8px}" +
     ".dp-rev{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 14px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;font-size:14px;font-weight:800}.dp-rev small{color:#A69C86;font-size:12px;font-weight:700}" +
         /* 20 déc. 2026 (Babacar : « pas de bouton de retour dans les pages ») : un vrai « ← Retour » en haut à gauche, comme dans les autres sous-pages */
         ".dp-back{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;z-index:999;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid #2A3454;background:#141A2B;color:#F4EFE6;font-size:15px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.35)}" +

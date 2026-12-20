@@ -49,6 +49,7 @@
     ".dm-panel .dm-lab{font-size:12px;font-weight:700;color:#8C8064;margin:2px 0 -4px}" +
     ".dm-panel .dm-seg{display:flex;gap:4px;background:#0B0F1C;border:1px solid #1E2740;border-radius:12px;padding:3px}" +
     ".dm-panel .dm-seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:#A69C86;font-size:13px;font-weight:700}" +
+    ".dm-panel .dm-lgtop{margin:10px 0 4px}.dm-panel .dm-lgtop button{min-height:44px;font-size:14px}" +
     ".dm-panel .dm-seg button[aria-pressed=true]{background:#2A1A12;color:#F6F1E7;box-shadow:inset 0 0 0 1px #E1693F}" +
     ".dm-panel .dm-lien{display:flex;align-items:center;min-height:44px;border:0;background:none;color:#C9BFA8;font-size:14px;font-weight:600;text-align:left;text-decoration:none;padding:0}" +
     ".dm-panel .dm-pied{padding:10px 16px 14px;border-top:1px solid #1E2740;font-size:11.5px;color:#5B6480}";
@@ -81,6 +82,8 @@
       '<div class="dm-compte"><div class="dm-av">' + esc(n.charAt(0).toUpperCase()) + '</div>' +
       '<div class="dm-id"><b>' + esc(n) + '</b><small>' + (cx ? T("Connecté · progression gardée") : T("Non connecté")) + '</small></div>' +
       (cx ? '<button type="button" class="dm-cx out" data-dm="deconnexion">' + T("Sortir") + '</button>' : '<button type="button" class="dm-cx" data-dm="connexion">' + T("Se connecter") + '</button>') + '</div>' +
+      /* 20 déc. : la langue, en vue en haut de Moi (elle était cachée dans Paramètres) */
+      '<div class="dm-seg dm-lgtop" role="group" aria-label="' + T("Langue") + '"><button type="button" data-dm="lang-fr" aria-pressed="' + (lg === "fr") + '">🇫🇷 Français</button><button type="button" data-dm="lang-en" aria-pressed="' + (lg === "en") + '">🇬🇧 English</button></div>' +
       '<div class="dm-l" role="none">' +
       ligne("progres", T("Ma progression"), "progres") +
       (moi ? ligne("rang", T("Classement de la semaine"), "rang") : "") +
@@ -88,9 +91,7 @@
       ligne("pro", "Diisoo Pro", "pro", T("dès 2 500 F")) +
       '<button type="button" role="menuitem" class="dm-r" data-dm="reglages" aria-expanded="' + ouvert.reglages + '">' + I.reglages + '<span>' + T("Paramètres") + '</span>' + (ouvert.reglages ? I.bas : I.chev) + '</button>' +
       (ouvert.reglages ?
-        '<div class="dm-sous"><p class="dm-lab">' + T("Langue") + '</p><div class="dm-seg">' +
-          '<button type="button" data-dm="lang-fr" aria-pressed="' + (lg === "fr") + '">Français</button><button type="button" data-dm="lang-en" aria-pressed="' + (lg === "en") + '">English</button></div>' +
-          '<p class="dm-lab">' + T("Taille du texte") + '</p><div class="dm-seg">' +
+        '<div class="dm-sous"><p class="dm-lab">' + T("Taille du texte") + '</p><div class="dm-seg">' +
           [["1", T("Normal")], ["1.12", T("Grand")], ["1.2", T("Très grand")]].map(function (x) { return '<button type="button" data-dm="taille" data-v="' + x[0] + '" aria-pressed="' + (t === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>" +
           '<button type="button" class="dm-lien" data-dm="aide-wolof">' + T("Aide vocale en wolof") + '</button></div>' : "") +
       '<button type="button" role="menuitem" class="dm-r" data-dm="aide" aria-expanded="' + ouvert.aide + '">' + I.aide + '<span>' + T("Aide et contact") + '</span>' + (ouvert.aide ? I.bas : I.chev) + '</button>' +

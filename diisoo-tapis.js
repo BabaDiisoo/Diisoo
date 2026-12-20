@@ -34,13 +34,28 @@
   }
 
   function bienvenue() {
+    if (!EN) return accueilChoix();
     el('<div class="c"><img src="icon-192.png" alt="Diisoo"><h2>Dalal ak jàmm</h2><p>' + (EN ? "Welcome to Diisoo. Learn Wolof with your voice." : "Bienvenue sur Diisoo") + '</p><div class="pr"><b>' + (EN ? "✓ Free" : "✓ Gratuit") + '</b><b>' + (EN ? "✓ Nothing to install" : "✓ Rien à installer") + '</b><b>' + (EN ? "✓ First phrase in 2 min" : "✓ 1re phrase en 2 min") + '</b></div></div>' +
       '<div class="b"><button type="button" class="p" id="tp-entrer">' + (EN ? "🔊 Start" : "🔊 Entrer") + '</button>' +
       '<button type="button" class="l" id="tp-compte">' + (EN ? "I already have an account" : "J\'ai déjà un compte") + '</button>' +
-      '<button type="button" class="l" id="tp-lang">' + (EN ? "Français" : "English") + '</button></div>');
+      '</div><button type="button" class="lg" id="tp-lang">' + (EN ? "🇫🇷 Français" : "🇬🇧 English") + '</button>');
     clic("tp-lang", function () { langue(EN ? "fr" : "en"); });
     clic("tp-entrer", function () { if (EN) { dire(["Dalal ak jàmm"]); choisir("wolof", null); } else { parties(); dire(["Dalal ak jàmm", CHOIX]); } });
     clic("tp-compte", function () { fermer(); });
+  }
+  /* 20 déc. : une seule page pour le nouveau venu en français : salut + 4 parties. On touche une partie et la leçon s'ouvre.
+     « Dalal ak jàmm » garde sa voix wolof : bouton 🔊 à côté (le navigateur ne joue rien avant un premier appui). */
+  function accueilChoix() {
+    el('<button type="button" class="lg" id="tp-lang">🇬🇧 English</button>' +
+      '<div class="hd"><img src="icon-192.png" alt="Diisoo"><div><h2>Dalal ak jàmm <button type="button" class="ec" id="tp-redire" aria-label="Écouter">🔊</button></h2><p>Que veux-tu apprendre ? C\'est gratuit.</p></div></div>' +
+      '<div class="g">' + P.map(function (x) {
+        return '<button type="button" data-c="' + x.c + '"><span aria-hidden="true">' + x.i + "</span><b>" + x.n + "</b><small>" + x.t + "</small></button>";
+      }).join("") + "</div>" +
+      '<div class="b"><button type="button" class="l" id="tp-compte">J\'ai déjà un compte</button></div>');
+    clic("tp-lang", function () { langue("en"); });
+    clic("tp-redire", function () { dire(["Dalal ak jàmm", CHOIX]); });
+    clic("tp-compte", function () { fermer(); });
+    Array.prototype.forEach.call(o.querySelectorAll("button[data-c]"), function (b) { b.onclick = function () { choisir(b.getAttribute("data-c"), b); }; });
   }
   function parties() {
     el('<h2>Que veux-tu apprendre ?</h2>' +
@@ -85,7 +100,12 @@
       "#dtp button{min-height:60px;border-radius:18px;font-size:19px;font-weight:800;border:0}" +
       "#dtp .p{background:linear-gradient(135deg,#E1693F,#F3A94E);color:#1a1208}" +
       "#dtp .s{background:#141A2B;border:1px solid #2A3454;color:#F6F1E7}" +
-      "#dtp .l{background:none;color:#A69C86;font-size:14px;min-height:48px;text-decoration:underline}";
+      "#dtp .l{background:none;color:#A69C86;font-size:14px;min-height:48px;text-decoration:underline}" +
+      "#dtp .lg{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;min-height:40px;padding:0 14px;border-radius:999px;font-size:14px;background:#141A2B;border:1px solid #3A456B;color:#F6F1E7}" +
+      "#dtp .hd{display:flex;align-items:center;gap:12px;width:100%;max-width:340px;margin-top:44px;text-align:left}#dtp .hd img{width:56px;height:56px;border-radius:14px}" +
+      "#dtp .hd h2{font-size:26px;display:flex;align-items:center;gap:6px}#dtp .hd p{font-size:16px;margin-top:4px}" +
+      "#dtp .ec{min-height:40px!important;width:40px;border-radius:50%!important;font-size:18px!important;background:#141A2B!important;border:1px solid #2A3454!important;padding:0}" +
+      "#dtp .hd~.g{grid-auto-rows:minmax(130px,170px)}";
     document.head.appendChild(st);
     o = document.createElement("div"); o.id = "dtp";
     document.body.appendChild(o);
