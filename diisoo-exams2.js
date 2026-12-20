@@ -58,6 +58,7 @@
     "#dii-fmt .fm-box{width:100%;max-width:520px;max-height:96vh;overflow-y:auto;background:#0B0F1C;border:1px solid #1E2740;border-radius:22px 22px 0 0;padding:16px 16px 22px;color:#F6F1E7}" +
     /* 20 déc. 2026 (Babacar : « le plein écran ») : le test prend tout l'écran, l'élève reste concentré */
     "#dii-fmt{align-items:stretch!important;background:#0B0F1C!important}#dii-fmt .fm-box{max-height:none!important;height:100%;border:0!important;border-radius:0!important;padding-top:calc(16px + env(safe-area-inset-top))!important;padding-bottom:calc(22px + env(safe-area-inset-bottom))!important;display:flex;flex-direction:column}" +
+    "#dii-fmt .fm-box>.fm-pg+*{margin-top:auto!important}#dii-fmt .fm-box>:last-child{margin-bottom:auto!important}" +
     "#dii-fmt .fm-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}" +
     "#dii-fmt .fm-x{width:44px;height:44px;border-radius:50%;background:#141A2B;border:1px solid #1E2740;color:#A69C86;font-size:16px;flex:none}" +
     "#dii-fmt .fm-tt{flex:1;text-align:center;font-size:11px;font-weight:700;letter-spacing:.08em;color:#8C8064;text-transform:uppercase}" +
