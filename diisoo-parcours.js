@@ -11,6 +11,11 @@
   var CODES = ["debutant", "intermediaire", "avance"];
   var TITRES = { general: "Anglais", wolof: "Wolof ↔ Anglais", business: "Business" };
   var vue = { general: 0, wolof: 0, business: 0 };
+  var ORDRE_BIZ = ["colobane", "sandaga", "electronique", "agriculture", "chine", "bazar",
+    "biz_peche", "biz_btp", "biz_coiffure", "biz_fonds",
+    "tour_hotel", "tour_resto", "tour_transport", "tour_guide", "tour_artisanat", "tour_agence", "tour_plage"];
+  var GROUPES_BIZ = [["Commerce et logistique", "🛒"], ["Métiers et entreprise", "🛠️"], ["Tourisme", "🏝️"]];
+  var grpBiz = "", outilsBiz = false;
 
   var st = document.createElement("style");
   st.textContent =
@@ -39,6 +44,9 @@
     ".dp-lock{width:100%;min-height:56px;text-align:left;border-radius:14px;border:1px dashed #3A456B;background:#0F1526;color:#A69C86;padding:10px 12px;display:flex;flex-direction:column;gap:2px}" +
     ".dp-lock b{font-size:13px;color:#C9BFA8}" +
     ".dp-lock small{font-size:11.5px;line-height:1.3;color:#8C8064}" +
+    ".dp-grp .dp-t{min-height:64px;font-size:14px}.dp-grp .dp-t:last-child:nth-child(odd){grid-column:1/-1}" +
+    ".dp-back{width:100%;min-height:44px;border-radius:13px;border:1px solid #25304F;background:#0B0F1C;color:#C9BFA8;font-size:13px;font-weight:800;text-align:left;padding:0 12px}" +
+    ".dp-sous{background:#0B1A12;font-weight:700}" +
     ".dp-plus{width:100%;min-height:44px;border-radius:13px;border:1px solid #3FAE74;background:#10251A;color:#7FD9A8;font-size:13px;font-weight:800}" +
     /* Compteurs « 3 / 18 » des cartes : remplacés par une barre, sans nombre */
     ".wo-row>span.dp-jauge,.bz-row>span.dp-jauge,.ga-row>span.dp-jauge,.fx-rowlab.dp-jauge{color:transparent!important;font-size:0!important;align-self:center;height:5px;min-width:60px;border-radius:5px;background:linear-gradient(90deg,#F3A94E var(--dp),#2A3450 var(--dp))!important}";
@@ -77,7 +85,8 @@
           return { id: t.id, i: i, niv: niv, titre: propre(t.title), groupe: parts[niv - 1], cles: LEXICON.filter(function (w) { return w.cat === t.id; }).map(function (w) { return "wo:" + w.en; }) };
         });
       }
-      var ordre = window.DIISOO_ORDRE_TOURISME || [], rang = function (x) { var i = ordre.indexOf(x); return i < 0 ? 99 : i; };
+      /* Ordre décidé avec Babacar (20 déc. 2026) : du plus utile au moins utile pour le Sénégal. Commerce d'abord, puis métiers, puis tourisme. */
+      var ordre = ORDRE_BIZ, rang = function (x) { var i = ordre.indexOf(x); return i < 0 ? 99 : i; };
       var out = [];
       Object.keys(BUSINESS_SECTORS).filter(function (x) { return CHINA_TRADE_WOLOF[x] && CHINA_TRADE_WOLOF[x].vocab.length; })
         .sort(function (a, b) { return rang(a) - rang(b); })
@@ -143,7 +152,7 @@
     if (!vue[k] || vue[k] > max) vue[k] = niveauDepart(k, liste);
     var niv = vue[k], vu = mots(), suite = choisirSuite(k, liste, niv, vu);
     var ici = liste.filter(function (t) { return t.niv === niv; });
-    var sig = niv + "|" + max + "|" + suite.id + "|" + ici.map(function (t) { return t.id + Math.round(avance(t, vu) * 100); }).join(",");
+    var sig = niv + "|" + max + "|" + suite.id + "|" + (k === "business" ? grpBiz + "|" + outilsBiz + "|" : "") + ici.map(function (t) { return t.id + Math.round(avance(t, vu) * 100); }).join(",");
     var el = ecran.querySelector(":scope > .dp");
     if (el && el.getAttribute("data-sig") === sig) return;
     if (!el) { el = document.createElement("div"); el.className = "dp"; ecran.insertBefore(el, ecran.firstChild); }
@@ -159,7 +168,22 @@
 
     var groupes = [];
     ici.forEach(function (t) { if (groupes.indexOf(t.groupe) < 0) groupes.push(t.groupe); });
-    var serre = ici.length > 10;
+    /* Business allégé (20 déc. 2026) : 3 tuiles de groupe, les secteurs n'apparaissent qu'après un appui */
+    if (k === "business") {
+      groupes = GROUPES_BIZ.map(function (g) { return g[0]; }).filter(function (g) { return groupes.indexOf(g) >= 0; });
+      if (grpBiz && groupes.indexOf(grpBiz) < 0) grpBiz = "";
+      if (!grpBiz) {
+        h += '<div class="dp-g dp-grp">' + groupes.map(function (g) {
+          var n = ici.filter(function (t) { return t.groupe === g; }).length, ic = GROUPES_BIZ.filter(function (x) { return x[0] === g; })[0][1];
+          return '<button type="button" class="dp-t" data-grp="' + esc(g) + '"><span>' + ic + " " + esc(g) + "</span><em>" + n + " secteurs</em></button>";
+        }).join("") + "</div>";
+        groupes = [];
+      } else {
+        h += '<button type="button" class="dp-back" data-grp="">‹ Tous les groupes</button>';
+        groupes = [grpBiz];
+      }
+    }
+    var serre = ici.length > 10 && k !== "business";
     groupes.forEach(function (g) {
       h += "<h3>" + esc(g) + '</h3><div class="dp-g' + (serre ? " serre" : "") + '">' + ici.filter(function (t) { return t.groupe === g; }).map(function (t) {
         var p = avance(t, vu), cur = t === suite && p < 1, c = p >= 1 ? " fini" : cur ? " cours" : "";
@@ -175,10 +199,14 @@
       if (!noms.length) return;
       h += '<button type="button" class="dp-lock" data-niv="' + n + '"><b>🔒 <span>' + NOMS[n - 1] + "</span></b><small>" + noms.slice(0, 4).join(", ") + (noms.length > 4 ? " …" : "") + "</small></button>";
     });
-    if (k === "business" && $("fx-biz-btn")) h += '<button type="button" class="dp-plus" data-plus="simu">🎯 Simulation : vends, achète, négocie</button>';
-    if (k === "business") h += '<button type="button" class="dp-plus" data-plus="marches">🛒 Anglais des marchés</button>';
-    /* Rangement du 19 déc. 2026 : la simulation pro (avant dans Examens) est dans Business ; Parle et Écoute (avant dans Examens) sont dans Anglais */
-    if (k === "business" && window.DiisooExams2) h += '<button type="button" class="dp-plus" data-plus="pro">🎙️ Simulation pro avec ta voix</button>';
+    /* Rangement du 19 déc. 2026 : la simulation pro (avant dans Examens) est dans Business ; Parle et Écoute (avant dans Examens) sont dans Anglais.
+       20 déc. : les 3 outils Business sont regroupés derrière un seul bouton. */
+    if (k === "business") h += '<button type="button" class="dp-plus" data-plus="outils">🧰 Outils pour s\'entraîner ' + (outilsBiz ? "▴" : "▾") + "</button>";
+    if (k === "business" && outilsBiz) {
+      if ($("fx-biz-btn")) h += '<button type="button" class="dp-plus dp-sous" data-plus="simu">🎯 Simulation : vends, achète, négocie</button>';
+      h += '<button type="button" class="dp-plus dp-sous" data-plus="marches">🛒 Anglais des marchés</button>';
+      if (window.DiisooExams2) h += '<button type="button" class="dp-plus dp-sous" data-plus="pro">🎙️ Simulation pro avec ta voix</button>';
+    }
     if (k === "general" && window.DiisooExams2) h += '<button type="button" class="dp-plus" data-plus="parle">🗣️ Parle seul, avec correction</button>';
     if (k === "general" && typeof openListeningModule === "function") h += '<button type="button" class="dp-plus" data-plus="ecoute">👂 Écoute : comprendre</button>';
     el.innerHTML = h;
@@ -191,11 +219,15 @@
       };
     });
     el.querySelector(".dp-go").onclick = function () { ouvrir(k, suite, true); };
+    el.querySelectorAll("[data-grp]").forEach(function (b) {
+      b.onclick = function () { grpBiz = b.getAttribute("data-grp"); el.removeAttribute("data-sig"); dessiner(k); };
+    });
     el.querySelectorAll("[data-id]").forEach(function (b) {
       b.onclick = function () { ouvrir(k, ici.filter(function (t) { return t.id === b.getAttribute("data-id"); })[0], false); };
     });
     el.querySelectorAll("[data-plus]").forEach(function (b) {
       b.onclick = function () {
+        if (b.getAttribute("data-plus") === "outils") { outilsBiz = !outilsBiz; el.removeAttribute("data-sig"); dessiner(k); return; }
         if (b.getAttribute("data-plus") === "simu") { $("fx-biz-btn").click(); return; }
         if (b.getAttribute("data-plus") === "pro") { try { window.DiisooExams2.ouvrir("business"); } catch (e) {} return; }
         if (b.getAttribute("data-plus") === "parle") { try { window.DiisooExams2.ouvrir("parle"); } catch (e) {} return; }

@@ -78,7 +78,7 @@ async function ecrans() {
   log("### Écrans");
   await etape("Accueil", async () => { await neuve(); });
   await etape("Wolof (niveau, carte)", async () => { await neuve(); await p.evaluate(() => openWolofModule()); await p.locator("#screen-wolof .dp-t").first().click({ timeout: 8000 }); await p.waitForSelector("#lexicon-container [data-practice]", { timeout: 8000 }); });
-  await etape("Business (niveau, carte)", async () => { await neuve(); await p.evaluate(() => openBusinessModule()); await p.locator("#screen-business .dp-t").first().click({ timeout: 8000 }); await p.waitForSelector("#business-content [data-practice]", { timeout: 8000 }); });
+  await etape("Business (niveau, carte)", async () => { await neuve(); await p.evaluate(() => openBusinessModule()); await p.waitForTimeout(800); /* Business allégé : d'abord une tuile de groupe, puis un secteur */ if (await p.locator("#screen-business .dp-t[data-grp]").count()) await p.locator("#screen-business .dp-t[data-grp]").first().click({ timeout: 8000 }); await p.locator("#screen-business .dp-t:not([data-grp])").first().click({ timeout: 8000 }); await p.waitForSelector("#business-content [data-practice]", { timeout: 8000 }); });
   await etape("Examens & Mobilité académique", async () => { await neuve(); await p.evaluate(() => startTestSimulation()); await p.waitForSelector("#screen-test-simulation button", { timeout: 8000 }); });
   await b.close(); srv.close();
   if (erreurs.length) echec = true;

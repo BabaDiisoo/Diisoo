@@ -202,7 +202,6 @@
       '<div class="ds-pill"><button type="button" class="ds-rang" data-a="rang" aria-label="' + (EN ? "Weekly ranking" : "Classement de la semaine") + '">' + rangTxt + '</button><button type="button" class="ds-serie" data-a="serie" aria-label="' + (EN ? "What is my streak?" : "C'est quoi ma série ?") + '">' + esc(serie) + '</button>' + (niveau ? '<span>' + esc(niveau) + '</span>' : "") + '</div></div>' +
       '<button type="button" class="ds-go" data-a="suite"><i>▶</i><span><small>' + (debut && fait === 0 ? T.debut : T.suite) + '</small><b>' + esc(suite.titre) + '</b><em>' + T.nom + ' · ' + T.etape + rang + T.sur + ici.length + ' · ' + esc(nomNiv) + '</em></span></button>' +
       '<div class="ds-path"><p>' + T.chemin + ' <span>' + fait + ' / ' + ici.length + T.etapes + '</span></p><div class="ds-seg">' + seg + '</div></div>' +
-      '<button type="button" class="ds-chip" data-a="dis" style="width:100%">🎙️ <span>' + T.dis + '</span></button>' +
       '<div class="ds-g">' + tuiles + '</div>' +
       (fautesBtn ? '<div class="ds-duo">' + (nbTk ? tk : "") + fautesBtn + '</div>' : (nbTk ? tk : "")) +
       (pack || '<button type="button" class="ds-plus" data-a="plus"><i><b>' + esc(gr[0]) + '</b><span>Diisoo Pro</span></i><small>' + esc(gr[1]) + '</small></button>') +
@@ -218,6 +217,19 @@
     p.dataset.suite = suite.id;
     document.body.classList.add("ds-on");
   }
+
+  /* 20 déc. 2026 : « Dis-moi ce que tu veux étudier » quitte l'accueil et passe dans le menu ☰ */
+  function disDansMenu() {
+    try {
+      var m = $("burger-menu"); if (!m || $("ds-menu-dis")) return;
+      var ref = m.querySelector("button,a"); if (!ref) return;
+      var b = document.createElement("button"); b.type = "button"; b.id = "ds-menu-dis"; b.setAttribute("role", "menuitem");
+      b.className = ref.className; b.textContent = "🎙️ Dis-moi ce que tu veux étudier";
+      b.onclick = function () { try { toggleBurgerMenu(); } catch (e) {} var d = $("dg-open"); if (d) d.click(); };
+      ref.parentNode.insertBefore(b, ref);
+    } catch (e) {}
+  }
+  setTimeout(disDansMenu, 1500); setTimeout(disDansMenu, 5000);
 
   function nbSecteurs() {
     try { return Object.keys(BUSINESS_SECTORS).filter(function (k) { return CHINA_TRADE_WOLOF[k] && CHINA_TRADE_WOLOF[k].vocab.length; }).length; } catch (e) { return ""; }

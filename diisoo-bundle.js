@@ -16445,8 +16445,8 @@ try{
     EX.forEach(function (e) {
       if (e[0] === "business") return;
       if (e[0] === "ielts") {
-        g.appendChild(btn("", "🇬🇧", "IELTS", "Études et travail", function () { ouv("ielts"); }));
-        g.appendChild(btn("xh-ls", "🏠", "IELTS Life Skills", "Visa familial", function () { ouv("ielts"); }));
+        g.appendChild(btn("", "🇬🇧", "IELTS", "Academic, General, Life Skills", function () { ouv("ielts"); }));
+        /* 20 déc. 2026 : un seul bouton IELTS ; Life Skills se choisit dans l'écran IELTS (bloc Me tester) */
         return;
       }
       g.appendChild(btn("", e[1], e[2], e[3], function () { ouv(e[0]); }));
@@ -16456,8 +16456,7 @@ try{
     var big = btn("xh-ent", "🎙️", "Entretiens", "Études, bourse, visa", function () { ouv("visa"); });
     if (/[?&]tous=1(&|$)/.test(location.search)) big.querySelector(".xh-n").innerHTML = "Entretien consulaire<small>Réservé aux clients de l'agence</small>";
     big.style.width = "100%"; h.appendChild(big);
-    var q = btn("", "⬅️", "Retour à l'accueil", "", function () { try { quitTest(); } catch (e) {} });
-    q.style.minHeight = "44px"; h.appendChild(q);
+    /* 20 déc. 2026 : plus de bouton « Retour à l'accueil », « Revenir » est déjà en haut de l'écran */
     var d = document.createElement("div"); d.className = "xh-d";
     d.textContent = "Préparation indépendante. Diisoo n'est affilié ni aux organismes d'examen ni aux ambassades. Aucune promesse de visa."; h.appendChild(d);
     p.insertBefore(h, p.firstChild);

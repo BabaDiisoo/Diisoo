@@ -21,7 +21,7 @@ const srv = http.createServer((q, r) => { let f = path.join(R, decodeURIComponen
   await entrer(); await cliquer("Pièces détachées"); m = await mesure();
   verifier(m.titre && !m.titre.coupe && /Pièces détachées/.test(m.titre.texte) && !/chang/i.test(m.titre.texte), "le titre du secteur est coupe ou illisible : " + JSON.stringify(m.titre));
   verifier(!m.petits.length, "ecran secteur : boutons trop petits : " + m.petits.join(", "));
-  await entrer(); await cliquer("Anglais des marchés"); m = await mesure();
+  await entrer(); await cliquer("Outils pour s'entraîner"); await cliquer("Anglais des marchés"); m = await mesure();
   verifier(!m.defile, "« Anglais des marchés » oblige a derouler");
   verifier(!m.petits.length, "« Anglais des marchés » : boutons trop petits : " + m.petits.join(", "));
   verifier(m.rondes.length >= 2 && m.rondes.every(w => w >= 44), "les fleches ‹ › des modules sont trop petites : " + m.rondes.join(","));
