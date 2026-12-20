@@ -1,4 +1,4 @@
-/* diisoo-onglets.js v5 (révision et défi en une carte « Pratique du jour », Installer en pastille discrète, icônes plus visibles ; barre plus lisible, accueil : leçon, objectif, révision, défi, puis Anglais et Wolof ; une seule sortie et pas d'aide wolof pendant les leçons ; bienvenue une fois, 🔊 wolof visible sur Apprendre) : barre d'onglets en bas, sur le modèle d'ELSA Speak et de Duolingo
+/* diisoo-onglets.js v6 (plus de bouton vert 🔊 : l'aide wolof parle seule puis se réécoute dans Paramètres ; révision et défi en une carte « Pratique du jour », Installer en pastille discrète, icônes plus visibles ; barre plus lisible, accueil : leçon, objectif, révision, défi, puis Anglais et Wolof ; une seule sortie et pas d'aide wolof pendant les leçons ; bienvenue une fois, 🔊 wolof visible sur Apprendre) : barre d'onglets en bas, sur le modèle d'ELSA Speak et de Duolingo
  * (validé par Babacar le 20 déc. 2026 : « Oui » à 5 onglets).
  * Apprendre (parcours du jour, révision dedans) · Examens · IA Diisoo (au centre) · Business · Moi (compte, progrès, Pro, paramètres).
  * Remplace le menu ☰ et le bouton rond flottant. La barre se montre seulement sur les écrans de départ
@@ -60,8 +60,9 @@
     "#on-moi{position:fixed;left:0;right:0;top:0;bottom:calc(" + H + " + env(safe-area-inset-bottom));z-index:9000;display:none;overflow-y:auto;" +
     "background:#0B0F1C;padding:calc(14px + env(safe-area-inset-top)) 0 18px}" +
     "#on-moi.on{display:block}" +
-    /* l'aide vocale en wolof reste visible sur Apprendre (pour ceux qui lisent mal) ; la bulle de texte, non */
-    "body.on-tabs:has(#screen-dashboard:not(.hidden)) #dii-aide-wolof{display:flex!important;width:38px!important;height:38px!important;top:calc(12px + env(safe-area-inset-top))!important;font-size:17px!important}" +
+    /* 20 déc. 2026 (Babacar) : le bouton vert 🔊 disparaît partout. L'aide wolof parle toute seule une fois à chaque étape,
+       et se réécoute dans Moi > Paramètres > Aide vocale en wolof. */
+    "body.on-tabs #dii-aide-wolof{display:none!important}" +
     /* accueil : objectif du jour et défi IA (à la place du grand vide) */
     "#ds-panel .on-cartes{display:flex;flex-direction:column;gap:10px;margin:10px 0}#ds-panel .on-place:empty{display:none}" +
     "#ds-panel .on-obj,#ds-panel .on-defi{display:block;width:100%;padding:14px 16px;border-radius:18px;border:1px solid #1E2740;background:#111727;color:#F6F1E7;font:inherit;text-align:left}" +
@@ -73,7 +74,7 @@
     "#ds-panel .on-sem .ok i{background:#F3A94E;border-color:#F3A94E;color:#241505}#ds-panel .on-sem .auj{color:#F6F1E7}#ds-panel .on-sem .auj i{border-color:#F3A94E}" +
     "#ds-panel .on-defi{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1A1530,#111727)}" +
     "#ds-panel .on-defi u{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(from 210deg,#F3A94E,#E1693F,#C2418F,#5B6CF0,#2FB7A6,#F3A94E);text-decoration:none;font-size:19px}" +
-    "#on-inst{position:fixed;top:calc(18px + env(safe-area-inset-top));right:58px;z-index:40;height:26px!important;min-height:0!important;line-height:24px;padding:0 10px;border-radius:999px;border:1px solid #2FA866;background:transparent;color:#7FD9A8;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}" +
+    "#on-inst{position:fixed;top:calc(18px + env(safe-area-inset-top));right:14px;z-index:40;height:26px!important;min-height:0!important;line-height:24px;padding:0 10px;border-radius:999px;border:1px solid #2FA866;background:transparent;color:#7FD9A8;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}" +
     "#ds-panel .on-inst{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border-radius:18px;border:1px solid #1F5C3A;background:#0F2419;color:#E6F7EC;font:inherit;text-align:left}" +
     "#ds-panel .on-inst u{flex:none;font-size:22px;text-decoration:none}#ds-panel .on-inst b{display:block;font-size:14px}#ds-panel .on-inst small{display:block;font-size:12px;color:#8FD3AA;font-weight:600;margin-top:1px}" +
     "#ds-panel .on-defi b{display:block;font-size:14.5px}#ds-panel .on-defi small{display:block;font-size:12.5px;color:#A69C86;margin-top:2px;font-weight:600}" +
