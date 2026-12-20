@@ -1,4 +1,4 @@
-/* diisoo-menu.js v1 : menu ☰ professionnel (validé par Babacar le 20 déc. 2026 : « Éliminer tout ce qui est inutile »).
+/* diisoo-menu.js v2 (le même contenu sert aussi la page « Moi » des onglets) : menu ☰ professionnel (validé par Babacar le 20 déc. 2026 : « Éliminer tout ce qui est inutile »).
  * En haut : une carte compte (nom, état, Se connecter ou Se déconnecter).
  * Une seule liste de 6 lignes, icônes fines au même style : Ma progression, Diisoo Pro, Paramètres, Aide et contact, Partager Diisoo, À propos.
  * Paramètres et Aide et contact s'ouvrent dans le menu. Retirés : « Dis-moi » (doublon d'IA Diisoo) et « ABC Leaders ».
@@ -24,32 +24,34 @@
     aide: ic('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/>'),
     partager: ic('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>'),
     info: ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/>'),
+    rang: ic('<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/>'),
+    fautes: ic('<path d="M4 4h12l4 4v12H4z"/><path d="M8 12l2.5 2.5L16 9"/>'),
     chev: ic('<path d="M9 6l6 6-6 6"/>'),
     bas: ic('<path d="M6 9l6 6 6-6"/>')
   };
 
   var CSS =
-    "#burger-menu.dm-on>:not(#dm-panel){display:none!important}" +
+    "#burger-menu.dm-on>:not(.dm-panel){display:none!important}" +
     "#burger-menu.dm-on{position:fixed!important;top:calc(58px + env(safe-area-inset-top))!important;right:12px!important;left:auto!important;margin:0!important;width:min(18rem,calc(100vw - 24px))!important;max-width:none!important;padding:0!important;border-radius:18px!important;max-height:calc(100vh - 90px);overflow-y:auto!important}" +
-    "#dm-panel{display:flex;flex-direction:column;font-family:inherit}" +
-    "#dm-panel .dm-compte{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#0B0F1C;border-bottom:1px solid #1E2740}" +
-    "#dm-panel .dm-av{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F3A94E,#E1693F);color:#1A1204;font-weight:800;font-size:16px}" +
-    "#dm-panel .dm-id{flex:1 1 auto;min-width:0}#dm-panel .dm-id b{display:block;font-size:15px;color:#F6F1E7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
-    "#dm-panel .dm-id small{display:block;font-size:12px;color:#8C8064;margin-top:1px}" +
-    "#dm-panel .dm-cx{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #3FAE74;background:#10251A;color:#7FD9A8;font-size:12.5px;font-weight:800}" +
-    "#dm-panel .dm-cx.out{border-color:#25304F;background:none;color:#A69C86}" +
-    "#dm-panel .dm-l{list-style:none;margin:0;padding:6px 0}" +
-    "#dm-panel .dm-r{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 16px;border:0;background:none;color:#E9E4D8;font-size:14.5px;font-weight:600;text-align:left;text-decoration:none}" +
-    "#dm-panel .dm-r:active,#dm-panel .dm-r:hover{background:#1A2236}" +
-    "#dm-panel .dm-r>svg:first-child{color:#A69C86;flex:none}#dm-panel .dm-r span{flex:1 1 auto}#dm-panel .dm-r>svg:last-child{color:#5B6480;flex:none}" +
-    "#dm-panel .dm-r em{font-style:normal;font-size:11px;font-weight:800;color:#1A1204;background:#F3A94E;border-radius:999px;padding:2px 8px}" +
-    "#dm-panel .dm-sous{padding:2px 16px 10px 50px;display:flex;flex-direction:column;gap:10px}" +
-    "#dm-panel .dm-lab{font-size:12px;font-weight:700;color:#8C8064;margin:2px 0 -4px}" +
-    "#dm-panel .dm-seg{display:flex;gap:4px;background:#0B0F1C;border:1px solid #1E2740;border-radius:12px;padding:3px}" +
-    "#dm-panel .dm-seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:#A69C86;font-size:13px;font-weight:700}" +
-    "#dm-panel .dm-seg button[aria-pressed=true]{background:#2A1A12;color:#F6F1E7;box-shadow:inset 0 0 0 1px #E1693F}" +
-    "#dm-panel .dm-lien{display:flex;align-items:center;min-height:44px;border:0;background:none;color:#C9BFA8;font-size:14px;font-weight:600;text-align:left;text-decoration:none;padding:0}" +
-    "#dm-panel .dm-pied{padding:10px 16px 14px;border-top:1px solid #1E2740;font-size:11.5px;color:#5B6480}";
+    ".dm-panel{display:flex;flex-direction:column;font-family:inherit}" +
+    ".dm-panel .dm-compte{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#0B0F1C;border-bottom:1px solid #1E2740}" +
+    ".dm-panel .dm-av{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F3A94E,#E1693F);color:#1A1204;font-weight:800;font-size:16px}" +
+    ".dm-panel .dm-id{flex:1 1 auto;min-width:0}.dm-panel .dm-id b{display:block;font-size:15px;color:#F6F1E7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    ".dm-panel .dm-id small{display:block;font-size:12px;color:#8C8064;margin-top:1px}" +
+    ".dm-panel .dm-cx{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #3FAE74;background:#10251A;color:#7FD9A8;font-size:12.5px;font-weight:800}" +
+    ".dm-panel .dm-cx.out{border-color:#25304F;background:none;color:#A69C86}" +
+    ".dm-panel .dm-l{list-style:none;margin:0;padding:6px 0}" +
+    ".dm-panel .dm-r{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 16px;border:0;background:none;color:#E9E4D8;font-size:14.5px;font-weight:600;text-align:left;text-decoration:none}" +
+    ".dm-panel .dm-r:active,.dm-panel .dm-r:hover{background:#1A2236}" +
+    ".dm-panel .dm-r>svg:first-child{color:#A69C86;flex:none}.dm-panel .dm-r span{flex:1 1 auto}.dm-panel .dm-r>svg:last-child{color:#5B6480;flex:none}" +
+    ".dm-panel .dm-r em{font-style:normal;font-size:11px;font-weight:800;color:#1A1204;background:#F3A94E;border-radius:999px;padding:2px 8px}" +
+    ".dm-panel .dm-sous{padding:2px 16px 10px 50px;display:flex;flex-direction:column;gap:10px}" +
+    ".dm-panel .dm-lab{font-size:12px;font-weight:700;color:#8C8064;margin:2px 0 -4px}" +
+    ".dm-panel .dm-seg{display:flex;gap:4px;background:#0B0F1C;border:1px solid #1E2740;border-radius:12px;padding:3px}" +
+    ".dm-panel .dm-seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:#A69C86;font-size:13px;font-weight:700}" +
+    ".dm-panel .dm-seg button[aria-pressed=true]{background:#2A1A12;color:#F6F1E7;box-shadow:inset 0 0 0 1px #E1693F}" +
+    ".dm-panel .dm-lien{display:flex;align-items:center;min-height:44px;border:0;background:none;color:#C9BFA8;font-size:14px;font-weight:600;text-align:left;text-decoration:none;padding:0}" +
+    ".dm-panel .dm-pied{padding:10px 16px 14px;border-top:1px solid #1E2740;font-size:11.5px;color:#5B6480}";
 
   var ouvert = { reglages: false, aide: false };
 
@@ -57,14 +59,21 @@
   function nom() { try { var p = getProfile(); if (p && p.first_name) return p.first_name + (p.last_name ? " " + p.last_name : ""); } catch (e) {} return "Invité"; }
   function langue() { return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "fr"; }
   function taille() { try { return localStorage.getItem("diisoo_taille_texte") || "1"; } catch (e) { return "1"; } }
-  function fermerMenu() { try { if (!$("burger-menu").classList.contains("hidden")) window.__dmToggle(); } catch (e) {} }
+  function fermerMenu() { try { if (window.DiisooOnglets) window.DiisooOnglets.fermerMoi(); } catch (e) {}
+    try { if (!$("burger-menu").classList.contains("hidden")) window.__dmToggle(); } catch (e) {} }
   function appel(nomFn) { fermerMenu(); try { if (typeof window[nomFn] === "function") window[nomFn](); } catch (e) {} }
 
-  function dessiner() {
+  var page = null;
+  function dessiner(cible) {
+    if (cible) page = cible;
+    if (page && document.body.contains(page)) remplir(page, true);
     var m = $("burger-menu"); if (!m) return;
     m.classList.add("dm-on");
     var p = $("dm-panel");
-    if (!p) { p = document.createElement("div"); p.id = "dm-panel"; m.appendChild(p); }
+    if (!p) { p = document.createElement("div"); p.id = "dm-panel"; p.className = "dm-panel"; m.appendChild(p); }
+    remplir(p, false);
+  }
+  function remplir(p, moi) {
     var cx = connecte(), n = nom(), lg = langue(), t = taille();
     var html =
       '<div class="dm-compte"><div class="dm-av">' + esc(n.charAt(0).toUpperCase()) + '</div>' +
@@ -72,6 +81,8 @@
       (cx ? '<button type="button" class="dm-cx out" data-dm="deconnexion">Sortir</button>' : '<button type="button" class="dm-cx" data-dm="connexion">Se connecter</button>') + '</div>' +
       '<div class="dm-l" role="none">' +
       ligne("progres", "Ma progression", "progres") +
+      (moi ? ligne("rang", "Classement de la semaine", "rang") : "") +
+      (moi && window.DiisooExamensSenegal && window.DiisooExamensSenegal.ouvrirFautes ? ligne("fautes", "Mes fautes", "fautes") : "") +
       ligne("pro", "Diisoo Pro", "pro", "dès 2 500 F") +
       '<button type="button" role="menuitem" class="dm-r" data-dm="reglages" aria-expanded="' + ouvert.reglages + '">' + I.reglages + '<span>Paramètres</span>' + (ouvert.reglages ? I.bas : I.chev) + '</button>' +
       (ouvert.reglages ?
@@ -96,11 +107,13 @@
   }
 
   document.addEventListener("click", function (ev) {
-    var b = ev.target && ev.target.closest ? ev.target.closest("#dm-panel [data-dm]") : null; if (!b) return;
+    var b = ev.target && ev.target.closest ? ev.target.closest(".dm-panel [data-dm]") : null; if (!b) return;
     var a = b.getAttribute("data-dm");
     ev.stopPropagation();
     if (a === "progres") appel("openProgress");
     else if (a === "pro") appel("openPremium");
+    else if (a === "rang") { fermerMenu(); try { window.DiisooLigue.ouvrir(); } catch (e) {} }
+    else if (a === "fautes") { fermerMenu(); try { window.DiisooExamensSenegal.ouvrirFautes(); } catch (e) {} }
     else if (a === "partager") appel("partagerDiisoo");
     else if (a === "tuto") appel("showTutorial");
     else if (a === "avis") appel("openFeedback");
