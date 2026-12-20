@@ -44,6 +44,15 @@
     "#on-bar button:not(.on-c) svg{width:27px;height:27px;padding:3px 15px;border-radius:15px;box-sizing:content-box;stroke-width:2.2}" +
     "#on-bar button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}" +
     "#on-bar button[aria-current=page]{color:#F3A94E}" +
+    "#on-bar button svg,#on-bar button.on-c u{transition:transform .18s cubic-bezier(.3,1.6,.5,1)}" +
+    "#on-bar button:active svg,#on-bar button.on-c:active u{transform:scale(.88)}" +
+    "#on-bar button[aria-current=page] svg{transform:scale(1.14)}" +
+    "#on-bar button.on-pop svg,#on-bar button.on-c.on-pop u{animation:onpop .38s cubic-bezier(.3,1.6,.5,1)}" +
+    "@keyframes onpop{0%{transform:scale(.85)}55%{transform:scale(1.28)}100%{transform:scale(1.14)}}" +
+    /* micro comme WhatsApp : au toucher il grossit, devient vert et envoie des ondes */
+    ".dii-micp{transform:scale(1.22)!important;background:#25D366!important;color:#fff!important;border-color:transparent!important;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:onmic 1.1s ease-out infinite!important;transition:transform .15s}" +
+    "#ia-ov .ia-rond.ecoute,#dsn .dsn-orb.on{background:#25D366!important;transform:scale(1.12);box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:onmic 1.1s ease-out infinite!important}" +
+    "@keyframes onmic{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 22px rgba(37,211,102,0)}}" +
     "#on-bar button[aria-current=page] svg{stroke-width:2.5}#on-bar button[aria-current=page]:not(.on-c) svg{background:rgba(243,169,78,.22)}" +
     "#on-bar button.on-c{justify-content:flex-end;padding-bottom:11px}" +
     "#on-bar button.on-c u{display:flex;align-items:center;justify-content:center;width:54px;height:54px;margin-top:-30px;border-radius:50%;" +
@@ -56,7 +65,10 @@
     "body.on-moi #on-bar{z-index:9001}body.on-moi #dii-aide-wolof,body.on-moi #dii-aide-bulle{display:none!important}" +
     "body.on-vis #dii-installer{bottom:calc(" + H + " + 12px + env(safe-area-inset-bottom))!important}" +
     "body.on-tabs #ds-panel [data-a=bz],body.on-tabs #ds-panel [data-a=ex]{display:none!important}" +
-    "body.on-tabs #ds-panel .ds-g.ds-g-net{grid-auto-rows:60px!important}" +
+    "body.on-tabs #ds-panel .ds-g.ds-g-net{grid-auto-rows:112px!important}" +
+    "body.on-tabs #ds-panel .ds-g.ds-g-net{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}" +
+    "body.on-tabs #ds-panel .ds-g.ds-g-net .ds-t{min-width:0;overflow:hidden}" +
+    "body.on-tabs #ds-panel .ds-g.ds-g-net .ds-t b{font-size:16px!important;line-height:1.2;white-space:normal!important;min-width:0}body.on-tabs #ds-panel .ds-g.ds-g-net .ds-t b u{font-size:26px!important}" +
     "body.on-tabs #ds-panel .ds-g.ds-g-net .ds-t{justify-content:center!important;padding-top:6px!important;padding-bottom:6px!important}" +
     "body.on-tabs #dii-installer{display:none!important}" +
     /* petits téléphones : l'accueil défile au-dessus de la barre, rien ne reste caché dessous */
@@ -80,9 +92,10 @@
     "#ds-panel .on-sem i{width:26px;height:26px;border-radius:50%;border:2px solid #2A3654;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}" +
     "#ds-panel .on-sem .ok i{background:#F3A94E;border-color:#F3A94E;color:#241505}#ds-panel .on-sem .auj{color:#F6F1E7}#ds-panel .on-sem .auj i{border-color:#F3A94E}" +
     "#ds-panel .on-defi{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1A1530,#111727)}" +
-    "#ds-panel .on-ami{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:18px;border:1px solid #1F4D33;background:#0F2219;color:#F6F1E7;text-align:left}" +
-    "#ds-panel .on-ami u{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;text-decoration:none;font-size:20px}" +
-    "#ds-panel .on-ami b{display:block;font-size:14.5px}#ds-panel .on-ami small{display:block;font-size:12.5px;color:#A8C5B4;margin-top:2px;font-weight:600;line-height:1.3}#ds-panel .on-ami em{margin-left:auto;font-style:normal;font-size:22px;color:#7FD8A4}" +
+    "#ds-panel .on-row{display:flex;gap:10px;align-items:stretch}#ds-panel .on-row .on-defi{flex:1 1 auto;min-width:0}" +
+    "#ds-panel .on-ami{flex:0 0 76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 6px;border-radius:18px;border:1px solid #1F4D33;background:#0F2219;color:#BFF0D2}" +
+    "#ds-panel .on-ami u{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;text-decoration:none}#ds-panel .on-ami u svg{width:22px;height:22px;fill:#fff}" +
+    "#ds-panel .on-ami b{font-size:12.5px;font-weight:800}#ds-panel .on-ami:active{transform:scale(.95)}" +
     "body.on-vis #screen-dashboard{overflow-x:hidden!important;scrollbar-width:none}body.on-vis #screen-dashboard::-webkit-scrollbar{display:none;width:0;height:0}" +
     "#ds-panel .on-defi u{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(from 210deg,#F3A94E,#E1693F,#C2418F,#5B6CF0,#2FB7A6,#F3A94E);text-decoration:none;font-size:19px}" +
     "#on-inst{position:fixed;top:calc(18px + env(safe-area-inset-top));right:14px;z-index:40;height:26px!important;min-height:0!important;line-height:24px;padding:0 10px;border-radius:999px;border:1px solid #2FA866;background:transparent;color:#7FD9A8;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}" +
@@ -151,7 +164,7 @@
     if (!b) {
       b = document.createElement("nav"); b.id = "on-bar"; b.setAttribute("aria-label", "Navigation");
       document.body.appendChild(b);
-      b.addEventListener("click", function (ev) { var x = ev.target.closest("button[data-on]"); if (x) { try { localStorage.setItem("diisoo_onglets_vu", "1"); } catch (e) {} aller(x.getAttribute("data-on")); } });
+      b.addEventListener("click", function (ev) { var x = ev.target.closest("button[data-on]"); if (x) { x.classList.remove("on-pop"); void x.offsetWidth; x.classList.add("on-pop"); setTimeout(function () { x.classList.remove("on-pop"); }, 420); try { localStorage.setItem("diisoo_onglets_vu", "1"); } catch (e) {} aller(x.getAttribute("data-on")); } });
     }
     var lg = en() ? "en" : "fr";
     if (b.getAttribute("data-lg") === lg) return;
@@ -189,6 +202,7 @@
   }
 
   /* Accueil : 2 cartes utiles sous les tuiles. Objectif du jour (exercices faits / objectif, semaine cochée) et défi du jour avec IA Diisoo. */
+  var WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.1-.3z"/></svg>';
   var DEFIS = "Raconte ta journée en 3 phrases|Présente-toi comme à un entretien|Décris ce que tu as mangé aujourd'hui|Explique ton métier ou tes études|Dis ce que tu feras ce week-end|Négocie le prix d'un article au marché|Demande ton chemin pour aller à la gare".split("|");
   function cartesAccueil() {
     var p = $("ds-panel"); if (!p || en()) return;
@@ -212,6 +226,7 @@
     if (!c) {
       c = document.createElement("div"); c.className = "on-cartes";
       c.addEventListener("click", function (ev) {
+        if (ev.target.closest(".on-ami")) { try { window.partagerDiisoo(); } catch (e) {} return; }
         var df = ev.target.closest(".on-defi");
         if (df) {
           if (df.getAttribute("data-mode") === "rev") { try { window.openRevision(); } catch (e) {} }
@@ -231,22 +246,16 @@
     c.innerHTML =
       '<button type="button" class="on-obj"><div class="on-l1"><span>🎯 Objectif du jour</span><small>' + Math.min(fait, but) + " exercice" + (but > 1 ? "s" : "") + " sur " + but + "</small></div>" +
       '<div class="on-pb"><i style="width:' + pc + '%"></i></div><div class="on-sem">' + sem + "</div></button>" +
-      '<button type="button" class="on-defi" data-mode="' + (rev ? "rev" : "ia") + '"><u>' + (rev ? "🔁" : "💬") + "</u><span><b>Pratique du jour</b><small></small></span></button>";
+      '<div class="on-row"><button type="button" class="on-defi" data-mode="' + (rev ? "rev" : "ia") + '"><u>' + (rev ? "🔁" : "💬") + "</u><span><b>Pratique du jour</b><small></small></span></button>" +
+      /* Inviter un ami (20 déc. 2026, Babacar : plus petit, à côté) : lien de parrainage existant, envoyé sur WhatsApp */
+      (typeof window.partagerDiisoo === "function" ? '<button type="button" class="on-ami" aria-label="Inviter un ami sur WhatsApp"><u>' + WA + "</u><b>Inviter</b></button>" : "") + "</div>";
     c.querySelector(".on-defi small").textContent = rev ? "Révision : " + rev + ", puis un défi avec IA Diisoo." : "Défi avec IA Diisoo : " + defi.charAt(0).toLowerCase() + defi.slice(1) + ".";
     placer(p, c, g);
   }
   /* la carte Révision va entre l'objectif et le défi ; les tuiles Anglais et Wolof passent en dernier */
   function placer(p, c, g) {
     if (c.nextElementSibling !== g) c.insertAdjacentElement("afterend", g);
-    /* Sous les tuiles, à la place du vide (20 déc. 2026) : inviter un ami sur WhatsApp, avec le lien de parrainage existant.
-       Apprendre à deux tient mieux dans la durée, et chaque invitation fait connaître diisoo.sn. */
-    var a = p.querySelector(".on-ami");
-    if (!a && typeof window.partagerDiisoo === "function") {
-      a = document.createElement("button"); a.type = "button"; a.className = "on-ami";
-      a.innerHTML = "<u>📣</u><span><b>Apprends avec un ami</b><small>Envoie Diisoo à un ami sur WhatsApp. À deux, on tient plus longtemps.</small></span><em>›</em>";
-      a.onclick = function () { try { window.partagerDiisoo(); } catch (e) {} };
-    }
-    if (a && g.nextElementSibling !== a) g.insertAdjacentElement("afterend", a);
+    var vieux = p.querySelector(":scope > .on-ami"); if (vieux) vieux.remove();
   }
   /* Installer : une petite pastille discrète en haut à droite de l'accueil (à côté du 🔊), seulement si l'appli n'est pas installée */
   function pastilleInstaller() {
@@ -345,6 +354,11 @@
     setInterval(maj, 400);
     document.addEventListener("click", function () { setTimeout(maj, 80); }, true);
   }
+  (function () {
+    function micBtn(t) { var b = t && t.closest ? t.closest("button") : null; return b && /🎤|Maintiens|Hold to/.test(b.textContent || "") && !b.closest("#on-bar") ? b : null; }
+    document.addEventListener("pointerdown", function (ev) { var b = micBtn(ev.target); if (b) b.classList.add("dii-micp"); }, true);
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (n) { document.addEventListener(n, function (ev) { var b = micBtn(ev.target); if (b) b.classList.remove("dii-micp"); [].forEach.call(document.querySelectorAll(".dii-micp"), function (x) { if (n !== "pointerleave") x.classList.remove("dii-micp"); }); }, true); });
+  })();
   window.DiisooOnglets = { ouvrirMoi: ouvrirMoi, fermerMoi: fermerMoi, aller: aller, actuel: actuel };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", monter); else monter();
 })();
