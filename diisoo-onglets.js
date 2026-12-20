@@ -50,9 +50,9 @@
     "#on-bar button.on-pop svg,#on-bar button.on-c.on-pop u{animation:onpop .38s cubic-bezier(.3,1.6,.5,1)}" +
     "@keyframes onpop{0%{transform:scale(.85)}55%{transform:scale(1.28)}100%{transform:scale(1.14)}}" +
     /* micro comme WhatsApp : au toucher il grossit, devient vert et envoie des ondes */
-    ".dii-micp{transform:scale(1.22)!important;background:#25D366!important;color:#fff!important;border-color:transparent!important;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:onmic 1.1s ease-out infinite!important;transition:transform .15s}" +
-    "#ia-ov .ia-rond.ecoute,#dsn .dsn-orb.on{background:#25D366!important;transform:scale(1.12);box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:onmic 1.1s ease-out infinite!important}" +
-    "@keyframes onmic{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 22px rgba(37,211,102,0)}}" +
+    ".dii-micp{transform:scale(1.06)!important;background:#25D366!important;color:#fff!important;border-color:transparent!important;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:onmic 1.1s ease-out infinite!important;transition:transform .15s}" +
+    "#ia-ov .ia-rond.ecoute,#dsn .dsn-orb.on{background:#25D366!important;transform:scale(1.05);box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:onmic 1.1s ease-out infinite!important}" +
+    "@keyframes onmic{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}100%{box-shadow:0 0 0 10px rgba(37,211,102,0)}}" +
     "#on-bar button[aria-current=page] svg{stroke-width:2.5}#on-bar button[aria-current=page]:not(.on-c) svg{background:rgba(243,169,78,.22)}" +
     "#on-bar button.on-c{justify-content:flex-end;padding-bottom:11px}" +
     "#on-bar button.on-c u{display:flex;align-items:center;justify-content:center;width:54px;height:54px;margin-top:-30px;border-radius:50%;" +
@@ -92,10 +92,9 @@
     "#ds-panel .on-sem i{width:26px;height:26px;border-radius:50%;border:2px solid #2A3654;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}" +
     "#ds-panel .on-sem .ok i{background:#F3A94E;border-color:#F3A94E;color:#241505}#ds-panel .on-sem .auj{color:#F6F1E7}#ds-panel .on-sem .auj i{border-color:#F3A94E}" +
     "#ds-panel .on-defi{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1A1530,#111727)}" +
-    "#ds-panel .on-row{display:flex;gap:10px;align-items:stretch}#ds-panel .on-row .on-defi{flex:1 1 auto;min-width:0}" +
-    "#ds-panel .on-ami{flex:0 0 76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 6px;border-radius:18px;border:1px solid #1F4D33;background:#0F2219;color:#BFF0D2}" +
-    "#ds-panel .on-ami u{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;text-decoration:none}#ds-panel .on-ami u svg{width:22px;height:22px;fill:#fff}" +
-    "#ds-panel .on-ami b{font-size:12.5px;font-weight:800}#ds-panel .on-ami:active{transform:scale(.95)}" +
+    "#ds-panel .on-ami{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;min-height:52px;padding:8px 14px;border-radius:16px;border:1px solid #1F4D33;background:#0F2219;color:#BFF0D2;text-align:left}" +
+    "#ds-panel .on-ami u{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;text-decoration:none}#ds-panel .on-ami u svg{width:20px;height:20px;fill:#fff}" +
+    "#ds-panel .on-ami b{font-size:14px;font-weight:800}#ds-panel .on-ami em{margin-left:auto;font-style:normal;font-size:22px;color:#7FD8A4}#ds-panel .on-ami:active{transform:scale(.98)}" +
     "body.on-vis #screen-dashboard{overflow-x:hidden!important;scrollbar-width:none}body.on-vis #screen-dashboard::-webkit-scrollbar{display:none;width:0;height:0}" +
     "#ds-panel .on-defi u{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(from 210deg,#F3A94E,#E1693F,#C2418F,#5B6CF0,#2FB7A6,#F3A94E);text-decoration:none;font-size:19px}" +
     "#on-inst{position:fixed;top:calc(18px + env(safe-area-inset-top));right:14px;z-index:40;height:26px!important;min-height:0!important;line-height:24px;padding:0 10px;border-radius:999px;border:1px solid #2FA866;background:transparent;color:#7FD9A8;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}" +
@@ -226,7 +225,6 @@
     if (!c) {
       c = document.createElement("div"); c.className = "on-cartes";
       c.addEventListener("click", function (ev) {
-        if (ev.target.closest(".on-ami")) { try { window.partagerDiisoo(); } catch (e) {} return; }
         var df = ev.target.closest(".on-defi");
         if (df) {
           if (df.getAttribute("data-mode") === "rev") { try { window.openRevision(); } catch (e) {} }
@@ -246,16 +244,21 @@
     c.innerHTML =
       '<button type="button" class="on-obj"><div class="on-l1"><span>🎯 Objectif du jour</span><small>' + Math.min(fait, but) + " exercice" + (but > 1 ? "s" : "") + " sur " + but + "</small></div>" +
       '<div class="on-pb"><i style="width:' + pc + '%"></i></div><div class="on-sem">' + sem + "</div></button>" +
-      '<div class="on-row"><button type="button" class="on-defi" data-mode="' + (rev ? "rev" : "ia") + '"><u>' + (rev ? "🔁" : "💬") + "</u><span><b>Pratique du jour</b><small></small></span></button>" +
-      /* Inviter un ami (20 déc. 2026, Babacar : plus petit, à côté) : lien de parrainage existant, envoyé sur WhatsApp */
-      (typeof window.partagerDiisoo === "function" ? '<button type="button" class="on-ami" aria-label="Inviter un ami sur WhatsApp"><u>' + WA + "</u><b>Inviter</b></button>" : "") + "</div>";
+      '<button type="button" class="on-defi" data-mode="' + (rev ? "rev" : "ia") + '"><u>' + (rev ? "🔁" : "💬") + "</u><span><b>Pratique du jour</b><small></small></span></button>";
     c.querySelector(".on-defi small").textContent = rev ? "Révision : " + rev + ", puis un défi avec IA Diisoo." : "Défi avec IA Diisoo : " + defi.charAt(0).toLowerCase() + defi.slice(1) + ".";
     placer(p, c, g);
   }
   /* la carte Révision va entre l'objectif et le défi ; les tuiles Anglais et Wolof passent en dernier */
   function placer(p, c, g) {
     if (c.nextElementSibling !== g) c.insertAdjacentElement("afterend", g);
-    var vieux = p.querySelector(":scope > .on-ami"); if (vieux) vieux.remove();
+    /* « Inviter » en bas, sous les tuiles, dans l'espace libre (20 déc. 2026, choix de Babacar) : une bande fine, lien de parrainage existant */
+    var a = p.querySelector(":scope > .on-ami");
+    if (!a && typeof window.partagerDiisoo === "function") {
+      a = document.createElement("button"); a.type = "button"; a.className = "on-ami"; a.setAttribute("aria-label", "Inviter un ami sur WhatsApp");
+      a.innerHTML = "<u>" + WA + "</u><b>Inviter un ami sur WhatsApp</b><em>›</em>";
+      a.onclick = function () { try { window.partagerDiisoo(); } catch (e) {} };
+    }
+    if (a && g.nextElementSibling !== a) g.insertAdjacentElement("afterend", a);
   }
   /* Installer : une petite pastille discrète en haut à droite de l'accueil (à côté du 🔊), seulement si l'appli n'est pas installée */
   function pastilleInstaller() {
