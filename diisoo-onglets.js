@@ -1,4 +1,4 @@
-/* diisoo-onglets.js v1 : barre d'onglets en bas, sur le modèle d'ELSA Speak et de Duolingo
+/* diisoo-onglets.js v2 (bienvenue une fois, 🔊 wolof visible sur Apprendre) : barre d'onglets en bas, sur le modèle d'ELSA Speak et de Duolingo
  * (validé par Babacar le 20 déc. 2026 : « Oui » à 5 onglets).
  * Apprendre (parcours du jour, révision dedans) · Examens · IA Diisoo (au centre) · Business · Moi (compte, progrès, Pro, paramètres).
  * Remplace le menu ☰ et le bouton rond flottant. La barre se montre seulement sur les écrans de départ
@@ -54,6 +54,13 @@
     "#on-moi{position:fixed;left:0;right:0;top:0;bottom:calc(" + H + " + env(safe-area-inset-bottom));z-index:9000;display:none;overflow-y:auto;" +
     "background:#0B0F1C;padding:calc(14px + env(safe-area-inset-top)) 0 18px}" +
     "#on-moi.on{display:block}" +
+    /* l'aide vocale en wolof reste visible sur Apprendre (pour ceux qui lisent mal) ; la bulle de texte, non */
+    "body.on-tabs:has(#screen-dashboard:not(.hidden)) #dii-aide-wolof{display:flex!important}" +
+    /* message de bienvenue, une seule fois */
+    "#on-neuf{position:fixed;left:12px;right:12px;bottom:calc(" + H + " + 14px + env(safe-area-inset-bottom));z-index:61;display:flex;align-items:center;gap:12px;" +
+    "padding:14px 14px 14px 16px;border-radius:16px;background:#F6F1E7;color:#141A2B;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:14px;font-weight:700;line-height:1.35}" +
+    "#on-neuf span{flex:1 1 auto}#on-neuf button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#141A2B;color:#F6F1E7;font:inherit;font-size:13px;font-weight:800}" +
+    "#on-neuf:after{content:'';position:absolute;bottom:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#F6F1E7}" +
     "#on-moi h2{margin:0 16px 12px;font-size:22px;font-weight:800;color:#F6F1E7}" +
     "#on-moi .dm-panel{margin:0 12px;border:1px solid #1E2740;border-radius:18px;overflow:hidden;background:#111727}";
 
@@ -105,7 +112,7 @@
     if (!b) {
       b = document.createElement("nav"); b.id = "on-bar"; b.setAttribute("aria-label", "Navigation");
       document.body.appendChild(b);
-      b.addEventListener("click", function (ev) { var x = ev.target.closest("button[data-on]"); if (x) aller(x.getAttribute("data-on")); });
+      b.addEventListener("click", function (ev) { var x = ev.target.closest("button[data-on]"); if (x) { try { localStorage.setItem("diisoo_onglets_vu", "1"); } catch (e) {} aller(x.getAttribute("data-on")); } });
     }
     var lg = en() ? "en" : "fr";
     if (b.getAttribute("data-lg") === lg) return;
@@ -134,6 +141,19 @@
     if (a.getAttribute("data-t") !== txt) { a.innerHTML = h; a.querySelector("small").textContent = txt; a.setAttribute("data-t", txt); }
   }
 
+  /* Bienvenue, une seule fois : les élèves qui connaissaient l'ancien écran retrouvent leurs repères. */
+  function bienvenue(o) {
+    var vu; try { vu = localStorage.getItem("diisoo_onglets_vu"); } catch (e) { vu = "1"; }
+    var b = $("on-neuf");
+    if (vu || o !== "apprendre" || en()) { if (b && (vu || !o)) b.remove(); return; }
+    if (b) return;
+    b = document.createElement("div"); b.id = "on-neuf"; b.setAttribute("role", "status");
+    b.innerHTML = "<span>Nouveau : tout est maintenant en bas. Touche un onglet pour changer de partie.</span>";
+    var ok = document.createElement("button"); ok.type = "button"; ok.textContent = "J'ai compris";
+    ok.onclick = function () { try { localStorage.setItem("diisoo_onglets_vu", "1"); } catch (e) {} b.remove(); };
+    b.appendChild(ok); document.body.appendChild(b);
+  }
+
   function maj() {
     dessinerBarre();
     var o = actuel();
@@ -144,6 +164,7 @@
     });
     if (moiOuvert && o !== "moi") fermerMoi();
     try { carteRevision(); } catch (e) {}
+    try { bienvenue(o); } catch (e) {}
   }
 
   function monter() {

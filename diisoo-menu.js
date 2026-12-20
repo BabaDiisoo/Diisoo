@@ -117,7 +117,7 @@
     else if (a === "partager") appel("partagerDiisoo");
     else if (a === "tuto") appel("showTutorial");
     else if (a === "avis") appel("openFeedback");
-    else if (a === "connexion") appel("menuConnexion");
+    else if (a === "connexion") { fermerMenu(); try { if (typeof window.connexionGoogle === "function") window.connexionGoogle(); else window.menuConnexion(); } catch (e) {} }  /* la connexion par code e-mail est coupée : Google est la seule connexion active */
     else if (a === "deconnexion") appel("menuDeconnexion");
     else if (a === "reglages" || a === "aide") { ouvert[a] = !ouvert[a]; dessiner(); }
     else if (a === "lang-fr" || a === "lang-en") {

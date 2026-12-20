@@ -2,6 +2,7 @@
  * Validé par Babacar le 20 déc. 2026 : remplace « Mes fautes » sur l'accueil.
  * Un appui ouvre une discussion type WhatsApp : l'élève écrit, ou parle au micro ; l'IA répond par écrit et lit sa réponse.
  * Serveur : fonction Supabase « ia-diisoo » (Gemma 4, même clé et même limite que Corrige-moi : élève connecté, 40 messages par jour).
+ * Sans compte : 5 messages d'essai par jour et par téléphone (20 déc. 2026, « éliminer toute entrave »), puis « Continuer avec Google ».
  * L'IA connaît les fautes gardées sur le téléphone (Examens au Sénégal) et celles de Corrige-moi (côté serveur).
  * Le bouton « Installer » passe à gauche quand ce bouton est là. Interrupteur : ?ia=0 (pour la session). Ouverture directe : window.DiisooIA.ouvrir(). */
 (function () {
@@ -112,6 +113,16 @@
     voixFr(texte).then(function () { if (anglais) return voixEn(anglais); });
   }
 
+  function appareil() {
+    try { var a = localStorage.getItem("diisoo_ia_appareil"); if (!a) { a = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("diisoo_ia_appareil", a); } return a; } catch (e) { return ""; }
+  }
+  /* fin des 5 messages d'essai sans compte : un seul bouton, la connexion Google (gratuite) */
+  function finEssai() {
+    bulleInfo("Tes 5 messages d'essai du jour sont finis. Avec un compte gratuit, tu continues avec IA Diisoo : 40 messages par jour.");
+    var p = el("div", "puces"), g = el("button", null, "Continuer avec Google (gratuit)"); g.type = "button";
+    g.onclick = function () { try { if (typeof window.connexionGoogle === "function") window.connexionGoogle(); } catch (e) {} };
+    p.appendChild(g); fil.appendChild(p); bas();
+  }
   function client() { try { return (typeof db !== "undefined" && db && db.functions) ? db : null; } catch (e) { return null; } }
 
   async function envoyer(texte) {
@@ -122,18 +133,14 @@
     champ.value = ""; majBoutons();
     var sb = client();
     if (!sb) { bulleInfo("Connexion au serveur indisponible. Réessaie plus tard."); return; }
-    try {
-      var s = await sb.auth.getSession();
-      if (!s || !s.data || !s.data.session) { bulleInfo("Connecte-toi à ton compte Diisoo (menu ☰) pour parler avec IA Diisoo."); return; }
-    } catch (e) { bulleInfo("Connecte-toi à ton compte Diisoo (menu ☰) pour parler avec IA Diisoo."); return; }
     occupe = true; var attente = bulleInfo("IA Diisoo écrit…");
     try {
-      var r = await sb.functions.invoke("ia-diisoo", { body: { messages: h.slice(-12), fautes: fautesLocales() } });
+      var r = await sb.functions.invoke("ia-diisoo", { body: { messages: h.slice(-12), fautes: fautesLocales(), appareil: appareil() } });
       attente.remove();
       if (r.error) {
         var st = r.error.context && r.error.context.status;
         if (st === 429) bulleInfo("Tu as bien travaillé aujourd'hui ! IA Diisoo revient demain.");
-        else if (st === 401) bulleInfo("Connecte-toi à ton compte Diisoo (menu ☰) pour parler avec IA Diisoo.");
+        else if (st === 401) finEssai();
         else bulleInfo("IA Diisoo n'a pas pu répondre. Réessaie dans un instant.");
         return;
       }
@@ -201,7 +208,7 @@
       return;
     }
     var n = fautesLocales().length;
-    bulleIA("Salut ! Je suis IA Diisoo, ton coach d'anglais. Écris-moi ou appuie sur le micro pour parler. " +
+    bulleIA("Salut ! Je suis IA Diisoo, ton coach d'anglais. Ici, personne ne juge : les fautes, c'est comme ça qu'on apprend. Écris-moi ou appuie sur le micro pour parler. " +
       (n ? "Je vois " + n + " question(s) ratée(s) dans tes exercices : on peut les revoir ensemble." : "Pose-moi une question, ou entraîne-toi à parler anglais avec moi."), "", false);
     /* libellés en français (pas des phrases anglaises à faire lire) : écrits en une chaîne pour que le contrôle des voix ne les prenne pas pour de l'anglais */
     puces((n ? "Revoir mes fautes|Parler anglais avec toi|J'ai une question" : "Parler anglais avec toi|Me présenter en anglais|J'ai une question").split("|"));
