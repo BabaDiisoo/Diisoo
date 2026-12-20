@@ -14,7 +14,9 @@
     try { t = t.replace(/^[\s\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D]+/u, ""); } catch (e) {}
     return t.replace(DEBUT, "").replace(/\s+/g, " ").trim();
   }
-  function sansVoix(t) { try { return t.length > 2 && typeof window.sansVoixWo === "function" && window.sansVoixWo(t); } catch (e) { return false; } }
+  /* noms de l'interface qui se trouvent dans la liste par erreur : ce ne sont pas des phrases à dire */
+  var PAS_PHRASE = /^(Wolof|Wolof \u2194 Anglais)$|[{}=+]|LEXICON|totalWolof/;
+  function sansVoix(t) { try { return t.length > 2 && !PAS_PHRASE.test(t) && typeof window.sansVoixWo === "function" && window.sansVoixWo(t); } catch (e) { return false; } }
   var EXCLU = ".dsn-big,.dsn-opt,input,textarea,select,[contenteditable]";
   function examiner(el) {
     if (!el || el.nodeType !== 1 || el.hasAttribute("data-wo-sans-voix")) return;
