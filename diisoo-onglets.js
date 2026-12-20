@@ -1,4 +1,4 @@
-/* diisoo-onglets.js v6 (plus de bouton vert 🔊 : l'aide wolof parle seule puis se réécoute dans Paramètres ; révision et défi en une carte « Pratique du jour », Installer en pastille discrète, icônes plus visibles ; barre plus lisible, accueil : leçon, objectif, révision, défi, puis Anglais et Wolof ; une seule sortie et pas d'aide wolof pendant les leçons ; bienvenue une fois, 🔊 wolof visible sur Apprendre) : barre d'onglets en bas, sur le modèle d'ELSA Speak et de Duolingo
+/* diisoo-onglets.js v7 (une seule fenêtre automatique par ouverture ; plus de bouton vert 🔊 : l'aide wolof parle seule puis se réécoute dans Paramètres ; révision et défi en une carte « Pratique du jour », Installer en pastille discrète, icônes plus visibles ; barre plus lisible, accueil : leçon, objectif, révision, défi, puis Anglais et Wolof ; une seule sortie et pas d'aide wolof pendant les leçons ; bienvenue une fois, 🔊 wolof visible sur Apprendre) : barre d'onglets en bas, sur le modèle d'ELSA Speak et de Duolingo
  * (validé par Babacar le 20 déc. 2026 : « Oui » à 5 onglets).
  * Apprendre (parcours du jour, révision dedans) · Examens · IA Diisoo (au centre) · Business · Moi (compte, progrès, Pro, paramètres).
  * Remplace le menu ☰ et le bouton rond flottant. La barre se montre seulement sur les écrans de départ
@@ -162,6 +162,8 @@
     var b = $("on-neuf");
     if (vu || o !== "apprendre" || en()) { if (b && (vu || !o)) b.remove(); return; }
     if (b) return;
+    var prise = dejaVue(); if (prise && prise !== "on-neuf") return;
+    if (vis($("dtp")) || vis($("dpe"))) return;
     b = document.createElement("div"); b.id = "on-neuf"; b.setAttribute("role", "status");
     b.innerHTML = "<span>Nouveau : tout est maintenant en bas. Touche un onglet pour changer de partie.</span>";
     var ok = document.createElement("button"); ok.type = "button"; ok.textContent = "J'ai compris";
@@ -249,9 +251,52 @@
     try { document.body.classList.toggle("en-lecon", vis($("dsn")) || vis($("dii-fmt"))); } catch (e) {}
   }
 
+  /* Une seule fenêtre automatique par ouverture de l'appli (20 déc. 2026, Babacar : « Fenêtres du 1er jour »).
+     L'accueil d'un nouvel arrivant (#dtp puis #dpe) et l'aide « ouvrir dans le navigateur » (#dii-inapp) ne sont pas touchés.
+     Parmi les autres (fin de 1re leçon, objectif, bilan de la semaine, installer, défi, rappel, « Nouveau : tout est en bas »),
+     la première qui s'ouvre passe ; celles qui arrivent après, pendant la même ouverture, ne s'affichent pas. */
+  var AUTO = ["dii-fin1", "dii-obj", "dii-recap", "dii-inst", "dii-defi", "on-neuf"];
+  function estAuto(n) {
+    if (!n || n.nodeType !== 1) return "";
+    if (n.id && AUTO.indexOf(n.id) >= 0) return n.id;
+    if (n.querySelector && n.querySelector("#rp-oui")) return "rappel";
+    return "";
+  }
+  function dejaVue() { try { return sessionStorage.getItem("diisoo_fen_unique") || ""; } catch (e) { return ""; } }
+  function surveillerFenetres() {
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        [].forEach.call(m.addedNodes, function (n) {
+          var id = estAuto(n); if (!id) return;
+          /* pendant l'accueil d'un nouvel arrivant, rien d'autre */
+          var accueil = vis($("dtp")) || vis($("dpe"));
+          var prise = dejaVue();
+          /* la question de fin de 1re leçon (heure du rappel) passe toujours si rien d'autre n'est ouvert : elle arrive au bon moment */
+          var prio = id === "dii-fin1" || id === "dii-obj";
+          if (prio && vis($("on-neuf"))) { var nf = $("on-neuf"); nf.remove(); if (prise === "on-neuf") prise = ""; }
+          var autreOuverte = AUTO.some(function (x) { return x !== id && vis($(x)); });
+          var prioritaire = prio && !autreOuverte;
+          if (accueil || (prise && prise !== id && !prioritaire)) {
+            n.remove();
+            try { var l = JSON.parse(sessionStorage.getItem("diisoo_fen_retenues") || "[]"); l.push(id); sessionStorage.setItem("diisoo_fen_retenues", JSON.stringify(l.slice(-10))); } catch (e) {}
+            return;
+          }
+          try { sessionStorage.setItem("diisoo_fen_unique", id); } catch (e) {}
+        });
+      });
+    }).observe(document.body, { childList: true });
+    /* le message « Il te reste N exercices » fait doublon avec la carte Objectif du jour */
+    if (typeof window.toast === "function" && !window.toast.__on) {
+      var t0 = window.toast;
+      window.toast = function (msg) { if (/^🎯 Il te reste/.test(String(msg || "")) && document.body.classList.contains("on-tabs")) return; return t0.apply(this, arguments); };
+      window.toast.__on = true;
+    }
+  }
+
   function monter() {
     if (!$("on-css")) { var st = document.createElement("style"); st.id = "on-css"; st.textContent = CSS; document.head.appendChild(st); }
     document.body.classList.add("on-tabs");
+    try { surveillerFenetres(); } catch (e) {}
     maj();
     setInterval(maj, 400);
     document.addEventListener("click", function () { setTimeout(maj, 80); }, true);
