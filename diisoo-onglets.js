@@ -1,4 +1,4 @@
-/* diisoo-onglets.js v4 (barre plus lisible, accueil : leçon, objectif, révision, défi, puis Anglais et Wolof ; une seule sortie et pas d'aide wolof pendant les leçons ; bienvenue une fois, 🔊 wolof visible sur Apprendre) : barre d'onglets en bas, sur le modèle d'ELSA Speak et de Duolingo
+/* diisoo-onglets.js v5 (révision et défi en une carte « Pratique du jour », Installer en pastille discrète, icônes plus visibles ; barre plus lisible, accueil : leçon, objectif, révision, défi, puis Anglais et Wolof ; une seule sortie et pas d'aide wolof pendant les leçons ; bienvenue une fois, 🔊 wolof visible sur Apprendre) : barre d'onglets en bas, sur le modèle d'ELSA Speak et de Duolingo
  * (validé par Babacar le 20 déc. 2026 : « Oui » à 5 onglets).
  * Apprendre (parcours du jour, révision dedans) · Examens · IA Diisoo (au centre) · Business · Moi (compte, progrès, Pro, paramètres).
  * Remplace le menu ☰ et le bouton rond flottant. La barre se montre seulement sur les écrans de départ
@@ -33,11 +33,11 @@
     "border-top:1px solid #1E2740;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}" +
     "body.on-vis #on-bar{display:flex}" +
     "#on-bar button{flex:1 1 0;min-width:0;height:" + H + ";display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;" +
-    "border:0;background:none;color:#B3B9C9;font:inherit;font-size:12px;font-weight:700;letter-spacing:.1px;-webkit-tap-highlight-color:transparent}" +
-    "#on-bar button:not(.on-c) svg{width:26px;height:26px;padding:2px 14px;border-radius:14px;box-sizing:content-box}" +
+    "border:0;background:none;color:#E2E6EF;font:inherit;font-size:12px;font-weight:700;letter-spacing:.1px;-webkit-tap-highlight-color:transparent}" +
+    "#on-bar button:not(.on-c) svg{width:27px;height:27px;padding:3px 15px;border-radius:15px;box-sizing:content-box;stroke-width:2.2}" +
     "#on-bar button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}" +
     "#on-bar button[aria-current=page]{color:#F3A94E}" +
-    "#on-bar button[aria-current=page] svg{stroke-width:2.3}#on-bar button[aria-current=page]:not(.on-c) svg{background:rgba(243,169,78,.18)}" +
+    "#on-bar button[aria-current=page] svg{stroke-width:2.5}#on-bar button[aria-current=page]:not(.on-c) svg{background:rgba(243,169,78,.22)}" +
     "#on-bar button.on-c{justify-content:flex-end;padding-bottom:11px}" +
     "#on-bar button.on-c u{display:flex;align-items:center;justify-content:center;width:54px;height:54px;margin-top:-30px;border-radius:50%;" +
     "background:conic-gradient(from 210deg,#F3A94E,#E1693F,#C2418F,#5B6CF0,#2FB7A6,#F3A94E);box-shadow:0 4px 14px rgba(0,0,0,.45);" +
@@ -73,6 +73,7 @@
     "#ds-panel .on-sem .ok i{background:#F3A94E;border-color:#F3A94E;color:#241505}#ds-panel .on-sem .auj{color:#F6F1E7}#ds-panel .on-sem .auj i{border-color:#F3A94E}" +
     "#ds-panel .on-defi{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1A1530,#111727)}" +
     "#ds-panel .on-defi u{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(from 210deg,#F3A94E,#E1693F,#C2418F,#5B6CF0,#2FB7A6,#F3A94E);text-decoration:none;font-size:19px}" +
+    "#on-inst{position:fixed;top:calc(18px + env(safe-area-inset-top));right:58px;z-index:40;height:26px!important;min-height:0!important;line-height:24px;padding:0 10px;border-radius:999px;border:1px solid #2FA866;background:transparent;color:#7FD9A8;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}" +
     "#ds-panel .on-inst{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border-radius:18px;border:1px solid #1F5C3A;background:#0F2419;color:#E6F7EC;font:inherit;text-align:left}" +
     "#ds-panel .on-inst u{flex:none;font-size:22px;text-decoration:none}#ds-panel .on-inst b{display:block;font-size:14px}#ds-panel .on-inst small{display:block;font-size:12px;color:#8FD3AA;font-weight:600;margin-top:1px}" +
     "#ds-panel .on-defi b{display:block;font-size:14.5px}#ds-panel .on-defi small{display:block;font-size:12.5px;color:#A69C86;margin-top:2px;font-weight:600}" +
@@ -146,21 +147,13 @@
   }
 
   /* La révision du jour entre dans le parcours (comme Duolingo) : une carte sous la leçon, seulement s'il y a des mots à revoir. */
-  function carteRevision() {
-    var p = $("ds-panel"); if (!p || en()) return;
+  /* Révision et défi fusionnés (20 déc. 2026, Babacar) : une seule carte « Pratique du jour ». Révision d'abord s'il y a des mots à revoir. */
+  function revisionDuJour() {
     var src = $("dii-auj") && $("dii-auj").querySelectorAll("button")[0];
-    var a = p.querySelector(".on-rev");
-    if (!src || src.hidden) { if (a) a.remove(); return; }
-    var sm = src.querySelector("small"), txt = sm ? sm.textContent.trim() : "";
-    if (!a) {
-      var go = p.querySelector(".ds-go"); if (!go) return;
-      a = document.createElement("button"); a.type = "button"; a.className = "on-rev"; a.setAttribute("data-a", "rev");
-      var pl = p.querySelector(".on-place");
-      if (pl) pl.appendChild(a); else go.insertAdjacentElement("afterend", a);
-    }
-    var h = "<span>🔁 Révision du jour</span><small></small>";
-    if (a.getAttribute("data-t") !== txt) { a.innerHTML = h; a.querySelector("small").textContent = txt; a.setAttribute("data-t", txt); }
+    if (!src || src.hidden) return "";
+    var sm = src.querySelector("small"); return sm ? sm.textContent.trim() : "à faire";
   }
+  function carteRevision() { var p = $("ds-panel"); var a = p && p.querySelector(".on-rev"); if (a) a.remove(); }
 
   /* Bienvenue, une seule fois : les élèves qui connaissaient l'ancien écran retrouvent leurs repères. */
   function bienvenue(o) {
@@ -193,14 +186,18 @@
       sem += '<span class="' + (ok ? "ok" : "") + (iso === jIso ? " auj" : "") + '"><i>' + (ok ? "✓" : "") + "</i>" + J[i] + "</span>";
     }
     var defi = DEFIS[Math.floor(auj.getTime() / 86400000) % DEFIS.length];
-    var inst = !!$("dii-installer"); try { if (localStorage.getItem("diisoo_app_installee") === "1") inst = false; } catch (e) {}
-    var sig = fait + "|" + but + "|" + sem + "|" + defi + "|" + inst;
+    var rev = revisionDuJour();
+    var sig = fait + "|" + but + "|" + sem + "|" + defi + "|" + rev;
     if (c && c.getAttribute("data-sig") === sig && c.previousElementSibling === go) { placer(p, c, g); return; }
     if (!c) {
       c = document.createElement("div"); c.className = "on-cartes";
       c.addEventListener("click", function (ev) {
-        if (ev.target.closest(".on-defi")) { try { window.DiisooIA.ouvrir(); } catch (e) {} return; }
-        if (ev.target.closest(".on-inst")) { var bi = $("dii-installer"); if (bi) bi.click(); return; }
+        var df = ev.target.closest(".on-defi");
+        if (df) {
+          if (df.getAttribute("data-mode") === "rev") { try { window.openRevision(); } catch (e) {} }
+          else { try { window.DiisooIA.ouvrir(); } catch (e) {} }
+          return;
+        }
         if (ev.target.closest(".on-obj")) {
           var aObj = false; try { aObj = !!localStorage.getItem("diisoo_obj"); } catch (e) {}
           if (!aObj && window.DiisooObjectif) { try { window.DiisooObjectif.fiche(true); } catch (e) {} }
@@ -214,17 +211,24 @@
     c.innerHTML =
       '<button type="button" class="on-obj"><div class="on-l1"><span>🎯 Objectif du jour</span><small>' + Math.min(fait, but) + " exercice" + (but > 1 ? "s" : "") + " sur " + but + "</small></div>" +
       '<div class="on-pb"><i style="width:' + pc + '%"></i></div><div class="on-sem">' + sem + "</div></button>" +
-      '<div class="on-place"></div>' +
-      '<button type="button" class="on-defi"><u>💬</u><span><b>Défi du jour avec IA Diisoo</b><small></small></span></button>' +
-      (inst ? '<button type="button" class="on-inst"><u>📲</u><span><b>Installe Diisoo sur ton téléphone</b><small>Comme une vraie appli, en 2 gestes</small></span></button>' : "");
-    c.querySelector(".on-defi small").textContent = defi + ".";
+      '<button type="button" class="on-defi" data-mode="' + (rev ? "rev" : "ia") + '"><u>' + (rev ? "🔁" : "💬") + "</u><span><b>Pratique du jour</b><small></small></span></button>";
+    c.querySelector(".on-defi small").textContent = rev ? "Révision : " + rev + ", puis un défi avec IA Diisoo." : "Défi avec IA Diisoo : " + defi.charAt(0).toLowerCase() + defi.slice(1) + ".";
     placer(p, c, g);
   }
   /* la carte Révision va entre l'objectif et le défi ; les tuiles Anglais et Wolof passent en dernier */
   function placer(p, c, g) {
-    var pl = c.querySelector(".on-place"), rv = p.querySelector(".on-rev");
-    if (pl && rv && rv.parentNode !== c) pl.appendChild(rv);
     if (c.nextElementSibling !== g) c.insertAdjacentElement("afterend", g);
+  }
+  /* Installer : une petite pastille discrète en haut à droite de l'accueil (à côté du 🔊), seulement si l'appli n'est pas installée */
+  function pastilleInstaller() {
+    var d = $("screen-dashboard"), tete = d && d.firstElementChild; if (!tete) return;
+    var ok = !!$("dii-installer"); try { if (localStorage.getItem("diisoo_app_installee") === "1") ok = false; } catch (e) {}
+    var b = $("on-inst");
+    if (!ok) { if (b) b.remove(); return; }
+    if (b && b.parentNode === tete) return;
+    b = b || document.createElement("button"); b.id = "on-inst"; b.type = "button"; b.textContent = "📲 Installer";
+    b.onclick = function () { var bi = $("dii-installer"); if (bi) bi.click(); };
+    var bw = $("burger-wrap"); if (bw && bw.parentNode === tete) tete.insertBefore(b, bw); else tete.appendChild(b);
   }
 
   function maj() {
@@ -239,6 +243,7 @@
     try { carteRevision(); } catch (e) {}
     try { bienvenue(o); } catch (e) {}
     try { cartesAccueil(); } catch (e) {}
+    try { pastilleInstaller(); } catch (e) {}
     /* pendant une leçon guidée ou un test oral, la leçon a sa propre sortie (✕ Arrêter) et parle déjà */
     try { document.body.classList.toggle("en-lecon", vis($("dsn")) || vis($("dii-fmt"))); } catch (e) {}
   }
