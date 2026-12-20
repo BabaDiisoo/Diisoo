@@ -58,6 +58,8 @@
   function connecte() { try { return !!(window.Diisoo && window.Diisoo.etat().connecte); } catch (e) { return false; } }
   function nom() { try { var p = getProfile(); if (p && p.first_name) return p.first_name + (p.last_name ? " " + p.last_name : ""); } catch (e) {} return "Invité"; }
   function langue() { return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "fr"; }
+  var TXT_FR = "Connecté · progression gardée|Non connecté|Sortir|Se connecter|Ma progression|Classement de la semaine|Mes fautes|dès 2 500 F|Paramètres|Langue|Taille du texte|Normal|Grand|Très grand|Aide vocale en wolof|Aide et contact|Comment ça marche|Donner mon avis|Contacter ABC-GLOBAL (WhatsApp)|Partager Diisoo|À propos".split("|"), TXT_EN = "Signed in · progress saved|Not signed in|Sign out|Sign in|My progress|Weekly leaderboard|My mistakes|from 2 500 F|Settings|Language|Text size|Normal|Large|Very large|Wolof voice help|Help and contact|How it works|Give feedback|Contact ABC-GLOBAL (WhatsApp)|Share Diisoo|About".split("|");
+  function T(fr) { if (langue() !== "en") return fr; var i = TXT_FR.indexOf(fr); return i < 0 ? fr : TXT_EN[i]; }
   function taille() { try { return localStorage.getItem("diisoo_taille_texte") || "1"; } catch (e) { return "1"; } }
   function fermerMenu() { try { if (window.DiisooOnglets) window.DiisooOnglets.fermerMoi(); } catch (e) {}
     try { if (!$("burger-menu").classList.contains("hidden")) window.__dmToggle(); } catch (e) {} }
@@ -77,27 +79,27 @@
     var cx = connecte(), n = nom(), lg = langue(), t = taille();
     var html =
       '<div class="dm-compte"><div class="dm-av">' + esc(n.charAt(0).toUpperCase()) + '</div>' +
-      '<div class="dm-id"><b>' + esc(n) + '</b><small>' + (cx ? "Connecté · progression gardée" : "Non connecté") + '</small></div>' +
-      (cx ? '<button type="button" class="dm-cx out" data-dm="deconnexion">Sortir</button>' : '<button type="button" class="dm-cx" data-dm="connexion">Se connecter</button>') + '</div>' +
+      '<div class="dm-id"><b>' + esc(n) + '</b><small>' + (cx ? T("Connecté · progression gardée") : T("Non connecté")) + '</small></div>' +
+      (cx ? '<button type="button" class="dm-cx out" data-dm="deconnexion">' + T("Sortir") + '</button>' : '<button type="button" class="dm-cx" data-dm="connexion">' + T("Se connecter") + '</button>') + '</div>' +
       '<div class="dm-l" role="none">' +
-      ligne("progres", "Ma progression", "progres") +
-      (moi ? ligne("rang", "Classement de la semaine", "rang") : "") +
-      (moi && window.DiisooExamensSenegal && window.DiisooExamensSenegal.ouvrirFautes ? ligne("fautes", "Mes fautes", "fautes") : "") +
-      ligne("pro", "Diisoo Pro", "pro", "dès 2 500 F") +
-      '<button type="button" role="menuitem" class="dm-r" data-dm="reglages" aria-expanded="' + ouvert.reglages + '">' + I.reglages + '<span>Paramètres</span>' + (ouvert.reglages ? I.bas : I.chev) + '</button>' +
+      ligne("progres", T("Ma progression"), "progres") +
+      (moi ? ligne("rang", T("Classement de la semaine"), "rang") : "") +
+      (moi && window.DiisooExamensSenegal && window.DiisooExamensSenegal.ouvrirFautes ? ligne("fautes", T("Mes fautes"), "fautes") : "") +
+      ligne("pro", "Diisoo Pro", "pro", T("dès 2 500 F")) +
+      '<button type="button" role="menuitem" class="dm-r" data-dm="reglages" aria-expanded="' + ouvert.reglages + '">' + I.reglages + '<span>' + T("Paramètres") + '</span>' + (ouvert.reglages ? I.bas : I.chev) + '</button>' +
       (ouvert.reglages ?
-        '<div class="dm-sous"><p class="dm-lab">Langue</p><div class="dm-seg">' +
+        '<div class="dm-sous"><p class="dm-lab">' + T("Langue") + '</p><div class="dm-seg">' +
           '<button type="button" data-dm="lang-fr" aria-pressed="' + (lg === "fr") + '">Français</button><button type="button" data-dm="lang-en" aria-pressed="' + (lg === "en") + '">English</button></div>' +
-          '<p class="dm-lab">Taille du texte</p><div class="dm-seg">' +
-          [["1", "Normal"], ["1.12", "Grand"], ["1.2", "Très grand"]].map(function (x) { return '<button type="button" data-dm="taille" data-v="' + x[0] + '" aria-pressed="' + (t === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>" +
-          '<button type="button" class="dm-lien" data-dm="aide-wolof">Aide vocale en wolof</button></div>' : "") +
-      '<button type="button" role="menuitem" class="dm-r" data-dm="aide" aria-expanded="' + ouvert.aide + '">' + I.aide + '<span>Aide et contact</span>' + (ouvert.aide ? I.bas : I.chev) + '</button>' +
+          '<p class="dm-lab">' + T("Taille du texte") + '</p><div class="dm-seg">' +
+          [["1", T("Normal")], ["1.12", T("Grand")], ["1.2", T("Très grand")]].map(function (x) { return '<button type="button" data-dm="taille" data-v="' + x[0] + '" aria-pressed="' + (t === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+          '<button type="button" class="dm-lien" data-dm="aide-wolof">' + T("Aide vocale en wolof") + '</button></div>' : "") +
+      '<button type="button" role="menuitem" class="dm-r" data-dm="aide" aria-expanded="' + ouvert.aide + '">' + I.aide + '<span>' + T("Aide et contact") + '</span>' + (ouvert.aide ? I.bas : I.chev) + '</button>' +
       (ouvert.aide ?
-        '<div class="dm-sous"><button type="button" class="dm-lien" data-dm="tuto">Comment ça marche</button>' +
-          '<button type="button" class="dm-lien" data-dm="avis">Donner mon avis</button>' +
-          '<a class="dm-lien" href="https://wa.me/221768426961?text=Bonjour%20Diisoo%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20vos%20services." target="_blank" rel="noopener">Contacter ABC-GLOBAL (WhatsApp)</a></div>' : "") +
-      ligne("partager", "Partager Diisoo", "partager") +
-      '<a role="menuitem" class="dm-r" href="' + (lg === "en" ? "/about" : "/a-propos") + '">' + I.info + "<span>À propos</span>" + I.chev + "</a>" +
+        '<div class="dm-sous"><button type="button" class="dm-lien" data-dm="tuto">' + T("Comment ça marche") + '</button>' +
+          '<button type="button" class="dm-lien" data-dm="avis">' + T("Donner mon avis") + '</button>' +
+          '<a class="dm-lien" href="https://wa.me/221768426961?text=Bonjour%20Diisoo%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20vos%20services." target="_blank" rel="noopener">' + T("Contacter ABC-GLOBAL (WhatsApp)") + '</a></div>' : "") +
+      ligne("partager", T("Partager Diisoo"), "partager") +
+      '<a role="menuitem" class="dm-r" href="' + (lg === "en" ? "/about" : "/a-propos") + '">' + I.info + "<span>" + T("À propos") + "</span>" + I.chev + "</a>" +
       "</div>" +
       '<div class="dm-pied">Diisoo · ABC-GLOBAL, Thiès</div>';
     p.innerHTML = html;
