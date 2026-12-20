@@ -15,6 +15,7 @@ const SHELL = [
   "./diisoo-examens-senegal.js",
   "./diisoo-business-senegal.js",
   "./diisoo-ia.js",
+  "./diisoo-menu.js",
   "./diisoo-b1.js",
   "./diisoo-b2.js",
   "./diisoo-b3.js",

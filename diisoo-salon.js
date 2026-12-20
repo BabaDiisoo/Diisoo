@@ -244,7 +244,7 @@
       ref.parentNode.insertBefore(b, ref);
     } catch (e) {}
   }
-  setTimeout(disDansMenu, 1500); setTimeout(disDansMenu, 5000);
+  /* remplacé par diisoo-menu.js (menu professionnel, 20 déc. 2026) : setTimeout(disDansMenu, 1500); setTimeout(disDansMenu, 5000); */
 
   /* 20 déc. 2026 : la langue, l'aide vocale en wolof et « À propos » passent dans le menu ☰ (l'accueil n'en montre plus) */
   function autresDansMenu() {
@@ -263,7 +263,7 @@
       m.appendChild(ap);
     } catch (e) {}
   }
-  setTimeout(autresDansMenu, 1500); setTimeout(autresDansMenu, 5000);
+  /* remplacé par diisoo-menu.js (menu professionnel, 20 déc. 2026) : setTimeout(autresDansMenu, 1500); setTimeout(autresDansMenu, 5000); */
 
   function nbSecteurs() {
     try { return Object.keys(BUSINESS_SECTORS).filter(function (k) { return CHINA_TRADE_WOLOF[k] && CHINA_TRADE_WOLOF[k].vocab.length; }).length; } catch (e) { return ""; }
