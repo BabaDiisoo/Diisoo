@@ -17,7 +17,7 @@
   var $ = function (id) { return document.getElementById(id); };
   function en() { return document.documentElement.getAttribute("data-lang") === "en"; }
   function ic(d) { return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
-  var NOMS = "Apprendre|Learn|Examens|Exams|IA Diisoo|Diisoo AI|Business|Business|Moi|Me".split("|");
+  var NOMS = "Apprendre|Learn|Examens|Exams|IA Diisoo|Diisoo AI|Business|Business|Moi|Me|Révision|Review|Rien à réviser pour le moment. Fais d'abord une leçon.|Nothing to review yet. Do a lesson first.".split("|");
   var ONGLETS = [
     { id: "apprendre", fr: NOMS[0], en: NOMS[1], i: ic('<path d="M4 6.5C6.5 5 9.5 5 12 6.5V19c-2.5-1.5-5.5-1.5-8 0z"/><path d="M20 6.5C17.5 5 14.5 5 12 6.5V19c2.5-1.5 5.5-1.5 8 0z"/>') },
     { id: "examens", fr: NOMS[2], en: NOMS[3], i: ic('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13l2 2 3.5-4"/>') },
@@ -25,6 +25,10 @@
     { id: "business", fr: NOMS[6], en: NOMS[7], i: ic('<rect x="3.5" y="7" width="17" height="12" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3.5 12.5h17"/>') },
     { id: "moi", fr: NOMS[8], en: NOMS[9], i: ic('<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>') }
   ];
+  /* Version anglaise (20 déc. 2026, choix de Babacar) : 3 onglets pour ceux qui apprennent le wolof.
+     Examens, Business et IA Diisoo enseignent l'anglais en français : ils ne sont pas dans la barre anglaise. */
+  var REVISION = { id: "revision", fr: NOMS[10], en: NOMS[11], i: ic('<path d="M20 11a8 8 0 0 0-14.5-4.6L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.6L20 16"/><path d="M20 20v-4h-4"/>') };
+  function liste() { return en() ? [ONGLETS[0], REVISION, ONGLETS[4]] : ONGLETS; }
 
   var H = "64px";
   var CSS =
@@ -103,6 +107,7 @@
   /* Quel onglet est à l'écran ? null = pas un écran de départ : la barre se cache. */
   function actuel() {
     var ia = $("ia-ov"); if (ia && getComputedStyle(ia).display !== "none") return null;
+    if ($("dii-revwo")) return null;
     if (moiOuvert) return "moi";
     if (ecranVisible("screen-progress")) return "moi";
     if (ecranVisible("screen-dashboard")) return "apprendre";
@@ -129,6 +134,11 @@
     if (id === "apprendre") { if (typeof window.changeScreen === "function") window.changeScreen("screen-dashboard"); }
     else if (id === "examens") appeler("startTestSimulation");
     else if (id === "business") appeler("openBusinessModule");
+    else if (id === "revision") {
+      if (en() && window.DiisooRevWo) { if (!window.DiisooRevWo.ouvrir()) { if (typeof window.changeScreen === "function") window.changeScreen("screen-dashboard"); } setTimeout(maj, 60); return; }
+      appeler("openRevision");
+      setTimeout(function () { if (!ecranVisible("screen-revision")) { if (typeof window.toast === "function") window.toast(en() ? NOMS[13] : NOMS[12]); if (typeof window.changeScreen === "function") window.changeScreen("screen-dashboard"); } maj(); }, 120);
+    }
     setTimeout(maj, 60);
   }
 
@@ -142,7 +152,7 @@
     var lg = en() ? "en" : "fr";
     if (b.getAttribute("data-lg") === lg) return;
     b.setAttribute("data-lg", lg);
-    b.innerHTML = ONGLETS.map(function (o) {
+    b.innerHTML = liste().map(function (o) {
       var t = o[lg];
       return o.centre
         ? '<button type="button" class="on-c" data-on="' + o.id + '" aria-label="' + t + '"><u>' + o.i + "</u><span>" + t + "</span></button>"
@@ -299,7 +309,7 @@
     /* le message « Il te reste N exercices » fait doublon avec la carte Objectif du jour */
     if (typeof window.toast === "function" && !window.toast.__on) {
       var t0 = window.toast;
-      window.toast = function (msg) { if (/^🎯 Il te reste/.test(String(msg || "")) && document.body.classList.contains("on-tabs")) return; return t0.apply(this, arguments); };
+      window.toast = function (msg) { if (/^🎯 Il te reste/.test(String(msg || "")) && document.body.classList.contains("on-tabs")) return; if (/^Aucun mot à réviser/.test(String(msg || "")) && document.body.classList.contains("on-tabs")) return; return t0.apply(this, arguments); };
       window.toast.__on = true;
     }
   }
