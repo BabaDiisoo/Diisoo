@@ -96,9 +96,13 @@
     return new Promise(function (ok) {
       try {
         if (!t || !window.speechSynthesis) return ok();
-        var u = new SpeechSynthesisUtterance(t); u.lang = "fr-FR"; u.rate = 1;
-        var v = speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0]; if (v) u.voice = v;
-        u.onend = u.onerror = function () { ok(); }; speechSynthesis.speak(u);
+        /* jamais de français lu avec une voix anglaise : sans voix française, on ne lit pas */
+        var trouver = window.voixFrancaise ? window.voixFrancaise() : Promise.resolve((speechSynthesis.getVoices() || []).filter(function (x) { return /^fr([-_]|$)/i.test(x.lang || ""); })[0] || null);
+        trouver.then(function (v) {
+          if (!v) return ok();
+          var u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang || "fr-FR"; u.rate = 1;
+          u.onend = u.onerror = function () { ok(); }; speechSynthesis.speak(u);
+        }).catch(function () { ok(); });
       } catch (e) { ok(); }
     });
   }
@@ -125,11 +129,12 @@
   }
   function client() { try { return (typeof db !== "undefined" && db && db.functions) ? db : null; } catch (e) { return null; } }
 
-  async function envoyer(texte) {
+  /* 20 déc. 2026 (Babacar) : vocal reçu = réponse lue à voix haute ; texte reçu = réponse écrite seulement (🔊 Écouter reste dispo). */
+  async function envoyer(texte, parVoix) {
     texte = String(texte || "").replace(/\s+/g, " ").trim().slice(0, 500);
     if (!texte || occupe) return;
     var h = histo();
-    bulleMoi(texte); h.push({ r: "moi", t: texte }); garder(h);
+    bulleMoi((parVoix ? "🎤 " : "") + texte); h.push({ r: "moi", t: texte }); garder(h);
     champ.value = ""; majBoutons();
     var sb = client();
     if (!sb) { bulleInfo("Connexion au serveur indisponible. Réessaie plus tard."); return; }
@@ -146,7 +151,7 @@
       }
       var d = r.data || {};
       if (!d.texte) { bulleInfo("IA Diisoo n'a pas pu répondre. Réessaie dans un instant."); return; }
-      bulleIA(d.texte, d.anglais, true);
+      bulleIA(d.texte, d.anglais, !!parVoix);
       h = histo(); h.push({ r: "ia", t: d.texte + (d.anglais ? "\n" + d.anglais : "") }); garder(h);
     } catch (e) { try { attente.remove(); } catch (x) {} bulleInfo("IA Diisoo n'a pas pu répondre. Réessaie dans un instant."); }
     finally { occupe = false; }
@@ -163,7 +168,7 @@
     var dernier = "";
     rec.onresult = function (ev) { var t = ""; for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript; dernier = t; champ.value = t; };
     rec.onerror = function () {};
-    rec.onend = function () { ecouteur = null; micro.classList.remove("ecoute"); majBoutons(); if (dernier.trim()) envoyer(dernier); };
+    rec.onend = function () { ecouteur = null; micro.classList.remove("ecoute"); majBoutons(); if (dernier.trim()) envoyer(dernier, true); };
     try { rec.start(); } catch (e) { ecouteur = null; micro.classList.remove("ecoute"); }
   }
   function majBoutons() {

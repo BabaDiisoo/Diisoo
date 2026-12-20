@@ -80,6 +80,10 @@
     "#ds-panel .on-sem i{width:26px;height:26px;border-radius:50%;border:2px solid #2A3654;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}" +
     "#ds-panel .on-sem .ok i{background:#F3A94E;border-color:#F3A94E;color:#241505}#ds-panel .on-sem .auj{color:#F6F1E7}#ds-panel .on-sem .auj i{border-color:#F3A94E}" +
     "#ds-panel .on-defi{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1A1530,#111727)}" +
+    "#ds-panel .on-ami{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:18px;border:1px solid #1F4D33;background:#0F2219;color:#F6F1E7;text-align:left}" +
+    "#ds-panel .on-ami u{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;text-decoration:none;font-size:20px}" +
+    "#ds-panel .on-ami b{display:block;font-size:14.5px}#ds-panel .on-ami small{display:block;font-size:12.5px;color:#A8C5B4;margin-top:2px;font-weight:600;line-height:1.3}#ds-panel .on-ami em{margin-left:auto;font-style:normal;font-size:22px;color:#7FD8A4}" +
+    "body.on-vis #screen-dashboard{overflow-x:hidden!important;scrollbar-width:none}body.on-vis #screen-dashboard::-webkit-scrollbar{display:none;width:0;height:0}" +
     "#ds-panel .on-defi u{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(from 210deg,#F3A94E,#E1693F,#C2418F,#5B6CF0,#2FB7A6,#F3A94E);text-decoration:none;font-size:19px}" +
     "#on-inst{position:fixed;top:calc(18px + env(safe-area-inset-top));right:14px;z-index:40;height:26px!important;min-height:0!important;line-height:24px;padding:0 10px;border-radius:999px;border:1px solid #2FA866;background:transparent;color:#7FD9A8;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}" +
     "#ds-panel .on-inst{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border-radius:18px;border:1px solid #1F5C3A;background:#0F2419;color:#E6F7EC;font:inherit;text-align:left}" +
@@ -234,6 +238,15 @@
   /* la carte Révision va entre l'objectif et le défi ; les tuiles Anglais et Wolof passent en dernier */
   function placer(p, c, g) {
     if (c.nextElementSibling !== g) c.insertAdjacentElement("afterend", g);
+    /* Sous les tuiles, à la place du vide (20 déc. 2026) : inviter un ami sur WhatsApp, avec le lien de parrainage existant.
+       Apprendre à deux tient mieux dans la durée, et chaque invitation fait connaître diisoo.sn. */
+    var a = p.querySelector(".on-ami");
+    if (!a && typeof window.partagerDiisoo === "function") {
+      a = document.createElement("button"); a.type = "button"; a.className = "on-ami";
+      a.innerHTML = "<u>📣</u><span><b>Apprends avec un ami</b><small>Envoie Diisoo à un ami sur WhatsApp. À deux, on tient plus longtemps.</small></span><em>›</em>";
+      a.onclick = function () { try { window.partagerDiisoo(); } catch (e) {} };
+    }
+    if (a && g.nextElementSibling !== a) g.insertAdjacentElement("afterend", a);
   }
   /* Installer : une petite pastille discrète en haut à droite de l'accueil (à côté du 🔊), seulement si l'appli n'est pas installée */
   function pastilleInstaller() {
@@ -251,6 +264,16 @@
     dessinerBarre();
     var o = actuel();
     document.body.classList.toggle("on-vis", !!o);
+    /* Bande vide du haut (vue sur le téléphone de Babacar, 20 déc.) : sur un écran racine, le contenu commence en haut.
+       Dans un groupe Business, la place reste pour le bouton « ← Retour ». Style en ligne : il passe devant toutes les feuilles. */
+    try {
+      var main = document.querySelector("[role=main]");
+      if (main) {
+        var dpRacine = (o === "apprendre" || o === "business") && !document.querySelector(".dp .dp-back");
+        if (o && o !== "examens" && dpRacine && /\bdp-(general|wolof|business)\b/.test(document.body.className)) main.style.setProperty("padding-top", "14px", "important");
+        else main.style.removeProperty("padding-top");
+      }
+    } catch (e) {}
     var b = $("on-bar");
     if (b) [].forEach.call(b.querySelectorAll("button[data-on]"), function (x) {
       if (x.getAttribute("data-on") === o) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current");

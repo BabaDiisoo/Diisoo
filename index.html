@@ -245,9 +245,9 @@
 <script src="diisoo-examen-ia.js?v=5" defer></script>
 <script src="diisoo-examens-senegal.js?v=6" defer></script>
 <script src="diisoo-business-senegal.js?v=1" defer></script>
-<script src="diisoo-ia.js?v=2" defer></script>
+<script src="diisoo-ia.js?v=3" defer></script>
 <script src="diisoo-menu.js?v=4" defer></script>
-<script src="diisoo-onglets.js?v=10" defer></script>
+<script src="diisoo-onglets.js?v=11" defer></script>
 <script src="diisoo-revision-wo.js?v=1" defer></script>
 <script src="diisoo-images.js" defer></script>
     <!-- Tailwind compile une fois (plus de CDN) -->
@@ -1229,9 +1229,25 @@ async function _speak(text, lang, rate, key, keepSeq) {
 }
 function speak(text, lang, rate, key) { return _speak(text, lang, rate, key, false); }
 
+/* Voix française du téléphone. Android charge ses voix après coup : on attend jusqu'à 1,2 s avant de conclure.
+   20 déc. 2026 (Babacar : « la voix qui parle français à l'accent anglais, on ne comprend pas ») : sans voix française, on ne lit pas. */
+let _voixFrP = null;
+function voixFrancaise() {
+    if (_voixFrP) return _voixFrP;
+    _voixFrP = new Promise(res => {
+        const synth = window.speechSynthesis; if (!synth) return res(null);
+        const cherche = () => (synth.getVoices() || []).find(x => /^fr([-_]|$)/i.test(x.lang || "")) || null;
+        const v = cherche(); if (v) return res(v);
+        let fini = false; const fin = () => { if (fini) return; fini = true; res(cherche()); };
+        try { synth.addEventListener("voiceschanged", fin, { once: true }); } catch (e) {}
+        setTimeout(fin, 1200);
+    }).then(v => { if (!v) _voixFrP = null; return v; });
+    return _voixFrP;
+}
+window.voixFrancaise = voixFrancaise;
 /* Français : voix française du téléphone (jamais la voix anglaise). Sans voix, on continue en silence : le texte reste à l'écran. */
 function lireFrancais(text, key) {
-    return new Promise(resolve => {
+    return voixFrancaise().then(voixFr => new Promise(resolve => {
         const synth = window.speechSynthesis;
         const myToken = audioToken;
         let garde = null, fini = false;
@@ -1244,10 +1260,10 @@ function lireFrancais(text, key) {
         if (!text || !synth) return finir(false);
         try {
             synth.cancel();
+            if (!voixFr) { setTimeout(() => finir(true), 400); return; }
             const u = new SpeechSynthesisUtterance(text);
-            u.lang = "fr-FR";
-            const v = synth.getVoices().find(x => /^fr/i.test(x.lang));
-            if (v) u.voice = v;
+            u.lang = voixFr.lang || "fr-FR";
+            u.voice = voixFr;
             u.onend = () => finir(true);
             u.onerror = () => finir(false);
             audioBusy = true; refreshPracticeButtons();
@@ -1255,7 +1271,7 @@ function lireFrancais(text, key) {
             garde = setTimeout(() => finir(true), 3000 + text.length * 100);
             synth.speak(u);
         } catch (e) { finir(false); }
-    });
+    }));
 }
 
 /* Fichier audio (ex. MP3 wolof). Résout true (fini), false (interrompu), null (erreur de lecture). */
