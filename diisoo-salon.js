@@ -61,6 +61,11 @@
     "@media (max-height:620px){#ds-panel.ds .ds-t.ds-t4{min-height:0!important;padding:5px 10px!important;gap:3px!important}#ds-panel.ds .ds-t.ds-t4 .ds-bar.vide{display:none}}" +
     ".ds-all{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;border:0;background:#0E8A4A;color:#fff;font-size:15px;font-weight:800;box-shadow:0 2px 0 #086b39}.ds-all .dflag{font-size:20px}" +
     ".ds-t .ds-sub{display:block;margin-top:2px;font-size:11.5px;font-weight:600;line-height:1.25;color:#A69C86;text-align:left}" +
+    ".ds-pill .ds-pro{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #F3A94E;background:linear-gradient(135deg,#C2542D,#E1693F);color:#fff;font-size:12.5px;font-weight:800}" +
+    ".ds-pill .ds-rang.ds-une{min-height:36px;padding:0 12px;border-radius:999px;font-size:12.5px;white-space:nowrap}" +
+    ".ds-g.ds-g-net{flex:0 0 auto!important;grid-auto-rows:118px!important;gap:10px}.ds-g-net .ds-t b{font-size:17px!important}.ds-g-net .ds-t b u{font-size:26px!important}" +
+    ".ds-hello b{overflow:visible!important}" +
+    "body:has(#screen-dashboard:not(.hidden)) #dii-aide-wolof,body:has(#screen-dashboard:not(.hidden)) #dii-aide-bulle,body:has(#screen-dashboard:not(.hidden)) #dii-lang-dash{display:none!important}" +
     ".ds-duo{display:flex;gap:8px;width:100%}.ds-duo>button{flex:1 1 0;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:6px 12px;white-space:nowrap}" +
     ".ds-fautes{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:8px 12px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;font-size:14px;font-weight:800}.ds-fautes small{font-size:12px;font-weight:700;color:#A69C86}" +
     ".ds-plus{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid #6B5A2A;background:#241D0C;color:#F3C77A;font-size:12px;font-weight:800;text-align:left}" +
@@ -197,7 +202,17 @@
         ? (window.innerHeight < 700 ? "" : '<button type="button" class="ds-pack ds-plus" data-a="pack"><i><b>🧰 Diisoo Pro - from 2 500 F, all included</b><u>See the offer</u></i><small>' + esc(gr[0].replace("⭐ ", "") + ". " + gr[1]) + '</small></button>')
         : '<button type="button" class="ds-pack ds-plus" data-a="pack"><i><b>🧰 Diisoo Pro - dès 2 500 F, tout compris</b><u>Voir l\'offre</u></i><small>' + esc(gr[0].replace("⭐ ", "") + ". " + gr[1]) + '</small></button>';
     } catch (e) {}
-    var html =
+    var html;
+    if (!EN) {
+      /* Accueil épuré (20 déc. 2026, validé par Babacar) : une ligne de salut, une pastille série + classement, un badge Pro,
+         la leçon, les 4 tuiles. Révision : écran Anglais. Mes fautes : bouton rond IA Diisoo. FR/EN, À propos, aide vocale : menu ☰. */
+      var badgePro = pack ? '<button type="button" class="ds-pro" data-a="pack" aria-label="Diisoo Pro, voir l\'offre">⭐ Pro</button>' : "";
+      html =
+        '<div class="ds-hello"><div><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
+        '<div class="ds-pill">' + badgePro + '<button type="button" class="ds-rang ds-une" data-a="rang" aria-label="Ma série et le classement de la semaine">🔥 ' + esc((String(serie).match(/\d+/) || ["0"])[0]) + ' · ' + rangTxt + '</button></div></div>' +
+        '<button type="button" class="ds-go" data-a="suite"><i>▶</i><span><small>' + (debut && fait === 0 ? T.debut : T.suite) + '</small><b>' + esc(suite.titre) + '</b><em>' + T.nom + ' · ' + T.etape + rang + T.sur + ici.length + ' · ' + esc(nomNiv) + '</em></span></button>' +
+        '<div class="ds-g ds-g-net">' + tuiles.replace(/<small class="ds-sub">[^<]*<\/small>/g, "") + '</div>';
+    } else html =
       '<div class="ds-hello"><div><small>Dalal ak jàmm</small><b>' + T.hello + ' ' + esc(prenom) + ' 👋</b></div>' +
       '<div class="ds-pill"><button type="button" class="ds-rang" data-a="rang" aria-label="' + (EN ? "Weekly ranking" : "Classement de la semaine") + '">' + rangTxt + '</button><button type="button" class="ds-serie" data-a="serie" aria-label="' + (EN ? "What is my streak?" : "C'est quoi ma série ?") + '">' + esc(serie) + '</button>' + (niveau ? '<span>' + esc(niveau) + '</span>' : "") + '</div></div>' +
       '<button type="button" class="ds-go" data-a="suite"><i>▶</i><span><small>' + (debut && fait === 0 ? T.debut : T.suite) + '</small><b>' + esc(suite.titre) + '</b><em>' + T.nom + ' · ' + T.etape + rang + T.sur + ici.length + ' · ' + esc(nomNiv) + '</em></span></button>' +
@@ -230,6 +245,25 @@
     } catch (e) {}
   }
   setTimeout(disDansMenu, 1500); setTimeout(disDansMenu, 5000);
+
+  /* 20 déc. 2026 : la langue, l'aide vocale en wolof et « À propos » passent dans le menu ☰ (l'accueil n'en montre plus) */
+  function autresDansMenu() {
+    try {
+      var m = $("burger-menu"); if (!m || $("ds-menu-langue")) return;
+      var ref = m.querySelector("button,a"); if (!ref) return;
+      var mk = function (id, txt, fn) { var b = document.createElement("button"); b.type = "button"; b.id = id; b.setAttribute("role", "menuitem"); b.className = ref.className; b.textContent = txt; b.onclick = function () { try { toggleBurgerMenu(); } catch (e) {} fn(); }; return b; };
+      var en = enAnglais();
+      var lg = mk("ds-menu-langue", en ? "🌐 Language: Français" : "🌐 Langue : English", function () {
+        var g = $("dii-lang-dash"); var cible = g && [].filter.call(g.querySelectorAll("button"), function (x) { return x.textContent.trim() === (en ? "FR" : "EN"); })[0];
+        if (cible) cible.click();
+      });
+      var aide = mk("ds-menu-aide", "🔊 Aide vocale en wolof", function () { var a = $("dii-aide-wolof"); if (a) a.click(); });
+      var ap = document.createElement("a"); ap.id = "ds-menu-apropos"; ap.setAttribute("role", "menuitem"); ap.className = ref.className; ap.href = en ? "/about" : "/a-propos"; ap.textContent = en ? "ℹ️ About Diisoo" : "ℹ️ À propos de Diisoo";
+      ref.parentNode.insertBefore(lg, ref); ref.parentNode.insertBefore(aide, ref);
+      m.appendChild(ap);
+    } catch (e) {}
+  }
+  setTimeout(autresDansMenu, 1500); setTimeout(autresDansMenu, 5000);
 
   function nbSecteurs() {
     try { return Object.keys(BUSINESS_SECTORS).filter(function (k) { return CHINA_TRADE_WOLOF[k] && CHINA_TRADE_WOLOF[k].vocab.length; }).length; } catch (e) { return ""; }

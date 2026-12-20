@@ -45,7 +45,8 @@
     ".dp-lock b{font-size:13px;color:#C9BFA8}" +
     ".dp-lock small{font-size:11.5px;line-height:1.3;color:#8C8064}" +
     ".dp-grp .dp-t{min-height:64px;font-size:14px}.dp-grp .dp-t:last-child:nth-child(odd){grid-column:1/-1}" +
-    ".dp-back{width:100%;min-height:44px;border-radius:13px;border:1px solid #25304F;background:#0B0F1C;color:#C9BFA8;font-size:13px;font-weight:800;text-align:left;padding:0 12px}" +
+    ".dp-rev{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 14px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;font-size:14px;font-weight:800}.dp-rev small{color:#A69C86;font-size:12px;font-weight:700}" +
+        ".dp-back{width:100%;min-height:44px;border-radius:13px;border:1px solid #25304F;background:#0B0F1C;color:#C9BFA8;font-size:13px;font-weight:800;text-align:left;padding:0 12px}" +
     ".dp-sous{background:#0B1A12;font-weight:700}" +
     ".dp-plus{width:100%;min-height:44px;border-radius:13px;border:1px solid #3FAE74;background:#10251A;color:#7FD9A8;font-size:13px;font-weight:800}" +
     /* Compteurs « 3 / 18 » des cartes : remplacés par une barre, sans nombre */
@@ -201,6 +202,13 @@
     });
     /* Rangement du 19 déc. 2026 : la simulation pro (avant dans Examens) est dans Business ; Parle et Écoute (avant dans Examens) sont dans Anglais.
        20 déc. : les 3 outils Business sont regroupés derrière un seul bouton. */
+    /* 20 déc. 2026 : la Révision du jour quitte l'accueil et vient dans l'écran Anglais, juste sous les leçons (en haut, elle poussait les leçons hors de l'écran) */
+    if (k === "general") {
+      try {
+        var rv = $("dii-auj") && $("dii-auj").querySelectorAll("button")[0];
+        if (rv && !rv.hidden) { var sm = rv.querySelector("small"); h += '<button type="button" class="dp-rev" data-rev="1"><span>🔁 Révision du jour</span><small>' + esc(sm ? sm.textContent : "") + "</small></button>"; }
+      } catch (e) {}
+    }
     if (k === "business") h += '<button type="button" class="dp-plus" data-plus="outils">🧰 Outils pour s\'entraîner ' + (outilsBiz ? "▴" : "▾") + "</button>";
     if (k === "business" && outilsBiz) {
       if ($("fx-biz-btn")) h += '<button type="button" class="dp-plus dp-sous" data-plus="simu">🎯 Simulation : vends, achète, négocie</button>';
@@ -219,6 +227,7 @@
       };
     });
     el.querySelector(".dp-go").onclick = function () { ouvrir(k, suite, true); };
+    el.querySelectorAll("[data-rev]").forEach(function (b) { b.onclick = function () { try { $("dii-auj").querySelectorAll("button")[0].click(); } catch (e) {} }; });
     el.querySelectorAll("[data-grp]").forEach(function (b) {
       b.onclick = function () { grpBiz = b.getAttribute("data-grp"); el.removeAttribute("data-sig"); dessiner(k); };
     });
