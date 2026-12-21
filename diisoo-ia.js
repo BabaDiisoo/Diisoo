@@ -5,6 +5,11 @@
  * Sans compte : 5 messages d'essai par jour et par téléphone (20 déc. 2026, « éliminer toute entrave »), puis « Continuer avec Google ».
  * L'IA connaît les fautes gardées sur le téléphone (Examens au Sénégal) et celles de Corrige-moi (côté serveur).
  * Le bouton « Installer » passe à gauche quand ce bouton est là. Interrupteur : ?ia=0 (pour la session). Ouverture directe : window.DiisooIA.ouvrir(). */
+/* v2 (21 déc. 2026, Babacar : « comme WhatsApp » et « comme la conversation avec ChatGPT ») :
+ * - micro comme WhatsApp : on maintient pour parler, on relâche pour envoyer, on glisse à gauche pour annuler ;
+ * - réponse au fil des mots (flux du serveur), avec « IA Diisoo écrit… » tout de suite ;
+ * - mode conversation à voix haute : Diisoo écoute, attend ~1,5 s de silence, réfléchit, répond en anglais à voix haute, puis réécoute.
+ *   Un appui sur le rond coupe la parole à Diisoo. */
 (function () {
   "use strict";
   if (window.DiisooIA) return;
@@ -48,9 +53,38 @@
     "#ia-ov .ia-rond{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#00A884;color:#fff;font-size:20px}" +
     "#ia-ov .ia-rond.ecoute{background:#E1693F;animation:iaPulse 1s infinite}" +
     "#ia-ov .ia-lg{flex:none;min-width:44px;height:48px;border:0;background:none;color:#8696A0;font-size:12px;font-weight:800}" +
-    "@keyframes iaPulse{50%{transform:scale(1.08)}}";
+    "@keyframes iaPulse{50%{transform:scale(1.08)}}" +
+    /* micro comme WhatsApp */
+    "#ia-ov .ia-rond.tient{background:#25D366;transform:scale(1.35);box-shadow:0 0 0 10px rgba(37,211,102,.18),0 0 0 22px rgba(37,211,102,.08);transition:transform .12s}" +
+    "#ia-ov .ia-rond{touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .12s}" +
+    "#ia-ov .ia-rec{flex:1 1 auto;display:none;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-radius:24px;background:#1F2C34;color:#E9EDEF;font-size:15px;overflow:hidden}" +
+    "#ia-ov.rec .ia-rec{display:flex}#ia-ov.rec #ia-txt,#ia-ov.rec .ia-lg{display:none}" +
+    "#ia-ov .ia-rec i{width:10px;height:10px;border-radius:50%;background:#F15C6D;animation:iaClign 1s infinite;flex:none}" +
+    "#ia-ov .ia-rec b{font-variant-numeric:tabular-nums;flex:none}#ia-ov .ia-rec span{flex:1;color:#8696A0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}" +
+    "#ia-ov .ia-rec.annule span{color:#F15C6D}" +
+    "@keyframes iaClign{50%{opacity:.2}}" +
+    "#ia-ov .ia-astuce{position:absolute;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));background:#1F2C34;color:#E9EDEF;font-size:13.5px;padding:8px 12px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.4)}" +
+    /* « écrit… » */
+    "#ia-fil .m.ia.ecrit{color:#8696A0}#ia-fil .points i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#8696A0;animation:iaPt 1.2s infinite}" +
+    "#ia-fil .points i:nth-child(2){animation-delay:.2s}#ia-fil .points i:nth-child(3){animation-delay:.4s}@keyframes iaPt{0%,60%,100%{opacity:.25}30%{opacity:1}}" +
+    "#ia-ov .ia-top .ia-conv-b{margin-left:auto;display:flex;white-space:nowrap;flex:none;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:20px;background:#00A884;color:#fff;font-size:14px;font-weight:700}" +
+    /* mode conversation */
+    "#ia-conv{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 38%,#1A2340,#070A12 70%);color:#F6F1E7;font-family:system-ui,sans-serif;text-align:center}" +
+    "#ia-conv .cv-haut{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#A69C86}" +
+    "#ia-conv .cv-orbe{width:190px;height:190px;border-radius:50%;border:0;padding:5px;background:conic-gradient(from 200deg,#F3A94E,#E1693F,#C2366B,#7A4DD8,#2FA4E7,#25D366,#F3A94E);transition:transform .2s}" +
+    "#ia-conv .cv-orbe span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#0B0F1C;font:800 30px system-ui;color:#fff}" +
+    "#ia-conv[data-e=ecoute] .cv-orbe{animation:cvEcoute 1.4s ease-in-out infinite}" +
+    "#ia-conv[data-e=pense] .cv-orbe{animation:cvTourne 1.6s linear infinite}" +
+    "#ia-conv[data-e=parle] .cv-orbe{animation:cvParle .5s ease-in-out infinite alternate}" +
+    "@keyframes cvEcoute{50%{transform:scale(1.07);box-shadow:0 0 0 18px rgba(37,211,102,.12)}}@keyframes cvTourne{to{transform:rotate(360deg)}}@keyframes cvParle{to{transform:scale(1.1)}}" +
+    "#ia-conv .cv-etat{font-size:20px;font-weight:800;margin-top:22px;min-height:28px}" +
+    "#ia-conv .cv-sous{font-size:16px;line-height:1.45;color:#C9BFA8;max-width:330px;min-height:70px;margin-top:10px}" +
+    "#ia-conv .cv-moi{font-size:14px;color:#8696A0;max-width:330px;min-height:20px}" +
+    "#ia-conv .cv-bas{display:flex;gap:12px;width:100%;max-width:340px}" +
+    "#ia-conv .cv-bas button{flex:1;min-height:56px;border-radius:28px;border:1px solid #2A3454;background:#141A2B;color:#F6F1E7;font-size:16px;font-weight:700}" +
+    "#ia-conv .cv-bas .fin{background:#3A1418;border-color:#6B2A30;color:#FFD9DC}";
 
-  var bouton, ov, fil, champ, envoi, micro, lgBtn, langueMicro = "en-US", occupe = false, ecouteur = null;
+  var bouton, ov, fil, champ, envoi, micro, lgBtn, recEl, langueMicro = "en-US", occupe = false, ecouteur = null;
 
   function surAccueil() { var d = $("screen-dashboard"); return !!(d && d.getClientRects().length && !d.classList.contains("hidden")); }
   function regler() {
@@ -129,48 +163,143 @@
   }
   function client() { try { return (typeof db !== "undefined" && db && db.functions) ? db : null; } catch (e) { return null; } }
 
-  /* 20 déc. 2026 (Babacar) : vocal reçu = réponse lue à voix haute ; texte reçu = réponse écrite seulement (🔊 Écouter reste dispo). */
+  /* Appel du serveur. Avec flux : les morceaux arrivent un par un (onMorceau). Sans flux possible : réponse entière comme avant. */
+  function adresse() { try { return typeof SUPABASE_URL !== "undefined" ? SUPABASE_URL : null; } catch (e) { return null; } }
+  function cleSite() { try { return typeof SUPABASE_KEY !== "undefined" ? SUPABASE_KEY : null; } catch (e) { return null; } }
+  async function jeton() {
+    try { var sb = client(); if (!sb) return null; var r = await sb.auth.getSession(); return (r && r.data && r.data.session && r.data.session.access_token) || null; } catch (e) { return null; }
+  }
+  /* résultat : { ok, texte } ou { erreur: 429 | 401 | "ia" } */
+  async function demander(h, mode, onMorceau, signal) {
+    var corps = { messages: h.slice(-20), fautes: fautesLocales(), appareil: appareil(), flux: true, mode: mode || "discussion" };
+    var url = adresse(), cle = cleSite();
+    if (url && cle && window.fetch && window.ReadableStream && window.TextDecoder) {
+      try {
+        var t = await jeton();
+        var r = await fetch(url + "/functions/v1/ia-diisoo", {
+          method: "POST", signal: signal,
+          headers: { "Content-Type": "application/json", apikey: cle, Authorization: "Bearer " + (t || cle) },
+          body: JSON.stringify(corps)
+        });
+        if (r.status === 429) return { erreur: 429 };
+        if (r.status === 401) return { erreur: 401 };
+        var ct = r.headers.get("content-type") || "";
+        if (r.ok && r.body && ct.indexOf("text/plain") === 0) {
+          var lec = r.body.getReader(), dec = new TextDecoder(), tout = "";
+          while (true) {
+            var x = await lec.read(); if (x.done) break;
+            var m = dec.decode(x.value, { stream: true }); if (!m) continue;
+            tout += m; try { onMorceau && onMorceau(tout); } catch (e) {}
+          }
+          return tout.trim() ? { ok: true, texte: tout } : { erreur: "ia" };
+        }
+        if (r.ok && ct.indexOf("json") >= 0) { var d0 = await r.json(); if (d0 && d0.texte) return { ok: true, texte: d0.texte + (d0.anglais ? "\nEN: " + d0.anglais : "") }; }
+        if (!r.ok && r.status !== 404) return { erreur: "ia" };
+      } catch (e) { if (signal && signal.aborted) return { erreur: "stop" }; }
+    }
+    /* repli : ancienne réponse en une fois */
+    var sb = client(); if (!sb) return { erreur: "serveur" };
+    try {
+      var rr = await sb.functions.invoke("ia-diisoo", { body: { messages: h.slice(-12), fautes: fautesLocales(), appareil: appareil() } });
+      if (rr.error) { var st = rr.error.context && rr.error.context.status; return { erreur: st === 429 ? 429 : st === 401 ? 401 : "ia" }; }
+      var d = rr.data || {}; if (!d.texte) return { erreur: "ia" };
+      var tt = d.texte + (d.anglais ? "\nEN: " + d.anglais : ""); try { onMorceau && onMorceau(tt); } catch (e) {}
+      return { ok: true, texte: tt };
+    } catch (e) { return { erreur: "ia" }; }
+  }
+  /* « texte \n EN: phrase » → { texte, anglais } */
+  function couper(t) {
+    t = String(t || "").replace(/\r/g, "");
+    var i = t.search(/(^|\n)\s*EN\s*:/);
+    if (i < 0) return { texte: t.trim(), anglais: "" };
+    return { texte: t.slice(0, i).trim(), anglais: t.slice(i).replace(/^\s*\n?\s*EN\s*:\s*/, "").replace(/\s+/g, " ").trim() };
+  }
+  function erreurInfo(e) {
+    if (e === 429) bulleInfo("Tu as bien travaillé aujourd'hui ! IA Diisoo revient demain.");
+    else if (e === 401) finEssai();
+    else if (e === "serveur") bulleInfo("Connexion au serveur indisponible. Réessaie plus tard.");
+    else if (e !== "stop") bulleInfo("IA Diisoo n'a pas pu répondre. Réessaie dans un instant.");
+  }
+
+  /* 20 déc. 2026 (Babacar) : vocal reçu = réponse lue à voix haute ; texte reçu = réponse écrite seulement (🔊 Écouter reste dispo).
+     21 déc. : la réponse s'écrit au fil des mots. */
   async function envoyer(texte, parVoix) {
     texte = String(texte || "").replace(/\s+/g, " ").trim().slice(0, 500);
     if (!texte || occupe) return;
     var h = histo();
     bulleMoi((parVoix ? "🎤 " : "") + texte); h.push({ r: "moi", t: texte }); garder(h);
     champ.value = ""; majBoutons();
-    var sb = client();
-    if (!sb) { bulleInfo("Connexion au serveur indisponible. Réessaie plus tard."); return; }
-    occupe = true; var attente = bulleInfo("IA Diisoo écrit…");
+    occupe = true;
+    var b = el("div", "m ia ecrit", '<span class="points" aria-label="IA Diisoo écrit"><i></i><i></i><i></i></span>'); fil.appendChild(b); bas();
     try {
-      var r = await sb.functions.invoke("ia-diisoo", { body: { messages: h.slice(-12), fautes: fautesLocales(), appareil: appareil() } });
-      attente.remove();
-      if (r.error) {
-        var st = r.error.context && r.error.context.status;
-        if (st === 429) bulleInfo("Tu as bien travaillé aujourd'hui ! IA Diisoo revient demain.");
-        else if (st === 401) finEssai();
-        else bulleInfo("IA Diisoo n'a pas pu répondre. Réessaie dans un instant.");
-        return;
-      }
-      var d = r.data || {};
-      if (!d.texte) { bulleInfo("IA Diisoo n'a pas pu répondre. Réessaie dans un instant."); return; }
-      bulleIA(d.texte, d.anglais, !!parVoix);
-      h = histo(); h.push({ r: "ia", t: d.texte + (d.anglais ? "\n" + d.anglais : "") }); garder(h);
-    } catch (e) { try { attente.remove(); } catch (x) {} bulleInfo("IA Diisoo n'a pas pu répondre. Réessaie dans un instant."); }
+      var res = await demander(h, "discussion", function (tout) {
+        var c = couper(tout); b.classList.remove("ecrit"); b.textContent = c.texte;
+        if (c.anglais) { var e = el("span", "en"); e.textContent = c.anglais; b.appendChild(e); }
+        bas();
+      });
+      b.remove();
+      if (!res.ok) { erreurInfo(res.erreur); return; }
+      var c = couper(res.texte);
+      bulleIA(c.texte, c.anglais, !!parVoix);
+      h = histo(); h.push({ r: "ia", t: c.texte + (c.anglais ? "\n" + c.anglais : "") }); garder(h);
+    } catch (e) { try { b.remove(); } catch (x) {} bulleInfo("IA Diisoo n'a pas pu répondre. Réessaie dans un instant."); }
     finally { occupe = false; }
   }
 
-  /* micro : un appui pour parler, la phrase reconnue part toute seule */
-  function ecouter() {
+  /* ---------- micro comme WhatsApp : maintenir pour parler, relâcher pour envoyer, glisser à gauche pour annuler ---------- */
+  var tenue = null;
+  function astuce(t) {
+    var a = el("div", "ia-astuce"); a.textContent = t; ov.appendChild(a);
+    setTimeout(function () { try { a.remove(); } catch (e) {} }, 1800);
+  }
+  function vibrer(n) { try { navigator.vibrate && navigator.vibrate(n); } catch (e) {} }
+  function debutTenue(ev) {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { bulleInfo("Le micro ne marche pas sur ce navigateur. Utilise Chrome, ou écris ton message."); return; }
-    if (ecouteur) { try { ecouteur.stop(); } catch (e) {} return; }
+    if (tenue || occupe) return;
+    try { ev.preventDefault(); micro.setPointerCapture && micro.setPointerCapture(ev.pointerId); } catch (e) {}
     try { speechSynthesis.cancel(); } catch (e) {}
-    var rec = new SR(); rec.lang = langueMicro; rec.interimResults = true; rec.maxAlternatives = 1;
-    ecouteur = rec; micro.classList.add("ecoute");
-    var dernier = "";
-    rec.onresult = function (ev) { var t = ""; for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript; dernier = t; champ.value = t; };
+    var rec = new SR(); rec.lang = langueMicro; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
+    tenue = { rec: rec, x0: ev.clientX, t0: Date.now(), texte: "", annule: false, fini: false, minut: null, envoyer: false };
+    ecouteur = rec;
+    micro.classList.add("tient"); ov.classList.add("rec"); vibrer(25);
+    recEl.classList.remove("annule");
+    recEl.innerHTML = "<i></i><b>0:00</b><span>‹ Glisse pour annuler</span>";
+    tenue.minut = setInterval(function () {
+      if (!tenue) return; var s2 = Math.floor((Date.now() - tenue.t0) / 1000);
+      var bb = recEl.querySelector("b"); if (bb) bb.textContent = Math.floor(s2 / 60) + ":" + ("0" + (s2 % 60)).slice(-2);
+      if (s2 >= 60) finTenue(false); /* une minute au plus, comme un vocal court */
+    }, 250);
+    rec.onresult = function (e2) { var t = ""; for (var i = 0; i < e2.results.length; i++) t += e2.results[i][0].transcript; if (tenue) { tenue.texte = t; var sp = recEl.querySelector("span"); if (sp && !tenue.annule) sp.textContent = t || "‹ Glisse pour annuler"; } };
     rec.onerror = function () {};
-    rec.onend = function () { ecouteur = null; micro.classList.remove("ecoute"); majBoutons(); if (dernier.trim()) envoyer(dernier, true); };
-    try { rec.start(); } catch (e) { ecouteur = null; micro.classList.remove("ecoute"); }
+    rec.onend = function () {
+      var t = tenue; ecouteur = null;
+      if (!t) return;
+      if (!t.fini) { try { rec.start(); return; } catch (e) {} } /* le navigateur a coupé tout seul : on continue tant que le doigt est posé */
+      nettoyerTenue();
+      if (t.envoyer && t.texte.trim()) envoyer(t.texte, true);
+      else if (t.envoyer) astuce("Je n'ai rien entendu. Maintiens et parle.");
+    };
+    try { rec.start(); } catch (e) { nettoyerTenue(); }
   }
+  function bougeTenue(ev) {
+    if (!tenue) return;
+    var dx = ev.clientX - tenue.x0;
+    if (dx < -90 && !tenue.annule) { tenue.annule = true; recEl.classList.add("annule"); var sp = recEl.querySelector("span"); if (sp) sp.textContent = "Annulé"; vibrer([20, 40, 20]); finTenue(false); }
+  }
+  function finTenue(envoi2) {
+    if (!tenue || tenue.fini) return;
+    var court = Date.now() - tenue.t0 < 450;
+    tenue.fini = true; tenue.envoyer = !!envoi2 && !tenue.annule && !court;
+    if (court && envoi2) astuce("Maintiens pour parler, relâche pour envoyer");
+    try { tenue.rec.stop(); } catch (e) { var t = tenue; nettoyerTenue(); if (t.envoyer && t.texte.trim()) envoyer(t.texte, true); }
+  }
+  function nettoyerTenue() {
+    if (tenue && tenue.minut) clearInterval(tenue.minut);
+    tenue = null; ecouteur = null;
+    micro.classList.remove("tient"); ov.classList.remove("rec"); majBoutons();
+  }
+
   function majBoutons() {
     var vide = !champ.value.trim();
     envoi.style.display = vide ? "none" : "block";
@@ -184,7 +313,9 @@
     var r = el("button", null, "←"); r.type = "button"; r.setAttribute("aria-label", "Revenir"); r.onclick = fermer;
     top.appendChild(r);
     top.appendChild(el("div", "ia-av", "<i>IA</i>"));
-    top.appendChild(el("div", "ia-nom", "<b>IA Diisoo</b><small>Ton coach d'anglais · écris ou parle</small>"));
+    top.appendChild(el("div", "ia-nom", "<b>IA Diisoo</b><small>Ton coach d'anglais</small>"));
+    var cvb = el("button", "ia-conv-b", "🎧 Parler"); cvb.type = "button"; cvb.setAttribute("aria-label", "Conversation à voix haute"); cvb.onclick = function () { conversation(); };
+    top.appendChild(cvb);
     ov.appendChild(top);
     fil = el("div"); fil.id = "ia-fil"; ov.appendChild(fil);
     var basEl = el("div", "ia-bas");
@@ -194,8 +325,14 @@
     champ.oninput = majBoutons;
     champ.onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); envoyer(champ.value); } };
     envoi = el("button", "ia-rond", "➤"); envoi.type = "button"; envoi.setAttribute("aria-label", "Envoyer"); envoi.onclick = function () { envoyer(champ.value); };
-    micro = el("button", "ia-rond", "🎤"); micro.type = "button"; micro.setAttribute("aria-label", "Parler"); micro.onclick = ecouter;
-    basEl.appendChild(lgBtn); basEl.appendChild(champ); basEl.appendChild(envoi); basEl.appendChild(micro);
+    micro = el("button", "ia-rond", "🎤"); micro.type = "button"; micro.setAttribute("aria-label", "Maintiens pour parler");
+    micro.addEventListener("pointerdown", debutTenue);
+    micro.addEventListener("pointermove", bougeTenue);
+    micro.addEventListener("pointerup", function () { finTenue(true); });
+    micro.addEventListener("pointercancel", function () { finTenue(false); });
+    micro.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    recEl = el("div", "ia-rec"); recEl.setAttribute("aria-live", "polite");
+    basEl.appendChild(lgBtn); basEl.appendChild(champ); basEl.appendChild(recEl); basEl.appendChild(envoi); basEl.appendChild(micro);
     ov.appendChild(basEl);
     document.body.appendChild(ov);
     majBoutons();
@@ -217,6 +354,132 @@
       (n ? "Je vois " + n + " question(s) ratée(s) dans tes exercices : on peut les revoir ensemble." : "Pose-moi une question, ou entraîne-toi à parler anglais avec moi."), "", false);
     /* libellés en français (pas des phrases anglaises à faire lire) : écrits en une chaîne pour que le contrôle des voix ne les prenne pas pour de l'anglais */
     puces((n ? "Revoir mes fautes|Parler anglais avec toi|J'ai une question" : "Parler anglais avec toi|Me présenter en anglais|J'ai une question").split("|"));
+    var pc = el("div", "puces"), bc = el("button", null, "🎧 Conversation à voix haute"); bc.type = "button"; bc.onclick = function () { conversation(); }; pc.appendChild(bc); fil.appendChild(pc);
+  }
+
+  /* ---------- Mode conversation à voix haute (comme ChatGPT) ---------- */
+  var cv = null;
+  var ETATS = { ecoute: "Je t'écoute…", pense: "Je réfléchis…", parle: "Diisoo parle…", pause: "En pause · touche le rond" };
+  function voixAnglaise() {
+    try {
+      var vs = speechSynthesis.getVoices() || [];
+      return vs.filter(function (v) { return /^en[-_]GB/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en[-_]US/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
+    } catch (e) { return null; }
+  }
+  function cvEtat(e) {
+    if (!cv) return; cv.etat = e; cv.el.setAttribute("data-e", e);
+    cv.el.querySelector(".cv-etat").textContent = ETATS[e] || "";
+    var p = cv.el.querySelector(".cv-pause"); if (p) p.textContent = e === "pause" ? "▶ Reprendre" : "⏸ Pause";
+  }
+  function cvDire(t) { if (cv) cv.el.querySelector(".cv-sous").textContent = t; }
+  function cvMoi(t) { if (cv) cv.el.querySelector(".cv-moi").textContent = t ? "Toi : " + t : ""; }
+  /* file de phrases à dire : Diisoo commence à parler dès la première phrase complète */
+  function cvParler(phrase) { if (!cv) return; cv.file.push(phrase); if (!cv.parle) cvSuivante(); }
+  function cvSuivante() {
+    if (!cv) return;
+    var ph = cv.file.shift();
+    if (!ph) { cv.parle = false; if (cv.fluxFini && cv.etat !== "pause") cvEcouter(); return; }
+    cv.parle = true; cvEtat("parle");
+    try {
+      var u = new SpeechSynthesisUtterance(ph), v = voixAnglaise(); if (v) u.voice = v; u.lang = (v && v.lang) || "en-GB"; u.rate = 0.95;
+      var moi = cv.tour;
+      u.onend = u.onerror = function () { if (cv && moi === cv.tour) cvSuivante(); };
+      speechSynthesis.speak(u);
+    } catch (e) { cv.parle = false; cvSuivante(); }
+  }
+  function cvStopParole() { if (!cv) return; cv.tour++; cv.file = []; cv.parle = false; try { speechSynthesis.cancel(); } catch (e) {} }
+  function cvStopEcoute() { if (!cv) return; clearTimeout(cv.sil); clearTimeout(cv.rien); var r = cv.rec; cv.rec = null; if (r) { r.onend = null; try { r.stop(); } catch (e) {} } }
+  function cvEcouter() {
+    if (!cv) return;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { cvDire("Le micro ne marche pas sur ce navigateur. Utilise Chrome."); cvEtat("pause"); return; }
+    cvStopEcoute(); cvEtat("ecoute"); cvMoi("");
+    var rec = new SR(); rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+    cv.rec = rec; cv.entendu = "";
+    /* temps de parole : on attend 1,5 s de silence après la dernière parole avant de répondre */
+    rec.onresult = function (e) {
+      var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+      cv.entendu = t; cvMoi(t); clearTimeout(cv.rien); clearTimeout(cv.sil);
+      cv.sil = setTimeout(cvFinTour, 1500);
+    };
+    rec.onerror = function () {};
+    rec.onend = function () { if (cv && cv.rec === rec) { try { rec.start(); } catch (e) {} } }; /* le navigateur coupe parfois tout seul : on reprend */
+    cv.rien = setTimeout(function () { if (cv && cv.etat === "ecoute" && !cv.entendu) { cvStopEcoute(); cvEtat("pause"); } }, 15000);
+    try { rec.start(); } catch (e) {}
+  }
+  function cvFinTour() {
+    if (!cv) return;
+    var t = String(cv.entendu || "").trim(); cvStopEcoute();
+    if (!t) { cvEcouter(); return; }
+    cvRepondre(t);
+  }
+  async function cvRepondre(t) {
+    if (!cv) return;
+    cvEtat("pense"); cvMoi(t); cvDire("");
+    var h = histo(); h.push({ r: "moi", t: t }); garder(h); bulleMoi("🎤 " + t);
+    cv.fluxFini = false; cv.dit = 0; cv.tour++; var moi = cv.tour;
+    try { cv.ctl = new AbortController(); } catch (e) { cv.ctl = null; }
+    var res = await demander(h, "conversation", function (tout) {
+      if (!cv || moi !== cv.tour) return;
+      cvDire(tout.trim());
+      /* une phrase est finie quand un point est suivi d'un espace : on la dit tout de suite */
+      var reste = tout.slice(cv.dit), m;
+      while ((m = reste.match(/^([\s\S]*?[.!?…])\s+/)) && m[1].trim().length > 1) {
+        cvParler(m[1].trim()); cv.dit += m[0].length; reste = tout.slice(cv.dit);
+      }
+    }, cv.ctl ? cv.ctl.signal : undefined);
+    if (!cv || moi !== cv.tour) return;
+    if (!res.ok) {
+      var e = res.erreur; fermerConversation();
+      erreurInfo(e); return;
+    }
+    var fin = res.texte.slice(cv.dit).trim(); if (fin) cvParler(fin);
+    cvDire(res.texte.trim());
+    h = histo(); h.push({ r: "ia", t: res.texte.trim() }); garder(h);
+    bulleIA(res.texte.trim(), "", false);
+    cv.fluxFini = true;
+    if (!cv.parle && !cv.file.length) cvEcouter();
+  }
+  function conversation() {
+    construire();
+    if (cv) return;
+    if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) { bulleInfo("Le mode conversation demande le micro de Chrome. Écris ton message, ou ouvre Diisoo dans Chrome."); return; }
+    var d = $("ia-conv");
+    if (!d) {
+      d = el("div"); d.id = "ia-conv"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Conversation avec IA Diisoo");
+      d.innerHTML = '<div class="cv-haut"><span>IA Diisoo · conversation en anglais</span><span>🇬🇧</span></div>' +
+        '<div><button type="button" class="cv-orbe" aria-label="Parler ou couper la parole"><span>IA</span></button>' +
+        '<div class="cv-etat"></div><div class="cv-sous" aria-live="polite"></div><div class="cv-moi"></div></div>' +
+        '<div class="cv-bas"><button type="button" class="cv-pause">⏸ Pause</button><button type="button" class="fin">✕ Terminer</button></div>';
+      document.body.appendChild(d);
+    }
+    cv = { el: d, etat: "", rec: null, sil: null, rien: null, file: [], parle: false, fluxFini: true, tour: 0, dit: 0, entendu: "", ctl: null };
+    d.style.display = "flex";
+    /* un appui sur le rond : coupe la parole à Diisoo, ou finit ton tour, ou reprend après une pause */
+    d.querySelector(".cv-orbe").onclick = function () {
+      if (!cv) return;
+      if (cv.etat === "parle") { cvStopParole(); cvEcouter(); }
+      else if (cv.etat === "ecoute") { if (cv.entendu) cvFinTour(); }
+      else if (cv.etat === "pause") cvEcouter();
+    };
+    d.querySelector(".cv-pause").onclick = function () {
+      if (!cv) return;
+      if (cv.etat === "pause") { cvEcouter(); return; }
+      cvStopParole(); cvStopEcoute(); try { cv.ctl && cv.ctl.abort(); } catch (e) {} cvEtat("pause");
+    };
+    d.querySelector(".fin").onclick = fermerConversation;
+    try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "ia_conversation", ""); } catch (e) {}
+    /* Diisoo ouvre la conversation (sans appel au serveur) puis écoute */
+    var pr = {}; try { pr = JSON.parse(localStorage.getItem("diisoo_profile") || "{}") || {}; } catch (e) {}
+    var nm = String(pr.first_name || "").trim(); if (nm === "Ami") nm = "";
+    var salut = "Hi" + (nm ? " " + nm : "") + "! I'm Diisoo. Let's talk in English. How was your day today?";
+    var h = histo(); h.push({ r: "ia", t: salut }); garder(h); bulleIA(salut, "", false);
+    cvDire(salut); cv.fluxFini = true; cvParler(salut);
+  }
+  function fermerConversation() {
+    if (!cv) return;
+    cvStopParole(); cvStopEcoute(); try { cv.ctl && cv.ctl.abort(); } catch (e) {}
+    cv.el.style.display = "none"; cv = null;
   }
 
   function ouvrir() {
@@ -226,9 +489,11 @@
   }
   function fermer() {
     try { speechSynthesis.cancel(); } catch (e) {} try { if (ecouteur) ecouteur.stop(); } catch (e) {}
+    try { if (tenue) finTenue(false); } catch (e) {}
+    try { fermerConversation(); } catch (e) {}
     ov.style.display = "none"; document.documentElement.style.overflow = ""; regler();
   }
 
-  window.DiisooIA = { ouvrir: ouvrir, fermer: fermer, effacer: function () { garder([]); } };
+  window.DiisooIA = { ouvrir: ouvrir, fermer: fermer, conversation: function () { ouvrir(); conversation(); }, effacer: function () { garder([]); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", monter); else monter();
 })();
