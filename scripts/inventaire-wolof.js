@@ -14,7 +14,7 @@ function phrases() {
   for (const f of fs.readdirSync(R)) {
     if (!/\.(js|html)$/.test(f) || /^diisoo-(b\d|bundle)/.test(f) || f === "sw.js") continue;
     const s = fs.readFileSync(path.join(R, f), "utf8");
-    for (const m of s.matchAll(/\bwo\s*:\s*("(?:[^"\\\n]|\\.)*")/g)) {
+    for (const m of s.matchAll(/(?:\bwo|["']wo["'])\s*:\s*("(?:[^"\\\n]|\\.)*")/g)) {
       let t; try { t = JSON.parse(m[1]); } catch (e) { continue; }
       if (t && t.length > 1 && /\p{L}/u.test(t)) out.add(t);
     }

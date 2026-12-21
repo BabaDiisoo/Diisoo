@@ -272,7 +272,11 @@
     if (!ok) { if (b) b.remove(); return; }
     if (b && b.parentNode === tete) return;
     b = b || document.createElement("button"); b.id = "on-inst"; b.type = "button"; b.textContent = "📲 Installer";
-    b.onclick = function () { var bi = $("dii-installer"); if (bi) bi.click(); };
+    /* 21 déc. : un toucher installe directement quand le téléphone le permet (sinon la page d'aide) */
+    b.onclick = function () {
+      try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "installer_pastille", ""); } catch (e) {}
+      if (window.DiisooInstallerApp && window.DiisooInstallerApp.lancer) window.DiisooInstallerApp.lancer(); else { var bi = $("dii-installer"); if (bi) bi.click(); }
+    };
     var bw = $("burger-wrap"); if (bw && bw.parentNode === tete) tete.insertBefore(b, bw); else tete.appendChild(b);
   }
 

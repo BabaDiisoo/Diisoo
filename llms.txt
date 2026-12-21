@@ -4,7 +4,7 @@
 
 Diisoo is a Progressive Web App to learn English with Wolof and French (for Senegalese learners, including BFEM and Bac students) and Wolof (for foreign learners), voice-first, with market dialogues, independent practice for English exams (IELTS, TOEFL, TOEIC, Cambridge, Duolingo, PTE) and a spoken academic mobility interview. The interface is available in French and English. Published by ABC-GLOBAL, Senegal.
 
-Dernière mise à jour : 19 décembre 2026. Cette page remplace les descriptions plus anciennes de Diisoo.
+Dernière mise à jour : 21 décembre 2026. Cette page remplace les descriptions plus anciennes de Diisoo.
 
 ## Éditeur et contact
 - Éditeur : ABC-GLOBAL (Africain Business Consulting), Sénégal (Thiès, Dakar)
@@ -28,7 +28,10 @@ Dernière mise à jour : 19 décembre 2026. Cette page remplace les descriptions
 - Corrige-moi : l'élève connecté écrit une phrase en anglais, l'application dit ce qui est juste puis explique une faute en français ; les réponses écrites d'examen peuvent aussi être expliquées (sans note)
 - Examens & Mobilité académique : entraînements disponibles pour IELTS Academic (tests complets B1, B2 et C1), TOEFL, TOEIC, Cambridge A2 Key, B1 Preliminary et B2, Duolingo English Test et PTE Academic (préparation indépendante)
 - Entretien de mobilité académique à l'oral : admission, projet d'études, université, bourse, retour au pays
-- Interface en français ou en anglais (bouton FR | EN)
+- Interface en français ou en anglais (bouton « English » dès l'arrivée et en haut de la page Moi)
+- IA Diisoo : coach d'anglais par IA, comme une discussion WhatsApp. L'élève écrit ou maintient le micro pour parler ; la réponse s'écrit au fil des mots, en français simple, avec une phrase anglaise à répéter. Une seule correction douce par message
+- Conversation à voix haute avec IA Diisoo (comme le mode vocal de ChatGPT) : l'IA écoute, attend la fin de la phrase, répond en anglais à voix haute et relance ; un sujet du jour (marché, taxi, hôtel, entretien d'embauche, entretien de visa…) ; elle se souvient du prénom, du but et du niveau de l'élève
+- Sans compte : 5 messages d'essai par jour avec IA Diisoo ; avec un compte gratuit : 40 par jour
 - Leçon guidée : commence par 3 mots à revoir (rappel actif) ; une option permet de suivre la leçon sans parler
 - Ma révision du jour : 6 mots par séance, répétition espacée, adaptée au dernier thème travaillé
 - Fonctionne hors ligne (Anglais Général et Wolof), synchronisation au retour du réseau
@@ -41,10 +44,13 @@ Dernière mise à jour : 19 décembre 2026. Cette page remplace les descriptions
 - L'anglais du BFEM et du Bac reste gratuit pour tout le monde
 - Services d'ABC-GLOBAL : Pack Mobilité + Anglais 50 000 FCFA (8 séances d'une heure, examen non compris, aucune garantie de résultat) ; Coaching accompagné 15 000 FCFA par mois ; Écoles, ONG et entreprises 10 000 FCFA par élève et par mois, dès 10 élèves
 
-## Accueil et parcours (version du 15 décembre 2026)
-- Écran d'accueil unique, sans défilement : Ta prochaine leçon, puis Business, Examens, Anglais et Wolof
+## Accueil et parcours (version du 21 décembre 2026)
+- Une barre de 5 onglets en bas : Apprendre, Examens, IA Diisoo (au centre), Business, Moi (en anglais : Learn, Review, Me)
+- Arrivée en 2 touches : on choisit Anglais, Wolof, Business ou Examens, puis la première leçon de 90 secondes commence (3 mots, 1 question, puis l'heure du rappel)
 - Chaque leçon est guidée : on écoute, on répète à voix haute, l'application corrige
-- Classement hebdomadaire (prénoms seulement) et 3 petites tâches par jour : révision, question, quête
+- Business rangé en 3 groupes : Commerce et logistique, Métiers et entreprise, Tourisme
+- Objectif du jour, Pratique du jour, série de jours et classement hebdomadaire (prénoms seulement)
+- Aucun texte wolof n'est affiché sans sa voix enregistrée
 
 ## Learn Wolof from English (for English speakers)
 - Diisoo is made for English speakers who want to learn Wolof: United States, United Kingdom, Australia, Canada, travellers, volunteers, expatriates, the diaspora and traders working with Senegal
