@@ -10,6 +10,9 @@
  * - réponse au fil des mots (flux du serveur), avec « IA Diisoo écrit… » tout de suite ;
  * - mode conversation à voix haute : Diisoo écoute, attend ~1,5 s de silence, réfléchit, répond en anglais à voix haute, puis réécoute.
  *   Un appui sur le rond coupe la parole à Diisoo. */
+/* v8 (21 déc. 2026, Babacar : « l'IA doit agir en fonction de Diisoo ») :
+ * - avant chaque question, le téléphone cherche les phrases des leçons Diisoo les plus proches et les envoie à l'IA (extraits) ;
+ * - la réponse peut contenir une phrase wolof de Diisoo (seulement si elle a sa voix) et un bouton qui ouvre la bonne partie. */
 (function () {
   "use strict";
   if (window.DiisooIA) return;
@@ -44,6 +47,8 @@
     "#ia-fil .m.moi{align-self:flex-end;background:#005C4B;border-top-right-radius:2px}" +
     "#ia-fil .m.ia{align-self:flex-start;background:#1F2C34;border-top-left-radius:2px}" +
     "#ia-fil .m.ia .en{display:block;margin-top:6px;padding:6px 8px;border-left:3px solid #25D366;background:rgba(37,211,102,.08);border-radius:4px;font-weight:700}" +
+    "#ia-fil .m.ia .en.wo{border-left-color:#F3A94E;background:rgba(243,169,78,.1)}" +
+    "#ia-fil .m .va{display:block;width:100%;margin-top:8px;min-height:44px;padding:8px 14px;border:0;border-radius:22px;background:#00A884;color:#fff;font-size:14.5px;font-weight:700;text-align:center}" +
     "#ia-fil .m .lire{display:inline-block;margin-top:6px;min-height:36px;padding:0 10px;border:1px solid #2A3942;border-radius:18px;background:none;color:#8696A0;font-size:13px}" +
     "#ia-fil .m.info{align-self:center;background:#182229;color:#8696A0;font-size:12.5px;text-align:center}" +
     "#ia-fil .puces{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}" +
@@ -114,11 +119,15 @@
   function bas() { try { fil.scrollTop = fil.scrollHeight; } catch (e) {} }
   function bulleMoi(t) { var m = el("div", "m moi"); m.textContent = t; fil.appendChild(m); bas(); }
   function bulleInfo(t) { var m = el("div", "m info"); m.textContent = t; fil.appendChild(m); bas(); return m; }
-  function bulleIA(texte, anglais, lireTout) {
+  function bulleIA(texte, anglais, lireTout, plus) {
     var m = el("div", "m ia"); m.appendChild(document.createTextNode(texte || ""));
     if (anglais) { var e = el("span", "en"); e.textContent = anglais; m.appendChild(e); }
+    var wolof = plus && plus.wolof, dest = plus && plus.ouvrir && destination(plus.ouvrir);
+    if (wolof) { var w = el("span", "en wo"); w.textContent = wolof; m.appendChild(w); }
     var l = el("button", "lire", "🔊 Écouter"); l.type = "button"; l.onclick = function () { lire(texte, anglais); };
     m.appendChild(document.createElement("br")); m.appendChild(l);
+    if (wolof) { var lw = el("button", "lire", "🔊 Wolof"); lw.type = "button"; lw.style.marginLeft = "6px"; lw.onclick = function () { try { speechSynthesis.cancel(); } catch (e) {} try { speakWolofOolel(wolof); } catch (e) {} }; m.appendChild(lw); }
+    if (dest) { var va = el("button", "va"); va.type = "button"; va.textContent = "Ouvrir : " + dest.nom; va.onclick = function () { allerVers(dest, plus.ouvrir); }; m.appendChild(va); }
     fil.appendChild(m); bas();
     if (lireTout) lire(texte, anglais);
   }
@@ -215,6 +224,99 @@
   function serie() { var j = jours(), n = jourNum(), c = 0; if (j[j.length - 1] !== n && j[j.length - 1] !== n - 1) return 0; for (var i = j.length - 1, k = j[j.length - 1]; i >= 0 && j[i] === k; i--, k--) c++; return c; }
   function majSerie() { var sm = ov && ov.querySelector(".ia-nom small"); if (!sm) return; var c = serie(); sm.textContent = c > 0 ? "Ton coach d'anglais · 🔥 " + c + (c > 1 ? " jours" : " jour") : "Ton coach d'anglais"; }
 
+  /* ---------- v8 : l'IA s'appuie sur le contenu de Diisoo ---------- */
+  function simple(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/[^a-z0-9ŋ]+/g, " ").trim(); }
+  var VIDES = {}; ("le la les un une des du de d l et ou a au aux en dans sur pour par avec sans ce cet cette ces je j tu il elle on nous vous ils elles me m te t se s mon ma mes ton ta tes son sa ses moi toi est es suis sont ai as etre avoir fait faire que qu qui quoi quel quelle comment dit dire dis veux peux peut vais va faut bien plus tres ne n pas oui non " +
+    "mot mots phrase phrases anglais wolof francais apprendre aide aider diisoo application lecon lecons donne donner explique expliquer parler parle " +
+    "the an of to in on at for with and or i you he she it we they my your his her is am are was be do does did have has can could would will what how say english please this that").split(" ").forEach(function (m) { VIDES[m] = 1; });
+  function racine(m) { return m.length > 4 ? m.replace(/(es|s|x)$/, "") : m; }
+  function motsDe(t) { return simple(t).split(" ").filter(function (m) { return m.length > 1 && !VIDES[m]; }).map(racine); }
+  function propre(t) { return String(t || "").replace(/^\s*N[123]\s*·\s*/, "").replace(/^[^0-9A-Za-zÀ-ÿ]+/, "").trim(); }
+  function sansVoix(w) { try { return !SANS_VOIX_WO.size || sansVoixWo(w); } catch (e) { return true; } } /* liste pas encore lue : pas de wolof */
+  var fonds = null;
+  /* toutes les phrases des leçons, avec leur thème : construit à la première question */
+  function contenu() {
+    if (fonds) return fonds;
+    var f = [];
+    function prendre(code, titre, liste) {
+      var mt = motsDe(titre);
+      (liste || []).forEach(function (x) { if (x && x.en) f.push({ c: code, t: titre, en: x.en, fr: x.fr || "", wo: x.wo || "", mt: mt, m: motsDe(x.en + " " + (x.fr || "") + " " + (x.wo || "")) }); });
+    }
+    try { GENERAL_THEMES.forEach(function (t) { prendre("anglais/" + t.id, propre(t.title), (t.vocab || []).concat(t.dialogue || [])); }); } catch (e) {}
+    try { WOLOF_THEMES.forEach(function (t) { prendre("wolof/" + t.id, propre(t.title), t.words); }); } catch (e) {}
+    try { Object.keys(CHINA_TRADE_WOLOF).forEach(function (k) { prendre("business/" + k, propre(CHINA_TRADE_WOLOF[k].title), (CHINA_TRADE_WOLOF[k].vocab || []).concat(BUSINESS_DIALOGUES[k] || [])); }); } catch (e) {}
+    if (f.length) {
+      var nb = {}; f.forEach(function (x) { var vu = {}; x.m.concat(x.mt).forEach(function (m) { if (!vu[m]) { vu[m] = 1; nb[m] = (nb[m] || 0) + 1; } }); });
+      f.poids = function (m) { return nb[m] ? Math.log(1 + f.length / nb[m]) : 0; };
+      fonds = f;
+    }
+    return f;
+  }
+  /* les 10 lignes les plus proches de la question (mots rares d'abord, 4 lignes au plus par thème) */
+  function extraits(question) {
+    try {
+      var f = contenu(), q = motsDe(question), vus = {}, enWo = /wolof/.test(simple(question)), q1 = q.filter(function (m) { if (vus[m]) return false; vus[m] = 1; return true; });
+      if (!f.length || !q1.length) return [];
+      var parTheme = {}, dits = {}, out = [];
+      f.map(function (x) {
+        var s = 0; q1.forEach(function (m) { if (x.m.indexOf(m) >= 0) s += f.poids(m); if (x.mt.indexOf(m) >= 0) s += f.poids(m) * 0.6; });
+        if (s && enWo) s = x.wo && !sansVoix(x.wo) ? s * (x.c.indexOf("wolof/") === 0 ? 1.6 : 1.2) : s * 0.4; /* il demande du wolof : les phrases qui ont leur voix d'abord */
+        return { x: x, s: s / (1 + x.m.length / 40) };
+      }).filter(function (r) { return r.s > 1.5; }).sort(function (a, b) { return b.s - a.s; }).forEach(function (r) {
+        var x = r.x, k = simple(x.en); if (out.length >= 10 || dits[k] || (parTheme[x.c] || 0) >= 4) return;
+        dits[k] = 1; parTheme[x.c] = (parTheme[x.c] || 0) + 1;
+        var o = { c: x.c, t: x.t, en: x.en.slice(0, 160), fr: x.fr.slice(0, 160) }; if (x.wo && !sansVoix(x.wo)) o.wo = x.wo.slice(0, 160);
+        if (x.c.indexOf("anglais/") === 0 && !niveauOuvert(niveauTheme(x.c.slice(8)))) o.f = 1; /* niveau pas encore ouvert pour cet élève */
+        out.push(o);
+      });
+      return out;
+    } catch (e) { return []; }
+  }
+  /* question courte (« et en wolof ? ») : on cherche aussi avec la question d'avant */
+  function questionDe(h) {
+    var moi = h.filter(function (x) { return x.r === "moi"; }).slice(-2).map(function (x) { return x.t; });
+    var d = moi[moi.length - 1] || ""; return motsDe(d).length < 2 && moi.length > 1 ? moi[0] + " " + d : d;
+  }
+  /* phrase wolof : affichée seulement si elle existe telle quelle dans Diisoo et qu'elle a sa voix */
+  function wolofSur(w) {
+    w = String(w || "").replace(/^["«\s]+|["»\s]+$/g, ""); var k = simple(w); if (!k) return "";
+    var x = contenu().filter(function (y) { return y.wo && simple(y.wo) === k && !sansVoix(y.wo); })[0]; return x ? x.wo : "";
+  }
+  /* noms en une chaîne : ce sont des libellés français, pas des phrases à faire lire */
+  var PARTIES = {}; "anglais=Anglais|wolof=Wolof|business=Business|examens=Examens|bac=BFEM et Bac|ielts=IELTS|toefl=TOEFL|toeic=TOEIC|cambridge=Cambridge|duolingo=Duolingo English Test|pte=PTE|revision=Ma révision|moi=Moi|pro=Diisoo Pro|installer=Installer Diisoo|whatsapp=WhatsApp Diisoo".split("|").forEach(function (x) { x = x.split("="); PARTIES[x[0]] = x[1]; });
+  /* code de l'IA → partie de l'application, ou null si le code n'existe pas */
+  function destination(code) {
+    code = String(code || "").replace(/[\[\]\s."]/g, ""); var p = code.split("/"), k = p[0].toLowerCase();
+    if (!PARTIES.hasOwnProperty(k)) return null;
+    if (p[1] && (k === "anglais" || k === "wolof" || k === "business")) {
+      var x = contenu().filter(function (y) { return y.c === k + "/" + p[1]; })[0];
+      if (x) return { k: k, id: p[1], nom: PARTIES[k] + ", " + x.t };
+    }
+    return { k: k, id: "", nom: PARTIES[k] };
+  }
+  function niveauTheme(id) { try { var t = GENERAL_THEMES.filter(function (x) { return x.id === id; })[0], m = t && /^N([123])/.exec(t.title); return m ? +m[1] : 0; } catch (e) { return 0; } }
+  function niveauOuvert(n) { try { return n <= (tierState().general.unlocked || 1); } catch (e) { return n <= 1; } }
+  /* leçon d'un niveau encore fermé : on montre les niveaux et on l'explique, jamais une autre leçon à la place */
+  function moduleSeul(k) { ({ anglais: window.openGeneralModule, wolof: window.openWolofModule, business: window.openBusinessModule })[k](); }
+  function pasOuverte(d) { moduleSeul(d.k); setTimeout(function () { try { toast("🔒 Cette leçon est dans un niveau plus haut. Touche ce niveau pour passer le test et l'ouvrir."); } catch (e) {} }, 400); }
+  function allerVers(d, code) {
+    try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "ia_ouvrir", String(code).slice(0, 40)); } catch (e) {}
+    if (d.k === "whatsapp") { window.open("https://wa.me/221768426961", "_blank", "noopener"); return; }
+    fermer();
+    try {
+      if (d.k === "anglais" || d.k === "wolof" || d.k === "business") {
+        if (d.id && d.k === "anglais" && !niveauOuvert(niveauTheme(d.id))) pasOuverte(d);
+        else if (d.id && window.DiisooVoixGuide) window.DiisooVoixGuide.aller({ type: d.k, cle: d.id, niv: d.k === "anglais" ? niveauTheme(d.id) : 0 }).then(function (x) { if (!x || !x.exact) pasOuverte(d); }, function () { moduleSeul(d.k); });
+        else moduleSeul(d.k);
+      }
+      else if (d.k === "examens" || d.k === "revision" || d.k === "moi") window.DiisooOnglets.aller(d.k);
+      else if (d.k === "bac") window.DiisooExamensSenegal.ouvrir();
+      else if (d.k === "pro") window.openPremium();
+      else if (d.k === "installer") window.DiisooInstaller.ouvrir();
+      else window.DiisooVoixGuide.aller(d.k === "cambridge" ? { type: "exams" } : { type: "exam", cle: d.k });
+    } catch (e) { try { window.changeScreen("screen-dashboard"); } catch (x) {} }
+  }
+
   /* Appel du serveur. Avec flux : les morceaux arrivent un par un (onMorceau). Sans flux possible : réponse entière comme avant. */
   function adresse() { try { return typeof SUPABASE_URL !== "undefined" ? SUPABASE_URL : null; } catch (e) { return null; } }
   function cleSite() { try { return typeof SUPABASE_KEY !== "undefined" ? SUPABASE_KEY : null; } catch (e) { return null; } }
@@ -223,7 +325,8 @@
   }
   /* résultat : { ok, texte } ou { erreur: 429 | 401 | "ia" } */
   async function demander(h, mode, onMorceau, signal) {
-    var corps = { messages: h.slice(-20), fautes: fautesLocales(), appareil: appareil(), flux: true, mode: mode || "discussion", profil: profil(), sujet: sujetDuJour()[1] };
+    var corps = { messages: h.slice(-20), fautes: fautesLocales(), appareil: appareil(), flux: true, mode: mode || "discussion", profil: profil(), sujet: sujetDuJour()[1], extraits: extraits(questionDe(h)), actions: true };
+    corps.messages = corps.messages.map(function (x) { return { r: x.r, t: x.t }; });
     var url = adresse(), cle = cleSite();
     if (url && cle && window.fetch && window.ReadableStream && window.TextDecoder) {
       try {
@@ -259,12 +362,18 @@
       return { ok: true, texte: tt };
     } catch (e) { return { erreur: "ia" }; }
   }
-  /* « texte \n EN: phrase » → { texte, anglais } */
+  /* « texte \n EN: phrase \n WO: phrase \n OUVRIR: code » → { texte, anglais, wolof, ouvrir } */
   function couper(t) {
-    t = String(t || "").replace(/\r/g, "");
-    var i = t.search(/(^|\n)\s*EN\s*:/);
-    if (i < 0) return { texte: t.trim(), anglais: "" };
-    return { texte: t.slice(0, i).trim(), anglais: t.slice(i).replace(/^\s*\n?\s*EN\s*:\s*/, "").replace(/\s+/g, " ").trim() };
+    var o = { texte: "", anglais: "", wolof: "", ouvrir: "" }, txt = [];
+    var L = String(t || "").replace(/\r/g, "").replace(/([^\n])\s+(EN|WO|OUVRIR)\s*:\s/g, "$1\n$2: ").split("\n");
+    L.forEach(function (l, i) {
+      var m = /^[\s*"-]*(EN|WO|OUVRIR)\s*:\s*(.*)$/.exec(l);
+      if (m) { var v = m[2].replace(/\s+/g, " ").trim(); if (m[1] === "EN") o.anglais = v; else if (m[1] === "WO") o.wolof = v; else o.ouvrir = v; }
+      else if (i === L.length - 1 && i > 0 && /^\s*(E|EN|W|WO|O|OU|OUV|OUVR|OUVRI|OUVRIR)\s*$/.test(l)) { /* début d'une ligne spéciale : on attend la suite */ }
+      else txt.push(l);
+    });
+    o.texte = txt.join("\n").trim();
+    return o;
   }
   function erreurInfo(e) {
     if (e === 429) bulleInfo("Tu as bien travaillé aujourd'hui ! IA Diisoo revient demain.");
@@ -292,9 +401,9 @@
       });
       b.remove();
       if (!res.ok) { erreurInfo(res.erreur); return; }
-      var c = couper(res.texte);
-      bulleIA(c.texte, c.anglais, !!parVoix);
-      h = histo(); h.push({ r: "ia", t: c.texte + (c.anglais ? "\n" + c.anglais : "") }); garder(h);
+      var c = couper(res.texte), plus = { wolof: wolofSur(c.wolof), ouvrir: destination(c.ouvrir) ? c.ouvrir : "" };
+      bulleIA(c.texte, c.anglais, !!parVoix, plus);
+      h = histo(); h.push({ r: "ia", t: c.texte.replace(/\s*\n\s*/g, " ") + (c.anglais ? "\n" + c.anglais : ""), w: plus.wolof, o: plus.ouvrir }); garder(h);
       apresReponseEssai();
     } catch (e) { try { b.remove(); } catch (x) {} bulleInfo("IA Diisoo n'a pas pu répondre. Réessaie dans un instant."); }
     finally { occupe = false; }
@@ -417,16 +526,16 @@
       bulleInfo("Ta discussion avec IA Diisoo");
       h.slice(-MAXH).forEach(function (x) {
         if (x.r === "moi") bulleMoi(x.t);
-        else { var parts = String(x.t).split("\n"); bulleIA(parts[0], parts.slice(1).join(" "), false); }
+        else { var parts = String(x.t).split("\n"); bulleIA(parts[0], parts.slice(1).join(" "), false, { wolof: x.w || "", ouvrir: x.o || "" }); }
       });
       carteSujet(); demanderBut(); bas();
       return;
     }
     var n = fautesLocales().length;
-    bulleIA("Salut ! Je suis IA Diisoo, ton coach d'anglais. Ici, personne ne juge : les fautes, c'est comme ça qu'on apprend. Écris-moi ou appuie sur le micro pour parler. " +
+    bulleIA("Salut ! Je suis IA Diisoo, ton coach dans l'application. Je connais les leçons, les examens et le Business de Diisoo. Ici, personne ne juge. Écris-moi ou appuie sur le micro pour parler. " +
       (n ? "Je vois " + n + " question(s) ratée(s) dans tes exercices : on peut les revoir ensemble." : "Pose-moi une question, ou entraîne-toi à parler anglais avec moi."), "", false);
     /* libellés en français (pas des phrases anglaises à faire lire) : écrits en une chaîne pour que le contrôle des voix ne les prenne pas pour de l'anglais */
-    puces((n ? "Revoir mes fautes|Parler anglais avec toi|J'ai une question" : "Parler anglais avec toi|Me présenter en anglais|J'ai une question").split("|"));
+    puces((n ? "Revoir mes fautes|Par où commencer sur Diisoo ?|Négocier un prix au marché" : "Par où commencer sur Diisoo ?|Me présenter en anglais|Négocier un prix au marché").split("|"));
     carteSujet(); demanderBut();
   }
 
@@ -575,7 +684,7 @@
     ov.style.display = "none"; document.documentElement.style.overflow = ""; regler();
   }
 
-  window.DiisooIA = { ouvrir: ouvrir, fermer: fermer, conversation: function () { ouvrir(); conversation(); }, effacer: function () { garder([]); } };
+  window.DiisooIA = { ouvrir: ouvrir, fermer: fermer, conversation: function () { ouvrir(); conversation(); }, effacer: function () { garder([]); }, _test: { extraits: extraits, couper: couper, destination: destination, wolofSur: wolofSur } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", monter); else monter();
   /* 21 déc. : lien direct depuis les pages du site (ex. « Parler maintenant » sur la page commerçants) : /?parler=1 ouvre IA Diisoo */
   try {
