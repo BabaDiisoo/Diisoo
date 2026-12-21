@@ -78,9 +78,14 @@
       clearInterval(t);
       ecrire("diisoo_entree2_vu", "1"); ecrire("diisoo_tuto_seen", "true");
       try { window.terminerInscription({ first_name: "Ami", last_name: "", email: null, phone: null, whatsapp_optin: false }); } catch (e) {}
-      fermer();
       trace("tapis_choix", c); trace("tapis_delai", String(delai));
       if (window.DiisooEntree2) setTimeout(function () { window.DiisooEntree2.aller(c); }, 300);
+      /* 22 déc. : l'entrée reste à l'écran jusqu'à ce que la leçon soit prête (avant, l'ancien accueil apparaissait un instant) */
+      var cible = c === "business" ? "#screen-business .dp" : c === "examen" ? "#xh-hub" : "#dsn:not(.hidden)", m = 0;
+      var att = setInterval(function () {
+        var e = document.querySelector(cible);
+        if ((e && e.getClientRects().length) || ++m > 60) { clearInterval(att); fermer(); }
+      }, 80);
     }, 200);
   }
 
@@ -110,9 +115,11 @@
     o = document.createElement("div"); o.id = "dtp";
     document.body.appendChild(o);
     bienvenue();
+    document.documentElement.classList.add("dii-ok"); try { window.diiPret && window.diiPret(); } catch (e) {} /* cet écran est complet : on retire le rideau de démarrage */
     /* 22 déc. : combien voient l'entrée, et combien de secondes avant de choisir (les départs à l'entrée n'étaient pas mesurés) */
     vuA = Date.now();
     var k = 0, tv = setInterval(function () { if (window.DiisooSuivi || ++k > 60) { clearInterval(tv); trace("tapis_vu", EN ? "en" : "fr"); } }, 250);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montrer); else montrer();
+  /* 22 déc. : affiché dès que la page commence, sans attendre le reste des fichiers (avant : 5 s sur un téléphone moyen) */
+  if (document.body) montrer(); else document.addEventListener("DOMContentLoaded", montrer);
 })();
