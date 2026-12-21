@@ -249,7 +249,7 @@
     return dit.then(function () { return (S && mon === S.jeton) && (rw ? true : dire(w.en, "en-US")); }).then(function () {
       if ((!S || mon !== S.jeton)) return "stop";
       var orb = $("dsn-orb"), msg = $("dsn-msg");
-      if (S.muet) { if (orb) orb.textContent = "👂"; if (msg) msg.textContent = rw ? "Listen, then repeat in your head" : "Écoute, puis répète dans ta tête"; return pause(1800).then(function () { return (S && mon === S.jeton) ? { muet: true } : "stop"; }); }
+      if (S.muet) { if (orb) orb.textContent = "👂"; if (msg) msg.textContent = S.premiere ? (rw ? "Your turn: say it out loud" : "À toi : répète à voix haute") : rw ? "Listen, then repeat in your head" : "Écoute, puis répète dans ta tête"; return pause(1800).then(function () { return (S && mon === S.jeton) ? { muet: true } : "stop"; }); }
       if (orb) { orb.textContent = "🎙️"; orb.className = "dsn-orb on"; }
       if (rw && (passer || reecouter || said)) return { text: "" };
       if (msg) msg.textContent = rw ? "Your turn: say it in Wolof" : "À toi : répète en anglais";
@@ -421,7 +421,7 @@
       '<div class="dsn-row" id="dsn-suite" style="flex-direction:column;display:none">' +
       '<button class="dsn-b p" type="button" id="dsn-p-en" style="min-height:68px;font-size:19px">' + (key === "wolof" ? (EN ? "▶️ Continue Wolof" : "▶️ Continuer le wolof") : "▶️ Continuer l\'anglais") + '</button>' +
       '<button class="dsn-b" type="button" id="dsn-end">' + (EN ? "📚 All topics" : "📚 Tous les thèmes") + '</button>' +
-      '<button class="dsn-b" type="button" id="dsn-p-inst" style="display:none">📲 Installer Diisoo</button></div>';
+      '<button class="dsn-b" type="button" id="dsn-p-inst" style="display:none">' + (EN ? "📲 Keep Diisoo on my phone" : "📲 Garder Diisoo sur mon téléphone") + '</button></div>';
     liens();
     /* Avis apres la premiere lecon, une seule fois par personne : 5 etoiles + « Laisser un avis ».
        Connecte : table diisoo_avis_lecon (une ligne par compte, RLS) ; sinon table avis comme avant. Rien a ecrire. */
@@ -513,7 +513,7 @@
       $("dsn-nom-ok").onclick = ok; $("dsn-nom-non").onclick = suite2;
       var inp = $("dsn-nom-in"); if (inp) inp.onkeydown = function (e) { if (e.key === "Enter") ok(); };
     };
-    $("dsn-installer").onclick = function () { window.DiisooInstallerApp.lancer(); };
+    $("dsn-installer").onclick = function () { window.DiisooInstallerApp.lancer("bilan"); };
     $("dsn-inst-non").onclick = function () { aInstaller = false; var pi = $("dsn-p-inst"); if (pi) pi.style.display = "none"; etapeFin(); }; /* 21 déc. : pas de 2e bouton Installer juste après « Plus tard » */
     $("dsn-sans").onclick = function () { if (rappelFait) etapeFin(); else apresRappel(); };
     ["dsn-h1", "dsn-h2", "dsn-h3"].forEach(function (id) {
@@ -528,13 +528,14 @@
     });
     $("dsn-end").onclick = function () { fin(); try { if (key === "wolof") openWolofModule(); else openGeneralModule(); } catch (e) {} };
     if (aInstaller && window.DiisooInstallerApp && window.DiisooInstallerApp.possible()) $("dsn-p-inst").style.display = "";
-    $("dsn-p-inst").onclick = function () { window.DiisooInstallerApp.lancer(); };
+    $("dsn-p-inst").onclick = function () { window.DiisooInstallerApp.lancer("bravo"); };
     $("dsn-p-en").onclick = function () { fin(); demarrer(key); };
     var h0 = $("dsn-rappel"), r0 = $("dsn-sans-rang"); if (h0) h0.style.display = "none"; if (r0) r0.style.display = "none";
     /* 21 déc. (Babacar) : rappel, prénom et installation seulement après RAPPEL_APRES_MIN minutes d'utilisation, une seule fois ;
        avant ce moment, « Bravo » puis tout de suite « Continuer » (une seule touche). */
     if (rappelMur()) { ls("diisoo_rappel_propose", new Date().toISOString().slice(0, 10)); trace("rappel_propose", String(tempsMin())); if (rappelPossible()) etapeRappel(); else { trace("bravo_etape", "prenom"); suite(); } }
-    else { aInstaller = false; var pi0 = $("dsn-p-inst"); if (pi0) pi0.style.display = "none"; etapeFin(); }
+    else { /* 22 déc. : « Continuer » reste le grand bouton ; « Garder Diisoo » est un choix en dessous, sans étape en plus (les visites durent 2 min : à 30 min, presque personne ne le voyait) */
+      if (aInstaller) trace("bravo_garder_vu", vraiePremiere ? "premiere" : "suite"); etapeFin(); }
     try { if (typeof speak === "function") speak("Bravo", "en-US"); } catch (e) {}
   }
   function bilan() {
@@ -774,7 +775,9 @@
     S.quiz = premiere ? [] : Qs; S.premiere = premiere;
     var dus = court ? [] : motsDus(key, th);
     /* Navigateur de TikTok, Instagram, Facebook : le micro ne s'y debloque pas. On le dit des le depart et on passe directement en ecoute + choix. */
-    var social = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
+    /* 22 déc. : même chose pour la toute première leçon, partout. Mesure : au premier mot, le micro échouait 21 fois sur 26 (bloqué ou rien entendu).
+       On écoute et on répète à voix haute sans micro ; la correction au micro arrive à la leçon suivante. */
+    var social = premiere || /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
     ov.classList.remove("hidden");
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Séance guidée</div><div class="dsn-big">' + esc(th.titre) + '</div>' +
       '<div class="dsn-fr">' + (premiere ? (repWo() ? "about 15 seconds" : "environ 15 secondes") : 'environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min') + '</div>' +
@@ -784,7 +787,7 @@
       '<div class="dsn-row" style="flex-direction:column"><button class="dsn-b p" type="button" id="dsn-go">' + (court ? "▶️ C\'est parti" : "▶️ Commencer") + '</button>' +
       '<button class="dsn-b" type="button" id="dsn-muet">🤫 Je ne peux pas parler maintenant</button></div>';
     liens();
-    if (social) { S.muet = true; S.micOff = true; S.sansOral = true; trace("seance_sans_parler", S.id + "|social"); var mt = $("dsn-muet"); if (mt) mt.style.display = "none"; }
+    if (social) { S.muet = true; S.micOff = true; S.sansOral = true; trace("seance_sans_parler", S.id + (premiere ? "|premiere" : "|social")); var mt = $("dsn-muet"); if (mt) mt.style.display = "none"; }
     /* Le toucher « Commencer » autorise le son et le micro du navigateur */
     $("dsn-muet").onclick = function () { S.muet = true; S.micOff = true; S.sansOral = true; trace("seance_sans_parler", S.id); $("dsn-go").onclick(); };
     $("dsn-go").onclick = function () {
@@ -822,7 +825,7 @@
       question(k, mon).then(function (r) { if (r === "stop") return; suiteQuiz(k + 1); });
     }
     /* 21 déc. : la toute première leçon démarre seule si le toucher sur la tuile vient d'avoir lieu (son et micro encore autorisés) */
-    try { if (premiere && !social && navigator.userActivation && navigator.userActivation.isActive) { trace("premiere_auto", S.id); $("dsn-go").onclick(); } } catch (e) {}
+    try { if (premiere && navigator.userActivation && navigator.userActivation.isActive) { trace("premiere_auto", S.id); $("dsn-go").onclick(); } } catch (e) {}
   }
 
   /* ---------- le Mini-bilan : 5 questions, sans réapprendre, jamais obligatoire ---------- */

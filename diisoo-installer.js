@@ -32,6 +32,8 @@
 
   function ouvrir() {
     if (document.getElementById("dii-inst") || dejaInstallee()) return;
+    /* 22 déc. : une seule fenêtre d'installation pour toute l'application (pwa-install.js) */
+    if (window.DiisooInstallerApp && window.DiisooInstallerApp.ouvrir) { repousser(7); window.DiisooInstallerApp.ouvrir("carte"); return; }
     var ov = document.createElement("div"); ov.id = "dii-inst";
     var h = '<div class="in-box"><img class="in-ic" src="icon-192.png" alt="Diisoo"><h3>📲 Mets Diisoo sur ton téléphone</h3>';
     if (iOS) {
@@ -98,12 +100,13 @@
     var d = document.createElement("div"); d.id = "dii-inapp";
     d.style.cssText = "position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9000;max-width:520px;margin:0 auto;background:#141A2B;border:1px solid #F3A94E;border-radius:18px;padding:14px;color:#F6F1E7;box-shadow:0 8px 30px rgba(0,0,0,.55);font-family:inherit";
     d.innerHTML = '<div style="font-weight:800;font-size:15px">📲 Garde Diisoo</div>' +
-      '<div style="font-size:14px;color:#C9BFA8;margin:6px 0 10px;line-height:1.4">Touche <b>⋯</b> puis <b>' + (IOS ? "« Ouvrir dans Safari »" : "« Ouvrir dans le navigateur »") + '</b>.</div>' +
-      '<div style="display:flex;gap:8px"><button type="button" id="dii-inapp-c" style="flex:1;min-height:46px;border:0;border-radius:14px;background:linear-gradient(135deg,#F3A94E,#E1693F);color:#1a0f00;font-weight:800;font-size:14px">📋 Copier le lien</button>' +
+      '<div style="font-size:14px;color:#C9BFA8;margin:6px 0 10px;line-height:1.4">Mets Diisoo sur ton téléphone pour continuer demain.</div>' +
+      '<div style="display:flex;gap:8px"><button type="button" id="dii-inapp-c" style="flex:1;min-height:46px;border:0;border-radius:14px;background:linear-gradient(135deg,#F3A94E,#E1693F);color:#1a0f00;font-weight:800;font-size:14px">📲 Garder Diisoo</button>' +
       '<button type="button" id="dii-inapp-x" style="min-height:46px;padding:0 16px;border-radius:14px;background:#0B0F1C;border:1px solid #1E2740;color:#C9BFA8;font-size:13px">Compris</button></div>';
     document.body.appendChild(d); note("inapp_vu");
     document.getElementById("dii-inapp-x").onclick = function () { d.remove(); note("inapp_plus_tard"); };
     document.getElementById("dii-inapp-c").onclick = function () {
+      if (window.DiisooInstallerApp && window.DiisooInstallerApp.ouvrir) { d.remove(); note("inapp_garder"); window.DiisooInstallerApp.ouvrir("bandeau"); return; }
       var b = this, u = "https://diisoo.sn/" + (function () { try { return window.DiisooSuivi && DiisooSuivi.anon ? "?r=" + DiisooSuivi.anon() : ""; } catch (e) { return ""; } })(), ok = function () { b.textContent = "✅ Copié : colle-le dans " + (IOS ? "Safari" : "Chrome"); note("inapp_copie"); setTimeout(function () { d.remove(); }, 2600); };
       try { navigator.clipboard.writeText(u).then(ok, function () { throw 0; }); } catch (e) {
         try { var t = document.createElement("textarea"); t.value = u; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); ok(); } catch (e2) { b.textContent = u; }

@@ -275,7 +275,7 @@
     /* 21 déc. : un toucher installe directement quand le téléphone le permet (sinon la page d'aide) */
     b.onclick = function () {
       try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "installer_pastille", ""); } catch (e) {}
-      if (window.DiisooInstallerApp && window.DiisooInstallerApp.lancer) window.DiisooInstallerApp.lancer(); else { var bi = $("dii-installer"); if (bi) bi.click(); }
+      if (window.DiisooInstallerApp && window.DiisooInstallerApp.lancer) window.DiisooInstallerApp.lancer("pastille"); else { var bi = $("dii-installer"); if (bi) bi.click(); }
     };
     var bw = $("burger-wrap"); if (bw && bw.parentNode === tete) tete.insertBefore(b, bw); else tete.appendChild(b);
   }

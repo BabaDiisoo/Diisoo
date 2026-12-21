@@ -19,7 +19,7 @@
   ];
   var EN = /[?&]lang=en/.test(location.search) || lire("diisoo_lang") === "en";
   function langue(l) { ecrire("diisoo_lang", l); try { var u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.toString()); } catch (e) { location.reload(); } }
-  var o, choisi = false;
+  var o, choisi = false, vuA = 0;
   var CHOIX = "Tànnal li nga bëgg."; // voix Oolel déjà gardée dans la base (diisoo_lecons) : aucun quota
   function trace(n, d) { try { if (window.DiisooSuivi) DiisooSuivi.noter("action", n, d || ""); } catch (e) {} }
   function el(html) { o.innerHTML = html; }
@@ -68,7 +68,7 @@
   }
   function fermer() { if (o) o.remove(); o = null; }
   function choisir(c, b) {
-    if (choisi) return; choisi = true; tour++;
+    if (choisi) return; choisi = true; tour++; var delai = Math.round((Date.now() - vuA) / 1000);
     if (b) { b.classList.add("on"); var t2 = b.querySelector("small"); if (t2) t2.textContent = EN ? "One moment…" : "Un instant…"; }
     if (!b && EN) { var en = document.getElementById("tp-entrer"); if (en) { en.textContent = "One moment…"; en.disabled = true; } }
     var n = 0, t = setInterval(function () {
@@ -79,7 +79,7 @@
       ecrire("diisoo_entree2_vu", "1"); ecrire("diisoo_tuto_seen", "true");
       try { window.terminerInscription({ first_name: "Ami", last_name: "", email: null, phone: null, whatsapp_optin: false }); } catch (e) {}
       fermer();
-      trace("tapis_choix", c);
+      trace("tapis_choix", c); trace("tapis_delai", String(delai));
       if (window.DiisooEntree2) setTimeout(function () { window.DiisooEntree2.aller(c); }, 300);
     }, 200);
   }
@@ -110,6 +110,9 @@
     o = document.createElement("div"); o.id = "dtp";
     document.body.appendChild(o);
     bienvenue();
+    /* 22 déc. : combien voient l'entrée, et combien de secondes avant de choisir (les départs à l'entrée n'étaient pas mesurés) */
+    vuA = Date.now();
+    var k = 0, tv = setInterval(function () { if (window.DiisooSuivi || ++k > 60) { clearInterval(tv); trace("tapis_vu", EN ? "en" : "fr"); } }, 250);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montrer); else montrer();
 })();
