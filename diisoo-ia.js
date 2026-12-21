@@ -67,6 +67,8 @@
     /* « écrit… » */
     "#ia-fil .m.ia.ecrit{color:#8696A0}#ia-fil .points i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#8696A0;animation:iaPt 1.2s infinite}" +
     "#ia-fil .points i:nth-child(2){animation-delay:.2s}#ia-fil .points i:nth-child(3){animation-delay:.4s}@keyframes iaPt{0%,60%,100%{opacity:.25}30%{opacity:1}}" +
+    "#ia-fil .m.info.ia-sujet{font-size:14px;color:#E9EDEF;background:#13232B;border:1px solid #1F3A44;padding:10px 12px}#ia-fil .ia-sujet b{color:#F3C77A}" +
+    "#ia-fil .ia-sujet button{margin-top:8px;min-height:40px;padding:0 14px;border:0;border-radius:20px;background:#00A884;color:#fff;font-size:14px;font-weight:700}" +
     "#ia-ov .ia-top .ia-conv-b{margin-left:auto;display:flex;white-space:nowrap;flex:none;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:20px;background:#00A884;color:#fff;font-size:14px;font-weight:700}" +
     /* mode conversation */
     "#ia-conv{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 38%,#1A2340,#070A12 70%);color:#F6F1E7;font-family:system-ui,sans-serif;text-align:center}" +
@@ -163,6 +165,37 @@
   }
   function client() { try { return (typeof db !== "undefined" && db && db.functions) ? db : null; } catch (e) { return null; } }
 
+  /* ---------- Étape 2 (21 déc. 2026) : mémoire de l'élève, sujet du jour, série de jours ---------- */
+  var BUTS = { visa: "🛂 Visa ou voyage", travail: "💼 Travail", examen: "📝 Examen", commerce: "🛒 Commerce", plaisir: "😊 Pour le plaisir" };
+  var BUTS_EN = { visa: "getting a visa or travelling abroad", travail: "work", examen: "passing an English exam", commerce: "business and selling", plaisir: "fun and personal growth" };
+  /* un sujet par jour, le même pour tous : [libellé français, sujet pour l'IA] */
+  var SUJETS = [
+    ["Négocier un prix au marché", "bargaining at the market"], ["Te présenter à un inconnu", "introducing yourself to a new person"],
+    ["Ta famille", "your family"], ["Prendre un taxi à Dakar", "taking a taxi in Dakar"], ["Ton travail ou tes études", "your job or your studies"],
+    ["Le football", "football"], ["Commander au restaurant", "ordering food at a restaurant"], ["Ta ville", "your city"],
+    ["Un entretien d'embauche", "a job interview"], ["Accueillir un touriste", "welcoming a tourist"], ["Tes projets pour l'année", "your plans for this year"],
+    ["La Tabaski et les fêtes", "Tabaski and celebrations"], ["Appeler un client", "calling a customer on the phone"], ["À l'aéroport", "at the airport"],
+    ["Ta journée d'hier", "what you did yesterday"], ["La cuisine sénégalaise", "Senegalese food"], ["Chez le médecin (sans conseils médicaux)", "at the doctor's: describing how you feel, simple words"],
+    ["Ton rêve", "your dream"], ["Réserver un hôtel", "booking a hotel room"], ["Vendre un produit", "selling a product to a customer"],
+    ["La musique", "music you like"], ["Le temps qu'il fait", "the weather"], ["Entretien pour un visa", "a visa interview at the embassy"],
+    ["Ton meilleur ami", "your best friend"], ["Faire les courses", "shopping for groceries"], ["Les réseaux sociaux", "social media"],
+    ["Un voyage que tu veux faire", "a trip you want to make"], ["Ta maison", "your home"], ["Le week-end", "your weekend"], ["Apprendre l'anglais", "learning English"]
+  ];
+  function jourNum() { var d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); }
+  function sujetDuJour() { return SUJETS[jourNum() % SUJETS.length]; }
+  function but() { try { return localStorage.getItem("diisoo_ia_but") || ""; } catch (e) { return ""; } }
+  function niveau() {
+    try { var n = window.DiisooOrga && window.DiisooOrga.niveau ? window.DiisooOrga.niveau("general") : null; if (n) return String(n).slice(0, 30); } catch (e) {}
+    try { var x = typeof getXP === "function" ? getXP().total : 0; return x < 150 ? "beginner" : x < 600 ? "elementary" : "intermediate"; } catch (e) { return ""; }
+  }
+  function prenom() { try { var p = JSON.parse(localStorage.getItem("diisoo_profile") || "{}") || {}; var n = String(p.first_name || "").trim(); return n === "Ami" ? "" : n.slice(0, 30); } catch (e) { return ""; } }
+  function profil() { return { prenom: prenom(), but: BUTS_EN[but()] || "", niveau: niveau() }; }
+  /* série : jours où l'élève a parlé avec IA Diisoo */
+  function jours() { try { return JSON.parse(localStorage.getItem("diisoo_ia_jours") || "[]") || []; } catch (e) { return []; } }
+  function marquerJour() { var j = jours(), n = jourNum(); if (j[j.length - 1] !== n) { j.push(n); try { localStorage.setItem("diisoo_ia_jours", JSON.stringify(j.slice(-60))); } catch (e) {} } majSerie(); }
+  function serie() { var j = jours(), n = jourNum(), c = 0; if (j[j.length - 1] !== n && j[j.length - 1] !== n - 1) return 0; for (var i = j.length - 1, k = j[j.length - 1]; i >= 0 && j[i] === k; i--, k--) c++; return c; }
+  function majSerie() { var sm = ov && ov.querySelector(".ia-nom small"); if (!sm) return; var c = serie(); sm.textContent = c > 0 ? "Ton coach d'anglais · 🔥 " + c + (c > 1 ? " jours" : " jour") : "Ton coach d'anglais"; }
+
   /* Appel du serveur. Avec flux : les morceaux arrivent un par un (onMorceau). Sans flux possible : réponse entière comme avant. */
   function adresse() { try { return typeof SUPABASE_URL !== "undefined" ? SUPABASE_URL : null; } catch (e) { return null; } }
   function cleSite() { try { return typeof SUPABASE_KEY !== "undefined" ? SUPABASE_KEY : null; } catch (e) { return null; } }
@@ -171,7 +204,7 @@
   }
   /* résultat : { ok, texte } ou { erreur: 429 | 401 | "ia" } */
   async function demander(h, mode, onMorceau, signal) {
-    var corps = { messages: h.slice(-20), fautes: fautesLocales(), appareil: appareil(), flux: true, mode: mode || "discussion" };
+    var corps = { messages: h.slice(-20), fautes: fautesLocales(), appareil: appareil(), flux: true, mode: mode || "discussion", profil: profil(), sujet: sujetDuJour()[1] };
     var url = adresse(), cle = cleSite();
     if (url && cle && window.fetch && window.ReadableStream && window.TextDecoder) {
       try {
@@ -228,7 +261,7 @@
     if (!texte || occupe) return;
     var h = histo();
     bulleMoi((parVoix ? "🎤 " : "") + texte); h.push({ r: "moi", t: texte }); garder(h);
-    champ.value = ""; majBoutons();
+    champ.value = ""; majBoutons(); marquerJour();
     occupe = true;
     var b = el("div", "m ia ecrit", '<span class="points" aria-label="IA Diisoo écrit"><i></i><i></i><i></i></span>'); fil.appendChild(b); bas();
     try {
@@ -338,8 +371,26 @@
     majBoutons();
   }
 
+  function carteSujet() {
+    var sj = sujetDuJour(), c = el("div", "m info ia-sujet");
+    c.innerHTML = "🗓️ Sujet du jour : <b>" + esc(sj[0]) + "</b>";
+    var b = el("button", null, "🎧 En parler à voix haute"); b.type = "button"; b.onclick = function () { conversation(); };
+    c.appendChild(document.createElement("br")); c.appendChild(b); fil.appendChild(c);
+  }
+  function demanderBut() {
+    if (but()) return;
+    bulleIA("Pour t'aider au mieux : pourquoi tu apprends l'anglais ?", "", false);
+    var p = el("div", "puces");
+    Object.keys(BUTS).forEach(function (k) {
+      var b = el("button", null, esc(BUTS[k])); b.type = "button";
+      b.onclick = function () { try { localStorage.setItem("diisoo_ia_but", k); } catch (e) {} p.remove(); bulleMoi(BUTS[k]); bulleIA("Noté ! Je vais adapter mes exemples à ça.", "", false); };
+      p.appendChild(b);
+    });
+    fil.appendChild(p); bas();
+  }
   function accueilFil() {
     fil.innerHTML = "";
+    majSerie();
     var h = histo();
     if (h.length) {
       bulleInfo("Ta discussion avec IA Diisoo");
@@ -347,6 +398,7 @@
         if (x.r === "moi") bulleMoi(x.t);
         else { var parts = String(x.t).split("\n"); bulleIA(parts[0], parts.slice(1).join(" "), false); }
       });
+      carteSujet(); demanderBut(); bas();
       return;
     }
     var n = fautesLocales().length;
@@ -354,7 +406,7 @@
       (n ? "Je vois " + n + " question(s) ratée(s) dans tes exercices : on peut les revoir ensemble." : "Pose-moi une question, ou entraîne-toi à parler anglais avec moi."), "", false);
     /* libellés en français (pas des phrases anglaises à faire lire) : écrits en une chaîne pour que le contrôle des voix ne les prenne pas pour de l'anglais */
     puces((n ? "Revoir mes fautes|Parler anglais avec toi|J'ai une question" : "Parler anglais avec toi|Me présenter en anglais|J'ai une question").split("|"));
-    var pc = el("div", "puces"), bc = el("button", null, "🎧 Conversation à voix haute"); bc.type = "button"; bc.onclick = function () { conversation(); }; pc.appendChild(bc); fil.appendChild(pc);
+    carteSujet(); demanderBut();
   }
 
   /* ---------- Mode conversation à voix haute (comme ChatGPT) ---------- */
@@ -416,7 +468,7 @@
   async function cvRepondre(t) {
     if (!cv) return;
     cvEtat("pense"); cvMoi(t); cvDire("");
-    var h = histo(); h.push({ r: "moi", t: t }); garder(h); bulleMoi("🎤 " + t);
+    var h = histo(); h.push({ r: "moi", t: t }); garder(h); bulleMoi("🎤 " + t); marquerJour();
     cv.fluxFini = false; cv.dit = 0; cv.tour++; var moi = cv.tour;
     try { cv.ctl = new AbortController(); } catch (e) { cv.ctl = null; }
     var res = await demander(h, "conversation", function (tout) {
@@ -472,7 +524,8 @@
     /* Diisoo ouvre la conversation (sans appel au serveur) puis écoute */
     var pr = {}; try { pr = JSON.parse(localStorage.getItem("diisoo_profile") || "{}") || {}; } catch (e) {}
     var nm = String(pr.first_name || "").trim(); if (nm === "Ami") nm = "";
-    var salut = "Hi" + (nm ? " " + nm : "") + "! I'm Diisoo. Let's talk in English. How was your day today?";
+    var sj = sujetDuJour()[1];
+    var salut = "Hi" + (nm ? " " + nm : "") + "! I'm Diisoo. Today's topic is " + sj + ". Are you ready? Tell me something about it.";
     var h = histo(); h.push({ r: "ia", t: salut }); garder(h); bulleIA(salut, "", false);
     cvDire(salut); cv.fluxFini = true; cvParler(salut);
   }
