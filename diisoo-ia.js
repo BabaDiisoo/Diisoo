@@ -156,13 +156,32 @@
   function appareil() {
     try { var a = localStorage.getItem("diisoo_ia_appareil"); if (!a) { a = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("diisoo_ia_appareil", a); } return a; } catch (e) { return ""; }
   }
-  /* fin des 5 messages d'essai sans compte : un seul bouton, la connexion Google (gratuite) */
-  function finEssai() {
-    bulleInfo("Tes 5 messages d'essai du jour sont finis. Avec un compte gratuit, tu continues avec IA Diisoo : 40 messages par jour.");
-    var p = el("div", "puces"), g = el("button", null, "Continuer avec Google (gratuit)"); g.type = "button";
-    g.onclick = function () { try { if (typeof window.connexionGoogle === "function") window.connexionGoogle(); } catch (e) {} };
-    p.appendChild(g); fil.appendChild(p); bas();
+  /* 21 déc. 2026 (Babacar) : l'essai sans compte prévient avant de s'arrêter, puis demande de se connecter ou de créer un compte.
+     Compteur sur le téléphone, aligné sur le serveur (5 messages par jour et par téléphone). */
+  var ESSAI_MAX = 5;
+  function jourJ() { return new Date().toISOString().slice(0, 10); }
+  function essaisFaits() { try { var o = JSON.parse(localStorage.getItem("diisoo_ia_essai") || "null"); return o && o.j === jourJ() ? (+o.n || 0) : 0; } catch (e) { return 0; } }
+  function essaiPlus() { var n = essaisFaits() + 1; try { localStorage.setItem("diisoo_ia_essai", JSON.stringify({ j: jourJ(), n: n })); } catch (e) {} return n; }
+  function boutonCompte(parent, texte) {
+    var p = el("div", "puces"), g = el("button", null, texte || "Créer mon compte gratuit avec Google"); g.type = "button";
+    g.onclick = function () { try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "ia_compte_demande", String(essaisFaits())); } catch (e) {} try { if (typeof window.connexionGoogle === "function") window.connexionGoogle(); } catch (e) {} };
+    p.appendChild(g); (parent || fil).appendChild(p); bas();
   }
+  function finEssai() {
+    try { localStorage.setItem("diisoo_ia_essai", JSON.stringify({ j: jourJ(), n: ESSAI_MAX })); } catch (e) {}
+    var m = bulleInfo(""); m.innerHTML = "<b>Tes " + ESSAI_MAX + " messages d'essai d'aujourd'hui sont finis.</b><br>Pour continuer maintenant, crée ton compte gratuit en un toucher avec Google, ou connecte-toi. Avec un compte : 40 messages par jour.";
+    boutonCompte(null, "Créer mon compte ou me connecter (Google)");
+    try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "ia_essai_fini", ""); } catch (e) {}
+  }
+  /* après chaque réponse sans compte : on prévient à 2 messages de la fin, puis au dernier */
+  async function apresReponseEssai() {
+    if (await jeton()) return;
+    var n = essaiPlus(), reste = ESSAI_MAX - n;
+    if (reste === 2) { bulleInfo("Il te reste 2 messages d'essai aujourd'hui. Avec un compte gratuit, tu peux continuer sans t'arrêter (40 messages par jour)."); boutonCompte(); }
+    else if (reste === 1) bulleInfo("Dernier message d'essai pour aujourd'hui. Ensuite, il faudra te connecter pour continuer.");
+    else if (reste <= 0) finEssai();
+  }
+  async function essaiBloque() { if (essaisFaits() < ESSAI_MAX) return false; if (await jeton()) return false; finEssai(); return true; }
   function client() { try { return (typeof db !== "undefined" && db && db.functions) ? db : null; } catch (e) { return null; } }
 
   /* ---------- Étape 2 (21 déc. 2026) : mémoire de l'élève, sujet du jour, série de jours ---------- */
@@ -258,6 +277,7 @@
      21 déc. : la réponse s'écrit au fil des mots. */
   async function envoyer(texte, parVoix) {
     texte = String(texte || "").replace(/\s+/g, " ").trim().slice(0, 500);
+    if (texte && await essaiBloque()) return;
     if (!texte || occupe) return;
     var h = histo();
     bulleMoi((parVoix ? "🎤 " : "") + texte); h.push({ r: "moi", t: texte }); garder(h);
@@ -275,6 +295,7 @@
       var c = couper(res.texte);
       bulleIA(c.texte, c.anglais, !!parVoix);
       h = histo(); h.push({ r: "ia", t: c.texte + (c.anglais ? "\n" + c.anglais : "") }); garder(h);
+      apresReponseEssai();
     } catch (e) { try { b.remove(); } catch (x) {} bulleInfo("IA Diisoo n'a pas pu répondre. Réessaie dans un instant."); }
     finally { occupe = false; }
   }
@@ -466,6 +487,7 @@
     cvRepondre(t);
   }
   async function cvRepondre(t) {
+    if (await essaiBloque()) { fermerConversation(); return; }
     if (!cv) return;
     cvEtat("pense"); cvMoi(t); cvDire("");
     var h = histo(); h.push({ r: "moi", t: t }); garder(h); bulleMoi("🎤 " + t); marquerJour();
@@ -490,6 +512,7 @@
     h = histo(); h.push({ r: "ia", t: res.texte.trim() }); garder(h);
     bulleIA(res.texte.trim(), "", false);
     cv.fluxFini = true;
+    if (!(await jeton())) { var nE = essaiPlus(); if (nE >= ESSAI_MAX) { var cvb = cv; setTimeout(function () { if (cv === cvb) fermerConversation(); finEssai(); }, 4000); return; } }
     if (!cv.parle && !cv.file.length) cvEcouter();
   }
   function conversation() {
@@ -537,6 +560,11 @@
 
   function ouvrir() {
     construire(); accueilFil();
+    jeton().then(function (t) {
+      if (t) return; var n = essaisFaits();
+      if (n >= ESSAI_MAX) finEssai();
+      else if (!fil.querySelector(".essai-info")) { var m = bulleInfo("Essai gratuit sans compte : il te reste " + (ESSAI_MAX - n) + " message" + (ESSAI_MAX - n > 1 ? "s" : "") + " aujourd'hui."); m.classList.add("essai-info"); }
+    });
     ov.style.display = "flex"; document.documentElement.style.overflow = "hidden"; regler();
     try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "ia_ouverte", ""); } catch (e) {}
   }

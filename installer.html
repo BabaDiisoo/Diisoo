@@ -39,6 +39,9 @@ a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
 .menu svg{width:28px;height:28px;flex:0 0 28px;fill:none;stroke:#111;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .menu b{margin-left:auto;font-size:28px}
 [hidden]{display:none!important}
+.g3{list-style:none;padding:0;margin:14px 0 4px;text-align:left;display:flex;flex-direction:column;gap:10px}
+.g3 li{display:flex;align-items:center;gap:12px;background:#141A2B;border:1px solid #2A3454;border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.35}
+.g3 .gi{font-size:28px;min-width:36px;text-align:center}
 </style>
 </head>
 <body>
@@ -117,15 +120,17 @@ a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
     sans.hidden = true;
   }
   // une seule etape a l'ecran, un seul bouton
+  /* 21 déc. 2026 (Babacar : « installer est devenu très compliqué ») : les 3 gestes sur un seul écran, sans « Suivant » ;
+     l'écran se ferme tout seul quand le téléphone confirme l'installation. */
   function guider(etapes, k, entete, apres) {
-    guide = true; sous.hidden = true; sans.hidden = false; // l'installation ne marche pas toute seule : on laisse essayer
-    var e = etapes[k], fin = k === etapes.length - 1;
-    voir((entete && k === 0 ? entete + "<br>" : "") + "Étape " + (k + 1) + " sur " + etapes.length, e[0], e[1], e[2]);
-    bouton(fin ? "C'est fait" : "Suivant", function () { if (fin) apres(); else guider(etapes, k + 1, entete, apres); });
+    guide = true; sous.hidden = true; sans.hidden = false;
+    etape.innerHTML = (entete ? '<p class="n">' + entete + "</p>" : "") + '<p class="n">En ' + etapes.length + " gestes, dans le menu de ton navigateur</p>" +
+      '<ol class="g3">' + etapes.map(function (e, i) { return '<li><span class="gi" aria-hidden="true">' + e[0] + '</span><span><b>' + (i + 1) + ".</b> " + e[1] + "</span></li>"; }).join("") + "</ol>";
+    bouton("✅ C'est fait", function () { apres(); });
   }
   function installerAndroid(entete) {
     son("");
-    if (!entete) noter("installer_bouton", SOURCE);
+    if (!entete) noter("installer_gestes", SOURCE);
     if (/SamsungBrowser/i.test(UA)) return guider([["≡", "Touche les trois traits en bas à droite", true],
             ["➕", "Touche « Ajouter la page à », puis « Écran d'accueil »"],
             ["✅", "Touche « Ajouter »"]], 0, entete, function () { installee(); });
@@ -134,7 +139,7 @@ a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
             ["✅", "Touche « Installer »"]], 0, entete, function () { installee(); });
   }
   function installerApple() {
-    noter("installer_bouton", SOURCE);
+    noter("installer_gestes", SOURCE);
     guider([["⬆️", "Touche « Partager » en bas. Tu ne le vois pas ? Touche ⋯", true],
             ["➕", "Touche « Sur l'écran d'accueil »"],
             ["✅", "Touche « Ajouter »"]], 0, "", function () { installee(); });
@@ -160,7 +165,7 @@ a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
   function afficher() {
     if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) return installee("Diisoo est déjà installé.");
     if (DANS) return sortir();
-    if (IOS) { son("iphone"); return bouton("📲 Installer Diisoo", installerApple); }
+    if (IOS) { son("iphone"); return installerApple(); }
     if (invite) son("installer");
     if (invite) return bouton("📲 Installer Diisoo", function () {
       var e = invite; invite = null; if (!e) return installerAndroid("");
@@ -172,16 +177,14 @@ a.l{color:#A69C86;font-size:15px;display:inline-block;padding:14px}
         else installerAndroid("Installation annulée");
       });
     });
-    if (ANDROID) {
-      bouton("⏳ Un instant…");
-      setTimeout(function () { if (!invite && !guide && zone.querySelector("[disabled]")) bouton("📲 Installer Diisoo", function () { installerAndroid(""); }); }, 4000);
-    } else {
+    if (ANDROID) { installerAndroid(""); son("installer"); } /* plus d'attente de 4 s : les gestes tout de suite ; si le téléphone propose l'installation en un toucher, le bouton remplace les gestes */
+    else {
       voir("", "📱", "Ouvre ce lien sur ton téléphone : diisoo.sn/installer.html");
       zone.innerHTML = "";
       sans.hidden = false;
     }
   }
-  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invite = e; if (!DANS && !guide) afficher(); });
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invite = e; if (!DANS) { guide = false; sous.hidden = false; afficher(); } });
   window.addEventListener("appinstalled", function () { noter("installer_installe", SOURCE); installee(); });
   sans.addEventListener("click", function () { noter("installer_essayer", SOURCE); });
   noter("installer_page", window.matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "deja installe" : SOURCE);
