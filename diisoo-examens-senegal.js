@@ -384,6 +384,1670 @@
     }
   };
   for (var _k in BAC_MODELES) BLANCS[_k] = BAC_MODELES[_k];
+  /* 21 déc. 2026 : premier lot de nouveaux Bac blancs (Diisoo Pro). Textes et questions écrits par Diisoo,
+     même structure et même barème que le Bac LV1 (questions 14 points + rédaction 6 points), jamais recopiés. */
+  var BAC_PLUS = {
+ "bacPlastique": {
+  "titre": "Bac blanc : le plastique sur nos plages",
+  "duree": "3 heures conseillées",
+  "texte": [
+   "Every Sunday morning, a group of young volunteers meets on the beach of Yoff, in Dakar. Armed with gloves and bags, they collect bottles, sachets and old fishing nets left on the sand. In two hours, they often fill more than fifty bags. “People think the sea will swallow everything,” says Mamadou, their leader, “but the sea always brings it back.”",
+   "Plastic waste has become one of the biggest threats to the Senegalese coast. Every year, thousands of tonnes of plastic end up in the ocean. Fish swallow small pieces of plastic, and these pieces then reach our plates. Turtles die after mistaking plastic bags for jellyfish.",
+   "In 2020, Senegal passed a law to ban single-use plastic items such as cups, straws and water sachets. However, the law is not always respected. Many shopkeepers still give plastic bags to their customers because they are cheap and convenient.",
+   "Some young entrepreneurs have found a solution : they turn waste into money. In Thiès, a small company collects plastic bottles and transforms them into paving stones. “Waste is not rubbish, it is raw material,” explains its founder, a 29-year-old engineer."
+  ],
+  "items": [
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 1 : people who work for free",
+    "t": 1,
+    "ok": [
+     "volunteers",
+     "young volunteers"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 2 : dangers",
+    "t": 1,
+    "ok": [
+     "threats"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 3 : to forbid",
+    "t": 1,
+    "ok": [
+     "ban",
+     "to ban"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 3 : practical, easy to use",
+    "t": 1,
+    "ok": [
+     "convenient"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Beach where the volunteers meet (paragraph 1)",
+    "t": 1,
+    "ok": [
+     "yoff",
+     "the beach of yoff"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Number of bags they often fill (paragraph 1)",
+    "o": [
+     "about ten",
+     "five hundred",
+     "more than fifty"
+    ],
+    "a": 2
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Year of the law against plastic (paragraph 3)",
+    "t": 1,
+    "ok": [
+     "2020",
+     "in 2020"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "What the company in Thiès makes (paragraph 4)",
+    "o": [
+     "paving stones",
+     "plastic bags",
+     "fishing nets"
+    ],
+    "a": 0
+   },
+   {
+    "part": "C",
+    "pts": 1,
+    "k": "FALSE : « The law against plastic is always respected. » Justify.",
+    "s": 1,
+    "m": "“However, the law is not always respected.”"
+   },
+   {
+    "part": "C",
+    "pts": 1,
+    "k": "TRUE : « Plastic in the sea can end up in our food. » Justify.",
+    "s": 1,
+    "m": "“these pieces then reach our plates”"
+   },
+   {
+    "part": "D",
+    "pts": 1,
+    "k": "Paragraph 2 : complete. « Turtles die after ... »",
+    "s": 1,
+    "m": "mistaking plastic bags for jellyfish."
+   },
+   {
+    "part": "E",
+    "pts": 0.5,
+    "k": "« they » (paragraph 1, « they collect bottles ») refers to :",
+    "o": [
+     "the bags",
+     "the volunteers",
+     "the bottles"
+    ],
+    "a": 1
+   },
+   {
+    "part": "E",
+    "pts": 0.5,
+    "k": "« them » (paragraph 4, « transforms them ») refers to :",
+    "o": [
+     "the young entrepreneurs",
+     "the paving stones",
+     "the plastic bottles"
+    ],
+    "a": 2
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "They turn waste ___ money. (on, into, of, for, to)",
+    "o": [
+     "on",
+     "into",
+     "of",
+     "for",
+     "to"
+    ],
+    "a": 1
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "The volunteers meet ___ the beach.",
+    "o": [
+     "on",
+     "into",
+     "of",
+     "for",
+     "to"
+    ],
+    "a": 0
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "The bags are full ___ bottles.",
+    "o": [
+     "on",
+     "into",
+     "of",
+     "for",
+     "to"
+    ],
+    "a": 2
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "Shopkeepers give bags ___ their customers.",
+    "o": [
+     "on",
+     "into",
+     "of",
+     "for",
+     "to"
+    ],
+    "a": 4
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Plastic is ___ (danger) for turtles.",
+    "t": 1,
+    "ok": [
+     "dangerous"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Our beaches need more ___ (protect).",
+    "t": 1,
+    "ok": [
+     "protection"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "The ___ (found) of the company is an engineer.",
+    "t": 1,
+    "ok": [
+     "founder"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "The beach looked ___ (beauty) after the clean-up.",
+    "t": 1,
+    "ok": [
+     "beautiful"
+    ]
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "« You should use a cloth bag instead. »",
+    "o": [
+     "advice",
+     "warning",
+     "suggestion",
+     "regret",
+     "obligation"
+    ],
+    "a": 0
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "« Let's clean the beach together on Sunday. »",
+    "o": [
+     "advice",
+     "warning",
+     "suggestion",
+     "regret",
+     "obligation"
+    ],
+    "a": 2
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "« Be careful, there is broken glass in the sand! »",
+    "o": [
+     "advice",
+     "warning",
+     "suggestion",
+     "regret",
+     "obligation"
+    ],
+    "a": 1
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "« Everyone has to respect the law. »",
+    "o": [
+     "advice",
+     "warning",
+     "suggestion",
+     "regret",
+     "obligation"
+    ],
+    "a": 4
+   }
+  ],
+  "ecriture": 6,
+  "sujetsX": [
+   "Your town is full of plastic waste. Write a letter (about 200 words) to the mayor to suggest solutions.",
+   "Some people say that keeping the environment clean is the government's job. Do you agree? Give your arguments (about 200 words)."
+  ]
+ },
+ "bacFilles": {
+  "titre": "Bac blanc : l'école des filles",
+  "duree": "3 heures conseillées",
+  "texte": [
+   "When Awa was twelve, her father decided that she would stop school. “A girl's place is at home,” he said. Awa cried for days. Her teacher, Mrs Sow, went to see the family three times to change his mind. Finally, he agreed to let her continue.",
+   "Today, Awa is twenty-four and works as a midwife in the health post of her village near Kolda. She helps women give birth safely and teaches young mothers how to take care of their babies. “Without Mrs Sow, I would be married with four children and no job,” she says.",
+   "Awa's story is not rare. In many rural areas, girls leave school early because of poverty, household chores or early marriage. Long distances between home and school also discourage parents, who fear for their daughters' safety.",
+   "Yet experts agree that educating girls benefits the whole society. Educated women have fewer and healthier children, earn more money and send their own children to school. That is why the government and several NGOs offer scholarships, bicycles and school kits to keep girls in class."
+  ],
+  "items": [
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 2 : a woman who helps mothers give birth",
+    "t": 1,
+    "ok": [
+     "midwife",
+     "a midwife"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 3 : work done in the house",
+    "t": 1,
+    "ok": [
+     "household chores",
+     "chores"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 3 : to make someone less willing to do something",
+    "t": 1,
+    "ok": [
+     "discourage"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 4 : money given to pay for studies",
+    "t": 1,
+    "ok": [
+     "scholarships",
+     "scholarship"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Awa's age when her father wanted her to stop school",
+    "t": 1,
+    "ok": [
+     "twelve",
+     "12"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Awa's job today",
+    "t": 1,
+    "ok": [
+     "midwife",
+     "a midwife",
+     "she is a midwife",
+     "she works as a midwife"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Region where her village is",
+    "t": 1,
+    "ok": [
+     "kolda",
+     "near kolda"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "How many times Mrs Sow visited the family",
+    "o": [
+     "once",
+     "three times",
+     "twice"
+    ],
+    "a": 1
+   },
+   {
+    "part": "C",
+    "pts": 1,
+    "k": "FALSE : « Awa's father wanted her to stay at school. » Justify.",
+    "s": 1,
+    "m": "“her father decided that she would stop school”"
+   },
+   {
+    "part": "C",
+    "pts": 1,
+    "k": "TRUE : « Distance can keep girls away from school. » Justify.",
+    "s": 1,
+    "m": "“Long distances between home and school also discourage parents”"
+   },
+   {
+    "part": "D",
+    "pts": 1,
+    "k": "Paragraph 4 : complete. « Educated women have fewer and healthier children, ... »",
+    "s": 1,
+    "m": "earn more money and send their own children to school."
+   },
+   {
+    "part": "E",
+    "pts": 0.5,
+    "k": "« he » (paragraph 1, « he agreed ») refers to :",
+    "o": [
+     "Awa's father",
+     "Awa's brother",
+     "the head teacher"
+    ],
+    "a": 0
+   },
+   {
+    "part": "E",
+    "pts": 0.5,
+    "k": "« who » (paragraph 3) refers to :",
+    "o": [
+     "the girls",
+     "the experts",
+     "the parents"
+    ],
+    "a": 2
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "Awa works ___ a village near Kolda. (at, of, for, to, in)",
+    "o": [
+     "at",
+     "of",
+     "for",
+     "to",
+     "in"
+    ],
+    "a": 4
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "She takes care ___ babies.",
+    "o": [
+     "at",
+     "of",
+     "for",
+     "to",
+     "in"
+    ],
+    "a": 1
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "Mrs Sow fought ___ Awa's education.",
+    "o": [
+     "at",
+     "of",
+     "for",
+     "to",
+     "in"
+    ],
+    "a": 2
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "Every girl should go ___ school.",
+    "o": [
+     "at",
+     "of",
+     "for",
+     "to",
+     "in"
+    ],
+    "a": 3
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Girls' ___ (educate) is a priority.",
+    "t": 1,
+    "ok": [
+     "education"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Early marriage is ___ (harm) to girls.",
+    "t": 1,
+    "ok": [
+     "harmful"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Mrs Sow was very ___ (courage).",
+    "t": 1,
+    "ok": [
+     "courageous"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "___ (poor) keeps many girls at home.",
+    "t": 1,
+    "ok": [
+     "poverty"
+    ]
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "Father : « A girl's place is at home. » Mrs Sow : « ___ »",
+    "o": [
+     "Yes, it's ten o'clock.",
+     "I disagree. School will give her a better future.",
+     "I like rice."
+    ],
+    "a": 1
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "Mrs Sow : « ___ » Father : « Because I can't pay for her books. »",
+    "o": [
+     "Where is your house?",
+     "How old are you?",
+     "Why do you want her to stop school?"
+    ],
+    "a": 2
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "Father : « What will she become? » Mrs Sow : « ___ »",
+    "o": [
+     "Maybe a teacher, a doctor or a midwife.",
+     "She became tall.",
+     "She is at home."
+    ],
+    "a": 0
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "Father : « All right, she can continue. » Mrs Sow : « ___ »",
+    "o": [
+     "No, she can't.",
+     "Thank you, you won't regret it.",
+     "It's raining."
+    ],
+    "a": 1
+   }
+  ],
+  "ecriture": 6,
+  "sujetsX": [
+   "Your little sister has to leave school to get married. Write the conversation in which you convince your parents to let her study (about 200 words).",
+   "Why is girls' education important for a country like Senegal? Give your arguments (about 200 words)."
+  ]
+ },
+ "bacEmploi": {
+  "titre": "Bac blanc : les jeunes et l'emploi",
+  "duree": "3 heures conseillées",
+  "texte": [
+   "Every year, thousands of young Senegalese leave university with a degree but without a job. Ibrahima is one of them. After his master's degree in economics, he sent more than a hundred applications. He received only five answers, and all of them were negative.",
+   "Tired of waiting, Ibrahima decided to create his own job. With a loan of 500,000 CFA francs from a youth employment fund, he opened a small shop that repairs mobile phones in Pikine. Two years later, he employs three young people and plans to open a second shop.",
+   "Unemployment is one of the greatest challenges facing the country. More than half of the population is under twenty-five, and the labour market cannot absorb all the newcomers. As a result, many young people work in the informal sector, without a contract or social protection.",
+   "Experts believe that the solution lies in vocational training and entrepreneurship. They also ask schools to teach the skills that companies really need, such as digital skills, mechanics or solar energy. “A degree is good, but a skill is better,” says Ibrahima with a smile."
+  ],
+  "items": [
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 1 : letters asking for a job",
+    "t": 1,
+    "ok": [
+     "applications"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 2 : money that you borrow",
+    "t": 1,
+    "ok": [
+     "loan",
+     "a loan"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 3 : the situation of having no job",
+    "t": 1,
+    "ok": [
+     "unemployment"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 4 : training for a particular job",
+    "t": 1,
+    "ok": [
+     "vocational training"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Ibrahima's degree (paragraph 1)",
+    "o": [
+     "a degree in law",
+     "a degree in mechanics",
+     "a master's degree in economics"
+    ],
+    "a": 2
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Number of applications he sent",
+    "t": 1,
+    "ok": [
+     "more than a hundred",
+     "more than 100",
+     "a hundred",
+     "100"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Amount of the loan (paragraph 2)",
+    "t": 1,
+    "ok": [
+     "500 000 cfa francs",
+     "500 000 cfa",
+     "500 000",
+     "500000"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Where his shop is",
+    "t": 1,
+    "ok": [
+     "pikine",
+     "in pikine"
+    ]
+   },
+   {
+    "part": "C",
+    "pts": 1,
+    "k": "FALSE : « Ibrahima received many positive answers. » Justify.",
+    "s": 1,
+    "m": "“He received only five answers, and all of them were negative.”"
+   },
+   {
+    "part": "C",
+    "pts": 1,
+    "k": "TRUE : « Many young people work without a contract. » Justify.",
+    "s": 1,
+    "m": "“many young people work in the informal sector, without a contract or social protection”"
+   },
+   {
+    "part": "D",
+    "pts": 1,
+    "k": "Paragraph 2 : complete. « Two years later, he employs three young people and ... »",
+    "s": 1,
+    "m": "plans to open a second shop."
+   },
+   {
+    "part": "E",
+    "pts": 0.5,
+    "k": "« them » (paragraph 1, « Ibrahima is one of them ») refers to :",
+    "o": [
+     "the universities",
+     "the young graduates without a job",
+     "the answers"
+    ],
+    "a": 1
+   },
+   {
+    "part": "E",
+    "pts": 0.5,
+    "k": "« They » (paragraph 4, « They also ask schools ») refers to :",
+    "o": [
+     "the experts",
+     "the companies",
+     "the young people"
+    ],
+    "a": 0
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "He got a loan ___ a youth fund. (for, in, of, from, with)",
+    "o": [
+     "for",
+     "in",
+     "of",
+     "from",
+     "with"
+    ],
+    "a": 3
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "He waited ___ a job for a long time.",
+    "o": [
+     "for",
+     "in",
+     "of",
+     "from",
+     "with"
+    ],
+    "a": 0
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "He is proud ___ his shop.",
+    "o": [
+     "for",
+     "in",
+     "of",
+     "from",
+     "with"
+    ],
+    "a": 2
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "He opened his shop ___ Pikine.",
+    "o": [
+     "for",
+     "in",
+     "of",
+     "from",
+     "with"
+    ],
+    "a": 1
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Ibrahima is now an ___ (employ) : three people work for him.",
+    "t": 1,
+    "ok": [
+     "employer"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Our ___ (young) needs jobs.",
+    "t": 1,
+    "ok": [
+     "youth"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Repairing phones is a ___ (profit) activity.",
+    "t": 1,
+    "ok": [
+     "profitable"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "He takes his work very ___ (serious).",
+    "t": 1,
+    "ok": [
+     "seriously"
+    ]
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "« You should learn a skill. »",
+    "o": [
+     "advice",
+     "warning",
+     "suggestion",
+     "regret",
+     "obligation"
+    ],
+    "a": 0
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "« I wish I had started earlier. »",
+    "o": [
+     "advice",
+     "warning",
+     "suggestion",
+     "regret",
+     "obligation"
+    ],
+    "a": 3
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "« Why don't we open a shop together? »",
+    "o": [
+     "advice",
+     "warning",
+     "suggestion",
+     "regret",
+     "obligation"
+    ],
+    "a": 2
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "« You have to pay back the loan in two years. »",
+    "o": [
+     "advice",
+     "warning",
+     "suggestion",
+     "regret",
+     "obligation"
+    ],
+    "a": 4
+   }
+  ],
+  "ecriture": 6,
+  "sujetsX": [
+   "You want to create your own business after the Bac. Write a letter (about 200 words) to a youth employment fund to ask for a loan.",
+   "Is entrepreneurship the best solution to youth unemployment in Senegal? Give your opinion (about 200 words)."
+  ]
+ },
+ "bacMer": {
+  "titre": "Bac blanc : la mer qui avance",
+  "duree": "3 heures conseillées",
+  "texte": [
+   "In Guet Ndar, the fishermen's district of Saint-Louis, the sea is slowly eating the land. In the last ten years, waves have destroyed hundreds of houses, a school and a mosque. Families who had lived by the sea for generations have had to move to camps further inland.",
+   "Scientists explain that the problem is linked to climate change. As the planet gets warmer, the level of the oceans rises and storms become more violent. The coast of Saint-Louis is low and sandy, which makes it very vulnerable.",
+   "For the fishermen, leaving the seaside is a tragedy. “The sea is our life. How can a fisherman live far from the water?” asks Moussa Guèye, who now lives in a relocation site twelve kilometres from the beach. He spends a lot of money on transport to reach his canoe every morning.",
+   "The authorities have built a sea wall to protect the remaining houses, but many people think it is not enough. They call on rich countries, which produce most of the gases that warm the planet, to help poor countries adapt to climate change."
+  ],
+  "items": [
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 1 : a part of a town",
+    "t": 1,
+    "ok": [
+     "district"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 2 : goes up",
+    "t": 1,
+    "ok": [
+     "rises"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 2 : easily hurt or damaged",
+    "t": 1,
+    "ok": [
+     "vulnerable"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 3 : a very sad event",
+    "t": 1,
+    "ok": [
+     "tragedy",
+     "a tragedy"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Name of the district (paragraph 1)",
+    "t": 1,
+    "ok": [
+     "guet ndar"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Buildings destroyed besides houses (paragraph 1)",
+    "o": [
+     "a hospital and a market",
+     "a school and a mosque",
+     "a bridge and a stadium"
+    ],
+    "a": 1
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Distance between Moussa's new home and the beach",
+    "t": 1,
+    "ok": [
+     "twelve kilometres",
+     "12 kilometres",
+     "twelve kilometers",
+     "12 kilometers",
+     "12 km",
+     "twelve km"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "What the authorities built (paragraph 4)",
+    "t": 1,
+    "ok": [
+     "a sea wall",
+     "sea wall",
+     "the sea wall"
+    ]
+   },
+   {
+    "part": "C",
+    "pts": 1,
+    "k": "TRUE : « Climate change makes storms stronger. » Justify.",
+    "s": 1,
+    "m": "“storms become more violent”"
+   },
+   {
+    "part": "C",
+    "pts": 1,
+    "k": "FALSE : « The fishermen are happy to leave the seaside. » Justify.",
+    "s": 1,
+    "m": "“For the fishermen, leaving the seaside is a tragedy.”"
+   },
+   {
+    "part": "D",
+    "pts": 1,
+    "k": "Paragraph 3 : complete. « He spends a lot of money on transport ... »",
+    "s": 1,
+    "m": "to reach his canoe every morning."
+   },
+   {
+    "part": "E",
+    "pts": 0.5,
+    "k": "« who » (paragraph 1) refers to :",
+    "o": [
+     "the waves",
+     "the families",
+     "the scientists"
+    ],
+    "a": 1
+   },
+   {
+    "part": "E",
+    "pts": 0.5,
+    "k": "« They » (paragraph 4, « They call on rich countries ») refers to :",
+    "o": [
+     "the authorities",
+     "rich countries",
+     "many people"
+    ],
+    "a": 2
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "Moussa lives far ___ the beach. (by, from, to, in, on)",
+    "o": [
+     "by",
+     "from",
+     "to",
+     "in",
+     "on"
+    ],
+    "a": 1
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "The houses were destroyed ___ the waves.",
+    "o": [
+     "by",
+     "from",
+     "to",
+     "in",
+     "on"
+    ],
+    "a": 0
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "Fishermen depend ___ the sea.",
+    "o": [
+     "by",
+     "from",
+     "to",
+     "in",
+     "on"
+    ],
+    "a": 4
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "Every morning, Moussa goes ___ sea.",
+    "o": [
+     "by",
+     "from",
+     "to",
+     "in",
+     "on"
+    ],
+    "a": 2
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "The rising sea is a serious ___ (threaten).",
+    "t": 1,
+    "ok": [
+     "threat"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Many families became ___ (home).",
+    "t": 1,
+    "ok": [
+     "homeless"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Fishing is a ___ (tradition) activity in Guet Ndar.",
+    "t": 1,
+    "ok": [
+     "traditional"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Rich countries are ___ (responsibility) for most of the gases.",
+    "t": 1,
+    "ok": [
+     "responsible"
+    ]
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "Journalist : « ___ » Moussa : « I was born in Guet Ndar fifty years ago. »",
+    "o": [
+     "What's your job?",
+     "Where were you born?",
+     "Do you like fish?"
+    ],
+    "a": 1
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "Journalist : « How is life in the relocation site? » Moussa : « ___ »",
+    "o": [
+     "I'm fifty.",
+     "Yes, I am.",
+     "It's hard : we are far from the sea."
+    ],
+    "a": 2
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "Journalist : « What do you ask the authorities? » Moussa : « ___ »",
+    "o": [
+     "Give us land close to the sea, please.",
+     "I asked yesterday.",
+     "I don't know him."
+    ],
+    "a": 0
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "Journalist : « Thank you for your time. » Moussa : « ___ »",
+    "o": [
+     "Yes, please.",
+     "You're welcome.",
+     "Yes, it is."
+    ],
+    "a": 1
+   }
+  ],
+  "ecriture": 6,
+  "sujetsX": [
+   "Write a conversation (about 200 words) between a fisherman from Guet Ndar and a journalist about the effects of the rising sea.",
+   "What can young people do to fight climate change in Senegal? Give your ideas (about 200 words)."
+  ]
+ },
+ "bacInfox": {
+  "titre": "Bac blanc : les fausses nouvelles",
+  "duree": "3 heures conseillées",
+  "texte": [
+   "Last month, a message spread on WhatsApp in a few hours : a famous brand of rice sold in Senegal was supposed to contain plastic. Panicked families threw away their bags of rice, and some shopkeepers lost a lot of money. A week later, the authorities announced that the information was false.",
+   "This kind of story is called fake news. It is false information presented as true, often to frighten people, to attack someone or to make money. With smartphones and social networks, fake news travels faster than ever, because people share messages without checking them.",
+   "Young people are not protected from this danger, even if they are comfortable with technology. A recent survey shows that many students cannot tell the difference between a reliable website and a false one. They often believe a message simply because a friend sent it.",
+   "To fight fake news, some journalists in Dakar have created fact-checking websites. Teachers also organise media education workshops in schools. Their advice is simple : before you share, ask yourself who wrote the message, check other sources and think twice."
+  ],
+  "items": [
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 1 : went quickly from person to person",
+    "t": 1,
+    "ok": [
+     "spread"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 1 : very frightened",
+    "t": 1,
+    "ok": [
+     "panicked"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 3 : a study based on questions",
+    "t": 1,
+    "ok": [
+     "survey",
+     "a survey"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 3 : that you can trust",
+    "t": 1,
+    "ok": [
+     "reliable"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Product concerned by the fake news (paragraph 1)",
+    "t": 1,
+    "ok": [
+     "rice",
+     "a brand of rice"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Network where the message spread",
+    "t": 1,
+    "ok": [
+     "whatsapp"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "When the authorities announced the truth",
+    "o": [
+     "the next day",
+     "a month later",
+     "a week later"
+    ],
+    "a": 2
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "City of the fact-checking journalists",
+    "t": 1,
+    "ok": [
+     "dakar",
+     "in dakar"
+    ]
+   },
+   {
+    "part": "C",
+    "pts": 1,
+    "k": "FALSE : « The rice really contained plastic. » Justify.",
+    "s": 1,
+    "m": "“the authorities announced that the information was false”"
+   },
+   {
+    "part": "C",
+    "pts": 1,
+    "k": "TRUE : « Young people can also be fooled by fake news. » Justify.",
+    "s": 1,
+    "m": "“Young people are not protected from this danger”"
+   },
+   {
+    "part": "D",
+    "pts": 1,
+    "k": "Paragraph 2 : complete. « Fake news travels faster than ever, because ... »",
+    "s": 1,
+    "m": "people share messages without checking them."
+   },
+   {
+    "part": "E",
+    "pts": 0.5,
+    "k": "« them » (paragraph 2, « without checking them ») refers to :",
+    "o": [
+     "the messages",
+     "the people",
+     "the smartphones"
+    ],
+    "a": 0
+   },
+   {
+    "part": "E",
+    "pts": 0.5,
+    "k": "« They » (paragraph 3, « They often believe ») refers to :",
+    "o": [
+     "the websites",
+     "the friends",
+     "many students"
+    ],
+    "a": 2
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "The message spread ___ WhatsApp. (on, about, between, without, from)",
+    "o": [
+     "on",
+     "about",
+     "between",
+     "without",
+     "from"
+    ],
+    "a": 0
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "We talked ___ fake news in class.",
+    "o": [
+     "on",
+     "about",
+     "between",
+     "without",
+     "from"
+    ],
+    "a": 1
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "Can you tell the difference ___ true and false news?",
+    "o": [
+     "on",
+     "about",
+     "between",
+     "without",
+     "from"
+    ],
+    "a": 2
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "Never share a message ___ checking it.",
+    "o": [
+     "on",
+     "about",
+     "between",
+     "without",
+     "from"
+    ],
+    "a": 3
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Always check the ___ (true) of a message.",
+    "t": 1,
+    "ok": [
+     "truth"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Be ___ (care) before you share.",
+    "t": 1,
+    "ok": [
+     "careful"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "A ___ (journal) checked the story.",
+    "t": 1,
+    "ok": [
+     "journalist"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Sharing fake news is ___ (responsible) behaviour.",
+    "t": 1,
+    "ok": [
+     "irresponsible"
+    ]
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "« Check other sources before you share. »",
+    "o": [
+     "advice",
+     "warning",
+     "suggestion",
+     "regret",
+     "obligation"
+    ],
+    "a": 0
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "« Don't believe everything you read, or you'll be fooled! »",
+    "o": [
+     "advice",
+     "warning",
+     "suggestion",
+     "regret",
+     "obligation"
+    ],
+    "a": 1
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "« Shall we create a fact-checking club at school? »",
+    "o": [
+     "advice",
+     "warning",
+     "suggestion",
+     "regret",
+     "obligation"
+    ],
+    "a": 2
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "« If only I hadn't shared that message! »",
+    "o": [
+     "advice",
+     "warning",
+     "suggestion",
+     "regret",
+     "obligation"
+    ],
+    "a": 3
+   }
+  ],
+  "ecriture": 6,
+  "sujetsX": [
+   "A friend has shared a piece of fake news on your class WhatsApp group. Write him a message (about 200 words) to explain why it is dangerous.",
+   "Social networks : a blessing or a danger for young people? Give your opinion (about 200 words)."
+  ]
+ },
+ "bacSolaire": {
+  "titre": "Bac blanc : l'énergie solaire",
+  "duree": "3 heures conseillées",
+  "texte": [
+   "In the village of Ndiaganiao, children used to do their homework by the light of oil lamps. The smoke hurt their eyes, and the lamps sometimes caused fires. Since last year, everything has changed : small solar panels now give light to more than two hundred houses.",
+   "Senegal receives a lot of sunshine all year round, which makes solar energy a natural choice. Large solar plants have been built in several regions, and thousands of families in rural areas now use solar kits to charge their phones, power a radio or keep a small fridge running.",
+   "Solar energy has many advantages. It is clean, it does not pollute the air, and once the panels are installed, the sun is free. It also creates jobs : young technicians are trained to install and repair the equipment.",
+   "However, the equipment remains expensive for poor families, and batteries must be replaced every few years. Some experts are also worried about what will happen to old panels and batteries if nobody recycles them. Despite these problems, most villagers in Ndiaganiao agree : “The sun has brought light into our lives.”"
+  ],
+  "items": [
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 1 : were in the habit of",
+    "t": 1,
+    "ok": [
+     "used to"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 2 : large factories that produce electricity",
+    "t": 1,
+    "ok": [
+     "solar plants",
+     "plants"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 3 : good points",
+    "t": 1,
+    "ok": [
+     "advantages"
+    ]
+   },
+   {
+    "part": "A",
+    "pts": 0.5,
+    "k": "Paragraph 4 : costly",
+    "t": 1,
+    "ok": [
+     "expensive"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "What gave light before the solar panels (paragraph 1)",
+    "t": 1,
+    "ok": [
+     "oil lamps",
+     "oil lamp"
+    ]
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Number of houses with solar light today",
+    "o": [
+     "about twenty",
+     "more than two hundred",
+     "two thousand"
+    ],
+    "a": 1
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Families use solar kits to :",
+    "o": [
+     "drive cars",
+     "cook rice",
+     "charge their phones"
+    ],
+    "a": 2
+   },
+   {
+    "part": "B",
+    "pts": 0.5,
+    "k": "Who installs and repairs the equipment (paragraph 3)",
+    "t": 1,
+    "ok": [
+     "young technicians",
+     "technicians"
+    ]
+   },
+   {
+    "part": "C",
+    "pts": 1,
+    "k": "FALSE : « Solar energy pollutes the air. » Justify.",
+    "s": 1,
+    "m": "“it does not pollute the air”"
+   },
+   {
+    "part": "C",
+    "pts": 1,
+    "k": "TRUE : « Oil lamps could be dangerous. » Justify.",
+    "s": 1,
+    "m": "“the lamps sometimes caused fires”"
+   },
+   {
+    "part": "D",
+    "pts": 1,
+    "k": "Paragraph 4 : complete. « Some experts are worried about what will happen to old panels and batteries ... »",
+    "s": 1,
+    "m": "if nobody recycles them."
+   },
+   {
+    "part": "E",
+    "pts": 0.5,
+    "k": "« It » (paragraph 3, « It is clean ») refers to :",
+    "o": [
+     "the sun",
+     "solar energy",
+     "the air"
+    ],
+    "a": 1
+   },
+   {
+    "part": "E",
+    "pts": 0.5,
+    "k": "« them » (paragraph 4, « recycles them ») refers to :",
+    "o": [
+     "the experts",
+     "the villagers",
+     "old panels and batteries"
+    ],
+    "a": 2
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "Children studied ___ the light of oil lamps. (by, of, in, for, with)",
+    "o": [
+     "by",
+     "of",
+     "in",
+     "for",
+     "with"
+    ],
+    "a": 0
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "Senegal is rich ___ sunshine.",
+    "o": [
+     "by",
+     "of",
+     "in",
+     "for",
+     "with"
+    ],
+    "a": 2
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "Solar kits are good ___ rural families.",
+    "o": [
+     "by",
+     "of",
+     "in",
+     "for",
+     "with"
+    ],
+    "a": 3
+   },
+   {
+    "part": "F",
+    "pts": 0.5,
+    "k": "The village is full ___ light now.",
+    "o": [
+     "by",
+     "of",
+     "in",
+     "for",
+     "with"
+    ],
+    "a": 1
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Solar energy is a ___ (renew) energy.",
+    "t": 1,
+    "ok": [
+     "renewable"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "The ___ (install) of the panels took a week.",
+    "t": 1,
+    "ok": [
+     "installation"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "Solar energy is ___ (economy) in the long term.",
+    "t": 1,
+    "ok": [
+     "economical"
+    ]
+   },
+   {
+    "part": "G",
+    "pts": 0.5,
+    "k": "The villagers are very ___ (thank) for the light.",
+    "t": 1,
+    "ok": [
+     "thankful",
+     "grateful"
+    ]
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "Grandmother : « What is this panel on the roof? » Ami : « ___ »",
+    "o": [
+     "It's my phone.",
+     "It's a solar panel. It turns sunlight into electricity.",
+     "I'm fine, Grandma."
+    ],
+    "a": 1
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "Grandmother : « ___ » Ami : « No, Grandma, the sun is free! »",
+    "o": [
+     "Where is the market?",
+     "Are you hungry?",
+     "Do we have to pay for the sun?"
+    ],
+    "a": 2
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "Grandmother : « Will it work at night? » Ami : « ___ »",
+    "o": [
+     "Yes, the battery keeps energy for the night.",
+     "No, I didn't sleep.",
+     "It's twelve o'clock."
+    ],
+    "a": 0
+   },
+   {
+    "part": "H",
+    "pts": 0.5,
+    "k": "Grandmother : « That's wonderful! » Ami : « ___ »",
+    "o": [
+     "I'm sorry.",
+     "Yes, now I can study in the evening.",
+     "No, it's broken."
+    ],
+    "a": 1
+   }
+  ],
+  "ecriture": 6,
+  "sujetsX": [
+   "Write a letter (about 200 words) to the mayor of your town to ask for solar street lights in your neighbourhood.",
+   "What are the advantages and the problems of solar energy in Senegal? Give your opinion (about 200 words)."
+  ]
+ }
+};
+  for (var _p in BAC_PLUS) BLANCS[_p] = BAC_PLUS[_p];
 
   /* ---------------- Fautes (sur le téléphone) ---------------- */
   var LSF = "diisoo_sn_fautes";
@@ -641,6 +2305,11 @@
     ["bac2026", "bac2025", "bac2024"].forEach(function (c) {
       var B = BLANCS[c];
       bouton(w, (p ? "🎓 " : "⭐ ") + esc(B.titre.split(" : ")[0]), B.titre.split(" : ")[1] + " · " + (p ? "même format que le sujet officiel" : "réservé à Diisoo Pro"), p ? function () { blanc(c); } : offre);
+    });
+    w.appendChild(el("h3", null, "Nouveaux Bac blancs"));
+    Object.keys(BAC_PLUS).forEach(function (c) {
+      var B = BLANCS[c];
+      bouton(w, (p ? "🎓 " : "⭐ ") + esc(B.titre.split(" : ")[1]), p ? "Texte, 25 questions et rédaction · noté sur 20" : "réservé à Diisoo Pro", p ? function () { blanc(c); } : offre);
     });
     w.appendChild(el("p", "sn-note", "Tes réponses fausses vont dans « Mes fautes », sur l'accueil."));
     if (!p) w.appendChild(el("p", "sn-note", "Gratuit : 1 Bac blanc, 1 BFEM blanc et " + MAX_JOUR + " questions d'entraînement par jour. Diisoo Pro débloque tout le reste."));
