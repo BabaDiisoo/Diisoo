@@ -549,4 +549,18 @@
 
   window.DiisooIA = { ouvrir: ouvrir, fermer: fermer, conversation: function () { ouvrir(); conversation(); }, effacer: function () { garder([]); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", monter); else monter();
+  /* 21 déc. : lien direct depuis les pages du site (ex. « Parler maintenant » sur la page commerçants) : /?parler=1 ouvre IA Diisoo */
+  try {
+    if (new URLSearchParams(location.search).get("parler") === "1") {
+      var essais = 0, t = setInterval(function () {
+        essais++;
+        if (bouton && client() !== undefined && document.readyState === "complete") { clearInterval(t); setTimeout(ouvrir, 600); }
+        else if (essais > 40) clearInterval(t);
+      }, 250);
+    }
+    /* /?offre=pro ouvre la fenêtre Diisoo Pro (lien « Voir Diisoo Pro » des pages du site) */
+    if (new URLSearchParams(location.search).get("offre") === "pro") {
+      var n2 = 0, t2 = setInterval(function () { n2++; if (typeof window.openPremium === "function" && document.readyState === "complete") { clearInterval(t2); setTimeout(function () { try { window.openPremium(); } catch (e) {} }, 900); } else if (n2 > 40) clearInterval(t2); }, 250);
+    }
+  } catch (e) {}
 })();

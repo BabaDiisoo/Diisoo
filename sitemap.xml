@@ -8,13 +8,13 @@
   </url>
   <url>
     <loc>https://diisoo.sn/anglais-senegal.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://diisoo.sn/apprendre-wolof.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -143,5 +143,11 @@
     <loc>https://diisoo.sn/about</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://diisoo.sn/anglais-commercants.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>
