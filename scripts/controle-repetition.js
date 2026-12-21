@@ -24,6 +24,8 @@ const tap = async (p, re) => {
 const nouvelle = async (b, url) => {
   const c = await b.newContext({ viewport: { width: 360, height: 800 }, serviceWorkers: "block", userAgent: "Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36", hasTouch: true, isMobile: true });
   await c.addInitScript(MICRO);
+  /* 21 déc. : la toute première leçon (15 s, 2 mots, sans quiz, départ seul) est vérifiée à part ; ici, une leçon courte ordinaire */
+  await c.addInitScript(() => { try { localStorage.setItem("diisoo_premiere_faite", "1"); } catch (e) {} });
   await c.route(u => !u.href.startsWith("http://localhost"), x => /supabase/.test(x.request().url()) && /\.js|\+esm/.test(x.request().url()) ? x.fulfill({ contentType: "text/javascript", body: STUB, headers: { "access-control-allow-origin": "*" } }) : x.abort());
   const p = await c.newPage(); const erreurs = []; p.on("pageerror", e => erreurs.push(String(e).slice(0, 140)));
   await p.goto(url); await p.waitForTimeout(4500);

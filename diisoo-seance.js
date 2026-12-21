@@ -76,6 +76,16 @@
     return '<div class="dsn-top"><button class="dsn-x" type="button" id="dsn-quit" aria-label="Arrêter la séance">✕ Arrêter</button>' +
       '<div class="dsn-bar"><i id="dsn-prog" style="width:' + S.pct + '%"></i></div></div>';
   }
+  /* 21 déc. 2026 (consignes de Babacar) : le rappel se propose après un temps d'utilisation défini,
+     l'avis 5 jours après la première visite, jamais dès la première leçon. */
+  var RAPPEL_APRES_MIN = 30, AVIS_APRES_JOURS = 5;
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function premiereVisite() { var d = ls("diisoo_1re_visite"); if (!d) { d = new Date().toISOString().slice(0, 10); ls("diisoo_1re_visite", d); } return d; }
+  function joursDepuis(d) { var t = Date.parse(d); return isNaN(t) ? 0 : Math.floor((Date.now() - t) / 864e5); }
+  function tempsAjouter() { if (!S || !S.t0 || S.tCompte) return; S.tCompte = 1; var sec = Math.min(1800, Math.max(0, Math.round((Date.now() - S.t0) / 1000))); ls("diisoo_temps_s", String((+ls("diisoo_temps_s") || 0) + sec)); }
+  function tempsMin() { return Math.floor((+ls("diisoo_temps_s") || 0) / 60); }
+  function rappelMur() { var o = null; try { o = JSON.parse(ls("diisoo_obj") || "null"); } catch (e) {} return tempsMin() >= RAPPEL_APRES_MIN && !ls("diisoo_rappel_propose") && !(o && o.heure); }
+  function avisMur() { return joursDepuis(premiereVisite()) >= AVIS_APRES_JOURS && !ls("diisoo_avis_1re"); }
   function fin() {
     if (!S) return;
     S.jeton++;
@@ -391,17 +401,18 @@
       if (cible) cible.click();
     }, 600);
   }
-  function bilanPremier(n, key) {
+  function bilanPremier(n, key, plusTard) {
+    var vraiePremiere = ls("diisoo_premiere_faite") !== "1";
     var EN = document.documentElement.getAttribute("data-lang") === "en" || /[?&]lang=en/.test(location.search);
     try { localStorage.setItem("diisoo_premiere_faite", "1"); } catch (e) {} /* fin de la première leçon : l'accueil complet s'ouvre */
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">🎉</div><div class="dsn-big">Bravo !</div>' +
-      '<div class="dsn-msg">' + n + (S.muet ? ' mots découverts' : ' mots appris') + '. Ta série commence : 🔥 1 jour.</div>' +
-      '<div class="dsn-fr">Reviens demain pour 5 nouveaux mots.</div>' +
+      '<div class="dsn-msg">' + n + (S.muet ? ' mots découverts' : ' mots appris') + (vraiePremiere ? '. Ta série commence : 🔥 1 jour.' : '.') + '</div>' +
+      (vraiePremiere ? '<div class="dsn-fr">Continue maintenant, ou reviens demain pour de nouveaux mots.</div>' : '') +
       '<div id="dsn-rappel" style="width:100%">' +
       '<div class="dsn-lab" style="margin-top:14px">🔔 Je te rappelle demain à quelle heure ?</div>' +
       '<div class="dsn-row" style="margin-top:8px"><button class="dsn-b" type="button" data-h="06:30" id="dsn-h1">🌅 6h30</button><button class="dsn-b" type="button" data-h="12:30" id="dsn-h2">☀️ 12h30</button><button class="dsn-b" type="button" data-h="20:30" id="dsn-h3">🌙 20h30</button></div></div>' +
       '</div>' +
-      '<div class="dsn-msg" id="dsn-hmsg"></div>' +
+      '<div class="dsn-msg" id="dsn-hmsg" style="margin-bottom:12px"></div>' +
       '<div class="dsn-row" id="dsn-sans-rang" style="flex-direction:column"><button class="dsn-b" type="button" id="dsn-sans">Sans rappel, continuer</button></div>' +
       '<div class="dsn-row" id="dsn-inst" style="flex-direction:column;display:none">' +
       '<div id="dsn-inst-t" style="text-align:center;font-size:16px;font-weight:700">Pour retrouver Diisoo demain</div>' +
@@ -415,7 +426,7 @@
     /* Avis apres la premiere lecon, une seule fois par personne : 5 etoiles + « Laisser un avis ».
        Connecte : table diisoo_avis_lecon (une ligne par compte, RLS) ; sinon table avis comme avant. Rien a ecrire. */
     var avis1 = function () {
-      try { if (localStorage.getItem("diisoo_avis_1re")) return; } catch (e) { return; }
+      try { if (localStorage.getItem("diisoo_avis_1re") || !avisMur()) return; } catch (e) { return; }
       var c = ov.querySelector(".dsn-c"); if (!c || $("dsn-avis")) return;
       var marquer = function (n) { try { localStorage.setItem("diisoo_avis_1re", String(n)); } catch (e) {} };
       var session = function () {
@@ -425,7 +436,7 @@
       var montrer = function () {
         if ($("dsn-avis") || !ov.contains(c)) return;
         var a = document.createElement("div"); a.id = "dsn-avis"; a.style.cssText = "width:100%;margin-top:14px";
-        a.innerHTML = '<div class="dsn-lab" style="text-transform:none;letter-spacing:0;font-size:14px;color:#F6F1E7">' + (EN ? "You finished your first lesson! What do you think?" : "Tu as fini ta première leçon ! Qu\'est-ce que tu en penses ?") + '</div>' +
+        a.innerHTML = '<div class="dsn-lab" style="text-transform:none;letter-spacing:0;font-size:14px;color:#F6F1E7">' + (EN ? "You have been learning with Diisoo for a few days. What do you think?" : "Tu apprends avec Diisoo depuis quelques jours. Qu\'est-ce que tu en penses ?") + '</div>' +
           '<div class="dsn-row" style="margin-top:8px;gap:4px" role="radiogroup" aria-label="' + (EN ? "Your rating" : "Ta note") + '">' +
           [1, 2, 3, 4, 5].map(function (k) { return '<button class="dsn-b" type="button" data-n="' + k + '" role="radio" aria-checked="false" aria-label="' + k + (EN ? " star" : " étoile") + (k > 1 ? "s" : "") + '" style="font-size:26px;min-height:50px;padding:0;color:#F3A94E">☆</button>'; }).join("") + '</div>' +
           '<div class="dsn-row" style="margin-top:8px"><button class="dsn-b p" type="button" id="dsn-avis-ok" disabled style="opacity:.5">' + (EN ? "Leave a review" : "Laisser un avis") + '</button></div>';
@@ -503,7 +514,7 @@
       var inp = $("dsn-nom-in"); if (inp) inp.onkeydown = function (e) { if (e.key === "Enter") ok(); };
     };
     $("dsn-installer").onclick = function () { window.DiisooInstallerApp.lancer(); };
-    $("dsn-inst-non").onclick = function () { aInstaller = false; etapeFin(); };
+    $("dsn-inst-non").onclick = function () { aInstaller = false; var pi = $("dsn-p-inst"); if (pi) pi.style.display = "none"; etapeFin(); }; /* 21 déc. : pas de 2e bouton Installer juste après « Plus tard » */
     $("dsn-sans").onclick = function () { if (rappelFait) etapeFin(); else apresRappel(); };
     ["dsn-h1", "dsn-h2", "dsn-h3"].forEach(function (id) {
       var bt = $(id); if (!bt) return;
@@ -511,17 +522,19 @@
         var h = bt.getAttribute("data-h"); apresRappel();
         try { var o = JSON.parse(localStorage.getItem("diisoo_obj") || "null") || {}; o.heure = h; if (!o.debut) o.debut = new Date().toISOString().slice(0, 10); localStorage.setItem("diisoo_obj", JSON.stringify(o)); } catch (e) {}
         var m = $("dsn-hmsg"); if (m) m.textContent = "⏳ Un instant…";
-        var fini = function (bon) { var mm = $("dsn-hmsg"); if (mm) mm.textContent = bon ? "✅ C'est noté : rappel à " + h.replace(":", "h") : "Autorise les notifications pour recevoir le rappel."; };
+        var fini = function (bon) { var mm = $("dsn-hmsg"); if (mm) mm.textContent = bon ? "✅ C'est noté : rappel à " + h.replace(":", "h") : (EN ? "🔔 Reminder at " + h + " : allow notifications when your phone asks." : "🔔 Rappel à " + h.replace(":", "h") + " : touche « Autoriser » quand ton téléphone te le demande."); };
         try { if (window.DiisooRappel && DiisooRappel.activer) DiisooRappel.activer({ heure: h }).then(fini); else fini(false); } catch (e) { fini(false); }
       };
     });
     $("dsn-end").onclick = function () { fin(); try { if (key === "wolof") openWolofModule(); else openGeneralModule(); } catch (e) {} };
-    if (window.DiisooInstallerApp && window.DiisooInstallerApp.possible()) $("dsn-p-inst").style.display = "";
+    if (aInstaller && window.DiisooInstallerApp && window.DiisooInstallerApp.possible()) $("dsn-p-inst").style.display = "";
     $("dsn-p-inst").onclick = function () { window.DiisooInstallerApp.lancer(); };
     $("dsn-p-en").onclick = function () { fin(); demarrer(key); };
     var h0 = $("dsn-rappel"), r0 = $("dsn-sans-rang"); if (h0) h0.style.display = "none"; if (r0) r0.style.display = "none";
-    /* v9 : l'heure du rappel se demande tout de suite apres « Bravo » (avant : apres le prenom et l'installation, 5 personnes sur 14 y arrivaient) */
-    if (rappelPossible()) etapeRappel(); else { trace("bravo_etape", "prenom"); suite(); }
+    /* 21 déc. (Babacar) : rappel, prénom et installation seulement après RAPPEL_APRES_MIN minutes d'utilisation, une seule fois ;
+       avant ce moment, « Bravo » puis tout de suite « Continuer » (une seule touche). */
+    if (rappelMur()) { ls("diisoo_rappel_propose", new Date().toISOString().slice(0, 10)); trace("rappel_propose", String(tempsMin())); if (rappelPossible()) etapeRappel(); else { trace("bravo_etape", "prenom"); suite(); } }
+    else { aInstaller = false; var pi0 = $("dsn-p-inst"); if (pi0) pi0.style.display = "none"; etapeFin(); }
     try { if (typeof speak === "function") speak("Bravo", "en-US"); } catch (e) {}
   }
   function bilan() {
@@ -531,7 +544,9 @@
     var phrase = pct >= 85 ? "Excellent ! Tu maîtrises ce thème." : pct >= 60 ? "Très bien ! Encore un peu et c'est parfait." : "Bon début ! Refais la séance pour progresser.";
     var key = S.key;
     maj(100);
+    tempsAjouter();
     if (S.court) { bilanPremier(n, key); return; }
+    if (rappelMur() || avisMur()) { bilanPremier(n, key, true); return; } /* une fois : après 30 min d'utilisation (rappel) ou 5 jours (avis) */
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">' + etoiles + '</div><div class="dsn-big">' + pct + ' %</div>' +
       '<div class="dsn-msg">' + phrase + '</div><div class="dsn-fr">' + (S.muet ? n + ' mots écoutés' : S.bons + ' mots répétés') + ' · ' + S.qbons + ' bonnes réponses au quiz</div>' +
       (S.revoir.length ? '<div class="dsn-fr">À revoir : ' + esc(S.revoir.map(function (w) { return w.en; }).join(", ")) + '</div>' : "") + '</div>' +
@@ -744,8 +759,8 @@
     monter();
     var th = themeCourant(key);
     if (!th || !th.mots.length) { try { toast("Ouvre d'abord un thème"); } catch (e) {} return; }
-    /* v9 : la toute premiere lecon dure 90 secondes : 3 mots et 1 question, pour une premiere reussite rapide */
-    var premiere = false; if (max > 0) { try { premiere = localStorage.getItem("diisoo_premiere_faite") !== "1"; } catch (e) {} if (premiere) max = 3; }
+    /* v10 (21 déc., Babacar) : la toute premiere lecon dure environ 15 secondes : 2 mots, pas de question */
+    var premiere = false; if (max > 0) { try { premiere = localStorage.getItem("diisoo_premiere_faite") !== "1"; } catch (e) {} if (premiere) max = 2; } premiereVisite();
     /* v8 : « Continuer ma leçon » prend 8 mots, ceux pas encore travaillés d'abord */
     if (suite) th = { id: th.id, titre: th.titre, mots: motsSuite(key, th, 8) };
     else if (max > 0 && th.mots.length > max) th = { id: th.id, titre: th.titre, mots: th.mots.slice(0, max) }; /* v2 : premiere seance courte */
@@ -756,13 +771,13 @@
     trace("testoral_groupe", S.test + "|" + (court ? "court" : "normal"));
     var Qs = []; try { Qs = questions(); } catch (e) {}
     if (!S || mon !== S.jeton) return; /* v3 : la seance a pu etre fermee pendant la preparation du quiz */
-    S.quiz = premiere ? Qs.slice(0, 1) : Qs;
+    S.quiz = premiere ? [] : Qs; S.premiere = premiere;
     var dus = court ? [] : motsDus(key, th);
     /* Navigateur de TikTok, Instagram, Facebook : le micro ne s'y debloque pas. On le dit des le depart et on passe directement en ecoute + choix. */
     var social = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
     ov.classList.remove("hidden");
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Séance guidée</div><div class="dsn-big">' + esc(th.titre) + '</div>' +
-      '<div class="dsn-fr">' + (premiere ? (repWo() ? "about 90 seconds" : "environ 90 secondes") : 'environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min') + '</div>' +
+      '<div class="dsn-fr">' + (premiere ? (repWo() ? "about 15 seconds" : "environ 15 secondes") : 'environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min') + '</div>' +
       '<div class="dsn-fr">' + (repWo() ? (social ? "Listen, then pick the right answer. I move to the next word myself." : "Listen and repeat the Wolof out loud. I move to the next word myself.") : (social ? "Écoute, puis choisis la bonne réponse. Je passe seul au mot suivant." : "Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.")) + '</div>' +
       (dus.length ? '<div class="dsn-fr" style="color:#5FC98F">🧠 D\'abord ' + dus.length + (dus.length > 1 ? ' mots' : ' mot') + ' à revoir</div>' : "") +
       (court ? '<div class="dsn-fr" style="color:#F3A94E">' + (social ? "Ici, pas besoin de micro : tu écoutes et tu choisis." : "Ton téléphone va demander le micro : touche « Autoriser ».") + '</div>' : "") + '</div>' +
@@ -773,6 +788,7 @@
     /* Le toucher « Commencer » autorise le son et le micro du navigateur */
     $("dsn-muet").onclick = function () { S.muet = true; S.micOff = true; S.sansOral = true; trace("seance_sans_parler", S.id); $("dsn-go").onclick(); };
     $("dsn-go").onclick = function () {
+      if (S && !S.t0) S.t0 = Date.now();
       revoirAvant(dus, 0, mon).then(function (r0) { if (r0 !== "stop") boucle(0); });
       function boucle(i) {
         if (!S || mon !== S.jeton) return;
@@ -805,6 +821,8 @@
       if (k >= S.quiz.length) { bilan(); return; }
       question(k, mon).then(function (r) { if (r === "stop") return; suiteQuiz(k + 1); });
     }
+    /* 21 déc. : la toute première leçon démarre seule si le toucher sur la tuile vient d'avoir lieu (son et micro encore autorisés) */
+    try { if (premiere && !social && navigator.userActivation && navigator.userActivation.isActive) { trace("premiere_auto", S.id); $("dsn-go").onclick(); } } catch (e) {}
   }
 
   /* ---------- le Mini-bilan : 5 questions, sans réapprendre, jamais obligatoire ---------- */

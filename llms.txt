@@ -46,7 +46,7 @@ Dernière mise à jour : 21 décembre 2026. Cette page remplace les descriptions
 
 ## Accueil et parcours (version du 21 décembre 2026)
 - Une barre de 5 onglets en bas : Apprendre, Examens, IA Diisoo (au centre), Business, Moi (en anglais : Learn, Review, Me)
-- Arrivée en 2 touches : on choisit Anglais, Wolof, Business ou Examens, puis la première leçon de 90 secondes commence (3 mots, 1 question, puis l'heure du rappel)
+- Arrivée en 2 touches : on choisit Anglais, Wolof, Business ou Examens, puis la première leçon d'environ 15 secondes commence toute seule (2 mots), puis « Continuer »
 - Chaque leçon est guidée : on écoute, on répète à voix haute, l'application corrige
 - Business rangé en 3 groupes : Commerce et logistique, Métiers et entreprise, Tourisme
 - Objectif du jour, Pratique du jour, série de jours et classement hebdomadaire (prénoms seulement)
