@@ -231,7 +231,7 @@
     <script src="diisoo-step4.js" defer></script>
     <script src="diisoo-field.js" defer></script>
     <script src="diisoo-whatsapp.js?v=2" defer></script>
-    <script src="diisoo-cadeau.js?v=3" defer></script>
+    <script src="diisoo-cadeau.js?v=4" defer></script>
     <script src="diisoo-autoupdate.js" defer></script>
     <script src="diisoo-focus.js" defer></script>
     <script src="diisoo-precharge.js" defer></script>
@@ -1879,11 +1879,40 @@ majHeureServeur();
 window.addEventListener("online", majHeureServeur);
 function enPeriodeTest() { return maintenant() < FIN_TEST.getTime(); }
 function lireAcces() { const a = store.get("diisoo_acces"); return a && typeof a === "object" ? a : { premium: false, commercants: false }; }
-async function majStatutAcces() {
-    const p = getProfile();
-    if (!db || !p || !p.phone) return lireAcces();
+/* 22 déc. 2026 : le numéro WhatsApp seul n'ouvre plus Diisoo Pro. Le téléphone qui paie crée un code ; le paiement confirmé active ce code.
+   Sur un autre téléphone : même numéro + ce code (écran Diisoo Pro, « J'ai déjà un code »). Le serveur ne garde qu'une empreinte du code. */
+const CODE_PRO_RE = /^[A-Z2-9]{10}$/;
+function nouveauCodePro() {
+    const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = new Uint8Array(10);
+    crypto.getRandomValues(r);
+    return Array.from(r, x => A[x % 32]).join("");
+}
+function monCodePro(creer) {
+    let c = store.get("diisoo_code_pro");
+    if (typeof c === "string" && CODE_PRO_RE.test(c)) return c;
+    if (!creer) return "";
+    c = nouveauCodePro(); store.set("diisoo_code_pro", c); return c;
+}
+/* Entrer un code reçu : on ne remplace le code gardé que si le nouveau marche. */
+async function entrerCodePro(saisie) {
+    const c = String(saisie || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), p = getProfile();
+    if (!CODE_PRO_RE.test(c)) return "forme";
+    if (!p || !p.phone) return "numero";
+    if (!db) return "reseau";
     try {
-        const r = await db.rpc("statut_acces", { p_whatsapp: p.phone });
+        const r = await db.rpc("statut_acces_cle", { p_whatsapp: p.phone, p_cle: c });
+        if (!r || r.error || !r.data) return "reseau";
+        if (!r.data.premium && !r.data.commercants) return "refus";
+        store.set("diisoo_code_pro", c);
+        store.set("diisoo_acces", { premium: !!r.data.premium, commercants: !!r.data.commercants });
+        return "ok";
+    } catch (e) { return "reseau"; }
+}
+async function majStatutAcces() {
+    const p = getProfile(), c = monCodePro();
+    if (!db || !p || !p.phone || !c) return lireAcces();
+    try {
+        const r = await db.rpc("statut_acces_cle", { p_whatsapp: p.phone, p_cle: c });
         if (r && !r.error && r.data && typeof r.data === "object") store.set("diisoo_acces", { premium: !!r.data.premium, commercants: !!r.data.commercants });
     } catch (e) {}
     return lireAcces();
@@ -1922,7 +1951,7 @@ async function payerOffre(offre) {
     if (!db) { toast("Paiement indisponible hors connexion."); return; }
     toast("Ouverture du paiement sécurisé...");
     try {
-        const r = await db.functions.invoke("bright-action", { body: { whatsapp: p.phone, offre: offre } });
+        const r = await db.functions.invoke("bright-action", { body: { whatsapp: p.phone, offre: offre, cle: monCodePro(true) } });
         const url = r && r.data && r.data.url;
         if (url && /^https:\/\/paytech\.sn\//.test(url)) { location.href = url; return; }
     } catch (e) {}
@@ -1937,6 +1966,7 @@ async function payerOffre(offre) {
                 toast("Paiement reçu. Activation en cours...");
                 await new Promise(r => setTimeout(r, 4000));
                 await majStatutAcces();
+                for (let i = 0; i < 5 && !lireAcces().premium; i++) { await new Promise(r => setTimeout(r, 4000)); await majStatutAcces(); }
                 openPremium();
             } else toast("Paiement annulé.");
         }, 3500);

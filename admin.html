@@ -49,6 +49,12 @@ textarea{resize:vertical;min-height:70px}
   <section id="p-login" class="panel"><div class="box"><p>Connecte-toi avec le compte Google administrateur.</p><button id="btn-google">Se connecter avec Google</button><p class="note" style="color:var(--mut)">Si tu es déjà connecté dans l'application Diisoo avec Google, recharge cette page.</p></div></section>
   <section id="p-denied" class="panel"><div class="box"><p><b>Accès refusé</b></p><p id="denied-mail" style="color:var(--mut)"></p><button class="sec" id="btn-out2">Changer de compte</button></div></section>
   <section id="p-app" class="panel">
+    <details style="margin:8px 0;padding:10px 12px;border:1px solid #1E2740;border-radius:12px"><summary style="cursor:pointer;font-weight:700">🔑 Diisoo Pro : ouvrir un accès ou redonner un code</summary>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+        <input id="pro-n" inputmode="tel" placeholder="221771234567" aria-label="Numéro WhatsApp du client" style="flex:1 1 160px;min-height:44px;font-size:16px">
+        <select id="pro-j" aria-label="Durée" style="min-height:44px"><option value="0">Code perdu (sans ajouter de jours)</option><option value="30">30 jours</option><option value="90">90 jours</option><option value="365">1 an</option></select>
+        <button type="button" id="pro-b" style="min-height:44px">Créer le code</button>
+      </div><p id="pro-r" role="status" style="min-height:20px;user-select:all"></p></details>
     <div class="tabs" id="tabs">
       <button data-t="pending" class="on">À valider<span id="c-pending">0</span></button>
       <button data-t="approved">Validés<span id="c-approved">0</span></button>
@@ -201,6 +207,13 @@ textarea{resize:vertical;min-height:70px}
     $("f-locale").onchange = function () { load(true); };
     var t = null; $("f-q").oninput = function () { clearTimeout(t); t = setTimeout(function () { load(true); }, 400); };
     $("more").onclick = function () { load(false); };
+    /* Diisoo Pro : ouvrir un accès (paiement reçu autrement) ou redonner un code perdu */
+    $("pro-b").onclick = async function () {
+      var n = "+" + $("pro-n").value.replace(/\D/g, "").replace(/^(7[05678]\d{7})$/, "221$1"), j = Number($("pro-j").value), o = $("pro-r");
+      if (!confirm((j ? "Ouvrir " + j + " jours de Diisoo Pro" : "Créer un nouveau code") + " pour " + n + " ?")) return;
+      o.textContent = "..."; var r = await db.rpc("admin_code_pro", { p_whatsapp: n, p_jours: j });
+      o.textContent = r.error ? (/aucun acces/.test(r.error.message) ? "Ce numéro n'a pas d'accès Pro." : "Refusé : vérifie le numéro.") : "Code pour " + n + " : " + r.data + " (à envoyer sur WhatsApp, il ne sera plus affiché)";
+    };
     show("app"); counts(); load(true);
   }
   start().catch(function (e) { $("p-load").textContent = "Erreur : " + (e && e.message); });

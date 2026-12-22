@@ -98,9 +98,10 @@
     if (typeof db === "undefined" || !db || !db.functions) { err.textContent = "Paiement indisponible hors connexion."; return; }
     go.disabled = true; go.textContent = "Ouverture du paiement sécurisé...";
     try {
-      try { localStorage.setItem(CLE, JSON.stringify({ n: numero, o: offre, t: Date.now() })); } catch (e) {}
+      var code = nouveauCodePro();   /* code du proche : il ouvre Diisoo Pro avec son numéro + ce code */
+      try { localStorage.setItem(CLE, JSON.stringify({ n: numero, o: offre, t: Date.now(), c: code })); } catch (e) {}
       try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "cadeau_paiement", offre); } catch (e) {}
-      var r = await db.functions.invoke("bright-action", { body: { whatsapp: numero, offre: offre } });
+      var r = await db.functions.invoke("bright-action", { body: { whatsapp: numero, offre: offre, cle: code } });
       var url = r && r.data && r.data.url;
       if (url && /^https:\/\/paytech\.sn\//.test(url)) { location.href = url; return; }
     } catch (e) {}
@@ -121,10 +122,10 @@
     setTimeout(function () {
       fermer();
       var o = document.createElement("div"); o.id = "dii-cad"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
-      var msg = "Salaam ! Je t'ai offert Diisoo Pro (" + p.nom + ") pour apprendre l'anglais. Ouvre https://diisoo.sn et entre ce numéro WhatsApp : " + joli(c.n) + ".";
+      var msg = "Salaam ! Je t'ai offert Diisoo Pro (" + p.nom + ") pour apprendre l'anglais. Ouvre https://diisoo.sn et entre ce numéro WhatsApp : " + joli(c.n) + "." + (c.c ? " Puis touche Pro, « J'ai déjà un code » : " + c.c : "");
       var wa = "https://wa.me/" + String(c.n).replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
       o.innerHTML = '<div class="cb"><h3>🎁 Merci pour ton cadeau !</h3>' +
-        '<p>Dès que PayTech confirme le paiement, Diisoo Pro ' + p.nom + ' est activé sur le <b>' + joli(c.n) + '</b>. Ton proche se connecte à Diisoo avec ce numéro WhatsApp.</p>' +
+        '<p>Dès que PayTech confirme le paiement, Diisoo Pro ' + p.nom + ' est activé sur le <b>' + joli(c.n) + '</b>.' + (c.c ? ' Son code : <b>' + c.c + '</b>. Envoie-le-lui, il en a besoin.' : '') + '</p>' +
         '<a class="cp" style="text-align:center;line-height:50px;text-decoration:none" href="' + wa + '" target="_blank" rel="noopener">Prévenir mon proche sur WhatsApp</a>' +
         '<button type="button" class="cn">Fermer</button></div>';
       document.body.appendChild(o);
