@@ -361,7 +361,7 @@
       if (b.classList.contains("ie-x")) { b.classList.remove("ie-x"); sous = "A2 · B1 · B2 First"; }
       var bloc = blocDe(titre), r = renommer(titre, bloc);
       if (!niveau) { var mn = /niveau estim[ée]\s*:?\s*([A-Za-z0-9+ ]{1,12})/i.exec(sous); if (mn) niveau = mn[1].replace(/[.\s]+$/, ""); }
-      if (bloc === 4 && /test complet/i.test(titre)) { var rest = nettoyer(titre).replace(/^test complet\s*(modèle)?\s*/i, ""); if (rest) r.p = rest + (r.p ? " · " + r.p : ""); }
+      if (bloc === 4 && /test complet/i.test(titre)) { var rest = nettoyer(titre).replace(/^test complet\s*(modèle)?\s*/i, ""); if (/^\d+$/.test(rest)) r.t = "Test complet " + rest; else if (rest) r.p = rest + (r.p ? " · " + r.p : ""); }
       var ss = bloc === 3 ? sous : (r.p ? r.p + (sous ? " · " + sous : "") : sous);
       if (!ss && r.t === "Format officiel") ss = "Durée, parties et questions";
       ss = ss.charAt(0).toUpperCase() + ss.slice(1);
