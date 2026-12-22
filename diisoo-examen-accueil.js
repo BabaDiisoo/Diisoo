@@ -209,7 +209,7 @@
     "#ie-ov .xr-t{font-size:14px;font-weight:800;line-height:1.15;color:#F6F1E7}" +
     "#ie-ov .xr-t small{font-size:11px;font-weight:600;color:#A69C86;margin-left:5px}" +
     "#ie-ov .ie-p .xr-t small{color:#FFE7DA}" +
-    "#ie-ov .xr-s{font-size:11.5px;color:#A69C86;line-height:1.25;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}" +
+    "#ie-ov .xr-s{font-size:11.5px;color:#A69C86;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}" + /* 22 déc. : textes entiers sur 2 lignes, plus de « … » */
     "#ie-ov .ie-p .xr-s{color:#FFE7DA}" +
     "#ie-ov .xr-ret{min-height:44px!important;font-weight:800;color:#7FD9A8;border:1px solid #3FAE74!important;background:#10251A!important}" +
     "#ie-ov .xr-info{font-size:11.5px;color:#A69C86}" +
@@ -389,7 +389,9 @@
       BLOCS.forEach(function (B) {
         var l = items.filter(function (x) { return x.bloc === B[0]; });
         if (B[0] === 3) {
-          var cles = SKILLS.filter(function (s) { return paquets[s[0]]; }).concat(paquets.Autre ? [["Autre", "", "▶️"]] : []);
+          /* 22 déc. (audit) : à l'IELTS, l'Oral est le plus utilisé, donc il passe en premier */
+          var ord = /IELTS/i.test(cle) ? [SKILLS[3], SKILLS[0], SKILLS[1], SKILLS[2]] : SKILLS;
+          var cles = ord.filter(function (s) { return paquets[s[0]]; }).concat(paquets.Autre ? [["Autre", "", "▶️"]] : []);
           if (!cles.length) return;
           entete(B[0], B[1], B[2]); var g3 = grille();
           cles.forEach(function (s) {
@@ -397,7 +399,8 @@
             if (lst.length === 1) {
               carte = lst[0].b;
               var seul = nettoyer(lst[0].titre).replace(/^(Reading|Listening|Writing|Speaking)\s*(&\s*(Reading|Listening|Writing|Speaking))?\s*·?\s*/i, "").replace(/\s*\((Reading|Listening|Writing|Speaking)\)\s*$/i, "");
-              var autreNom = /écoute et lecture/i.test(lst[0].titre) ? "Écoute et Lecture" : s[0];
+              var autreNom = /écoute et lecture/i.test(lst[0].titre) ? "Écoute et Lecture" : s[0] === "Autre" ? nettoyer(lst[0].titre).replace(/^Les versions/i, "Versions") : s[0];
+              if (s[0] === "Autre") { tuile(carte, s[2] + " " + autreNom, "", lst[0].sous, B[2]); g3.appendChild(carte); return; }
               tuile(carte, s[2] + " " + autreNom, s[1], seul.length > 2 && !/^(Reading|Listening|Writing|Speaking|Oral|Écriture|Écoute|Lecture|Écoute et Lecture)$/i.test(seul) ? seul : lst[0].sous, B[2]);
             } else {
               carte = document.createElement("button"); carte.type = "button"; carte.setAttribute("data-comp", s[0]);
@@ -413,6 +416,7 @@
         if (!l.length) return;
         entete(B[0], B[1], B[2], B[0] === 2 && niveau ? "Niveau estimé : " + niveau : (B[0] === 4 && dernier ? dernier.replace(/^Dernier (examen|test) blanc\s*:\s*/i, "Dernier : ") : ""));
         var g = grille();
+        if (B[0] === 4) l.sort(function (a, b) { return (/life skills/i.test(b.titre) ? 1 : 0) - (/life skills/i.test(a.titre) ? 1 : 0); }); /* Life Skills (visa) en premier */
         l.forEach(function (x) {
           var prim = B[0] === 2 && /^Test d'entrée$/.test(x.nom) && !niveau;
           var nom = x.nom, petit = "";

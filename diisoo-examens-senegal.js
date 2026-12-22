@@ -2101,7 +2101,7 @@
     "#sn-ov .sn-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sn-ov .sn-g button{min-height:64px}" +
     "#sn-ov .sn-seg{flex:none;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px}#sn-ov .sn-seg button{min-height:46px;padding:4px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.15;color:#C9BFA8}" +
     "#sn-ov .sn-seg button[aria-pressed=true]{background:#F6F1E7;color:#0B0F1C;border-color:#F6F1E7}" +
-    "#sn-ov .sn-m{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:9px;justify-content:center}#sn-ov .sn-m.haut{justify-content:flex-start}" +
+    "#sn-ov .sn-m{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:9px;justify-content:flex-start;overflow-y:auto}#sn-ov .sn-m.haut{justify-content:flex-start}" +
     /* la zone de contenu : défilement possible seulement si la police du téléphone est très agrandie */
     "#sn-ov .sn-c{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}#sn-ov .sn-c>.sn-page{margin:auto 0;display:flex;flex-direction:column;gap:9px}" +
     "#sn-ov .sn-nav{flex:none;display:grid;grid-template-columns:1fr 1.6fr;gap:8px}#sn-ov .sn-nav button{min-height:52px;text-align:center;font-weight:800}" +
@@ -2414,7 +2414,7 @@
     }
     var P = [];
     if (T.modele) P.push({ dom: el("div", "sn-box", "<p>" + esc(T.modele) + '</p><p><a href="' + esc(T.officiel.sujet) + '" target="_blank" rel="noopener" style="color:#F0906B">Sujet officiel (PDF)</a>' + (T.officiel.corrige ? ' · <a href="' + esc(T.officiel.corrige) + '" target="_blank" rel="noopener" style="color:#F0906B">Corrigé officiel</a>' : "") + "</p>") });
-    paras.forEach(function (x, n) { P.push({ dom: para(n) }); });
+    if (!T.sansTexte) paras.forEach(function (x, n) { P.push({ dom: para(n) }); });
     T.items.forEach(function (it) {
       P.push({ dom: function () {
         var d = el("div"), m = /paragraph (\d)/i.exec(it.k), v = el("button", "sn-lire", "📖 " + (m ? "Voir le paragraphe " + m[1] : "Voir le texte")); v.type = "button";
@@ -2433,22 +2433,69 @@
     var L = ex === "bac" ? ["bac", "bac2026", "bac2025", "bac2024"].concat(Object.keys(BAC_PLUS)) : ex === "bfem" ? ["bfem"].concat(BFEM_PLUS) : CG;
     L.forEach(function (c, i) {
       var B = BLANCS[c], ok = p || i === 0, s = B.titre.split(" : ");
-      bouton(g, (ok ? "" : "⭐ ") + esc(s.slice(1).join(" : ").replace(/^./, function (x) { return x.toUpperCase(); })), !ok ? "Diisoo Pro" : B.modele ? "Modèle officiel " + (/\d{4}/.exec(s[0]) || [""])[0] : "Noté sur 20", ok ? function () { blanc(c); } : offre);
+      var r = ok ? resumeBlanc(c) : null;
+      bouton(g, (ok ? "" : "⭐ ") + esc(s.slice(1).join(" : ").replace(/^./, function (x) { return x.toUpperCase(); })), !ok ? "Diisoo Pro" : r ? r : B.modele ? "Modèle officiel " + (/\d{4}/.exec(s[0]) || [""])[0] : "3 parties courtes · sur 20", ok ? function () { blanc(c); } : offre);
     });
     if (!p) m.appendChild(el("p", "sn-note", "Gratuit : le premier examen blanc et " + MAX_JOUR + " questions par jour. Diisoo Pro ouvre tout le Concours Général."));
     if (ex === "cg") m.appendChild(el("p", "sn-note", "Niveau Concours Général : texte long, questions à expliquer, deux rédactions."));
   }
+  /* 22 déc. 2026 (audit des Examens, Babacar) : un examen blanc se fait en 3 parties courtes, dans l'ordre qu'on veut.
+     Chaque partie garde sa note sur le téléphone : on peut s'arrêter et reprendre plus tard. La note sur 20 vient à la fin. */
+  var LSB = "diisoo_sn_blancs";
+  function etats() { try { return JSON.parse(localStorage.getItem(LSB) || "{}") || {}; } catch (e) { return {}; } }
+  function etat(cle) { return etats()[cle] || {}; }
+  function garderEtat(cle, o) { var t = etats(); t[cle] = o; try { localStorage.setItem(LSB, JSON.stringify(t)); } catch (e) {} }
+  var COMP = /^(A|B|C|D|E|Vrai\/Faux|Questions|Vocabulaire)$|compr|lecture/i;
+  function decouper(B) {
+    var c = [], l = [];
+    B.items.forEach(function (it) { (COMP.test(it.part || "") ? c : l).push(it); });
+    if (!c.length) { c = l; l = []; }
+    return { c: c, l: l };
+  }
+  function virgule(x) { return String(Math.round(x * 10) / 10).replace(".", ","); }
+  function noteSur20(e, B) { var d = decouper(B), tot = 0; B.items.forEach(function (i) { tot += i.pts || 1; }); var sc = (e.c ? e.c.s : 0) + (e.l ? e.l.s : 0); return Math.round((sc + (e.e || 0)) / (tot + B.ecriture) * 20 * 2) / 2; }
+  function resumeBlanc(cle) {
+    var B = BLANCS[cle], e = etat(cle), d = decouper(B), n = (e.c ? 1 : 0) + (d.l.length ? (e.l ? 1 : 0) : 0) + (e.e !== undefined ? 1 : 0), N = d.l.length ? 3 : 2;
+    if (n === N) return "✓ Fait : " + virgule(noteSur20(e, B)) + " / 20";
+    if (n) return "En cours : " + n + " partie" + (n > 1 ? "s" : "") + " sur " + N;
+    return null;
+  }
   function blanc(cle) {
-    var B = BLANCS[cle], X = B.sujetsX || B.sujets.map(function (i) { return ECRITURE.sujets[i].x; });
+    var B = BLANCS[cle], X = B.sujetsX || B.sujets.map(function (i) { return ECRITURE.sujets[i].x; }), d = decouper(B);
     suivi("sn_blanc", cle);
-    exercice(B, function (score, total, sans) {
-      function ecrire(L) { rediger(L, B.ecriture, function (ne) { bilan(score, total, sans, ne, B.ecriture); }); }
-      if (B.deux) return ecrire(X);
-      (function choisir() {
-        var m = ecran("Writing : choisis un sujet", null, choisir);
-        X.forEach(function (x, i) { bouton(m, "Sujet " + (i + 1), x, function () { ecrire([x]); }); });
-      })();
-    });
+    (function menu() {
+      var e = etat(cle), titre = (B.titre || "").replace(/^(Bac|BFEM|Concours Général) blanc( \d+)? : /, "");
+      var m = ecran(titre.replace(/^./, function (x) { return x.toUpperCase(); }), null, menu);
+      var ptsC = 0, ptsL = 0; d.c.forEach(function (i) { ptsC += i.pts || 1; }); d.l.forEach(function (i) { ptsL += i.pts || 1; });
+      function etiquette(o, sur, attente) { return o ? "✓ " + virgule(o.s) + " / " + virgule(o.t || sur) + " · refaire" : attente; }
+      bouton(m, "1. Texte et compréhension", etiquette(e.c, ptsC, "Environ 10 min · " + d.c.length + " questions"), function () {
+        suivi("sn_blanc_partie", cle + "|comprehension");
+        exercice({ texte: B.texte, p: B.p, items: d.c, modele: B.modele, officiel: B.officiel, titre: B.titre }, function (score, total, sans) {
+          var o = etat(cle); o.c = { s: score, t: total, sans: sans }; garderEtat(cle, o); pile.pop(); menu();
+        });
+      }, e.c ? "" : "sn-p");
+      if (d.l.length) bouton(m, "2. Langue", etiquette(e.l, ptsL, "Environ 5 min · " + d.l.length + " questions"), function () {
+        suivi("sn_blanc_partie", cle + "|langue");
+        exercice({ texte: B.texte, p: B.p, items: d.l, titre: B.titre, sansTexte: true }, function (score, total, sans) {
+          var o = etat(cle); o.l = { s: score, t: total, sans: sans }; garderEtat(cle, o); pile.pop(); menu();
+        });
+      }, !e.c || e.l ? "" : "sn-p");
+      bouton(m, (d.l.length ? "3. " : "2. ") + "Rédaction", e.e !== undefined ? "✓ " + virgule(e.e) + " / " + B.ecriture + " · refaire" : "Environ 15 min · un sujet au choix", function () {
+        suivi("sn_blanc_partie", cle + "|redaction");
+        function ecrire(L) { rediger(L, B.ecriture, function (ne) { var o = etat(cle); o.e = ne; garderEtat(cle, o); pile.pop(); menu(); }); }
+        if (B.deux) return ecrire(X);
+        (function choisir() {
+          var mm = ecran("Writing : choisis un sujet", null, choisir);
+          X.forEach(function (x, i) { bouton(mm, "Sujet " + (i + 1), x, function () { ecrire([x]); }); });
+        })();
+      });
+      var fait = e.c && (!d.l.length || e.l) && e.e !== undefined;
+      if (fait) bouton(m, "Voir ma note sur 20", virgule(noteSur20(e, B)) + " / 20", function () {
+        var sc = (e.c ? e.c.s : 0) + (e.l ? e.l.s : 0), tt = (e.c ? e.c.t : 0) + (e.l ? e.l.t : 0), sans = (e.c ? e.c.sans : 0) + (e.l ? e.l.sans : 0);
+        suivi("sn_blanc_fin", cle); bilan(sc, tt, sans, e.e, B.ecriture);
+      }, "sn-p");
+      else m.appendChild(el("p", "sn-note", "Fais les parties dans l'ordre que tu veux. Tes réponses sont gardées : tu peux t'arrêter et reprendre plus tard."));
+    })();
   }
   function bilan(score, total, sans, ecrit, sur) {
     var m = ecran("Ma note", null, function () { bilan(score, total, sans, ecrit, sur); }), note = Math.round((score + ecrit) / (total + sur) * 20 * 2) / 2;
@@ -2493,6 +2540,6 @@
   try { new MutationObserver(ajouterBouton).observe(document.documentElement, { childList: true, subtree: true }); ajouterBouton(); } catch (e) {}
 
   /* ouvrirFautes : seule entrée « Mes fautes », sur l'accueil (rangement du 19 déc. 2026). */
-  window.DiisooExamensSenegal = { ouvrir: function (ex) { if (EXAMENS[ex]) { try { localStorage.setItem(LSE, ex); } catch (e) {} } ouvrirEcran(); pile = []; accueil(); charger().then(function () { if (pile.length === 1 && ov.style.display !== "none") { pile = []; accueil(); } }); }, ouvrirFautes: function () { ouvrirEcran(); pile = []; mesFautes(); }, fermer: fermer, fautes: fautes };
+  window.DiisooExamensSenegal = { ouvrir: function (ex) { suivi("sn_ouvert", ex || ""); if (EXAMENS[ex]) { try { localStorage.setItem(LSE, ex); } catch (e) {} } ouvrirEcran(); pile = []; accueil(); charger().then(function () { if (pile.length === 1 && ov.style.display !== "none") { pile = []; accueil(); } }); }, ouvrirFautes: function () { ouvrirEcran(); pile = []; mesFautes(); }, fermer: fermer, fautes: fautes };
   try { if (new URLSearchParams(location.search).get("examsn") === "1" && location.hash === "#senegal") setTimeout(function () { window.DiisooExamensSenegal.ouvrir(); }, 800); } catch (e) {}
 })();

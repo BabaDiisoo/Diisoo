@@ -15,7 +15,7 @@
     { c: "anglais", i: "🇬🇧", n: "Anglais", t: "La vie de tous les jours" },
     { c: "wolof", i: "🇸🇳", n: "Wolof", t: "Avec ta voix" },
     { c: "business", i: "💼", n: "Business", t: "Vendre et négocier" },
-    { c: "examen", i: "✈️", n: "Examens", t: "IELTS, TOEFL, TOEIC" }
+    { c: "examen", i: "🎓", n: "Examens", t: "BFEM, Bac, IELTS…" }
   ];
   var EN = /[?&]lang=en/.test(location.search) || lire("diisoo_lang") === "en";
   function langue(l) { ecrire("diisoo_lang", l); try { var u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.toString()); } catch (e) { location.reload(); } }
