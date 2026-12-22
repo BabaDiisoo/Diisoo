@@ -47,6 +47,7 @@ function audit() {
   try {
     const src = fs.readFileSync(path.join(ROOT, "diisoo-ielts-b2.js"), "utf8"), i = src.indexOf("var DATA = ") + 11;
     const D = JSON.parse(src.slice(i, src.indexOf("\n", i)).replace(/;\s*$/, ""));
+    const w2 = {}; new Function("window", fs.readFileSync(path.join(ROOT, "diisoo-ielts-tests2.js"), "utf8"))(w2); Object.assign(D, w2.DIISOO_IELTS_TESTS2);
     Object.keys(D).forEach((n) => ((D[n].listening || {}).parties || []).forEach((part) => part.script.forEach(([, t]) => { total++; if (!cles.has(cle(t)) && !m.has(norm(t))) manque.add(t); })));
   } catch (e) { manque.add("Contenu IELTS illisible : " + e.message); }
   log(`### Audio des questions d'examen\n${total} questions et répliques vérifiées, **${manque.size} sans audio**.`);
