@@ -98,6 +98,101 @@
   ];
 
   /* ---------- donnees exposees pour la generation des voix ---------- */
+  /* 22 déc. 2026 (Babacar : « on améliore ce qui a besoin d'être amélioré ») : 8 thèmes de partie 1 et 7 sujets de partie 2 en plus,
+     pour qu'un élève qui s'entraîne souvent ne retombe pas toujours sur les mêmes questions. Contenus écrits par Diisoo. */
+  P1.push(
+    { t: "Your work or studies", k: "work job study student university office company course subject colleague", q: [
+      { q: "Do you work or are you a student?", a: ["I am a student. I am in my second year of economics at the university in Thiès.", "I work. I am an accountant in a small transport company, and I have been there for three years."] },
+      { q: "Why did you choose this job or subject?", a: ["I chose it because I like numbers, and I think economics helps you understand how a country develops.", "I chose this job because it is stable, and I can use what I learned at school every day."] },
+      { q: "What is the most difficult part of it?", a: ["The most difficult part is the reading. We have many long texts, and some of them are in English.", "The hardest part is the end of the month, because everything must be ready at the same time."] },
+      { q: "What would you like to do in the future?", a: ["I would like to work for an international organisation, maybe in agriculture or trade.", "In the future, I hope to open my own office and help small businesses with their accounts."] }] },
+    { t: "Food and cooking", k: "food eat meal cook rice fish dish restaurant kitchen favourite", q: [
+      { q: "What kind of food do you like?", a: ["I really like Senegalese food, especially thieboudienne, rice with fish and vegetables.", "I enjoy simple food, like grilled fish with salad. I also like trying dishes from other countries."] },
+      { q: "Do you often cook at home?", a: ["Yes, I cook at weekends. During the week I am too busy, so my mother usually cooks.", "Not very often. I can cook a few simple meals, but I am not an expert."] },
+      { q: "Do you prefer eating at home or in restaurants?", a: ["I prefer eating at home, because it is cheaper and healthier, and the whole family eats together.", "I like restaurants for special occasions, but most of the time I eat at home."] },
+      { q: "Has the food people eat in your country changed?", a: ["Yes, young people eat more fast food now, like burgers and pizza, especially in big cities.", "A little. People still eat traditional dishes, but supermarkets now sell more imported products."] }] },
+    { t: "Transport", k: "bus car taxi train walk travel road traffic transport journey", q: [
+      { q: "How do you usually travel to work or school?", a: ["I usually take a bus. It takes about thirty minutes, and it is not expensive.", "I walk, because I live quite close. It is good exercise, and I don't waste time in traffic."] },
+      { q: "Is public transport good in your city?", a: ["It is getting better. There are new buses now, but they are often full at peak times.", "Not really. There are not enough buses, so many people use shared taxis."] },
+      { q: "Would you like to have a car?", a: ["Yes, I would, because it would save time. But petrol is expensive, so I am not sure.", "Not at the moment. A car is useful, but I think a motorbike is more practical in my town."] },
+      { q: "How will transport change in the future?", a: ["I think there will be more electric vehicles and maybe more trains between cities.", "I hope there will be fewer traffic jams, because more people will work from home."] }] },
+    { t: "Weather and seasons", k: "weather hot cold rain season sun dry wind summer climate", q: [
+      { q: "What is the weather like in your country?", a: ["It is usually hot and sunny. We have a long dry season and a shorter rainy season in summer.", "It depends on the region. Near the coast it is cooler, but inland it can be very hot."] },
+      { q: "What is your favourite season?", a: ["I prefer the dry season, especially December and January, because the mornings are cool.", "I like the rainy season, because everything becomes green, and farmers are happy."] },
+      { q: "Does the weather change your mood?", a: ["Yes, a little. When it is very hot, I feel tired and I find it hard to concentrate.", "Not really. I think I am the same person in any weather."] },
+      { q: "Have you noticed any changes in the weather over the years?", a: ["Yes, the rain seems less regular now. Some years it starts very late, which is difficult for farmers.", "I think the hot season is longer than when I was a child."] }] },
+    { t: "Music", k: "music song singer listen radio dance concert instrument mbalax favourite", q: [
+      { q: "What kind of music do you like?", a: ["I like mbalax and also some international pop music. It depends on my mood.", "I mostly listen to rap, because I like the words and the messages."] },
+      { q: "When do you usually listen to music?", a: ["I listen to music on the bus and when I study. It helps me relax.", "Usually in the evening, when I finish work and want to rest."] },
+      { q: "Can you play a musical instrument?", a: ["No, I can't, but I would love to learn the guitar one day.", "Yes, I can play the djembe a little. My uncle taught me when I was young."] },
+      { q: "Is music important in your culture?", a: ["Yes, very. There is music at every wedding, baptism and family celebration.", "Absolutely. Griots have kept our history alive through songs for centuries."] }] },
+    { t: "Friends", k: "friend friendship meet together time trust talk weekend people", q: [
+      { q: "Do you have many friends?", a: ["Not many, but I have three or four very close friends I can trust.", "Yes, quite a lot, because I play football and I meet many people."] },
+      { q: "How often do you see your friends?", a: ["I see them almost every weekend. We usually meet at someone's house and drink tea.", "Less than before, because we all work now. We talk on WhatsApp every day, though."] },
+      { q: "What do you usually do together?", a: ["We talk, watch football matches and sometimes go to the beach.", "We often study together before exams, and we also cook together on Sundays."] },
+      { q: "Is it easy to make new friends as an adult?", a: ["It is harder, because people are busy. But work and sport help you meet new people.", "I think it is easy if you are open and friendly."] }] },
+    { t: "Shopping", k: "shop shopping market buy price money online clothes supermarket", q: [
+      { q: "Do you enjoy shopping?", a: ["Yes, I enjoy going to the market, especially when I have time to compare prices.", "Not really. I only go shopping when I need something."] },
+      { q: "Where do you usually buy your clothes?", a: ["Usually at the market, because there is a big choice and you can discuss the price.", "I often order clothes from a tailor, because I like traditional outfits."] },
+      { q: "Do you ever shop online?", a: ["Sometimes, for electronics, but I prefer to see things before I buy them.", "Yes, more and more. It is convenient, and I can pay with my phone."] },
+      { q: "Do you think people buy too many things nowadays?", a: ["Yes, I think so. Advertising makes people want new things all the time.", "Some people do, but most families in my country are careful with money."] }] },
+    { t: "Technology and phones", k: "phone mobile internet app computer technology social media online screen", q: [
+      { q: "How often do you use your mobile phone?", a: ["All the time, to be honest. I use it for messages, news, music and to pay for things.", "Quite often, but I try not to use it during meals with my family."] },
+      { q: "What apps do you use the most?", a: ["I mostly use WhatsApp and a mobile money app.", "I use YouTube a lot, especially to learn new things."] },
+      { q: "Could you live without the internet?", a: ["It would be very difficult, because I use it for my studies and to talk to my family abroad.", "For a few days, yes, but not for a long time."] },
+      { q: "Do you think children use technology too much?", a: ["Yes, many children spend too long on screens and don't play outside enough.", "It depends on the parents. Technology can be useful if it is used for learning."] }] }
+  );
+  P2.push(
+    { t: "A place you like to visit", sujet: "Describe a place you like to visit.", pts: ["where it is", "how often you go there", "what you do there", "and explain why you like it."], k: "place visit beach park city village relax quiet beautiful favourite",
+      a: "I would like to talk about the beach at Popenguine, a small town on the coast, about an hour from Dakar. I go there two or three times a year, usually with friends or my cousins. When we arrive, we walk along the beach, swim when the sea is calm, and then eat grilled fish in a small restaurant. In the afternoon, we sometimes climb the hill to see the view. I like this place because it is much quieter than the city. There is less traffic and less noise, so I can really relax and forget my problems for a day.",
+      q3: [
+        { q: "Why do people like to visit natural places?", a: ["Because they need a break from the noise and stress of the city.", "Many people feel healthier and calmer in nature."] },
+        { q: "Does tourism always help local communities?", a: ["Not always. It creates jobs, but sometimes the money goes to big companies instead of local people.", "It helps when local people own the hotels and restaurants."] },
+        { q: "How can we protect beautiful places from too many visitors?", a: ["We could limit the number of visitors or ask them to pay a small fee for maintenance.", "Education is important, so that visitors don't leave rubbish."] },
+        { q: "Will people travel more or less in the future?", a: ["Probably more, because transport is getting cheaper, but the environment may become a problem.", "Maybe less, if virtual visits become popular."] }] },
+    { t: "A skill you learned", sujet: "Describe a useful skill you learned.", pts: ["what the skill is", "when and how you learned it", "who helped you", "and explain why it is useful."], k: "skill learn practise practice teach useful improve lesson",
+      a: "A useful skill I learned is using a computer for office work. I learned it three years ago, when I finished secondary school. My cousin, who works in a bank, showed me how to use a word processor and spreadsheets. At first it was difficult, especially the formulas, but I practised every evening for two months. Now I can make tables, write letters and prepare simple budgets. This skill is very useful because almost every job needs it, and it helped me find a part-time job in a small company.",
+      q3: [
+        { q: "Is it better to learn skills at school or at work?", a: ["Both are important. School gives the basics, but you really improve when you use a skill at work.", "At work, because you learn by doing real tasks."] },
+        { q: "Which skills will be most important in the future?", a: ["Digital skills, and also the ability to communicate in English.", "I think creativity and problem solving, because machines will do simple tasks."] },
+        { q: "Why do some people give up when they learn something new?", a: ["Because they expect fast results and feel discouraged.", "Sometimes they don't have time or someone to support them."] },
+        { q: "Should older people learn new technology?", a: ["Yes, it helps them stay in contact with their families and access services.", "Of course, but young people should be patient when they teach them."] }] },
+    { t: "A celebration", sujet: "Describe a celebration you enjoyed.", pts: ["what the celebration was", "when and where it took place", "who was there", "and explain why you enjoyed it."], k: "celebration party wedding festival family music food dance enjoy",
+      a: "I want to describe my cousin's wedding, which took place last April in Saint-Louis. Almost all our family was there, including relatives who live in France and Italy. The celebration lasted two days. On the first day there was a religious ceremony, and on the second day there was a big party with music, dancing and a lot of food. Women wore beautiful colourful dresses. I enjoyed it because I saw family members I had not seen for years, and the atmosphere was very joyful.",
+      q3: [
+        { q: "Why are celebrations important in society?", a: ["They bring people together and make relationships stronger.", "They help people keep their traditions alive."] },
+        { q: "Do people spend too much money on weddings?", a: ["Yes, sometimes families go into debt for one day, which is not wise.", "It depends. For many people, it is a once-in-a-lifetime event."] },
+        { q: "How are celebrations different today compared with the past?", a: ["Today people take many photos and share them online.", "They are bigger now, and people often hire professional organisers."] },
+        { q: "Should national holidays be kept even if they cost the economy money?", a: ["Yes, because people need time to rest and to remember their history.", "Maybe fewer days, but the most important ones should stay."] }] },
+    { t: "A difficult decision", sujet: "Describe a difficult decision you made.", pts: ["what the decision was", "when you made it", "what you had to consider", "and explain how you feel about it now."], k: "decision choose choice difficult option consider future result feel",
+      a: "One difficult decision I made was to leave my job in a shop to go back to studying. It happened two years ago. I had to think carefully, because the job gave me a regular salary and my family needed money. On the other hand, I knew that without a diploma I could not get a better position. I discussed it with my parents and my older brother, and finally I decided to study again while working part-time. Now I feel it was the right choice, because I am almost finished, and I already have a job offer.",
+      q3: [
+        { q: "Should young people make important decisions alone?", a: ["They should listen to advice, but the final decision should be theirs.", "In my culture, families are usually involved, and I think that is helpful."] },
+        { q: "Why do some people find it hard to make decisions?", a: ["They are afraid of making mistakes.", "Sometimes they have too many options and too much information."] },
+        { q: "Is it better to decide quickly or take a long time?", a: ["It depends on the situation. Small decisions can be quick, but big ones need time.", "Taking too long can also be a problem, because opportunities disappear."] },
+        { q: "Who should decide what children study: parents or children?", a: ["Children should choose, but parents can guide them.", "Parents often know more about the job market, so their opinion matters."] }] },
+    { t: "A book or film", sujet: "Describe a book or film that you enjoyed.", pts: ["what it was", "what it was about", "when you read or watched it", "and explain why you enjoyed it."], k: "book film story character read watch enjoy interesting message",
+      a: "I would like to talk about a film called Atlantics, which I watched last year with my sister. It is a Senegalese film set in Dakar. It tells the story of young workers who are not paid, so they decide to leave the country by sea, and of a young woman who loves one of them. The film mixes a love story with a ghost story. I enjoyed it because it shows real problems that young people face in my country, and the images of the ocean are very beautiful.",
+      q3: [
+        { q: "Do people read less than in the past?", a: ["Maybe they read fewer books, but they read a lot on their phones.", "Yes, I think videos have replaced reading for many young people."] },
+        { q: "Can films teach us something important?", a: ["Yes, films can show us other cultures and make us think about social problems.", "Some films can, but most are just entertainment."] },
+        { q: "Should schools teach children to love reading?", a: ["Definitely. Reading improves vocabulary and imagination.", "Yes, but they should let children choose books they enjoy."] },
+        { q: "Why are local films important for a country?", a: ["They tell our own stories in our own languages.", "They create jobs and show the country to the world."] }] },
+    { t: "Someone you admire", sujet: "Describe someone you admire.", pts: ["who this person is", "how you know about them", "what they have done", "and explain why you admire them."], k: "admire person respect hard work example inspire achieve success",
+      a: "Someone I admire is my grandmother. She lives in a village near Kaolack. She never went to school, but she raised seven children and made sure all of them finished their studies. She sold vegetables at the market every day for more than thirty years. Today, even though she is old, she still gives advice to everyone in the village. I admire her because she is strong, generous and very patient. She taught me that hard work and honesty are more important than money.",
+      q3: [
+        { q: "Why do young people often admire famous people?", a: ["Because they see them on social media and think their life is perfect.", "Famous people seem successful, so young people want to be like them."] },
+        { q: "Are celebrities good role models?", a: ["Some are, especially those who help their community.", "Not always, because their lifestyle is far from normal life."] },
+        { q: "What qualities make a good leader?", a: ["Honesty, the ability to listen, and courage to make difficult decisions.", "A good leader thinks about others before himself."] },
+        { q: "Should ordinary people who help others receive more recognition?", a: ["Yes, teachers and nurses deserve much more recognition.", "Yes, it would encourage others to help too."] }] },
+    { t: "A time you helped someone", sujet: "Describe a time when you helped someone.", pts: ["who you helped", "what the situation was", "what you did", "and explain how you felt."], k: "help helped someone situation problem support kind grateful",
+      a: "I want to describe a time when I helped an old man in the street. It was during the rainy season, last August. He was trying to cross a big road full of water, carrying heavy bags from the market. I saw that he was tired, so I offered to carry his bags and walked with him to his house, which was about ten minutes away. On the way, he told me about his life and his grandchildren. When we arrived, he thanked me many times and gave me his blessing. I felt really happy, because a small action made a big difference for him.",
+      q3: [
+        { q: "Are people less helpful than they used to be?", a: ["In big cities, maybe, because people are always in a hurry.", "I don't think so. People still help, but in different ways, for example online."] },
+        { q: "Should children be taught to help others at school?", a: ["Yes, schools could organise community projects.", "Yes, because good habits start when you are young."] },
+        { q: "Why do some people volunteer their time?", a: ["They want to give something back to their community.", "Volunteering also helps them learn skills and meet people."] },
+        { q: "Can helping others make us happier?", a: ["Yes, studies show that helping others improves our mood.", "Definitely. You feel useful and connected to other people."] }] }
+  );
   var VOIX = [];
   for (var kx in EXA) if (Object.prototype.hasOwnProperty.call(EXA, kx)) VOIX.push(EXA[kx]);
   P1.forEach(function (t) { t.q.forEach(function (x) { VOIX.push(x.q); }); });

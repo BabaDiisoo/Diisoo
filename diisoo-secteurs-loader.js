@@ -333,7 +333,7 @@
     ie2.src = "diisoo-ielts-p2.js";
     (document.head || document.documentElement).appendChild(ie2);
     var ie3 = document.createElement("script");
-    ie3.src = "diisoo-ielts-p3.js";
+    ie3.src = "diisoo-ielts-p3.js?v=20261222a";
     (document.head || document.documentElement).appendChild(ie3);
     var ie4 = document.createElement("script");
     ie4.src = "diisoo-ielts-p4.js";
@@ -342,7 +342,7 @@
     ie5.src = "diisoo-ielts-p5.js";
     (document.head || document.documentElement).appendChild(ie5);
     var ie7 = document.createElement("script");
-    ie7.src = "diisoo-ielts-speaking.js?v=20261203a";
+    ie7.src = "diisoo-ielts-speaking.js?v=20261222a";
     (document.head || document.documentElement).appendChild(ie7);
     var ie6 = document.createElement("script");
     ie6.src = "diisoo-ielts-p6.js";
