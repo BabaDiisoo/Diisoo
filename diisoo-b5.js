@@ -2483,6 +2483,7 @@ try{
     "#premium-offers details[open] summary .dp-px:after{transform:rotate(90deg)}" +
     "#premium-offers .dp-mini summary{min-height:28px;font-size:11.5px;color:#C9BFA8;justify-content:center}" +
     "body:has(#screen-premium:not(.hidden)) #on-neuf,body:has(#screen-premium:not(.hidden)) #on-bar,body:has(#screen-premium:not(.hidden)) #on-inst{display:none!important}" +
+    "@media (max-height:699px){#screen-premium .text-3xl{display:none}#screen-premium>div>*+*{margin-top:6px!important}#premium-offers .dp-t{padding-top:6px;padding-bottom:6px}#premium-offers details summary{min-height:36px}}" +
     "#dp-cad-slot #dii-cadeau-b{min-height:40px;margin-top:0;font-size:13px}";
   document.head.appendChild(css);
   function ligne(titre, droite, contenu, ouvert) {
