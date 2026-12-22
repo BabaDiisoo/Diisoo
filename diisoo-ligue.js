@@ -26,7 +26,12 @@
     return t | 0;
   }
   function uid() { try { return monCodeRef(); } catch (e) { return lire("diisoo_ref_code", ""); } }
-  function prenom() { var p = lire("diisoo_profile", null); return (p && (p.first_name || p.prenom)) || "Joueur"; }
+  /* 22 déc. 2026 : l'entrée rapide crée le profil avec « Ami », donc 13 joueurs sur 14 s'appelaient « Ami ».
+     Sans vrai prénom, chacun reçoit un surnom fixe tiré de son code (ex. « Baobab 27 »), jamais un nom de personne. */
+  var SURNOMS = ["Baobab", "Lion", "Teranga", "Kora", "Djembé", "Thiof", "Pélican", "Gazelle", "Tortue", "Lamantin", "Fromager", "Mbalax", "Calao", "Dauphin", "Acacia", "Pirogue", "Colibri", "Zèbre", "Girafe", "Hibou"];
+  function vraiPrenom() { var p = lire("diisoo_profile", null), n = String((p && (p.first_name || p.prenom)) || "").trim(); return /^(ami|joueur|toi|friend)$/i.test(n) ? "" : n.slice(0, 20); }
+  function surnom() { var u = String(uid() || "x"), h = 0; for (var i = 0; i < u.length; i++) h = (h * 31 + u.charCodeAt(i)) >>> 0; return SURNOMS[h % SURNOMS.length] + " " + (10 + (h >>> 8) % 90); }
+  function prenom() { return vraiPrenom() || surnom(); }
   function visible() { return !lire("diisoo_ligue_off", false); }
 
   function rpc(nom, corps) {
@@ -59,6 +64,7 @@
     "#dii-ligue .ln span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#dii-ligue .ln em{font-style:normal;color:#F3A94E;font-size:13px}" +
     "#dii-ligue button{display:block;width:100%;min-height:46px;border:0;border-radius:12px;font-weight:800;font-size:14px;margin-top:8px}" +
     "#dii-ligue .v{background:#25D366;color:#fff}#dii-ligue .g{background:#1B2238;color:#F6F1E7}" +
+    "#dii-ligue .pn{display:flex;gap:8px;margin-top:10px}#dii-ligue .pn input{flex:1;min-width:0;min-height:46px;border-radius:12px;border:1px solid #2A3454;background:#141A2B;color:#F6F1E7;padding:0 12px;font-size:15px}#dii-ligue .pn button{width:auto;margin:0;padding:0 18px}" +
     "#dii-ligue label{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#A69C86;margin-top:12px}";
   document.head.appendChild(st);
 
@@ -91,14 +97,21 @@
       (r.top || []).forEach(function (l) {
         h += '<div class="ln' + (l.moi ? " moi" : "") + '"><i>' + (medal[l.rang - 1] || (Number(l.rang) || 0)) + "</i><span>" + esc(l.prenom) + (l.moi ? " (toi)" : "") + "</span><em>" + (Number(l.xp) || 0) + " XP</em></div>";
       });
-      if (r.mon_rang && r.mon_rang > 10) h += '<div class="ln moi"><i>' + r.mon_rang + "</i><span>Toi</span><em>" + r.mon_xp + " XP</em></div>";
+      if (r.mon_rang && r.mon_rang > 10) h += '<div class="ln moi"><i>' + r.mon_rang + "</i><span>" + esc(prenom()) + " (toi)</span><em>" + r.mon_xp + " XP</em></div>";
       if (r.mon_rang && r.mon_rang > 1 && r.xp_suivant != null) h += "<p>Encore " + Math.max(1, r.xp_suivant - r.mon_xp + 1) + " XP pour passer " + (r.mon_rang - 1) + (r.mon_rang === 2 ? "er" : "e") + ".</p>";
       if (!r.mon_rang) h += "<p>Fais un exercice pour entrer au classement.</p>";
     }
+    if (!vraiPrenom()) h += '<div class="pn"><input id="lg-pn" maxlength="20" placeholder="Ton prénom (sinon : ' + esc(surnom()) + ')" autocomplete="given-name"><button class="v" id="lg-pn-ok" type="button">OK</button></div>';
     h += '<label><input type="checkbox" id="lg-off"' + (visible() ? "" : " checked") + "> Ne pas apparaître dans le classement</label>" +
       '<button class="g" id="lg-x">Fermer</button>';
     bx.innerHTML = h;
     $("lg-x").onclick = fermer;
+    var ok = $("lg-pn-ok");
+    if (ok) ok.onclick = function () {
+      var n = String($("lg-pn").value || "").replace(/[<>]/g, "").trim().slice(0, 20); if (!n) return;
+      var p = lire("diisoo_profile", {}) || {}; p.first_name = n; ecrire("diisoo_profile", p);
+      envoyer(true).then(classement).then(function (x) { etat = x; majCarte(); dessiner(bx, x); }).catch(function () {});
+    };
     var inv = $("lg-inv"); if (inv) inv.onclick = function () { try { partagerDiisoo(); } catch (e) {} };
     $("lg-off").onchange = function () {
       ecrire("diisoo_ligue_off", !!this.checked);
