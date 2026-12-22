@@ -351,7 +351,7 @@
     ieb.src = "diisoo-ielts-b2.js?v=20261222a";
     (document.head || document.documentElement).appendChild(ieb);
     var tf = document.createElement("script");
-    tf.src = "diisoo-toefl.js";
+    tf.src = "diisoo-toefl.js?v=20261222";
     (document.head || document.documentElement).appendChild(tf);
     var tc = document.createElement("script");
     tc.src = "diisoo-toeic.js";
@@ -360,7 +360,7 @@
     cb.src = "diisoo-cambridge.js?v=20261219";
     (document.head || document.documentElement).appendChild(cb);
     var dl = document.createElement("script");
-    dl.src = "diisoo-duolingo.js";
+    dl.src = "diisoo-duolingo.js?v=20261222";
     (document.head || document.documentElement).appendChild(dl);
     var pt = document.createElement("script");
     pt.src = "diisoo-pte.js";

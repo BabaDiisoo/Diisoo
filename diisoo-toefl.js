@@ -287,13 +287,17 @@
     [["Examen complet (Reading + Listening + Writing)", ["reading", "listening", "writing"]], ["Reading seul · 30 min", ["reading"]], ["Listening seul · 29 min", ["listening"]], ["Writing seul · 23 min", ["writing"]]].forEach(function (c) {
       w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { demarrerBlanc(c[0], c[1]); }));
     });
-    [1, 2].forEach(function (n) {
+    /* 22 déc. 2026 : 4 tests complets, la note du dernier passage s'affiche sous chaque partie */
+    var h = hist();
+    function der(t) { for (var i = h.length - 1; i >= 0; i--) if (h[i].t === t) return h[i]; return null; }
+    [1, 2, 3, 4].forEach(function (n) {
       w.appendChild(el("h2", "", "Test complet modèle " + n));
-      w.appendChild(el("p", "ie-note", "Un test écrit au format officiel : Reading 50 items, Listening 47 items. Contenu créé par Diisoo."));
-      [["Reading · 50 items · 30 min", ["reading"]], ["Listening · 47 items · 29 min", ["listening"]], ["Reading + Listening", ["reading", "listening"]]].forEach(function (c) {
-        w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>", function () { demarrerBlanc("Test complet modèle " + n + " · " + c[0], c[1], n); }));
+      [["Reading · 30 min", ["reading"]], ["Listening · 29 min", ["listening"]], ["Reading + Listening", ["reading", "listening"]]].forEach(function (c) {
+        var t = "Test complet modèle " + n + " · " + c[0], d = der(t);
+        w.appendChild(ui.bouton("", '<span class="ie-n">' + c[0] + "</span>" + (d ? '<div class="ie-s">✓ Fait : ' + d.p + " % · niveau " + niveau(d.p) + " · refaire</div>" : ""), function () { demarrerBlanc(t, c[1], n); }));
       });
     });
+    w.appendChild(el("p", "ie-note", "Tests écrits au format officiel. Contenu créé par Diisoo, aucune question officielle copiée."));
   }
   function demarrerBlanc(titre, parts, plein) {
     (plein ? chargerPlein(plein) : charger()).then(function (d) {

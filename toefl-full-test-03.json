@@ -1,0 +1,812 @@
+{
+"ctw": [
+{
+"titre": "Learning a new language",
+"texte": "Learning a new language takes time, but the [[effort]] is worth it. Experts say that short [[lessons]] every day work better than one long session each [[week]]. Speaking out [[loud]], even alone, helps the mouth get [[used]] to new sounds. Mistakes are a normal [[part]] of learning, so students should not be [[afraid]] of them. Watching films with [[subtitles]] is another good way to [[improve]] listening skills."
+},
+{
+"titre": "City gardens",
+"texte": "In many large cities, people are [[turning]] empty spaces into small gardens. Neighbours grow [[vegetables]] on roofs, in old car parks and along [[railway]] lines. These gardens give families fresh [[food]] and reduce the cost of [[shopping]]. They also bring people [[together]], because everyone shares the [[work]]. Some schools use them to [[teach]] children where food really [[comes]] from."
+},
+{
+"titre": "The first libraries",
+"texte": "Long before printed books, people kept [[records]] on clay tablets and on rolls of [[paper]]. Some ancient cities built large rooms to [[store]] these texts. Scholars [[travelled]] great distances to read and copy them. Because every copy was [[written]] by hand, books were rare and very [[expensive]]. Today, many old manuscripts are [[photographed]] so that anyone can [[study]] them [[online]]."
+}
+],
+"rdl": [
+{
+"titre": "Library message",
+"texte": "From: Main Library\nSubject: Your books are due\nDear student, our records show that two books on your card are due on Friday 12 May. You can renew each book online twice, unless another student has reserved it. Books that are not returned or renewed will cost 50 cents per day. If you have lost a book, please contact the front desk instead of paying the daily fee. Thank you.",
+"q": [
+{
+"p": "Why did the student receive this message?",
+"o": [
+"Their library card has expired",
+"The library will close on Friday",
+"Some borrowed books must be returned soon",
+"A book has been reserved for them"
+],
+"b": 2,
+"e": "« two books on your card are due on Friday » : des livres sont à rendre."
+},
+{
+"p": "How many times can a book usually be renewed online?",
+"o": [
+"Once",
+"Twice",
+"Three times",
+"As many times as needed"
+],
+"b": 1,
+"e": "« renew each book online twice »."
+},
+{
+"p": "When can a book NOT be renewed?",
+"o": [
+"When the fee is paid",
+"When it is very old",
+"When another student has reserved it",
+"When it is a weekend"
+],
+"b": 2,
+"e": "« unless another student has reserved it »."
+},
+{
+"p": "What should a student who lost a book do?",
+"o": [
+"Buy the same book",
+"Speak to the front desk",
+"Pay 50 cents per day",
+"Renew it online"
+],
+"b": 1,
+"e": "« please contact the front desk instead of paying »."
+},
+{
+"p": "The word \"due\" in the message is closest in meaning to",
+"o": [
+"expected back",
+"too expensive",
+"very old",
+"already lost"
+],
+"b": 0,
+"e": "« due » : à rendre à une date donnée."
+}
+]
+},
+{
+"titre": "Job offer on campus",
+"texte": "CAMPUS JOBS. The International Office needs two student assistants for the welcome week, from 4 to 8 September. Tasks include meeting new students at the bus station, giving campus tours and answering questions at the information desk. Assistants work six hours a day and are paid 12 dollars an hour. Applicants must speak English and at least one other language. Send a short email explaining why you are interested before 25 August.",
+"q": [
+{
+"p": "What is the main purpose of this notice?",
+"o": [
+"To find students to help during welcome week",
+"To announce a language exam",
+"To sell bus tickets",
+"To welcome new teachers"
+],
+"b": 0,
+"e": "On cherche deux assistants pour la semaine d'accueil."
+},
+{
+"p": "Which task is mentioned?",
+"o": [
+"Teaching English classes",
+"Cooking meals for students",
+"Leading tours of the campus",
+"Driving the campus bus"
+],
+"b": 2,
+"e": "« giving campus tours »."
+},
+{
+"p": "How much will an assistant earn in one day?",
+"o": [
+"12 dollars",
+"60 dollars",
+"72 dollars",
+"48 dollars"
+],
+"b": 2,
+"e": "6 heures × 12 dollars = 72 dollars."
+},
+{
+"p": "Who can apply?",
+"o": [
+"Only first-year students",
+"Only students from abroad",
+"Students who have a car",
+"Students who speak English and another language"
+],
+"b": 3,
+"e": "« must speak English and at least one other language »."
+},
+{
+"p": "What should applicants send?",
+"o": [
+"A full CV and photo",
+"A short email about their interest",
+"A letter from a teacher",
+"Their exam results"
+],
+"b": 1,
+"e": "« Send a short email explaining why you are interested »."
+}
+]
+},
+{
+"titre": "Text messages",
+"texte": "Fatou (9:12): Hi Omar, the study group is moved to the small room on the third floor today. The big room is used for an exam.\nOmar (9:15): OK, same time? 4 p.m.?\nFatou (9:16): No, 4:30. Malick has a class until 4.\nOmar (9:18): Fine. I'll bring my notes from Tuesday's lecture. Can you print the practice questions?\nFatou (9:20): Sure, I'll print ten copies.",
+"q": [
+{
+"p": "Why is the study group in a different room?",
+"o": [
+"Malick asked for a bigger room",
+"The usual room is being painted",
+"The usual room is needed for an exam",
+"The third floor is quieter"
+],
+"b": 2,
+"e": "« The big room is used for an exam »."
+},
+{
+"p": "At what time will the group meet?",
+"o": [
+"4:30 p.m.",
+"9:15 a.m.",
+"3 p.m.",
+"4 p.m."
+],
+"b": 0,
+"e": "« No, 4:30 »."
+},
+{
+"p": "Why did the time change?",
+"o": [
+"The library opens late",
+"Omar works in the afternoon",
+"Fatou has an exam",
+"One member has a class until 4"
+],
+"b": 3,
+"e": "« Malick has a class until 4 »."
+},
+{
+"p": "What will Fatou do?",
+"o": [
+"Call Malick",
+"Book the big room",
+"Print copies of practice questions",
+"Bring notes from Tuesday"
+],
+"b": 2,
+"e": "« I'll print ten copies »."
+}
+]
+}
+],
+"ap": [
+{
+"titre": "Why the Sahel turns green",
+"texte": "The Sahel is the long strip of dry land south of the Sahara, stretching from Senegal to Sudan. In the 1970s and 1980s, the region suffered severe droughts, and many observers predicted that the desert would keep moving south. Satellite images taken since the 1990s, however, show that large parts of the Sahel have become greener. Scientists offer several explanations. One is the return of more rainfall in many years, although rain remains irregular. Another is the work of farmers themselves. In Niger and Burkina Faso, for example, farmers began to protect young trees that grew naturally from old roots in their fields, instead of cutting them. These trees provide shade, improve the soil and give leaves for animals. Simple techniques, such as digging small holes to collect rainwater around plants, have also helped crops survive. Nevertheless, researchers warn that greener satellite images do not always mean that life has improved. A field may look green because of grass rather than useful crops, and population growth puts constant pressure on the land.",
+"q": [
+{
+"p": "What is the passage mainly about?",
+"o": [
+"Why parts of the Sahel have become greener and what this may mean",
+"The history of droughts in Sudan",
+"How the Sahara was formed",
+"How satellites are built"
+],
+"b": 0,
+"e": "Le texte explique pourquoi le Sahel verdit, puis nuance."
+},
+{
+"p": "What did many observers predict in the 1980s?",
+"o": [
+"The desert would keep spreading south",
+"Satellites would show more green areas",
+"Farmers would plant more trees",
+"Rainfall would return quickly"
+],
+"b": 0,
+"e": "« the desert would keep moving south »."
+},
+{
+"p": "According to the passage, what did farmers in Niger and Burkina Faso do?",
+"o": [
+"They stopped raising animals",
+"They cut all the trees in their fields",
+"They moved to the cities",
+"They protected young trees growing from old roots"
+],
+"b": 3,
+"e": "« protect young trees that grew naturally from old roots »."
+},
+{
+"p": "Why does the author mention small holes dug around plants?",
+"o": [
+"To show that farmers waste water",
+"To describe a new kind of tree",
+"To give an example of a simple technique that helps crops",
+"To explain how satellites measure rain"
+],
+"b": 2,
+"e": "C'est un exemple de technique simple qui aide les cultures."
+},
+{
+"p": "What warning do researchers give?",
+"o": [
+"Trees damage the soil",
+"Rain will never return",
+"Satellites cannot see the Sahel",
+"A green image does not always mean better living conditions"
+],
+"b": 3,
+"e": "« greener satellite images do not always mean that life has improved »."
+},
+{
+"p": "The word \"irregular\" in the passage is closest in meaning to",
+"o": [
+"always late",
+"very heavy",
+"not the same from year to year",
+"completely absent"
+],
+"b": 2,
+"e": "« irregular » : qui varie, pas régulier."
+}
+]
+},
+{
+"titre": "How memory changes",
+"texte": "Many people believe that memory works like a video camera, recording events exactly as they happen. Psychologists have shown that this is not true. Each time we remember an event, the brain rebuilds it from small pieces of information, and some details can change in the process. In a famous type of experiment, people watch a short film of a car accident and are later asked questions about it. When the question uses a strong word, such as \"smashed\", people estimate a higher speed than when the question uses a softer word, such as \"hit\". Some even remember broken glass that was never in the film. These findings matter in courts, where the testimony of witnesses can decide a case. For this reason, police officers in many countries are now trained to ask open questions that do not suggest an answer. Memory is still useful, of course, but it is better understood as a reconstruction than as a recording.",
+"q": [
+{
+"p": "What idea does the passage challenge?",
+"o": [
+"That accidents are common",
+"That police should ask questions",
+"That memory records events exactly like a camera",
+"That films are useful in class"
+],
+"b": 2,
+"e": "L'auteur dit que l'idée de la « caméra » n'est pas vraie."
+},
+{
+"p": "According to the passage, what happens when we remember an event?",
+"o": [
+"The brain plays back an exact copy",
+"We forget everything else",
+"Our speed estimates improve",
+"The brain rebuilds it from pieces of information"
+],
+"b": 3,
+"e": "« the brain rebuilds it from small pieces of information »."
+},
+{
+"p": "In the experiment, what effect did the word \"smashed\" have?",
+"o": [
+"People watched the film again",
+"People remembered less",
+"People refused to answer",
+"People estimated a higher speed"
+],
+"b": 3,
+"e": "Avec « smashed », on estime une vitesse plus élevée."
+},
+{
+"p": "Why does the author mention courts?",
+"o": [
+"To explain how films are made",
+"To show why these findings have practical importance",
+"To criticize lawyers",
+"To describe a famous accident"
+],
+"b": 1,
+"e": "Les témoignages peuvent décider d'un procès : c'est important en pratique."
+},
+{
+"p": "What are police officers now trained to do?",
+"o": [
+"Use only strong words",
+"Avoid speaking to witnesses",
+"Show films to witnesses",
+"Ask questions that do not suggest an answer"
+],
+"b": 3,
+"e": "« ask open questions that do not suggest an answer »."
+}
+]
+}
+],
+"lcr": [
+{
+"t": "Could you lend me your calculator for the test?",
+"o": [
+"Yes, it's a large room.",
+"Sure, but I need it back after lunch.",
+"I calculated it yesterday.",
+"The test was really difficult."
+],
+"b": 1,
+"e": "On demande un prêt : on accepte avec une condition."
+},
+{
+"t": "Where is Professor Diop's office?",
+"o": [
+"On the second floor, next to the elevator.",
+"She teaches chemistry.",
+"Yes, I know her well.",
+"At about three o'clock."
+],
+"b": 0,
+"e": "« Where » demande un lieu."
+},
+{
+"t": "Why weren't you at the meeting this morning?",
+"o": [
+"Every Monday morning.",
+"Yes, I was there early.",
+"I had a doctor's appointment.",
+"The meeting room is big."
+],
+"b": 2,
+"e": "« Why » demande une raison."
+},
+{
+"t": "Do you want to walk or take the bus to the stadium?",
+"o": [
+"The bus driver is my cousin.",
+"Yes, I want.",
+"Let's walk, it's not far.",
+"The stadium is very old."
+],
+"b": 2,
+"e": "On propose deux choix : on en choisit un."
+},
+{
+"t": "How long did it take you to write the essay?",
+"o": [
+"About three hours.",
+"Very long words.",
+"Next Tuesday.",
+"It was about climate change."
+],
+"b": 0,
+"e": "« How long » demande une durée."
+},
+{
+"t": "I can't find my student card anywhere.",
+"o": [
+"I found it very interesting.",
+"Did you check your jacket pocket?",
+"Cards are made of plastic.",
+"Yes, the card shop is closed."
+],
+"b": 1,
+"e": "On réagit au problème en proposant une solution."
+},
+{
+"t": "Has the bookstore received the new dictionaries?",
+"o": [
+"The store is on Main Street.",
+"I read it in the dictionary.",
+"Yes, I received your email.",
+"Not yet, they should arrive on Friday."
+],
+"b": 3,
+"e": "Réponse sur la livraison : « not yet »."
+},
+{
+"t": "Would you mind closing the window?",
+"o": [
+"It closed at noon.",
+"Yes, it's a nice window.",
+"Not at all.",
+"I mind the gap."
+],
+"b": 2,
+"e": "« Would you mind…? » : « Not at all » veut dire « avec plaisir »."
+},
+{
+"t": "Which bus goes to the science building?",
+"o": [
+"Science is my favourite subject.",
+"It costs one dollar.",
+"Number 7, it stops right in front.",
+"The bus was late yesterday."
+],
+"b": 2,
+"e": "« Which bus » demande lequel."
+},
+{
+"t": "Are you going to the career fair tomorrow?",
+"o": [
+"The fair was very fair.",
+"I'd like to, but I have a lab until five.",
+"Yes, I went last year.",
+"Careers are important."
+],
+"b": 1,
+"e": "On répond sur le projet de demain."
+},
+{
+"t": "I think I failed the chemistry quiz.",
+"o": [
+"Yes, I passed it.",
+"The quiz is tomorrow.",
+"Don't worry, it only counts for five percent.",
+"Chemistry is in room 4."
+],
+"b": 2,
+"e": "On rassure la personne."
+},
+{
+"t": "Who is organizing the end-of-year party?",
+"o": [
+"At the end of June.",
+"In the main hall.",
+"The student council, I think.",
+"It was a great party."
+],
+"b": 2,
+"e": "« Who » demande une personne."
+}
+],
+"conv": [
+{
+"t": "Student: Excuse me, I'd like to know if I can still change my research topic. Professor: It's a bit late. What's the problem with the current one? Student: I can't find enough recent studies about it. Most articles are more than twenty years old. Professor: I see. Then keep the same general subject, but focus on a smaller question. That way your work stays on schedule. Student: That sounds better. I'll send you a new title by Monday.",
+"q": [
+{
+"p": "Why does the student want to change the topic?",
+"o": [
+"The professor does not like it",
+"The topic is too easy",
+"The deadline has passed",
+"There are not enough recent studies"
+],
+"b": 3,
+"e": "« I can't find enough recent studies »."
+},
+{
+"p": "What does the professor suggest?",
+"o": [
+"Using only old articles",
+"Asking another professor",
+"Narrowing the question within the same subject",
+"Choosing a completely new subject"
+],
+"b": 2,
+"e": "« keep the same general subject, but focus on a smaller question »."
+},
+{
+"p": "What will the student do next?",
+"o": [
+"Go to the library tonight",
+"Send a new title by Monday",
+"Write to the authors",
+"Drop the course"
+],
+"b": 1,
+"e": "« I'll send you a new title by Monday »."
+}
+]
+},
+{
+"t": "Man: Hi, I'm calling about the room in the student residence. Is it still free? Woman: Yes, it's available from next month. It costs 300 dollars a month, and electricity is included. Man: Is there a kitchen? Woman: There's a shared kitchen on each floor, and a small fridge in every room. Man: Great. Can I visit it tomorrow? Woman: Of course. Come to the office at ten, and I'll show you.",
+"q": [
+{
+"p": "What is included in the rent?",
+"o": [
+"Internet",
+"Electricity",
+"Meals",
+"Laundry"
+],
+"b": 1,
+"e": "« electricity is included »."
+},
+{
+"p": "What does each room have?",
+"o": [
+"A small fridge",
+"Two beds",
+"A private kitchen",
+"A balcony"
+],
+"b": 0,
+"e": "« a small fridge in every room »."
+},
+{
+"p": "What will the man probably do tomorrow?",
+"o": [
+"Visit the room at ten",
+"Pay the first month",
+"Call again",
+"Move in"
+],
+"b": 0,
+"e": "« Come to the office at ten »."
+}
+]
+},
+{
+"t": "Woman: Are you ready for the presentation on Thursday? Man: Almost. I finished the slides, but I'm worried about the time. We only have ten minutes. Woman: Let's practise together tomorrow and time ourselves. If it's too long, we can remove the part about history. Man: Good idea. The history part is interesting, but it's not the main point.",
+"q": [
+{
+"p": "What is the man worried about?",
+"o": [
+"The slides are not finished",
+"The presentation may be too long",
+"He is ill on Thursday",
+"The topic is boring"
+],
+"b": 1,
+"e": "« I'm worried about the time »."
+},
+{
+"p": "What do the speakers decide to do?",
+"o": [
+"Ask for more time",
+"Change the topic",
+"Practise and time the presentation",
+"Cancel the presentation"
+],
+"b": 2,
+"e": "« Let's practise together tomorrow and time ourselves »."
+}
+]
+},
+{
+"t": "Student: Hello, my laptop stopped working and my essay is due tomorrow. Librarian: You can use one of our computers. They're free for two hours. Student: Two hours might not be enough. Librarian: If nobody is waiting, you can book another two hours. And remember to save your work on your university account, not on the computer itself. Student: Thank you, I'll do that.",
+"q": [
+{
+"p": "What problem does the student have?",
+"o": [
+"The library is closing",
+"Their laptop is broken before a deadline",
+"They lost their essay topic",
+"They forgot their password"
+],
+"b": 1,
+"e": "« my laptop stopped working and my essay is due tomorrow »."
+},
+{
+"p": "What advice does the librarian give?",
+"o": [
+"Save the work on the university account",
+"Buy a new laptop",
+"Print the essay now",
+"Ask the teacher for more time"
+],
+"b": 0,
+"e": "« save your work on your university account »."
+}
+]
+}
+],
+"ann": [
+{
+"t": "Good morning, everyone. This is a reminder that the swimming pool will be closed this Saturday for cleaning. It will open again on Sunday at eight. Students who registered for Saturday's swimming lesson will receive an email with a new date. We apologize for the inconvenience.",
+"q": [
+{
+"p": "Why will the pool be closed?",
+"o": [
+"There is a competition",
+"The staff are on holiday",
+"It will be cleaned",
+"The water is too cold"
+],
+"b": 2,
+"e": "« closed this Saturday for cleaning »."
+},
+{
+"p": "What will students registered for Saturday's lesson receive?",
+"o": [
+"A phone call",
+"Their money back",
+"A free lesson",
+"An email with a new date"
+],
+"b": 3,
+"e": "« will receive an email with a new date »."
+}
+]
+},
+{
+"t": "Attention, please. The bookstore's annual sale starts on Monday. All textbooks will be twenty percent cheaper, and used books will cost half price. The sale lasts one week only. Remember to bring your student card, because the discount is for students only.",
+"q": [
+{
+"p": "How much cheaper will textbooks be?",
+"o": [
+"Ten percent",
+"Half price",
+"Free",
+"Twenty percent"
+],
+"b": 3,
+"e": "« twenty percent cheaper »."
+},
+{
+"p": "Why should people bring a student card?",
+"o": [
+"The discount is only for students",
+"It gives free coffee",
+"It is needed to enter the building",
+"It works as a payment card"
+],
+"b": 0,
+"e": "« the discount is for students only »."
+}
+]
+},
+{
+"t": "Hello, students. Our guest speaker for tonight's talk on renewable energy has missed her flight. The talk will therefore take place next Wednesday at the same time and in the same room. Your registration is still valid, so you don't need to sign up again.",
+"q": [
+{
+"p": "Why is the talk moved?",
+"o": [
+"The speaker missed her flight",
+"The room is not available",
+"Too few students registered",
+"The topic changed"
+],
+"b": 0,
+"e": "« has missed her flight »."
+},
+{
+"p": "What do registered students need to do?",
+"o": [
+"Nothing, their registration is still valid",
+"Register again online",
+"Choose another room",
+"Pay a new fee"
+],
+"b": 0,
+"e": "« you don't need to sign up again »."
+}
+]
+}
+],
+"talk": [
+{
+"t": "Today we'll talk about the baobab, a tree that many of you have seen in Senegal. The baobab can live for more than a thousand years, which makes it one of the oldest living trees on Earth. Its trunk can store huge amounts of water, so the tree survives long dry seasons. During the dry months, it loses its leaves to save water. People use almost every part of the baobab. The fruit, called monkey bread, is rich in vitamin C, the leaves are cooked in sauces, and the bark can be made into rope. Recently, however, scientists noticed that several of the oldest baobabs in southern Africa have died. They are not yet sure why, but changes in climate may play a role.",
+"q": [
+{
+"p": "How does the baobab survive long dry seasons?",
+"o": [
+"It closes its flowers",
+"It stores water in its trunk",
+"It grows near rivers",
+"It grows very deep roots only"
+],
+"b": 1,
+"e": "« Its trunk can store huge amounts of water »."
+},
+{
+"p": "Why does the tree lose its leaves in the dry months?",
+"o": [
+"To save water",
+"Because animals eat them",
+"To make room for fruit",
+"Because of the cold"
+],
+"b": 0,
+"e": "« it loses its leaves to save water »."
+},
+{
+"p": "Which use of the baobab does the speaker mention?",
+"o": [
+"Building houses with the trunk",
+"Making paper from the leaves",
+"Producing oil from the roots",
+"Making rope from the bark"
+],
+"b": 3,
+"e": "« the bark can be made into rope »."
+},
+{
+"p": "What are scientists unsure about?",
+"o": [
+"Whether the fruit is healthy",
+"Where baobabs grow",
+"How old baobabs can get",
+"Why some very old baobabs have died"
+],
+"b": 3,
+"e": "« They are not yet sure why »."
+}
+]
+},
+{
+"t": "In today's economics class, let's look at mobile money. In many African countries, millions of people did not have a bank account, often because banks were far away or too expensive. Mobile money changed this. With a simple phone, people can send money, pay bills and save small amounts. In Kenya, studies found that households using mobile money were better able to deal with sudden problems, like an illness, because relatives could send help quickly. But there are risks too. Fees on small transfers can be high, and people who lose their phone or share their code may lose their savings. So, as we'll see next week, regulation matters a lot.",
+"q": [
+{
+"p": "Why did many people not have a bank account?",
+"o": [
+"They did not trust money",
+"Banks were far away or expensive",
+"They had no identity card",
+"Phones were cheaper"
+],
+"b": 1,
+"e": "« banks were far away or too expensive »."
+},
+{
+"p": "What did studies in Kenya find?",
+"o": [
+"Households coped better with sudden problems",
+"People stopped saving",
+"Illness became less common",
+"Banks became cheaper"
+],
+"b": 0,
+"e": "« better able to deal with sudden problems »."
+},
+{
+"p": "Which risk does the speaker mention?",
+"o": [
+"Too many relatives",
+"Banks closing at night",
+"Losing savings after sharing a code",
+"Phones becoming too heavy"
+],
+"b": 2,
+"e": "« people who … share their code may lose their savings »."
+},
+{
+"p": "What will the class probably discuss next week?",
+"o": [
+"The history of banks in Europe",
+"Rules for mobile money services",
+"Health care in Kenya",
+"How to repair phones"
+],
+"b": 1,
+"e": "« as we'll see next week, regulation matters »."
+}
+]
+},
+{
+"t": "Let's continue our discussion of sleep in animals. Dolphins face a special problem: they breathe air, but they live in water. If a dolphin fell completely asleep, it could drown. The solution is surprising. A dolphin sleeps with only half of its brain at a time, while the other half stays awake. The awake half controls breathing and watches for danger. After a while, the two halves change roles. Some birds do something similar during long flights over the ocean. Researchers think this kind of sleep is not as restful as normal sleep, but it allows animals to survive in difficult situations.",
+"q": [
+{
+"p": "What special problem do dolphins have?",
+"o": [
+"They must breathe air while living in water",
+"They cannot see at night",
+"They live too far from land",
+"They sleep too much"
+],
+"b": 0,
+"e": "« they breathe air, but they live in water »."
+},
+{
+"p": "How do dolphins solve this problem?",
+"o": [
+"They sleep on the beach",
+"They never sleep",
+"They sleep only in winter",
+"One half of the brain sleeps while the other stays awake"
+],
+"b": 3,
+"e": "« sleeps with only half of its brain at a time »."
+},
+{
+"p": "Why does the speaker mention birds?",
+"o": [
+"They hunt dolphins",
+"They sleep in a similar way during long flights",
+"They need more sleep than dolphins",
+"They cannot fly at night"
+],
+"b": 1,
+"e": "« Some birds do something similar during long flights »."
+}
+]
+}
+]
+}

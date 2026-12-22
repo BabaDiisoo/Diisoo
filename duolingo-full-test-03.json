@@ -1,0 +1,501 @@
+{
+"rac": [
+{
+"titre": "Saving water",
+"texte": "In many towns, water is becoming more [[precious]] every year. Families can save a lot by [[closing]] the tap while they brush their teeth. Some people [[collect]] rainwater in large containers to [[water]] their gardens. Fixing a small [[leak]] can also save hundreds of litres each [[month]]."
+},
+{
+"titre": "A school trip",
+"texte": "Last month, our class went on a trip to Gorée Island. We [[took]] the ferry early in the morning. A guide [[explained]] the history of the island and showed us the old [[houses]]. Everyone was very [[quiet]] in the museum. On the way back, we [[shared]] our impressions and took many [[photos]]."
+},
+{
+"titre": "Online shopping",
+"texte": "More and more people buy clothes and [[electronics]] online. It is [[convenient]] because you can compare prices without leaving [[home]]. However, it is not always easy to [[return]] a product that does not fit. Experts advise buyers to read [[reviews]] carefully before they [[order]]."
+},
+{
+"titre": "The rainy season",
+"texte": "When the rainy season begins, farmers [[prepare]] their fields and plant millet and peanuts. The first rains are very [[important]], because seeds need water to [[grow]]. If the rain comes too [[late]], the harvest can be poor. That is why many farmers [[listen]] carefully to weather [[forecasts]] on the radio."
+}
+],
+"sel": [
+{
+"reel": [
+"courage",
+"silent",
+"harbour",
+"fortune"
+],
+"faux": [
+"blenter",
+"grassop",
+"monthle",
+"frivock"
+]
+},
+{
+"reel": [
+"neighbour",
+"brief",
+"kingdom",
+"lawyer"
+],
+"faux": [
+"tremish",
+"sondral",
+"plimber",
+"dorvent"
+]
+}
+],
+"fib": [
+{
+"titre": "Phrases à compléter",
+"texte": "Can you tell me [[where]] the station is? I'm looking forward [[to]] seeing you. She didn't go out [[because]] she was tired. This is the [[best]] restaurant in town. We [[were]] watching TV when the lights went out. You [[should]] see a doctor about that cough. He speaks English [[better]] than his brother."
+}
+],
+"dict": [
+"The museum is closed on Mondays and public holidays.",
+"I usually walk to work when the weather is nice.",
+"Our teacher gave us a lot of homework today.",
+"The price of rice has increased this year.",
+"Please write your name at the top of the page.",
+"The train was delayed because of the heavy rain.",
+"He has been learning English for three years."
+],
+"ir": [
+{
+"titre": "The Great Green Wall",
+"texte": "The Great Green Wall is one of the most ambitious environmental projects in Africa. Launched in 2007, it aims to restore land across the Sahel, from Senegal in the west to Djibouti in the east. The original idea was to plant a continuous line of trees about 8,000 kilometres long to stop the desert from spreading. Over time, the project changed. Instead of a single wall of trees, it now supports a mosaic of farms, gardens, pastures and forests that are useful to local people. In Senegal, workers have planted millions of trees, often species such as acacia that resist drought and produce gum arabic. Women's groups grow vegetables in community gardens, which provide food and income. The project still faces many problems. Funding has arrived slowly, many young trees die in the first year, and some countries have made much more progress than others. Even so, supporters believe that it shows how restoring land can also create jobs and reduce poverty.",
+"q": [
+{
+"p": "What is the passage mainly about?",
+"o": [
+"An African project to restore land in the Sahel",
+"How to grow vegetables in a garden",
+"The history of Djibouti",
+"The dangers of the desert for travellers"
+],
+"b": 0,
+"e": "Le texte présente la Grande Muraille verte."
+},
+{
+"p": "What was the original idea of the project?",
+"o": [
+"To dig wells across Africa",
+"To plant a continuous line of trees",
+"To move people out of the Sahel",
+"To build a stone wall"
+],
+"b": 1,
+"e": "« plant a continuous line of trees »."
+},
+{
+"p": "How has the project changed?",
+"o": [
+"It now supports many kinds of useful land",
+"It now plants only one species",
+"It has moved to Europe",
+"It has stopped planting trees"
+],
+"b": 0,
+"e": "« a mosaic of farms, gardens, pastures and forests »."
+},
+{
+"p": "Why are acacia trees chosen in Senegal?",
+"o": [
+"They are easy to cut",
+"They need a lot of water",
+"They resist drought and produce gum arabic",
+"They grow very tall"
+],
+"b": 2,
+"e": "« resist drought and produce gum arabic »."
+},
+{
+"p": "Which problem does the passage mention?",
+"o": [
+"Farmers refuse to help",
+"The trees grow too fast",
+"There are too many workers",
+"Many young trees die in the first year"
+],
+"b": 3,
+"e": "« many young trees die in the first year »."
+},
+{
+"p": "Which title is best?",
+"o": [
+"Building Houses in the Sahel",
+"The Longest Road in Africa",
+"Why Deserts Are Beautiful",
+"From a Wall of Trees to a Mosaic of Life"
+],
+"b": 3,
+"e": "Du mur d'arbres à une mosaïque de terres utiles."
+}
+]
+},
+{
+"titre": "Music and the brain",
+"texte": "Why does music move us so deeply? Scientists have discovered that listening to music activates many parts of the brain at the same time. Areas that process sound work together with areas linked to memory, emotion and movement. This may explain why a song can bring back a clear memory or make us want to dance. When we hear music we love, the brain releases dopamine, a chemical connected with pleasure. Interestingly, the release often begins a few seconds before our favourite part of a song, as the brain predicts what is coming. Music can also help in medicine. Some patients who have trouble speaking after a stroke can still sing words, and therapists use melody to help them speak again. Doctors also use calm music to reduce stress before operations. Still, researchers warn that music is not a magic cure, and its effects differ greatly from one person to another.",
+"q": [
+{
+"p": "What is the main idea of the passage?",
+"o": [
+"Only musicians enjoy music",
+"Dancing is good for the heart",
+"Music is a magic cure",
+"Music affects many parts of the brain and can help in medicine"
+],
+"b": 3,
+"e": "Effets de la musique sur le cerveau et usages en médecine."
+},
+{
+"p": "Why can a song bring back a memory?",
+"o": [
+"Sound areas work with memory areas",
+"People sing when they are young",
+"Memories are stored in the ears",
+"Songs are very long"
+],
+"b": 0,
+"e": "Les zones du son travaillent avec la mémoire."
+},
+{
+"p": "When does the brain often release dopamine?",
+"o": [
+"Only after the song ends",
+"During sleep",
+"When the music is very loud",
+"A few seconds before the favourite part"
+],
+"b": 3,
+"e": "« a few seconds before our favourite part »."
+},
+{
+"p": "How can music help some stroke patients?",
+"o": [
+"It makes them sleep",
+"They can sing words and relearn speaking",
+"It cures the stroke completely",
+"It replaces medicine"
+],
+"b": 1,
+"e": "Ils peuvent chanter des mots, et la mélodie aide à reparler."
+},
+{
+"p": "What warning do researchers give?",
+"o": [
+"Singing is dangerous",
+"Calm music causes stress",
+"Music damages the brain",
+"Effects differ greatly between people"
+],
+"b": 3,
+"e": "« its effects differ greatly from one person to another »."
+},
+{
+"p": "Which title is best?",
+"o": [
+"The Most Popular Songs",
+"How to Become a Singer",
+"A History of Hospitals",
+"Your Brain on Music"
+],
+"b": 3,
+"e": "Le cerveau et la musique."
+}
+]
+}
+],
+"il": [
+{
+"t": "Hi, are you Moussa? I'm Claire, your new flatmate.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"I met my flatmate last year.",
+"Yes, nice to meet you, Claire. Come in!",
+"No, I'm a student at the university."
+],
+"b": 1,
+"e": "On se présente et on accueille."
+}
+]
+},
+{
+"t": "Thanks. The flat is bigger than I expected.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"I expected a bigger salary.",
+"Thanks, the flat is mine.",
+"Yes, and your room has a big window."
+],
+"b": 2,
+"e": "On continue la conversation sur l'appartement."
+}
+]
+},
+{
+"t": "Great. How do you usually share the cleaning?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"We take turns every week. There's a list on the fridge.",
+"I clean my shoes on Sundays.",
+"The fridge is very cold."
+],
+"b": 0,
+"e": "On explique l'organisation du ménage."
+}
+]
+},
+{
+"t": "That sounds fair. And what about shopping for food?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"The food was delicious.",
+"I share my phone number.",
+"Everyone buys their own food, but we share oil and rice."
+],
+"b": 2,
+"e": "On répond sur les courses."
+}
+]
+},
+{
+"t": "OK. Is the internet included in the rent?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"The rent is in the bank.",
+"Internet is very useful.",
+"Yes, the password is on the router."
+],
+"b": 2,
+"e": "On répond sur internet."
+}
+]
+},
+{
+"t": "Perfect. Are there any house rules I should know about?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Rules are important in football.",
+"I know a good house.",
+"Just no loud music after eleven, please."
+],
+"b": 2,
+"e": "On donne une règle."
+}
+]
+},
+{
+"t": "No problem. I usually go to bed early anyway.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Early birds are beautiful.",
+"I'll go to bed now.",
+"Great, I think we'll get along well."
+],
+"b": 2,
+"e": "On conclut positivement."
+}
+]
+},
+{
+"t": "Me too. Can you show me how the water heater works?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Sure, follow me to the bathroom.",
+"Water is hot in summer.",
+"I work at a hotel."
+],
+"b": 0,
+"e": "On accepte d'aider."
+}
+]
+},
+{
+"t": "Good afternoon, customer service. How can I help?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Hello, I'm a customer too.",
+"Good afternoon, the weather is fine.",
+"Hello, I ordered a phone online, but it hasn't arrived."
+],
+"b": 2,
+"e": "On explique le problème."
+}
+]
+},
+{
+"t": "I'm sorry to hear that. Do you have your order number?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Yes, it's 4587.",
+"I ordered a red one.",
+"My number is not on the list."
+],
+"b": 0,
+"e": "On donne le numéro de commande."
+}
+]
+},
+{
+"t": "Thank you. It seems the package was sent to an old address.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Oh no. I moved last month.",
+"The package was very heavy.",
+"I like old addresses."
+],
+"b": 0,
+"e": "On réagit et on explique."
+}
+]
+},
+{
+"t": "Could you confirm your new address, please?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"It's 12 Rue Carnot, in Thiès.",
+"My new address is very nice.",
+"I confirmed it on Monday."
+],
+"b": 0,
+"e": "On donne l'adresse."
+}
+]
+},
+{
+"t": "Thank you. We'll send a new package tomorrow.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"How long will the delivery take?",
+"I'll send you a postcard.",
+"Tomorrow is Friday."
+],
+"b": 0,
+"e": "On pose une question sur le délai."
+}
+]
+},
+{
+"t": "Usually three to five working days.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Five days is a week.",
+"I work three days a week.",
+"That's fine. Will I get a tracking number?"
+],
+"b": 2,
+"e": "On demande le suivi."
+}
+]
+},
+{
+"t": "Yes, we'll send it by email this evening.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Great. And what happens to the first package?",
+"Email is faster than post.",
+"This evening I'm busy."
+],
+"b": 0,
+"e": "On pose une question utile."
+}
+]
+},
+{
+"t": "It will come back to us, so you don't need to do anything.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"I'll do nothing all day.",
+"It came back from holiday.",
+"Thank you for your help."
+],
+"b": 2,
+"e": "On remercie."
+}
+]
+}
+],
+"wph": [
+{
+"scene": "👨🏿‍🌾🌾☀️",
+"s": "Write one or two sentences that describe the picture. (A farmer works in a field under the sun.)",
+"min": 12,
+"tps": 2
+},
+{
+"scene": "📚👧🏾💡",
+"s": "Write one or two sentences that describe the picture. (A girl reads books at night under a lamp.)",
+"min": 12,
+"tps": 2
+},
+{
+"scene": "🚕🏙️🌧️",
+"s": "Write one or two sentences that describe the picture. (A taxi drives in the city in the rain.)",
+"min": 12,
+"tps": 2
+}
+],
+"iw": [
+{
+"s": "Some people prefer to live in a big city, while others prefer a small town. Which do you prefer? Explain your reasons with examples.",
+"min": 60,
+"tps": 5,
+"kw": "/city|town|prefer|because/i"
+},
+{
+"s": "What is the best way to learn a new language? Describe your method and explain why it works for you.",
+"min": 60,
+"tps": 5,
+"kw": "/language|learn|practice|practise|speak/i"
+}
+],
+"sum": [
+{
+"s": "Write a short summary of the conversation between the new flatmates: who they are and what rules they talked about.",
+"min": 30,
+"tps": 2,
+"kw": "/flat|clean|rule|music|share/i"
+},
+{
+"s": "Write a short summary of the call to customer service: what the problem was and how it will be solved.",
+"min": 30,
+"tps": 2,
+"kw": "/phone|address|package|delivery|order/i"
+}
+]
+}

@@ -1,0 +1,501 @@
+{
+"rac": [
+{
+"titre": "A new bridge",
+"texte": "Last year, the city opened a new [[bridge]] across the river. Before, people had to [[wait]] a long time for the ferry, especially in the [[morning]]. Now the trip takes only ten [[minutes]]. Shop owners on both sides say that [[business]] has improved, because more [[customers]] can reach them easily."
+},
+{
+"titre": "Learning to swim",
+"texte": "Many adults never [[learned]] to swim when they were children. Some feel [[embarrassed]] to take lessons, but swimming is a useful [[skill]] that can save lives. Most pools offer [[classes]] for beginners of all [[ages]], and teachers are usually very [[patient]]."
+},
+{
+"titre": "Morning routine",
+"texte": "My grandmother [[wakes]] up every day before the sun rises. She [[prepares]] tea with mint and listens to the [[radio]] while the house is still quiet. She says these calm [[moments]] help her start the day in a good [[mood]]."
+},
+{
+"titre": "Football in the street",
+"texte": "In many neighbourhoods, children play football in the [[street]] after school. They use stones to [[mark]] the goals and sometimes play with a ball made of old [[plastic]] bags. Some of the best [[professional]] players started their [[careers]] in exactly this way."
+}
+],
+"sel": [
+{
+"reel": [
+"shelter",
+"eager",
+"whisper",
+"border"
+],
+"faux": [
+"frandle",
+"pluster",
+"wenkish",
+"stromble"
+]
+},
+{
+"reel": [
+"ancient",
+"trust",
+"village",
+"pattern"
+],
+"faux": [
+"glimber",
+"trosket",
+"nadrow",
+"phendle"
+]
+}
+],
+"fib": [
+{
+"titre": "Phrases à compléter",
+"texte": "I have [[never]] been to Canada. She arrived late [[because]] of the traffic. We need to buy [[some]] bread for dinner. The film was [[so]] funny that we laughed all the time. He is good [[at]] mathematics. If I [[had]] more time, I would learn the guitar. They have lived in Thiès [[for]] five years."
+}
+],
+"dict": [
+"The bus to Dakar leaves every hour.",
+"Please turn off your phone during the exam.",
+"My sister works at a hospital near the market.",
+"We should arrive at the airport two hours early.",
+"The weather will be hot and dry this weekend.",
+"Could you send me the document before Friday?",
+"Most students prefer to study in the library."
+],
+"ir": [
+{
+"titre": "The story of tea",
+"texte": "Tea is the most popular drink in the world after water, but for a long time it was known only in China. According to an old legend, an emperor discovered tea when a few leaves fell into his cup of hot water. Whether or not this story is true, people in China were drinking tea more than two thousand years ago. At first, tea was used mainly as a medicine. Later, it became part of daily life and of special ceremonies. Traders carried tea along the Silk Road, and by the seventeenth century it had reached Europe, where it was very expensive. In North and West Africa, green tea arrived through trade with Europe and became the base of the famous mint tea. In Senegal, preparing attaya is a social activity: friends sit together for a long time while tea is poured from high above the glass to make foam. Today, tea is grown in many countries, including Kenya, which is one of the largest exporters in the world.",
+"q": [
+{
+"p": "What is the passage mainly about?",
+"o": [
+"The history and spread of tea",
+"The life of a Chinese emperor",
+"How to grow tea in Kenya",
+"The price of tea in Europe"
+],
+"b": 0,
+"e": "Le texte suit le thé de la Chine au monde entier."
+},
+{
+"p": "How was tea first used in China?",
+"o": [
+"As a medicine",
+"As a gift for traders",
+"As food for animals",
+"As money"
+],
+"b": 0,
+"e": "« tea was used mainly as a medicine »."
+},
+{
+"p": "Why does the author mention the legend of the emperor?",
+"o": [
+"To prove that tea is very old",
+"To show how people explain the discovery of tea",
+"To describe a tea ceremony",
+"To explain the price of tea"
+],
+"b": 1,
+"e": "C'est une histoire qui raconte la découverte du thé."
+},
+{
+"p": "What makes attaya a social activity?",
+"o": [
+"It is prepared in restaurants",
+"It is drunk only at weddings",
+"Friends spend a long time together preparing it",
+"It is very expensive"
+],
+"b": 2,
+"e": "« friends sit together for a long time »."
+},
+{
+"p": "Which country is described as a large tea exporter?",
+"o": [
+"Kenya",
+"China",
+"Senegal",
+"Morocco"
+],
+"b": 0,
+"e": "« Kenya, which is one of the largest exporters »."
+},
+{
+"p": "Which title is best for the passage?",
+"o": [
+"From Chinese Medicine to a World Favourite",
+"The Dangers of Drinking Tea",
+"How to Become a Tea Trader",
+"Europe's Favourite Breakfast"
+],
+"b": 0,
+"e": "Du remède chinois à la boisson du monde."
+}
+]
+},
+{
+"titre": "Sleeping in the city",
+"texte": "People who live in big cities often sleep less than people in the countryside. Researchers believe there are several reasons. One is light: street lamps, shop signs and screens keep cities bright at night, and bright light tells the brain that it is still daytime. Another reason is noise from traffic and neighbours, which can wake people up even when they do not remember it in the morning. Long journeys to work also reduce the time available for sleep. Lack of sleep is not only tiring; it is linked to poor concentration, more accidents and a higher risk of some illnesses. Some cities are now trying to help. They use softer street lights, create quiet zones near hospitals and plan more homes close to workplaces. Experts also advise people to keep phones away from the bed and to go to bed at the same time every night.",
+"q": [
+{
+"p": "What is the main idea of the passage?",
+"o": [
+"Phones are useful at night",
+"Hospitals are always noisy",
+"Countryside people work more",
+"City life can reduce sleep, but there are solutions"
+],
+"b": 3,
+"e": "Le texte explique pourquoi on dort moins en ville et ce qu'on peut faire."
+},
+{
+"p": "Why does bright light at night affect sleep?",
+"o": [
+"It makes people hungry",
+"It hurts the eyes",
+"It tells the brain that it is still day",
+"It is too expensive"
+],
+"b": 2,
+"e": "« bright light tells the brain that it is still daytime »."
+},
+{
+"p": "What does the author say about noise?",
+"o": [
+"It only affects children",
+"It can wake people even if they do not remember it",
+"It is worse in the countryside",
+"It helps people sleep"
+],
+"b": 1,
+"e": "« can wake people up even when they do not remember it »."
+},
+{
+"p": "Which effect of poor sleep is mentioned?",
+"o": [
+"Lower prices",
+"More accidents",
+"Longer journeys",
+"Better memory"
+],
+"b": 1,
+"e": "« more accidents »."
+},
+{
+"p": "What are some cities doing?",
+"o": [
+"Turning off all lights",
+"Closing hospitals",
+"Using softer street lights",
+"Banning cars"
+],
+"b": 2,
+"e": "« They use softer street lights »."
+},
+{
+"p": "Which title is best?",
+"o": [
+"Life in the Countryside",
+"The History of Street Lamps",
+"How to Choose a Bed",
+"Why City Dwellers Sleep Less"
+],
+"b": 3,
+"e": "Pourquoi on dort moins en ville."
+}
+]
+}
+],
+"il": [
+{
+"t": "Hello, welcome to the language school. How can I help you?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"The school was very far from here.",
+"I'm fine, and I speak English well.",
+"Hi, I'd like some information about your English classes."
+],
+"b": 2,
+"e": "On dit pourquoi on vient."
+}
+]
+},
+{
+"t": "Sure. Are you a beginner, or have you studied English before?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"The beginner is my brother.",
+"I studied it at school, but I've forgotten a lot.",
+"Yes, I'm a teacher at this school."
+],
+"b": 1,
+"e": "On décrit son niveau."
+}
+]
+},
+{
+"t": "Then you should take our placement test first. It takes about twenty minutes.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Can I take it today?",
+"Twenty students are in my class.",
+"I took a taxi this morning."
+],
+"b": 0,
+"e": "On demande quand faire le test."
+}
+]
+},
+{
+"t": "Yes, the room is free now. After that, we'll choose a group for you.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"The room is very green.",
+"What time are the evening classes?",
+"I chose this shirt yesterday."
+],
+"b": 1,
+"e": "On pose une question utile sur les cours."
+}
+]
+},
+{
+"t": "There are classes from six to eight, Monday to Thursday.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Thursday is a long word.",
+"That's perfect, I finish work at five.",
+"I was eight years old."
+],
+"b": 1,
+"e": "On dit que l'horaire convient."
+}
+]
+},
+{
+"t": "Great. The course costs forty thousand francs for two months.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Two months ago I was in Dakar.",
+"Francs are a type of fruit.",
+"Can I pay in two parts?"
+],
+"b": 2,
+"e": "On pose une question sur le paiement."
+}
+]
+},
+{
+"t": "Yes, half now and half after the first month.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Good. I'll pay the first half after the test.",
+"The first month is January.",
+"I like the second half of films."
+],
+"b": 0,
+"e": "On accepte la proposition."
+}
+]
+},
+{
+"t": "Excellent. Please follow me to the test room.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"The room is not for rent.",
+"Thank you very much.",
+"I'll follow you on social media."
+],
+"b": 1,
+"e": "On remercie."
+}
+]
+},
+{
+"t": "Good morning, Dr. Sow's office. How may I help you?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Good morning. I'm a doctor too.",
+"The office is very nice.",
+"Good morning. I'd like to make an appointment, please."
+],
+"b": 2,
+"e": "On dit pourquoi on appelle."
+}
+]
+},
+{
+"t": "Of course. What's the reason for your visit?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"I visited my aunt last week.",
+"The reason is the doctor.",
+"I've had a bad cough for a week."
+],
+"b": 2,
+"e": "On explique le problème de santé."
+}
+]
+},
+{
+"t": "I see. Do you have a fever?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"I have a new phone.",
+"A little, mostly in the evening.",
+"Yes, the fever is my friend."
+],
+"b": 1,
+"e": "On répond à la question sur la fièvre."
+}
+]
+},
+{
+"t": "The doctor can see you tomorrow at ten or on Thursday at four.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Tomorrow at ten would be better.",
+"I saw the doctor on TV.",
+"Ten and four make fourteen."
+],
+"b": 0,
+"e": "On choisit une heure."
+}
+]
+},
+{
+"t": "Fine. Could you give me your full name, please?",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"I gave it to the doctor.",
+"Yes, it's Aminata Diallo.",
+"My name is very beautiful."
+],
+"b": 1,
+"e": "On donne son nom."
+}
+]
+},
+{
+"t": "Thank you. Please bring your health card and any medicine you are taking.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"Of course. Should I come a bit early?",
+"My card is red.",
+"I take the bus every day."
+],
+"b": 0,
+"e": "On pose une question utile."
+}
+]
+},
+{
+"t": "Yes, please arrive ten minutes before, to fill in a form.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"No problem, I'll be there at ten to ten.",
+"I filled the bottle with water.",
+"Ten forms are too many."
+],
+"b": 0,
+"e": "On confirme l'heure d'arrivée."
+}
+]
+},
+{
+"t": "Perfect. If your cough gets worse tonight, go to the emergency room.",
+"q": [
+{
+"p": "Choose the best response.",
+"o": [
+"My cough is very old.",
+"The emergency room is a nice room.",
+"Thank you, I will. Goodbye."
+],
+"b": 2,
+"e": "On remercie et on dit au revoir."
+}
+]
+}
+],
+"wph": [
+{
+"scene": "👩🏾‍🍳🍲🔥",
+"s": "Write one or two sentences that describe the picture. (A woman is cooking a big pot of food.)",
+"min": 12,
+"tps": 2
+},
+{
+"scene": "🚲👦🏿🌳",
+"s": "Write one or two sentences that describe the picture. (A boy rides a bicycle in a park.)",
+"min": 12,
+"tps": 2
+},
+{
+"scene": "🐟🛶🌊",
+"s": "Write one or two sentences that describe the picture. (A fishing boat is on the sea with fish.)",
+"min": 12,
+"tps": 2
+}
+],
+"iw": [
+{
+"s": "Some people think that students should wear a uniform at school. Do you agree or disagree? Give reasons and examples.",
+"min": 60,
+"tps": 5,
+"kw": "/uniform|school|students|wear/i"
+},
+{
+"s": "Describe a skill you would like to learn in the future. Why is it important to you, and how will you learn it?",
+"min": 60,
+"tps": 5,
+"kw": "/learn|skill|because|future/i"
+}
+],
+"sum": [
+{
+"s": "Write a short summary of the conversation at the language school: what the person wanted, what they must do first, and how they will pay.",
+"min": 30,
+"tps": 2,
+"kw": "/English|test|class|pay|evening/i"
+},
+{
+"s": "Write a short summary of the phone call to the doctor's office: why the person called, when the appointment is, and what they must bring.",
+"min": 30,
+"tps": 2,
+"kw": "/cough|appointment|ten|tomorrow|card/i"
+}
+]
+}
