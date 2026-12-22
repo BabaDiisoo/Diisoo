@@ -3114,12 +3114,14 @@ try{
   }
   /* 21 déc. 2026 (consignes de Babacar) : le rappel se propose après un temps d'utilisation défini,
      l'avis 5 jours après la première visite, jamais dès la première leçon. */
-  var RAPPEL_APRES_MIN = 30, AVIS_APRES_JOURS = 5;
+  var RAPPEL_APRES_MIN = 30, AVIS_APRES_JOURS = 5, PRENOM_APRES_MIN = 5; /* 22 déc. (Babacar) : le prénom après 5 min, le rappel et l'installation restent à 30 min */
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function premiereVisite() { var d = ls("diisoo_1re_visite"); if (!d) { d = new Date().toISOString().slice(0, 10); ls("diisoo_1re_visite", d); } return d; }
   function joursDepuis(d) { var t = Date.parse(d); return isNaN(t) ? 0 : Math.floor((Date.now() - t) / 864e5); }
   function tempsAjouter() { if (!S || !S.t0 || S.tCompte) return; S.tCompte = 1; var sec = Math.min(1800, Math.max(0, Math.round((Date.now() - S.t0) / 1000))); ls("diisoo_temps_s", String((+ls("diisoo_temps_s") || 0) + sec)); }
   function tempsMin() { return Math.floor((+ls("diisoo_temps_s") || 0) / 60); }
+  function aPrenom() { try { var p = JSON.parse(ls("diisoo_profile") || "{}") || {}; var n = String(p.first_name || "").trim(); return !!n && !/^(ami|friend)$/i.test(n); } catch (e) { return false; } }
+  function prenomMur() { return tempsMin() >= PRENOM_APRES_MIN && !aPrenom() && !ls("diisoo_prenom_propose"); }
   function rappelMur() { var o = null; try { o = JSON.parse(ls("diisoo_obj") || "null"); } catch (e) {} return tempsMin() >= RAPPEL_APRES_MIN && !ls("diisoo_rappel_propose") && !(o && o.heure); }
   function avisMur() { return joursDepuis(premiereVisite()) >= AVIS_APRES_JOURS && !ls("diisoo_avis_1re"); }
   function fin() {
@@ -3521,9 +3523,10 @@ try{
     var rappelFait = false;
     var apresRappel = function () { rappelFait = true; ["dsn-rappel", "dsn-sans-rang"].forEach(function (id) { var x = $(id); if (x) x.style.display = "none"; }); trace("bravo_etape", "prenom"); suite(); };
     var etapeRappel = function () { if (rappelFait || !rappelPossible()) return etapeFin(); var b = $("dsn-inst"), h = $("dsn-rappel"), r = $("dsn-sans-rang"); if (b) b.style.display = "none"; if (h) h.style.display = ""; if (r) r.style.display = "flex"; trace("bravo_etape", "rappel"); try { localStorage.setItem("diisoo_obj_plus", new Date().toISOString().slice(0, 10)); } catch (e) {} /* question deja posee : pas de 2e fois sur l'accueil aujourd'hui */ };
+    var seulPrenom = false;
     var suite2 = function () {
       var nm = $("dsn-nom"); if (nm) nm.style.display = "none";
-      if (!aInstaller) return etapeFin();
+      if (!aInstaller || seulPrenom) return etapeFin();
       var pr = {}; try { pr = JSON.parse(localStorage.getItem("diisoo_profile") || "{}") || {}; } catch (e) {}
       var pnm = String(pr.first_name || "").trim(), tt = $("dsn-inst-t");
       if (tt && pnm && pnm !== "Ami") tt.textContent = pnm + (EN ? ", to find Diisoo again tomorrow" : ", pour retrouver Diisoo demain");
@@ -3570,6 +3573,7 @@ try{
     /* 21 déc. (Babacar) : rappel, prénom et installation seulement après RAPPEL_APRES_MIN minutes d'utilisation, une seule fois ;
        avant ce moment, « Bravo » puis tout de suite « Continuer » (une seule touche). */
     if (rappelMur()) { ls("diisoo_rappel_propose", new Date().toISOString().slice(0, 10)); trace("rappel_propose", String(tempsMin())); if (rappelPossible()) etapeRappel(); else { trace("bravo_etape", "prenom"); suite(); } }
+    else if (prenomMur()) { ls("diisoo_prenom_propose", new Date().toISOString().slice(0, 10)); seulPrenom = true; trace("bravo_etape", "prenom5"); suite(); }
     else { /* 22 déc. : « Continuer » reste le grand bouton ; « Garder Diisoo » est un choix en dessous, sans étape en plus (les visites durent 2 min : à 30 min, presque personne ne le voyait) */
       if (aInstaller) trace("bravo_garder_vu", vraiePremiere ? "premiere" : "suite"); etapeFin(); }
     try { if (typeof speak === "function") speak("Bravo", "en-US"); } catch (e) {}
@@ -3583,7 +3587,7 @@ try{
     maj(100);
     tempsAjouter();
     if (S.court) { bilanPremier(n, key); return; }
-    if (rappelMur() || avisMur()) { bilanPremier(n, key, true); return; } /* une fois : après 30 min d'utilisation (rappel) ou 5 jours (avis) */
+    if (rappelMur() || avisMur() || prenomMur()) { bilanPremier(n, key, true); return; } /* une fois : après 30 min d'utilisation (rappel) ou 5 jours (avis) */
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">' + etoiles + '</div><div class="dsn-big">' + pct + ' %</div>' +
       '<div class="dsn-msg">' + phrase + '</div><div class="dsn-fr">' + (S.muet ? n + ' mots écoutés' : S.bons + ' mots répétés') + ' · ' + S.qbons + ' bonnes réponses au quiz</div>' +
       (S.revoir.length ? '<div class="dsn-fr">À revoir : ' + esc(S.revoir.map(function (w) { return w.en; }).join(", ")) + '</div>' : "") + '</div>' +

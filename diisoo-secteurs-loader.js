@@ -278,7 +278,7 @@
   /* Ecran unique des themes (Anglais, Wolof, Business) : fichier autonome. Interrupteur : ?parcours=0 */
   try {
     var pc = document.createElement("script");
-    pc.src = "diisoo-parcours.js?v=20261222a";
+    pc.src = "diisoo-parcours.js?v=20261222b";
     (document.head || document.documentElement).appendChild(pc);
   } catch (e) {}
 

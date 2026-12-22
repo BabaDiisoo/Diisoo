@@ -51,6 +51,7 @@
     ".dp-rev{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 14px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;font-size:14px;font-weight:800}.dp-rev small{color:#A69C86;font-size:12px;font-weight:700}" +
         /* 20 déc. 2026 (Babacar : « pas de bouton de retour dans les pages ») : un vrai « ← Retour » en haut à gauche, comme dans les autres sous-pages */
         ".dp-back{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;z-index:999;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid #2A3454;background:#141A2B;color:#F4EFE6;font-size:15px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.35)}" +
+    ".dp-home{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid #2A3454;background:#141A2B;color:#F4EFE6;font-size:14px;font-weight:700;margin:0 0 2px!important}" +
     ".dp-sous{background:#0B1A12;font-weight:700}" +
     ".dp-plus{width:100%;min-height:44px;border-radius:13px;border:1px solid #3FAE74;background:#10251A;color:#7FD9A8;font-size:13px;font-weight:800}" +
     /* Compteurs « 3 / 18 » des cartes : remplacés par une barre, sans nombre */
@@ -188,6 +189,8 @@
         groupes = [grpBiz];
       }
     }
+    /* 22 déc. 2026 (Babacar : « pas de bouton retour à l'intérieur des menus ») : Anglais, Wolof et Business ont aussi un « ← Retour » vers l'accueil */
+    if (!(k === "business" && grpBiz)) h = '<button type="button" class="dp-home" aria-label="Retour à l\'accueil">' + (document.documentElement.getAttribute("data-lang") === "en" ? "← Back" : "← Retour") + "</button>" + h;
     var serre = ici.length > 10 && k !== "business";
     groupes.forEach(function (g) {
       h += "<h3>" + esc(g) + '</h3><div class="dp-g' + (serre ? " serre" : "") + '">' + ici.filter(function (t) { return t.groupe === g; }).map(function (t) {
@@ -234,6 +237,7 @@
     });
     el.querySelector(".dp-go").onclick = function () { ouvrir(k, suite, true); };
     el.querySelectorAll("[data-rev]").forEach(function (b) { b.onclick = function () { try { $("dii-auj").querySelectorAll("button")[0].click(); } catch (e) {} }; });
+    el.querySelectorAll(".dp-home").forEach(function (b) { b.onclick = function () { if (typeof window.changeScreen === "function") window.changeScreen("screen-dashboard"); }; });
     el.querySelectorAll("[data-grp]").forEach(function (b) {
       b.onclick = function () { grpBiz = b.getAttribute("data-grp"); el.removeAttribute("data-sig"); dessiner(k); };
     });
