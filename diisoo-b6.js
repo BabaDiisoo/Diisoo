@@ -661,7 +661,7 @@ try{
        Business simulation pro : dans Business. Parle et Écoute : dans Anglais. */
     var titre = function (t) { var l = document.createElement("div"); l.className = "xh-l"; l.textContent = t; h.appendChild(l); };
     titre("Examens au Sénégal");
-    var sn = btn("xh-sn xh-big", "🇸🇳", "BFEM et Bac", "Comprendre, s'entraîner, examens blancs", function () { try { window.DiisooExamensSenegal.ouvrir(); } catch (e) {} });
+    var sn = btn("xh-sn xh-big", "🇸🇳", "BFEM, Bac, Concours Général", "Comprendre, s'entraîner, examens blancs", function () { try { window.DiisooExamensSenegal.ouvrir(); } catch (e) {} });
     h.appendChild(sn);
     titre("Examens internationaux");
     var g = document.createElement("div"); g.className = "xh-g";

@@ -1,9 +1,12 @@
-/* pwa-install.js v2 (22 déc. 2026) : « Garder Diisoo », UNE seule fenêtre d'installation, dans l'application, sans changer de page.
+/* pwa-install.js v3 (22 déc. 2026) : plus aucune impasse.
+ * Android : on attend que le téléphone soit prêt (installation en UN toucher) avant de proposer les gestes à la main, qui créaient parfois un simple raccourci.
+ * Applis (TikTok, Google...) et navigateurs sans installation : le bouton, l'autre chemin et le lien à copier sont sur le même écran. Ordinateur : son propre écran.
+ * v2 : « Garder Diisoo », UNE seule fenêtre d'installation, dans l'application, sans changer de page.
  * Mesure du 14 au 21 déc. : 19 personnes sur iPhone ont touché « C'est fait », une seule a ouvert Diisoo depuis son icône.
  * Causes traitées : gestes différents selon l'iPhone et le navigateur (depuis iOS 26, « Partager » est caché derrière ⋯ dans Safari),
  * applis (TikTok, Google...) d'où l'installation est impossible, et « C'est fait » cru sur parole.
  * Chaque téléphone voit seulement SES gestes. L'installation compte quand l'icône est vraiment ouverte (app_ouverte).
- * Essai d'un cas sur ordinateur : ?cas=safari26 (direct, safari, chromeios, appios, appandroid, samsung, android). */
+ * Essai d'un cas sur ordinateur : ?cas=safari26 (direct, safari, chromeios, appios, appandroid, samsung, android, ordinateur). */
 (function () {
   "use strict";
   const UA = navigator.userAgent || "";
@@ -25,6 +28,10 @@
     if (forme) return forme;
     if (/musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(UA) || /GSA\//.test(UA)) return IOS ? "appios" : "appandroid";
     if (invite) return "direct";
+    if (!IOS && !/Android/.test(UA)) return "ordinateur";
+    /* page ouverte à l'intérieur d'une autre appli, ou navigateur Android qui ne sait pas installer : on passe par Chrome ou Safari */
+    if (/; wv\)|OPR\/|Opera|Firefox|MiuiBrowser|UCBrowser|HuaweiBrowser|PHX\/|HiBrowser|DuckDuckGo/i.test(UA) && !IOS) return "appandroid";
+    if (IOS && !/Safari\//.test(UA)) return "appios";
     if (IOS) {
       if (/CriOS|EdgiOS|FxiOS/.test(UA)) return "chromeios";
       /* depuis iOS 26, Safari annonce toujours « iPhone OS 18_x » : la vraie version est dans Version/ */
@@ -40,28 +47,28 @@
     safari: { ou: "bas", l: [[PARTAGE, "Touche <b>Partager</b> en bas de l'écran"], AJOUT, FIN] },
     chromeios: { ou: "haut", l: [[PARTAGE, "Touche <b>Partager</b> en haut, à côté de l'adresse"], AJOUT, FIN] },
     samsung: { ou: "bas", l: [["≡", "Touche <b>≡</b> en bas à droite"], ["＋", "Touche <b>« Ajouter la page à »</b>, puis <b>« Écran d'accueil »</b>"], FIN] },
-    android: { ou: "haut", l: [["⋮", "Touche <b>⋮</b> en haut à droite"], ["📲", "Touche <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>"], ["✓", "Touche <b>« Installer »</b>"]] }
+    android: { ou: "haut", l: [["⋮", "Touche <b>⋮</b> en haut à droite"], ["📲", "Touche <b>« Ajouter à l'écran d'accueil »</b>"], ["✓", "Touche <b>« Installer »</b> (pas « Créer un raccourci »)"]] }
   };
   const CSS =
     "#gd{position:fixed;inset:0;z-index:2147483000;background:rgba(5,8,16,.9);display:flex;align-items:center;justify-content:center;padding:14px;font-family:system-ui,-apple-system,Roboto,sans-serif}" +
-    "#gd.bas{align-items:flex-start;padding-top:calc(20px + env(safe-area-inset-top))}#gd.haut{align-items:flex-end;padding-bottom:calc(20px + env(safe-area-inset-bottom))}" +
+    "#gd.gd-bas{align-items:flex-start;padding-top:calc(20px + env(safe-area-inset-top))}#gd.gd-haut{align-items:flex-end;padding-bottom:calc(20px + env(safe-area-inset-bottom))}" +
     "#gd .bx{width:100%;max-width:420px;max-height:calc(100dvh - 110px);overflow-y:auto;background:#111727;border:1px solid #2A3654;border-radius:22px;padding:18px 16px 12px;color:#F6F1E7;text-align:center}" +
     "#gd .tt{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:12px}#gd .tt img{width:52px;height:52px;border-radius:13px}#gd h3{font-size:20px;font-weight:800;margin:0;line-height:1.2}#gd p{font-size:15px;color:#C9BFA8;margin:3px 0 0;line-height:1.4}" +
     "#gd ol{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}#gd li{display:flex;align-items:center;gap:12px;text-align:left;background:#0B0F1C;border:1px solid #1E2740;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.35}" +
     "#gd li i{flex:none;width:42px;height:42px;border-radius:11px;background:#F6F1E7;color:#141A2B;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;font-weight:900}" +
     "#gd .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border:0;border-radius:18px;background:#25D366;color:#06210F;font:800 18px system-ui,sans-serif;text-decoration:none;box-sizing:border-box}" +
     "#gd .no{width:100%;min-height:46px;margin-top:4px;border:0;background:none;color:#A69C86;font:600 15px system-ui,sans-serif}" +
-    "#gd .fl{position:fixed;left:50%;margin-left:-22px;width:44px;font-size:40px;line-height:1;text-align:center;color:#25D366;font-weight:900;animation:gdf .7s ease-in-out infinite alternate}" +
-    "#gd.bas .fl{bottom:calc(4px + env(safe-area-inset-bottom))}#gd.haut .fl{top:calc(4px + env(safe-area-inset-top));left:auto;right:12px}@keyframes gdf{to{transform:translateY(8px)}}" +
-    "@media (prefers-reduced-motion:reduce){#gd .fl{animation:none}}";
+    "#gd .gd-fl{position:fixed;left:50%;margin-left:-22px;width:44px;font-size:40px;line-height:1;text-align:center;color:#25D366;font-weight:900;animation:gdf .7s ease-in-out infinite alternate}" +
+    "#gd.gd-bas .gd-fl{bottom:calc(4px + env(safe-area-inset-bottom))}#gd.gd-haut .gd-fl{top:calc(4px + env(safe-area-inset-top));left:auto;right:12px}@keyframes gdf{to{transform:translateY(8px)}}" +
+    "@media (prefers-reduced-motion:reduce){#gd .gd-fl{animation:none}}";
   let boite = null, origine = "", vue = "";
   const q = (s) => boite && boite.querySelector(s);
   function fermer(raison) { if (!boite) return; if (raison) suivi("installer_ferme", vue + "|" + raison); boite.remove(); boite = null; vue = ""; }
   function dessiner(cls, titre, sous, corps) {
     if (!document.getElementById("gd-css")) { const st = document.createElement("style"); st.id = "gd-css"; st.textContent = CSS; document.head.appendChild(st); }
     if (!boite) { boite = document.createElement("div"); boite.id = "gd"; boite.setAttribute("role", "dialog"); boite.setAttribute("aria-modal", "true"); boite.setAttribute("aria-label", "Garder Diisoo"); document.body.appendChild(boite); }
-    boite.className = cls || "";
-    boite.innerHTML = '<div class="bx"><div class="tt"><img src="icon-192.png" alt=""><div><h3>' + titre + "</h3><p>" + sous + "</p></div></div>" + corps + "</div>" + (cls ? '<div class="fl" aria-hidden="true">' + (cls === "bas" ? "↓" : "↑") + "</div>" : "");
+    boite.className = cls ? "gd-" + cls : "";
+    boite.innerHTML = '<div class="bx"><div class="tt"><img src="icon-192.png" alt=""><div><h3>' + titre + "</h3><p>" + sous + "</p></div></div>" + corps + "</div>" + (cls ? '<div class="gd-fl" aria-hidden="true">' + (cls === "bas" ? "↓" : "↑") + "</div>" : "");
     const non = q(".no"); if (non && !non.onclick) non.onclick = () => fermer("plus_tard");
   }
   /* voix wolof déjà validées ; les gestes d'iOS 26 et de Chrome n'ont pas encore la leur : pas de bouton plutôt qu'une mauvaise consigne */
@@ -76,29 +83,37 @@
   const NON = '<button type="button" class="no">Plus tard</button>';
   function lienSortie() { let r = ""; try { r = window.DiisooSuivi && DiisooSuivi.anon ? "&r=" + DiisooSuivi.anon() : ""; } catch (e) {} return "diisoo.sn/?garder=1&source=" + (/TikTok|musical_ly|Bytedance/i.test(UA) ? "tiktok" : "appli") + r; }
   function copier(b) {
-    const u = "https://" + lienSortie(), ok = () => { b.textContent = "✅ Copié. Colle-le dans " + (IOS ? "Safari" : "Chrome"); suivi("installer_copier", vue); };
+    const u = "https://" + lienSortie(), ok = () => { b.textContent = "✅ Copié. Colle-le dans " + (IOS ? "Safari" : /Android/.test(UA) ? "Chrome" : "ton téléphone"); suivi("installer_copier", vue); };
     const secours = () => { try { const t = document.createElement("textarea"); t.value = u; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); ok(); } catch (e) { b.textContent = "Écris dans le navigateur : diisoo.sn"; } };
     try { navigator.clipboard.writeText(u).then(ok, secours); } catch (e) { secours(); }
   }
   function sortir(c) {
-    const nav = c === "appios" ? "Safari" : "Chrome";
-    const cible = c === "appios" ? "x-safari-https://" + lienSortie() : "intent://" + lienSortie() + "#Intent;scheme=https;package=com.android.chrome;end";
-    dessiner("", "Garde Diisoo", "D'abord, ouvre Diisoo dans " + nav + ".", '<a class="go" id="gd-sortir">Ouvrir dans ' + nav + "</a>" + NON);
+    const nav = c === "appios" ? "Safari" : "Chrome", lien = lienSortie();
+    const cible = c === "appios" ? "x-safari-https://" + lien : "intent://" + lien + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent("https://" + lien) + ";end";
+    dessiner("haut", "Ouvre Diisoo dans " + nav, "Ici, l'installation est impossible. Dans " + nav + ", elle est facile.", '<a class="go" id="gd-sortir">Ouvrir dans ' + nav + '</a><p style="margin:12px 0 8px"><b style="color:#F6F1E7">Rien ne s\'ouvre ?</b></p><ol><li><i>⋯</i><span>Touche <b>⋯</b> en haut, puis <b>« Ouvrir dans le navigateur »</b></span></li></ol><button type="button" class="go" id="gd-copier" style="background:#1E2740;color:#F6F1E7;min-height:50px;font-size:16px">📋 Copier le lien</button>' + NON);
     q("#gd-sortir").setAttribute("href", cible);
     q("#gd-sortir").onclick = () => {
       suivi("installer_sortir", c);
-      /* si l'appli refuse d'ouvrir le navigateur, la page est encore là : on montre l'autre chemin */
-      setTimeout(() => {
-        if (!boite || vue !== c || document.visibilityState === "hidden") return;
-        suivi("installer_sortir_bloque", c);
-        dessiner("haut", "Ouvre Diisoo dans " + nav, "En 2 gestes, dans cette appli :", '<ol><li><i>⋯</i><span>Touche <b>⋯</b> en haut de l\'écran</span></li><li><i>🧭</i><span>Touche <b>« Ouvrir dans le navigateur »</b></span></li></ol><button type="button" class="go" id="gd-copier">📋 Copier le lien</button>' + NON);
-        q("#gd-copier").onclick = (e) => copier(e.currentTarget);
-      }, 1800);
+      setTimeout(() => { if (boite && vue === c && document.visibilityState !== "hidden") suivi("installer_sortir_bloque", c); }, 1800);
     };
+    q("#gd-copier").onclick = (e) => copier(e.currentTarget);
+  }
+  /* Android : le téléphone autorise l'installation en un toucher après environ 30 secondes sur Diisoo. On attend ce moment au lieu
+     d'envoyer la personne dans les menus. « Faire à la main » reste possible tout de suite. */
+  function attendre(c) {
+    const reste = Math.max(6, 36 - Math.round(performance.now() / 1000));
+    dessiner("", "Ton téléphone se prépare", "Le bouton Installer arrive ici. Reste sur cette page.", '<div style="height:8px;border-radius:99px;background:#1E2740;overflow:hidden;margin:4px 0 14px"><i id="gd-bar" style="display:block;height:100%;width:4%;background:#25D366;border-radius:99px;transition:width ' + reste + 's linear"></i></div><button type="button" class="no" id="gd-main" style="color:#F3A94E">Installer à la main</button>' + NON);
+    const barre = q("#gd-bar"); setTimeout(() => { barre.style.width = "100%"; }, 60);
+    const t = setTimeout(() => { if (boite && q("#gd-bar") === barre) { suivi("installer_attente_finie", c); gestes(c); } }, reste * 1000);
+    q("#gd-main").onclick = () => { clearTimeout(t); suivi("installer_main", c); gestes(c); };
+  }
+  function ordinateur() {
+    dessiner("", "Diisoo est fait pour ton téléphone", "Sur ton téléphone, ouvre Chrome ou Safari et écris :", '<p style="font-size:30px;font-weight:800;color:#F3A94E;margin:6px 0 14px">diisoo.sn</p><button type="button" class="go" id="gd-copier">📋 Copier le lien</button>' + NON);
+    q("#gd-copier").onclick = (e) => copier(e.currentTarget);
   }
   function gestes(c) {
     const g = GESTES[c] || GESTES.android;
-    dessiner(g.ou, "Garde Diisoo", "Comme une application. " + g.l.length + " gestes :", "<ol>" + g.l.map((e) => "<li><i>" + e[0] + "</i><span>" + e[1] + "</span></li>").join("") + '</ol><button type="button" class="go" id="gd-ajoute">J\'ai touché « ' + (c === "android" ? "Installer" : "Ajouter") + " »</button>" + NON);
+    dessiner(g.ou, "Garde Diisoo", "Comme une application. " + g.l.length + " gestes :", "<ol>" + g.l.map((e) => "<li><i>" + e[0] + "</i><span>" + e[1] + "</span></li>").join("") + '</ol>' + (IOS ? "" : '<p style="font-size:13.5px;margin:0 0 10px">En navigation privée, l\'installation est impossible.</p>') + '<button type="button" class="go" id="gd-ajoute">J\'ai touché « ' + (c === "android" ? "Installer" : "Ajouter") + " »</button>" + NON);
     q("#gd-ajoute").onclick = () => verifier(c); son(c);
   }
   /* on ne croit plus « C'est fait » : la personne regarde son écran */
@@ -128,13 +143,15 @@
       dessiner("", "Garde Diisoo", "Gratuit. Une icône sur ton téléphone, comme une application.", '<button type="button" class="go" id="gd-go">📲 Installer Diisoo</button>' + NON);
       q("#gd-go").onclick = () => demander(c); son(c); return;
     }
+    if (c === "ordinateur") return ordinateur();
+    if (c === "android" || c === "samsung") return attendre(c);
     gestes(c);
   }
 
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault(); invite = e; installee = false; ecrire("diisoo_app_installee", null);
     /* le téléphone propose l'installation en un toucher pendant qu'on montre les gestes : le bouton les remplace */
-    if (boite && (vue === "android" || vue === "samsung") && q("ol")) { boite.remove(); boite = null; ouvrir(origine); }
+    if (boite && /^(android|samsung|ordinateur)$/.test(vue) && (q("ol") || q("#gd-bar") || q("#gd-copier"))) { boite.remove(); boite = null; ouvrir(origine); }
   });
   window.addEventListener("appinstalled", () => { installee = true; ecrire("diisoo_app_installee", "1"); suivi("installer_installe", origine); if (boite) reussi(); regler(); });
 

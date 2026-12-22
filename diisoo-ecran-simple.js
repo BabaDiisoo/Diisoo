@@ -113,10 +113,10 @@
     if (a.getAttribute("data-sig") === sig) return;
     a.setAttribute("data-sig", sig);
     var h = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-    var n = Math.min(6, m.length);
+    var n = Math.min(window.innerHeight < 700 ? 3 : 6, m.length);
     a.innerHTML = "<h4>Dans cette leçon</h4><ul>" +
       m.slice(0, n).map(function (x) { return "<li><b>" + h(x[0]) + "</b><span>" + h(x[1]) + "</span></li>"; }).join("") + "</ul>" +
-      '<div class="es-tous">' + (m.length > n ? "Voir les " + m.length + " mots un par un ›" : "Voir les mots un par un ›") + "</div>";
+      '<div class="es-tous">' + "Voir les mots un par un ›" + "</div>";
   }
   function ouvrir(sc, p) {
     fermer();

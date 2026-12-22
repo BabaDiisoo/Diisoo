@@ -1,4 +1,5 @@
-/* diisoo-examens-senegal.js v1 : « Examens au Sénégal » (anglais du BFEM et du Bac).
+/* diisoo-examens-senegal.js v2 : « Examens au Sénégal » (anglais du BFEM, du Bac et du Concours Général).
+ * v2 (22 déc. 2026) : Concours Général, banque séparée (diisoo-sn-banque.js), une question à la fois, plus rien à faire défiler.
  * Écran en 4 blocs comme les autres examens : 1 Comprendre, 2 Mon niveau, 3 S'entraîner (Écoute, Lecture, Langue, Écriture, Oral), 4 Me tester.
  * Formats : Bac d'après les sujets officiels de l'Office du Bac (LV1 2026, LV2 2025) ; BFEM d'après d'anciens sujets (2003, 2004), à confirmer.
  * Textes et exercices écrits par Diisoo (aucun sujet officiel recopié).
@@ -2081,32 +2082,39 @@
     return false;
   }
 
-  /* ---------------- Interface ---------------- */
+  /* ---------------- Interface (v2, 22 déc. 2026) ----------------
+     Une seule chose à l'écran, rien à faire défiler : on choisit son examen (BFEM, Bac, Concours Général), puis 4 étapes ;
+     les exercices et les examens blancs montrent une question à la fois, le texte s'ouvre par paragraphe. */
   var CSS =
-    "#sn-ov{position:fixed;inset:0;z-index:99999;background:#0B0F1C;color:#F6F1E7;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(14px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));font-family:inherit}" +
-    "#sn-ov .sn-pro{display:block;width:100%;text-align:left;border-color:#C99CEA;color:#F6F1E7}#sn-ov .sn-pro p{margin:4px 0 0}" +
-    "#sn-ov .sn-w{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}" +
-    "#sn-ov h2{font-size:20px;font-weight:800;margin:0}#sn-ov h3{font-size:15px;font-weight:800;margin:6px 0 0;color:#F0906B}" +
+    "#sn-ov{position:fixed;inset:0;z-index:99999;background:#0B0F1C;color:#F6F1E7;overflow:hidden;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));font-family:inherit}" +
+    "#sn-ov .sn-w{max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}" +
+    "#sn-ov h2{font-size:19px;font-weight:800;margin:0;line-height:1.2}#sn-ov h3{font-size:14px;font-weight:800;margin:2px 0 0;color:#F0906B}" +
     "#sn-ov p{margin:0;font-size:14px;line-height:1.45;color:#C9BFA8}" +
-    "#sn-ov .sn-top{position:sticky;top:0;z-index:3;background:#0B0F1C;padding:4px 0 8px;margin-top:-4px;display:flex;align-items:center;justify-content:space-between;gap:8px}" +
-    "#sn-ov button{font:inherit;color:inherit;text-align:left;border-radius:16px;border:1px solid #1E2740;background:#141A2B;padding:12px 14px;min-height:48px}" +
-    "#sn-ov button:active{border-color:#E1693F}" +
-    "#sn-ov .sn-x{min-height:44px;padding:8px 14px;text-align:center;white-space:nowrap;flex-shrink:0}" +
-    "#sn-ov .sn-p{background:linear-gradient(135deg,#C2542D,#E1693F);border:0;font-weight:800;text-align:center}" +
-    "#sn-ov .sn-n{font-weight:800;font-size:15px}#sn-ov .sn-s{font-size:12.5px;color:#A69C86;font-weight:500;margin-top:2px}" +
-    "#sn-ov .sn-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
-    "#sn-ov .sn-box{background:#141A2B;border:1px solid #1E2740;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}" +
-    "#sn-ov .sn-txt{background:#10251A;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.55;color:#E4DCC9}" +
-    "#sn-ov .sn-txt p{color:#E4DCC9;margin:0 0 8px}#sn-ov .sn-txt p:last-child{margin:0}" +
-    "#sn-ov .sn-o{display:flex;flex-wrap:wrap;gap:6px}#sn-ov .sn-o button{min-height:42px;padding:8px 12px;border-radius:12px}" +
-    "#sn-ov .sn-ok{border-color:#3FAE74!important;background:rgba(63,174,116,.15)!important}" +
-    "#sn-ov .sn-ko{border-color:#E1693F!important;background:rgba(225,105,63,.15)!important}" +
-    "#sn-ov input,#sn-ov textarea{font:inherit;color:#F6F1E7;background:#0E1424;border:1px solid #2A3454;border-radius:12px;padding:10px 12px;width:100%;box-sizing:border-box}" +
-    "#sn-ov .sn-note{font-size:12px;color:#8C8064;line-height:1.4}" +
-    "#sn-ov .sn-why{font-size:13px;color:#A69C86}" +
-    "#sn-ov .sn-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#2A3454;color:#F0906B}" +
-    "#sn-ov .sn-row{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid #1E2740;padding:6px 0}" +
-    "#sn-ov .sn-big{font-size:28px;font-weight:800;text-align:center}" +
+    "#sn-ov .sn-top{flex:none;display:flex;align-items:center;gap:10px}#sn-ov .sn-top h2{flex:1;min-width:0}" +
+    "#sn-ov button{font:inherit;color:inherit;text-align:left;border-radius:16px;border:1px solid #1E2740;background:#141A2B;padding:10px 14px;min-height:48px}" +
+    "#sn-ov button:active{border-color:#E1693F}#sn-ov button:disabled{opacity:.35}" +
+    "#sn-ov .sn-x{min-height:44px;padding:8px 14px;text-align:center;white-space:nowrap;flex-shrink:0;font-size:14px;font-weight:700}" +
+    "#sn-ov .sn-p{background:linear-gradient(135deg,#F3A94E,#E1693F);color:#1A0F06;border:0;font-weight:800;text-align:center}#sn-ov .sn-p .sn-s{color:#4A2410}" +
+    "#sn-ov .sn-pro{display:block;width:100%;border-color:#C99CEA;color:#F6F1E7}#sn-ov .sn-pro p{margin:4px 0 0}" +
+    "#sn-ov .sn-n{font-weight:800;font-size:15px;line-height:1.25}#sn-ov .sn-s{font-size:12.5px;color:#A69C86;font-weight:500;margin-top:2px;line-height:1.3}" +
+    "#sn-ov .sn-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sn-ov .sn-g button{min-height:64px}" +
+    "#sn-ov .sn-seg{flex:none;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px}#sn-ov .sn-seg button{min-height:46px;padding:4px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.15;color:#C9BFA8}" +
+    "#sn-ov .sn-seg button[aria-pressed=true]{background:#F6F1E7;color:#0B0F1C;border-color:#F6F1E7}" +
+    "#sn-ov .sn-m{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:9px;justify-content:center}#sn-ov .sn-m.haut{justify-content:flex-start}" +
+    /* la zone de contenu : défilement possible seulement si la police du téléphone est très agrandie */
+    "#sn-ov .sn-c{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}#sn-ov .sn-c>.sn-page{margin:auto 0;display:flex;flex-direction:column;gap:9px}" +
+    "#sn-ov .sn-nav{flex:none;display:grid;grid-template-columns:1fr 1.6fr;gap:8px}#sn-ov .sn-nav button{min-height:52px;text-align:center;font-weight:800}" +
+    "#sn-ov .sn-bar{flex:none;height:5px;border-radius:99px;background:#1E2740;overflow:hidden}#sn-ov .sn-bar i{display:block;height:100%;background:#F3A94E;border-radius:99px;transition:width .25s}" +
+    "#sn-ov .sn-box{background:#141A2B;border:1px solid #1E2740;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:9px}" +
+    "#sn-ov .sn-txt{background:#10251A;border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.55;color:#E4DCC9}#sn-ov .sn-txt p{font-size:inherit;line-height:inherit;color:#E4DCC9}" +
+    "#sn-ov .sn-o{display:flex;flex-direction:column;gap:7px}#sn-ov .sn-o button{min-height:46px;padding:8px 14px;border-radius:13px;font-size:15px}" +
+    "#sn-ov .sn-ok{border-color:#3FAE74!important;background:rgba(63,174,116,.18)!important}#sn-ov .sn-ko{border-color:#E1693F!important;background:rgba(225,105,63,.18)!important}" +
+    "#sn-ov input,#sn-ov textarea{font:inherit;font-size:16px;color:#F6F1E7;background:#0E1424;border:1px solid #2A3454;border-radius:12px;padding:10px 12px;width:100%;box-sizing:border-box;resize:none}" +
+    "#sn-ov .sn-note{font-size:12px;color:#8C8064;line-height:1.4}#sn-ov .sn-why{font-size:13.5px;color:#C9BFA8;line-height:1.4}#sn-ov .sn-why:empty{display:none}" +
+    "#sn-ov .sn-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;padding:2px 8px;border-radius:99px;background:#2A3454;color:#F0906B}" +
+    "#sn-ov .sn-row{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px solid #1E2740;padding:7px 0}#sn-ov .sn-row:last-child{border:0}#sn-ov .sn-row b{text-align:right}" +
+    "#sn-ov .sn-big{font-size:34px;font-weight:800;text-align:center}#sn-ov .sn-lire{min-height:44px;align-self:flex-start;border-color:#2F7D55;color:#7FD9A8;font-weight:700;font-size:14px;padding:8px 14px}" +
+    "@media (max-height:699px){#sn-ov .sn-w,#sn-ov .sn-m{gap:7px}#sn-ov .sn-txt{font-size:14.5px;line-height:1.45;padding:10px 12px}#sn-ov .sn-o button{min-height:42px;padding:6px 12px;font-size:14.5px}#sn-ov .sn-box{gap:7px;padding:10px 12px}#sn-ov .sn-g button{min-height:56px;padding:8px 12px}}" +
     ".xh-sn{border-color:#3FAE74!important;width:100%}";
 
   var ov = null, w = null, pile = [];
@@ -2114,73 +2122,138 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function norm(s) { return String(s || "").toLowerCase().replace(/[’']/g, "'").replace(/[.,!?;:“”"«»]/g, " ").replace(/\s+/g, " ").trim(); }
   function lire(t) { try { if (typeof speak === "function") return speak(t, "en-GB", 0.85); } catch (e) {} try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = 0.85; speechSynthesis.speak(u); } catch (e) {} }
+  function suivi(n, d) { try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", n, d || ""); } catch (e) {} }
 
+  /* ---------------- L'examen choisi ---------------- */
+  var LSE = "diisoo_sn_exam", EXAMENS = { bfem: { nom: "BFEM", n: "B" }, bac: { nom: "Bac", n: "T" }, cg: { nom: "Concours Général", n: "C" } };
+  function examen() { try { var e = localStorage.getItem(LSE); return EXAMENS[e] ? e : "bac"; } catch (e) { return "bac"; } }
+  function pour(x) { var n = x.n || x.niv; if (!n) return examen() !== "cg"; if (n === "Bac") n = "T"; if (n === "BFEM") n = "B"; return n.indexOf(EXAMENS[examen()].n) >= 0; }
+
+  /* ---------------- La banque : ajoutée une seule fois, au premier passage ---------------- */
+  var LECTURES = [{ niv: "T", titre: TEXTE_PRATIQUE.titre, p: TEXTE_PRATIQUE.p, items: TEXTE_PRATIQUE.items }], BFEM_PLUS = [], CG = [], banqueOk = false, banqueP = null;
+  function charger() {
+    if (banqueOk) return Promise.resolve();
+    if (banqueP) return banqueP;
+    banqueP = new Promise(function (fin) {
+      function ranger() {
+        var B = window.DIISOO_SN_BANQUE; if (!B || banqueOk) return fin();
+        banqueOk = true;
+        LANGUE = LANGUE.map(function (x) { return x.cat === "Pronoms relatifs" ? Object.assign({}, x, { cat: "Pronoms et relatifs" }) : x; }).concat(B.langue);
+        ECOUTE = ECOUTE.concat(B.ecoute); ORAL = ORAL.map(function (x) { return Object.assign({ n: "B" }, x); }).concat(B.oral);
+        LECTURES = LECTURES.concat(B.lecture);
+        B.sujets.forEach(function (s) { ECRITURE.sujets.push({ n: s.n, x: s.x }); });
+        for (var k in B.blancs) { BLANCS[k] = B.blancs[k]; (B.blancs[k].niv === "C" ? CG : BFEM_PLUS).push(k); }
+        fin();
+      }
+      if (window.DIISOO_SN_BANQUE) return ranger();
+      var s = document.createElement("script"); s.src = "diisoo-sn-banque.js?v=1"; s.onload = ranger; s.onerror = function () { banqueP = null; fin(); }; document.head.appendChild(s);
+    });
+    return banqueP;
+  }
+
+  /* ---------------- Écrans ---------------- */
   function ouvrirEcran() {
     if (!document.getElementById("sn-css")) { var st = el("style"); st.id = "sn-css"; st.textContent = CSS; document.head.appendChild(st); }
-    if (!ov) { ov = el("div"); ov.id = "sn-ov"; w = el("div", "sn-w"); ov.appendChild(w); document.body.appendChild(ov); }
+    if (!ov) { ov = el("div"); ov.id = "sn-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Examens au Sénégal"); w = el("div", "sn-w"); ov.appendChild(w); document.body.appendChild(ov); }
     ov.style.display = "block"; document.documentElement.style.overflow = "hidden";
   }
   function fermer() { if (ov) ov.style.display = "none"; document.documentElement.style.overflow = ""; pile = []; try { speechSynthesis.cancel(); } catch (e) {} }
-  function ecran(titre, sous, fn) {
-    pile.push(fn); w.innerHTML = ""; ov.scrollTop = 0;
-    var top = el("div", "sn-top"), h = el("h2", null, esc(titre));
-    var r = el("button", "sn-x", "← Retour"); r.type = "button";
+  /* un écran = le titre, « Retour », puis une zone de contenu (m) */
+  function ecran(titre, sous, fn, haut) {
+    pile.push(fn); w.innerHTML = "";
+    var top = el("div", "sn-top"), r = el("button", "sn-x", "← Retour"); r.type = "button";
     r.onclick = function () { pile.pop(); var prec = pile.pop(); if (prec) prec(); else fermer(); };
-    top.appendChild(h); top.appendChild(r); w.appendChild(top);
-    if (sous) w.appendChild(el("p", null, esc(sous)));
+    top.appendChild(r); top.appendChild(el("h2", null, esc(titre))); w.appendChild(top);
+    var m = el("div", "sn-m" + (haut ? " haut" : "")); w.appendChild(m);
+    if (sous) m.appendChild(el("p", null, esc(sous)));
+    return m;
   }
   function bouton(parent, nom, sous, fn, cls) {
     var b = el("button", cls || "", '<div class="sn-n">' + nom + "</div>" + (sous ? '<div class="sn-s">' + esc(sous) + "</div>" : "")); b.type = "button"; b.onclick = fn; parent.appendChild(b); return b;
   }
+  /* des pages qu'on tourne avec « Suivant » : P = [{ dom, texte (n° de paragraphe) }], fin = ce que fait le dernier bouton */
+  function pages(titre, P, fn, fin, libFin) {
+    var m = ecran(titre, null, fn), i = 0;
+    var bar = el("div", "sn-bar", "<i></i>"), c = el("div", "sn-c"), nav = el("div", "sn-nav"), av = el("button", null, "Précédent"), ap = el("button", "sn-p", "Suivant");
+    av.type = ap.type = "button"; nav.appendChild(av); nav.appendChild(ap);
+    m.replaceWith(bar); w.appendChild(c); w.appendChild(nav);
+    function voir(n) {
+      i = n; c.innerHTML = ""; c.scrollTop = 0; var p = P[i]; if (typeof p.dom === "function") p.dom = p.dom();
+      p.dom.classList.add("sn-page"); c.appendChild(p.dom); if (p.vu) p.vu();
+      bar.firstChild.style.width = Math.round((i + 1) / P.length * 100) + "%";
+      av.disabled = i === 0; ap.textContent = i < P.length - 1 ? "Suivant" : (libFin || "Terminer");
+    }
+    av.onclick = function () { if (i) voir(i - 1); };
+    ap.onclick = function () { if (i < P.length - 1) voir(i + 1); else if (fin) fin(); else w.querySelector(".sn-x").click(); };
+    voir(0);
+    return { aller: voir };
+  }
 
   function accueil() {
-    ecran("Examens au Sénégal", "Anglais du BFEM et du Bac : comprendre, se tester, s'entraîner.", accueil);
-    var n = fautes().length;
-    bouton(w, "1. Comprendre", "Format des épreuves et méthode", comprendre);
-    bouton(w, "2. Mon niveau", "Test de 10 questions", function () { quiz("Mon niveau", NIVEAU, true); });
-    bouton(w, "3. S'entraîner", "Écoute, lecture, langue, écriture, oral", entrainer);
-    bouton(w, "4. Me tester", "Examens blancs BFEM et Bac (2024 à 2026)" + (n ? " · " + n + " faute(s) à revoir" : ""), tester, "sn-p");
-    w.appendChild(el("p", "sn-note", "Textes et exercices écrits par Diisoo pour s'entraîner. Ce ne sont pas des sujets officiels."));
+    var ex = examen(), m = ecran("Examens au Sénégal", null, accueil), seg = el("div", "sn-seg");
+    Object.keys(EXAMENS).forEach(function (k) {
+      var b = el("button", null, esc(EXAMENS[k].nom)); b.type = "button"; b.setAttribute("aria-pressed", k === ex ? "true" : "false");
+      b.onclick = function () { try { localStorage.setItem(LSE, k); } catch (e) {} suivi("sn_examen", k); pile.pop(); accueil(); };
+      seg.appendChild(b);
+    });
+    w.insertBefore(seg, m);
+    bouton(m, "1. Comprendre l'épreuve", ex === "cg" ? "Qui peut se présenter, durée, parties" : "Durée, points, types d'exercices, méthode", comprendre);
+    bouton(m, "2. Mon niveau", "Un petit test pour savoir par où commencer", function () { serie("Mon niveau", NIVEAU, "niveau"); });
+    bouton(m, "3. S'entraîner", ex === "cg" ? "Écoute, lecture, langue, traduction, écriture" : "Écoute, lecture, langue, écriture, oral", entrainer);
+    bouton(m, "4. Examens blancs", "Comme le jour de l'épreuve, noté sur 20", tester, "sn-p");
+    if (fautes().length) bouton(m, "🔁 Mes fautes", "Revoir les questions ratées", mesFautes);
+    m.appendChild(el("p", "sn-note", "Textes et exercices écrits par Diisoo. Ce ne sont pas des sujets officiels."));
   }
 
+  FORMATS.cg = {
+    titre: "Concours Général : anglais",
+    source: "D'après des épreuves des sessions 2005 et 2010 et les conditions publiées en ligne. Les règles peuvent changer : demande à ton professeur ou à l'Office du Bac.",
+    lignes: [["Pour qui", "les meilleurs élèves de Première"], ["Inscription", "proposée par ton professeur"], ["Moyenne", "au moins 14/20 en anglais au 1er semestre"], ["Âge", "21 ans au plus au 1er janvier"], ["Durée", "5 heures (session 2010)"]],
+    parties: [
+      { nom: "I. Reading comprehension", ex: ["Un long texte, plus difficile qu'au Bac.", "Vocabulaire du texte, sens d'une expression, idées, questions où tu expliques avec tes mots."] },
+      { nom: "II. Linguistic and communicative competence (4 points en 2005)", ex: ["Associer une phrase, sa réponse et la notion exprimée (conseil, regret, reproche...).", "Remettre des mots en ordre, transformer une phrase, former des mots."] },
+      { nom: "III. Writing (6 points en 2005)", ex: ["En 2005, il fallait faire les deux rédactions.", "Un texte court et vivant (interview, dialogue, lettre), puis une réflexion avec des arguments."] }
+    ]
+  };
+  var METHODE_CG = [
+    ["Lis en anglais tous les jours", "Un article ou une page de roman. Note les expressions, pas les mots seuls."],
+    ["Explique avec tes mots", "Au Concours, recopier ne suffit pas. Dis l'idée autrement, puis prouve-la avec le texte."],
+    ["Soigne ton style", "Varie tes phrases : although, not only... but also, had I known..."],
+    ["Prends position", "Dans la réflexion, le jury attend tes idées, tes exemples du Sénégal et une conclusion nette."],
+    ["Partage ton temps", "Lecture et langue d'abord, puis au moins la moitié du temps pour écrire et relire."]
+  ];
+
   function comprendre() {
-    ecran("Comprendre", null, comprendre);
-    bouton(w, "🎓 Le Bac", "3 h · Lecture 8 · Langue 6 · Écriture 6", function () { format("bac"); });
-    bouton(w, "📘 Le BFEM", "2 h · Compréhension 8 · Langue 6 · Écriture 6", function () { format("bfem"); });
-    bouton(w, "🧭 La méthode", "6 conseils pour gagner des points", methode);
-  }
-  function format(cle) {
-    var F = FORMATS[cle];
-    ecran(F.titre, null, function () { format(cle); });
-    var b = el("div", "sn-box");
-    F.lignes.forEach(function (l) { b.appendChild(el("div", "sn-row", "<span>" + esc(l[0]) + "</span><b>" + esc(l[1]) + "</b>")); });
-    w.appendChild(b);
+    var F = FORMATS[examen()], P = [], b = el("div", null, "<h3>L'épreuve en bref</h3>"), t = el("div", "sn-box");
+    F.lignes.forEach(function (l) { t.appendChild(el("div", "sn-row", "<span>" + esc(l[0]) + "</span><b>" + esc(l[1]) + "</b>")); });
+    b.appendChild(t); b.appendChild(el("p", "sn-note", esc(F.source))); P.push({ dom: b });
     F.parties.forEach(function (p) {
-      w.appendChild(el("h3", null, esc(p.nom)));
-      p.ex.forEach(function (x) { w.appendChild(el("p", null, "• " + esc(x))); });
+      var d = el("div", null, "<h3>" + esc(p.nom) + "</h3>"), x = el("div", "sn-box");
+      p.ex.forEach(function (e) { x.appendChild(el("p", null, "• " + esc(e))); }); d.appendChild(x); P.push({ dom: d });
     });
-    w.appendChild(el("p", "sn-note", esc(F.source)));
-  }
-  function methode() {
-    ecran("La méthode", null, methode);
-    METHODE.forEach(function (m) { var b = el("div", "sn-box"); b.appendChild(el("div", "sn-n", esc(m[0]))); b.appendChild(el("p", null, esc(m[1]))); w.appendChild(b); });
+    var M = examen() === "cg" ? METHODE_CG : METHODE;
+    for (var i = 0; i < M.length; i += 3) {
+      var d = el("div", null, "<h3>La méthode</h3>");
+      M.slice(i, i + 3).forEach(function (m) { d.appendChild(el("div", "sn-box", '<div class="sn-n">' + esc(m[0]) + "</div><p>" + esc(m[1]) + "</p>")); }); P.push({ dom: d });
+    }
+    pages(F.titre, P, comprendre);
   }
 
   function entrainer() {
-    ecran("S'entraîner", null, entrainer);
-    var g = el("div", "sn-g"); w.appendChild(g);
-    bouton(g, "🎧 Écoute", "Notions et détails", ecoute);
-    bouton(g, "📖 Lecture", "Texte et exercices A à E", function () { exercice(TEXTE_PRATIQUE.titre, TEXTE_PRATIQUE.p, TEXTE_PRATIQUE.items, null); });
-    bouton(g, "🧩 Langue", "Prépositions, mots, notions", langue);
-    bouton(g, "✍️ Écriture", "Plans, sujets, grille", ecriture);
-    bouton(w, "🗣️ Oral du BFEM", "Questions fréquentes, écoute et réponds", oral);
+    var m = ecran("S'entraîner · " + EXAMENS[examen()].nom, null, entrainer), g = el("div", "sn-g"); m.appendChild(g);
+    bouton(g, "🎧 Écoute", "Comprendre à l'oreille", function () { serie("Écoute", ECOUTE.filter(pour), "ecoute"); });
+    bouton(g, "📖 Lecture", "Un texte, puis des questions", lectures);
+    bouton(g, "🧩 Langue", "Grammaire, mots, notions", langue);
+    bouton(g, "✍️ Écriture", "Plans, sujets, relecture", ecriture);
+    if (examen() === "cg") bouton(g, "🔤 Traduction", "Français et anglais, pièges", function () { serie("Traduction", LANGUE.filter(function (x) { return pour(x) && /^Traduction/.test(x.cat); }), "traduction"); });
+    bouton(g, "🗣️ Oral", "Écoute et réponds", oral);
   }
 
   /* Un item à choix, texte libre ou auto-évaluation. rapport(score sur 1) appelé une seule fois. */
-  function item(parent, it, num, rapport, libre) {
+  function item(it, rapport, libre) {
     var b = el("div", "sn-box"), fini = false;
     function fin(v, donne, juste) { if (fini) return; fini = true; if (!libre && !pro()) compterJour(); var lib = it.lib || it.k; if (v < 1 && lib) noterFaute(lib, donne, juste); else if (lib) oublierFaute(lib); if (rapport) rapport(v); }
-    b.appendChild(el("div", null, (it.part ? '<span class="sn-tag">' + esc(it.part) + "</span> " : "") + "<b>" + (num ? num + ". " : "") + esc(it.k) + "</b>"));
+    b.appendChild(el("div", null, (it.part ? '<span class="sn-tag">' + esc(it.part) + "</span> " : "") + "<b>" + esc(it.k) + "</b>"));
     var why = el("div", "sn-why");
     if (it.o) {
       var o = el("div", "sn-o");
@@ -2197,22 +2270,23 @@
       });
       b.appendChild(o);
     } else if (it.t) {
-      var inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "off"); b.appendChild(inp);
+      var inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "off"); inp.setAttribute("aria-label", "Ta réponse"); inp.placeholder = "Ta réponse"; b.appendChild(inp);
       var v = el("button", null, "Vérifier"); v.type = "button";
       v.onclick = function () {
-        if (fini || !peutRepondre(b, libre)) return;
+        if (fini || !norm(inp.value) || !peutRepondre(b, libre)) return;
         var r = norm(inp.value), ok = it.ok.some(function (a) { return norm(a) === r; });
-        inp.classList.add(ok ? "sn-ok" : "sn-ko"); why.textContent = ok ? "Juste." : "Réponse attendue : " + it.ok[0];
+        inp.classList.add(ok ? "sn-ok" : "sn-ko"); inp.readOnly = true; v.remove(); why.textContent = ok ? "Juste." : "Réponse attendue : " + it.ok[0];
         fin(ok ? 1 : 0, inp.value, it.ok[0]);
       };
+      inp.onkeydown = function (e) { if (e.key === "Enter") v.click(); };
       b.appendChild(v);
     } else if (it.s) {
-      var ta = el("textarea"); ta.rows = 2; b.appendChild(ta);
+      var ta = el("textarea"); ta.rows = 2; ta.placeholder = "Ta réponse"; ta.setAttribute("aria-label", "Ta réponse"); b.appendChild(ta);
       var voir = el("button", null, "Voir la réponse"); voir.type = "button";
       voir.onclick = function () {
         if (!peutRepondre(b, libre)) return;
         voir.remove(); why.innerHTML = "Réponse modèle : <b>" + esc(it.m) + "</b><br>Ta réponse est-elle juste ?";
-        var o2 = el("div", "sn-o"), oui = el("button", null, "Oui"), non = el("button", null, "Non");
+        var o2 = el("div", "sn-g"), oui = el("button", null, "Oui"), non = el("button", null, "Pas encore");
         oui.type = non.type = "button";
         oui.onclick = function () { oui.classList.add("sn-ok"); fin(1, ta.value, it.m); };
         non.onclick = function () { non.classList.add("sn-ko"); fin(0, ta.value, it.m); };
@@ -2220,160 +2294,181 @@
       };
       b.appendChild(voir);
     }
-    b.appendChild(why); parent.appendChild(b); return b;
+    b.appendChild(why); return b;
   }
 
-  function quiz(titre, items, niveau) {
-    ecran(titre, niveau ? "Réponds sans aide. Le résultat te dit par où commencer." : null, function () { quiz(titre, items, niveau); });
-    var score = 0, faits = 0, res = el("div", "sn-box");
-    items.forEach(function (it, i) {
-      item(w, it, i + 1, function (v) {
-        score += v; faits++;
-        if (faits === items.length) {
-          var msg = !niveau ? "" : score >= 8 ? "Très bon niveau : passe aux examens blancs." : score >= 5 ? "Niveau moyen : travaille la Langue puis fais un examen blanc." : "Commence par la Méthode et la Langue.";
-          res.innerHTML = '<div class="sn-big">' + score + " / " + items.length + "</div><p>" + esc(msg) + "</p>";
-          w.appendChild(res); res.scrollIntoView({ behavior: "smooth", block: "center" });
+  /* Une série : 10 questions tirées de la banque, d'abord celles jamais vues. */
+  var LSV = "diisoo_sn_vues";
+  function vues() { try { return JSON.parse(localStorage.getItem(LSV) || "[]"); } catch (e) { return []; } }
+  function clef(it) { var t = (it.en || "") + it.k, h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; }
+  function tirer(lot, n) {
+    var v = vues(), a = lot.map(function (x) { var p = v.indexOf(clef(x)); return { x: x, r: (p < 0 ? 0 : 1 + p) + Math.random() * 0.9 }; });
+    return a.sort(function (x, y) { return x.r - y.r; }).slice(0, n).map(function (z) { return z.x; });
+  }
+  function marquer(it) { var c = clef(it), v = vues().filter(function (x) { return x !== c; }); v.push(c); try { localStorage.setItem(LSV, JSON.stringify(v.slice(-400))); } catch (e) {} }
+  function resultat(titre, score, total, conseil, refaire) {
+    var m = ecran(titre, null, function () { resultat(titre, score, total, conseil, refaire); });
+    var pc = total ? score / total : 0;
+    m.appendChild(el("div", "sn-box", '<div class="sn-big">' + (pc >= 0.8 ? "🎉" : pc >= 0.5 ? "👍" : "💪") + '</div><div class="sn-big">' + Math.round(pc * 100) + ' %</div><p style="text-align:center">' + esc(conseil(pc)) + "</p>"));
+    if (refaire) bouton(m, "Continuer avec d'autres questions", "", function () { pile.pop(); refaire(); }, "sn-p");
+    bouton(m, "Retour aux exercices", "", function () { w.querySelector(".sn-x").click(); });
+  }
+  function serie(titre, lot, genre) {
+    if (!lot.length) return;
+    var L = genre === "niveau" ? lot : tirer(lot, 10), score = 0;
+    suivi("sn_serie", examen() + "|" + genre);
+    var P = L.map(function (it) {
+      return { dom: function () {
+        var d = el("div"), sous = it;
+        if (it.en) {
+          var l = el("button", "sn-lire", "🔊 Écouter"); l.type = "button"; l.onclick = function () { lire(it.en); }; d.appendChild(l);
+          sous = { k: it.k, o: it.o, a: it.a, why: "« " + it.en + " »", lib: "Écoute : « " + it.en + " » " + it.k };
         }
-      });
+        d.appendChild(item(sous, function (v) { score += v; marquer(it); })); return d;
+      }, vu: it.en ? function () { lire(it.en); } : null };
     });
-  }
-
-  function ecoute() {
-    ecran("Écoute", "Appuie sur Écouter, puis réponds. Le texte apparaît après ta réponse.", ecoute);
-    ECOUTE.forEach(function (it, i) {
-      var b = el("div", "sn-box");
-      var l = el("button", "sn-p", "🔊 Écouter " + (i + 1)); l.type = "button"; l.onclick = function () { lire(it.en); };
-      b.appendChild(l);
-      var sous = { k: it.k, o: it.o, a: it.a, lib: "Écoute : « " + it.en + " » " + it.k };
-      var box = item(b, sous, null, function () { box.appendChild(el("div", "sn-why", "« " + esc(it.en) + " »")); });
-      w.appendChild(b);
+    pages(titre, P, function () { serie(titre, lot, genre); }, function () {
+      pile.pop();
+      resultat(titre, score, L.length, genre === "niveau" ? function (p) { return p >= 0.8 ? "Très bon niveau : passe aux examens blancs." : p >= 0.5 ? "Niveau moyen : travaille la Langue, puis fais un examen blanc." : "Commence par « Comprendre l'épreuve » et la Langue."; }
+        : function (p) { return p >= 0.8 ? "Bravo, tu maîtrises bien." : p >= 0.5 ? "Bien. Encore une série et c'est acquis." : "Relis les explications, puis refais une série."; },
+        genre === "niveau" ? null : function () { serie(titre, lot, genre); });
     });
   }
 
   function langue() {
-    ecran("Langue", "Choisis un thème.", langue);
-    var cats = [];
-    LANGUE.forEach(function (x) { if (cats.indexOf(x.cat) < 0) cats.push(x.cat); });
-    cats.forEach(function (c) {
-      var lot = LANGUE.filter(function (x) { return x.cat === c; });
-      bouton(w, esc(c), lot.length + " questions", function () { quiz(c, lot, false); });
-    });
+    var m = ecran("Langue", null, langue), g = el("div", "sn-g"), cats = []; m.appendChild(g);
+    LANGUE.filter(pour).forEach(function (x) { if (cats.indexOf(x.cat) < 0 && !/^Traduction/.test(x.cat)) cats.push(x.cat); });
+    bouton(m, "🎲 Tout mélanger", "Dix questions de tous les thèmes", function () { serie("Langue", LANGUE.filter(function (x) { return pour(x) && !/^Traduction/.test(x.cat); }), "langue"); }, "sn-p");
+    cats.forEach(function (c) { var b = bouton(g, esc(c), "", function () { serie(c, LANGUE.filter(function (x) { return pour(x) && x.cat === c; }), "langue"); }); b.style.minHeight = "46px"; });
+  }
+
+  function lectures() {
+    var m = ecran("Lecture", "Choisis un texte.", lectures);
+    LECTURES.filter(pour).forEach(function (L) { bouton(m, "📖 " + esc(L.titre), "", function () { exercice(L, null); }); });
   }
 
   function ecriture() {
-    ecran("Écriture", null, ecriture);
-    w.appendChild(el("h3", null, "Les plans"));
-    ECRITURE.plans.forEach(function (p) { var b = el("div", "sn-box"); b.appendChild(el("div", "sn-n", esc(p[0]))); b.appendChild(el("p", null, esc(p[1]))); w.appendChild(b); });
-    w.appendChild(el("h3", null, "Sujets pour t'entraîner"));
-    ECRITURE.sujets.forEach(function (s) { w.appendChild(el("div", "sn-box", '<span class="sn-tag">' + esc(s.niv) + "</span><p>" + esc(s.x) + "</p>")); });
-    w.appendChild(el("h3", null, esc(ECRITURE.modele.titre)));
-    w.appendChild(el("div", "sn-txt", esc(ECRITURE.modele.x).replace(/\n/g, "<br>")));
-    w.appendChild(el("h3", null, "Ma grille de relecture"));
-    grille(w, null);
-  }
-  function grille(parent, sur) {
-    var b = el("div", "sn-box"), n = 0, out = el("div", "sn-n");
-    ECRITURE.criteres.forEach(function (c) {
-      var x = el("button", null, "☐ " + esc(c)); x.type = "button"; var on = false;
-      x.onclick = function () { on = !on; n += on ? 1 : -1; x.innerHTML = (on ? "☑ " : "☐ ") + esc(c); x.classList.toggle("sn-ok", on); maj(); };
-      b.appendChild(x);
+    var m = ecran("Écriture", null, ecriture), S = ECRITURE.sujets.filter(pour);
+    bouton(m, "🧱 Les plans", "Lettre, dialogue, discours, rédaction", function plans() {
+      pages("Les plans", ECRITURE.plans.map(function (p) { return { dom: el("div", null, "<h3>" + esc(p[0]) + "</h3><div class='sn-box'>" + p[1].split(" / ").map(function (x) { return "<p>• " + esc(x) + "</p>"; }).join("") + "</div>") }; }), plans);
     });
-    function maj() { out.textContent = sur ? "Estimation : " + Math.round(n / ECRITURE.criteres.length * sur * 2) / 2 + " / " + sur : n + " / " + ECRITURE.criteres.length + " points vérifiés"; }
-    maj(); b.appendChild(out); parent.appendChild(b);
-    return function () { return sur ? Math.round(n / ECRITURE.criteres.length * sur * 2) / 2 : n; };
+    bouton(m, "✍️ Écrire sur un sujet", "Avec ta grille de relecture", function sujets() {
+      pages("Choisis ton sujet", S.map(function (s) {
+        return { dom: function () { var d = el("div", null, "<div class='sn-txt'><p>" + esc(s.x) + "</p></div>"); bouton(d, "✍️ Écrire sur ce sujet", "", function () { rediger([s.x], 0, null); }, "sn-p"); return d; } };
+      }), sujets);
+    }, "sn-p");
+    bouton(m, "📄 Un exemple", ECRITURE.modele.titre, function ex() { pages("Exemple", [{ dom: el("div", null, "<div class='sn-txt'>" + esc(ECRITURE.modele.x).replace(/\n/g, "<br>") + "</div>") }], ex); });
+  }
+  /* écrire un ou deux sujets, puis se relire. sur = points (0 = sans note). fini(note) */
+  function rediger(X, sur, fini) {
+    var P = X.map(function (x) {
+      return { dom: function () {
+        var d = el("div", null, "<div class='sn-txt'><p>" + esc(x) + "</p></div>"), cle = "diisoo_sn_ecrit", ta = el("textarea"), cpt = el("div", "sn-note"), tout = {};
+        ta.rows = window.innerHeight < 700 ? 8 : 12; ta.placeholder = "Écris ici. Ton texte reste sur ton téléphone."; ta.setAttribute("aria-label", "Ton texte");
+        try { tout = JSON.parse(localStorage.getItem(cle) || "{}") || {}; } catch (e) {}
+        ta.value = tout[x] || "";
+        function maj() { var n = (ta.value.match(/\S+/g) || []).length; cpt.textContent = n + (n > 1 ? " mots" : " mot"); }
+        ta.oninput = function () { maj(); try { var t = JSON.parse(localStorage.getItem(cle) || "{}") || {}; t[x] = ta.value; var ks = Object.keys(t); if (ks.length > 12) delete t[ks[0]]; localStorage.setItem(cle, JSON.stringify(t)); } catch (e) {} };
+        maj(); d.appendChild(ta); d.appendChild(cpt); return d;
+      } };
+    });
+    var note = 0;
+    P.push({ dom: function () {
+      var d = el("div", null, "<h3>Relis ton texte et coche</h3>"), n = 0;
+      ECRITURE.criteres.forEach(function (c) {
+        var b = el("button", null, "☐ " + esc(c)); b.type = "button"; b.style.cssText = "min-height:42px;padding:7px 12px;font-size:14px"; var on = false;
+        b.onclick = function () { on = !on; n += on ? 1 : -1; b.innerHTML = (on ? "☑ " : "☐ ") + esc(c); b.classList.toggle("sn-ok", on); note = Math.round(n / ECRITURE.criteres.length * sur * 2) / 2; };
+        d.appendChild(b);
+      }); return d;
+    } });
+    pages("Écriture", P, function () { rediger(X, sur, fini); }, fini ? function () { fini(note); } : null, fini ? "Voir ma note" : "Terminer");
   }
 
   function oral() {
-    ecran("Oral du BFEM", "Écoute la question, réponds à voix haute, puis compare avec l'exemple.", oral);
-    ORAL.forEach(function (q, i) {
-      var b = el("div", "sn-box");
-      b.appendChild(el("div", "sn-n", (i + 1) + ". " + esc(q.en)));
-      var o = el("div", "sn-o"), l = el("button", null, "🔊 Question"), m = el("button", null, "Voir l'exemple");
-      l.type = m.type = "button";
-      l.onclick = function () { lire(q.en); };
-      m.onclick = function () { m.remove(); var r = el("p", null, "« " + esc(q.modele) + " »"); b.appendChild(r); var e2 = el("button", null, "🔊 Exemple"); e2.type = "button"; e2.onclick = function () { lire(q.modele); }; o.appendChild(e2); };
-      o.appendChild(l); o.appendChild(m); b.appendChild(o); w.appendChild(b);
+    pages("Oral", tirer(ORAL.filter(pour), 8).map(function (q) {
+      return { dom: function () {
+        var d = el("div"), b = el("div", "sn-box", '<div class="sn-n">' + esc(q.en) + "</div><p>Écoute, réponds à voix haute, puis compare.</p>"), l = el("button", "sn-lire", "🔊 Écouter la question"), m = el("button", null, "Voir un exemple de réponse");
+        l.type = m.type = "button"; l.onclick = function () { lire(q.en); };
+        m.onclick = function () { m.remove(); b.appendChild(el("p", null, "« " + esc(q.modele) + " »")); var e2 = el("button", "sn-lire", "🔊 Écouter l'exemple"); e2.type = "button"; e2.onclick = function () { lire(q.modele); }; b.appendChild(e2); lire(q.modele); };
+        b.appendChild(l); b.appendChild(m); d.appendChild(b); marquer(q); return d;
+      }, vu: function () { lire(q.en); } };
+    }), oral);
+  }
+
+  /* Un texte et ses questions : d'abord le texte, paragraphe par paragraphe, puis une question à la fois.
+     « Voir le texte » ouvre directement le paragraphe cité par la question. */
+  function exercice(T, fini) {
+    var score = 0, total = 0, faits = 0, paras = T.p || T.texte, nav;
+    T.items.forEach(function (i) { total += i.pts || 1; });
+    function para(n) { return el("div", null, '<h3>Paragraphe ' + (n + 1) + '</h3><div class="sn-txt"><p>' + esc(paras[n]) + "</p></div>"); }
+    function feuille(n) {
+      var f = el("div", "sn-w"); f.id = "sn-feuille"; f.style.cssText = "position:absolute;inset:0;z-index:5;background:#0B0F1C;max-width:none;height:auto;padding:inherit";
+      function voir(k) {
+        n = k; f.innerHTML = ""; var c = el("div", "sn-c"), d = para(n), nv = el("div", "sn-nav"), a = el("button", null, "Paragraphe précédent"), z = el("button", null, "Paragraphe suivant"), r = el("button", "sn-p", "Revenir à la question");
+        d.classList.add("sn-page"); a.type = z.type = r.type = "button"; nv.style.gridTemplateColumns = "1fr 1fr"; a.style.fontSize = z.style.fontSize = "13px";
+        a.disabled = n === 0; z.disabled = n === paras.length - 1; a.onclick = function () { voir(n - 1); }; z.onclick = function () { voir(n + 1); }; r.onclick = function () { f.remove(); };
+        c.appendChild(d); nv.appendChild(a); nv.appendChild(z); f.appendChild(c); f.appendChild(nv); f.appendChild(r);
+      }
+      voir(n); ov.appendChild(f);
+    }
+    var P = [];
+    if (T.modele) P.push({ dom: el("div", "sn-box", "<p>" + esc(T.modele) + '</p><p><a href="' + esc(T.officiel.sujet) + '" target="_blank" rel="noopener" style="color:#F0906B">Sujet officiel (PDF)</a>' + (T.officiel.corrige ? ' · <a href="' + esc(T.officiel.corrige) + '" target="_blank" rel="noopener" style="color:#F0906B">Corrigé officiel</a>' : "") + "</p>") });
+    paras.forEach(function (x, n) { P.push({ dom: para(n) }); });
+    T.items.forEach(function (it) {
+      P.push({ dom: function () {
+        var d = el("div"), m = /paragraph (\d)/i.exec(it.k), v = el("button", "sn-lire", "📖 " + (m ? "Voir le paragraphe " + m[1] : "Voir le texte")); v.type = "button";
+        v.onclick = function () { feuille(m ? Math.min(paras.length, +m[1]) - 1 : 0); };
+        d.appendChild(item(it, function (s) { score += s * (it.pts || 1); faits++; }, !!fini)); d.appendChild(v); return d;
+      } });
     });
+    pages((T.titre || "").replace(/^(Bac|BFEM|Concours Général) blanc( \d+)? : /, ""), P, function () { exercice(T, fini); }, function () {
+      if (fini) return fini(score, total, T.items.length - faits);
+      pile.pop(); resultat("Lecture", score, total, function (p) { return p >= 0.8 ? "Tu comprends très bien ce texte." : "Relis le texte, puis essaie un autre."; }, null);
+    }, fini ? "Passer à l'écriture" : "Voir mon résultat");
   }
 
   function tester() {
-    ecran("Me tester", null, tester);
-    bouton(w, "🎓 Bac blanc", BLANCS.bac.titre.replace("Bac blanc : ", "") + " · " + BLANCS.bac.duree, function () { blanc("bac"); }, "sn-p");
-    bouton(w, "📘 BFEM blanc", BLANCS.bfem.titre.replace("BFEM blanc : ", "") + " · " + BLANCS.bfem.duree, function () { blanc("bfem"); }, "sn-p");
-    w.appendChild(el("h3", null, "Sur le modèle des sujets officiels"));
-    var p = pro();
-    ["bac2026", "bac2025", "bac2024"].forEach(function (c) {
-      var B = BLANCS[c];
-      bouton(w, (p ? "🎓 " : "⭐ ") + esc(B.titre.split(" : ")[0]), B.titre.split(" : ")[1] + " · " + (p ? "même format que le sujet officiel" : "réservé à Diisoo Pro"), p ? function () { blanc(c); } : offre);
+    var ex = examen(), m = ecran("Examens blancs · " + EXAMENS[ex].nom, null, tester), p = pro(), g = el("div", "sn-g"); m.appendChild(g);
+    var L = ex === "bac" ? ["bac", "bac2026", "bac2025", "bac2024"].concat(Object.keys(BAC_PLUS)) : ex === "bfem" ? ["bfem"].concat(BFEM_PLUS) : CG;
+    L.forEach(function (c, i) {
+      var B = BLANCS[c], ok = p || i === 0, s = B.titre.split(" : ");
+      bouton(g, (ok ? "" : "⭐ ") + esc(s.slice(1).join(" : ").replace(/^./, function (x) { return x.toUpperCase(); })), !ok ? "Diisoo Pro" : B.modele ? "Modèle officiel " + (/\d{4}/.exec(s[0]) || [""])[0] : "Noté sur 20", ok ? function () { blanc(c); } : offre);
     });
-    w.appendChild(el("h3", null, "Nouveaux Bac blancs"));
-    Object.keys(BAC_PLUS).forEach(function (c) {
-      var B = BLANCS[c];
-      bouton(w, (p ? "🎓 " : "⭐ ") + esc(B.titre.split(" : ")[1]), p ? "Texte, 25 questions et rédaction · noté sur 20" : "réservé à Diisoo Pro", p ? function () { blanc(c); } : offre);
-    });
-    w.appendChild(el("p", "sn-note", "Tes réponses fausses vont dans « Mes fautes », sur l'accueil."));
-    if (!p) w.appendChild(el("p", "sn-note", "Gratuit : 1 Bac blanc, 1 BFEM blanc et " + MAX_JOUR + " questions d'entraînement par jour. Diisoo Pro débloque tout le reste."));
+    if (!p) m.appendChild(el("p", "sn-note", "Gratuit : le premier examen blanc et " + MAX_JOUR + " questions par jour. Diisoo Pro ouvre tout le reste."));
+    if (ex === "cg") m.appendChild(el("p", "sn-note", "Niveau Concours Général : texte long, questions à expliquer, deux rédactions."));
   }
-
-  function exercice(titre, paras, items, fini, libre) {
-    ecran(titre, null, function () { exercice(titre, paras, items, fini, libre); });
-    var t = el("div", "sn-txt");
-    paras.forEach(function (p, i) { t.appendChild(el("p", null, "<b>" + (i + 1) + ".</b> " + esc(p))); });
-    w.appendChild(t);
-    var total = 0, score = 0, faits = 0;
-    items.forEach(function (it) { total += it.pts || 1; });
-    items.forEach(function (it, i) {
-      item(w, it, i + 1, function (v) { score += v * (it.pts || 1); faits++; if (faits === items.length && fini) fini(score, total); }, libre);
-    });
-    if (!fini) w.appendChild(el("p", "sn-note", "Tes réponses fausses vont dans « Mes fautes » (sur l'accueil)."));
-    return function () { return { score: score, total: total, faits: faits }; };
-  }
-
   function blanc(cle) {
-    var B = BLANCS[cle];
-    var etat = exercice(B.titre, B.texte, B.items, null, true);
-    if (B.modele) {
-      var info = el("div", "sn-box");
-      info.appendChild(el("p", "sn-note", esc(B.modele)));
-      var liens = '<a href="' + esc(B.officiel.sujet) + '" target="_blank" rel="noopener" style="color:#F0906B">Sujet officiel (PDF)</a>';
-      if (B.officiel.corrige) liens += ' · <a href="' + esc(B.officiel.corrige) + '" target="_blank" rel="noopener" style="color:#F0906B">Corrigé officiel</a>';
-      info.appendChild(el("p", null, liens));
-      w.insertBefore(info, w.children[1] || null);
-    }
-    w.appendChild(el("h3", null, "Writing (" + B.ecriture + " points) : choisis un sujet"));
-    (B.sujetsX || B.sujets.map(function (i) { return ECRITURE.sujets[i].x; })).forEach(function (x) { w.appendChild(el("div", "sn-box", "<p>" + esc(x) + "</p>")); });
-    var ta = el("textarea"); ta.rows = 8; ta.placeholder = "Écris ton texte ici (il reste sur ton téléphone)."; w.appendChild(ta);
-    var cpt = el("div", "sn-note", "0 mot"); w.appendChild(cpt);
-    ta.addEventListener("input", function () { var n = (ta.value.match(/\S+/g) || []).length; cpt.textContent = n + " mot" + (n > 1 ? "s" : ""); });
-    w.appendChild(el("p", null, "Relis ton texte avec la grille :"));
-    var noteEcrit = grille(w, B.ecriture);
-    var fin = el("button", "sn-p", "Voir ma note"); fin.type = "button";
-    var res = el("div", "sn-box");
-    fin.onclick = function () {
-      var e = etat(), ecrit = noteEcrit(), total = e.total + B.ecriture, note = Math.round((e.score + ecrit) / total * 20 * 2) / 2;
-      res.innerHTML = '<div class="sn-big">' + note + " / 20</div>" +
-        "<p>Questions : " + e.score + " / " + e.total + (e.faits < B.items.length ? " (" + (B.items.length - e.faits) + " sans réponse)" : "") + " · Écriture (estimée) : " + ecrit + " / " + B.ecriture + "</p>" +
-        '<p class="sn-note">Note indicative. Ton professeur reste le meilleur juge de ton écriture.</p>';
-      if (!res.parentNode) w.appendChild(res);
-      res.scrollIntoView({ behavior: "smooth", block: "center" });
-    };
-    w.appendChild(fin);
+    var B = BLANCS[cle], X = B.sujetsX || B.sujets.map(function (i) { return ECRITURE.sujets[i].x; });
+    suivi("sn_blanc", cle);
+    exercice(B, function (score, total, sans) {
+      function ecrire(L) { rediger(L, B.ecriture, function (ne) { bilan(score, total, sans, ne, B.ecriture); }); }
+      if (B.deux) return ecrire(X);
+      (function choisir() {
+        var m = ecran("Writing : choisis un sujet", null, choisir);
+        X.forEach(function (x, i) { bouton(m, "Sujet " + (i + 1), x, function () { ecrire([x]); }); });
+      })();
+    });
+  }
+  function bilan(score, total, sans, ecrit, sur) {
+    var m = ecran("Ma note", null, function () { bilan(score, total, sans, ecrit, sur); }), note = Math.round((score + ecrit) / (total + sur) * 20 * 2) / 2;
+    m.appendChild(el("div", "sn-box", '<div class="sn-big">' + String(note).replace(".", ",") + " / 20</div>" +
+      '<div class="sn-row"><span>Questions</span><b>' + String(score).replace(".", ",") + " / " + total + "</b></div>" + '<div class="sn-row"><span>Écriture (ton estimation)</span><b>' + String(ecrit).replace(".", ",") + " / " + sur + "</b></div>" +
+      (sans ? "<p>Certaines questions sont restées sans réponse.</p>" : "") + '<p class="sn-note">Note indicative. Ton professeur reste le meilleur juge de ton écriture.</p>'));
+    if (fautes().length) bouton(m, "🔁 Revoir mes fautes", "", mesFautes);
+    bouton(m, "Terminer", "", function () { pile = []; accueil(); }, "sn-p");
   }
 
   function mesFautes() {
-    ecran("Mes fautes", "Les questions ratées dans les exercices et les examens blancs.", mesFautes);
-    if (!pro()) { boitePro(w, "« Mes fautes » garde tes questions ratées pour que tu les revoies."); return; }
     var f = fautes();
-    if (!f.length) { w.appendChild(el("p", null, "Aucune faute gardée. Fais un exercice ou un examen blanc.")); return; }
-    f.forEach(function (x) {
-      var b = el("div", "sn-box");
-      b.appendChild(el("div", "sn-n", esc(x.k)));
-      if (x.d) b.appendChild(el("p", null, "Ta réponse : " + esc(x.d)));
-      b.appendChild(el("p", null, "Réponse attendue : <b>" + esc(x.j) + "</b>"));
-      var ok = el("button", null, "C'est compris, retirer"); ok.type = "button";
-      ok.onclick = function () { oublierFaute(x.k); b.remove(); };
-      b.appendChild(ok); w.appendChild(b);
-    });
+    if (!pro()) { var m0 = ecran("Mes fautes", null, mesFautes); boitePro(m0, "« Mes fautes » garde tes questions ratées pour que tu les revoies."); return; }
+    if (!f.length) { ecran("Mes fautes", "Aucune faute gardée. Fais un exercice ou un examen blanc.", mesFautes); return; }
+    pages("Mes fautes", f.map(function (x) {
+      return { dom: function () {
+        var b = el("div", "sn-box", '<div class="sn-n">' + esc(x.k) + "</div>" + (x.d ? "<p>Ta réponse : " + esc(x.d) + "</p>" : "")), v = el("button", null, "Voir la bonne réponse"); v.type = "button";
+        v.onclick = function () { v.remove(); b.appendChild(el("p", null, "Réponse attendue : <b>" + esc(x.j) + "</b>")); var ok = el("button", "sn-ok", "✓ C'est compris, retirer"); ok.type = "button"; ok.onclick = function () { oublierFaute(x.k); ok.disabled = true; ok.textContent = "Retirée"; }; b.appendChild(ok); };
+        b.appendChild(v); return b;
+      } };
+    }), mesFautes);
   }
 
   /* ---------------- Bouton dans le hub Examens (ouvert à tous, ?examsn=0 pour le retirer) ---------------- */
@@ -2388,7 +2483,7 @@
     if (!visible) return;
     var h = document.getElementById("xh-hub");
     if (!h || h.querySelector(".xh-sn")) return;
-    var b = el("button", "xh-sn", '<span class="xh-i">🇸🇳</span><span class="xh-n">Examens au Sénégal<small>BFEM · Bac</small></span>');
+    var b = el("button", "xh-sn", '<span class="xh-i">🇸🇳</span><span class="xh-n">Examens au Sénégal<small>BFEM · Bac · Concours Général</small></span>');
     b.type = "button";
     b.addEventListener("click", function (ev) { ev.preventDefault(); window.DiisooExamensSenegal.ouvrir(); });
     var grille_ = h.querySelector(".xh-g");
@@ -2397,6 +2492,6 @@
   try { new MutationObserver(ajouterBouton).observe(document.documentElement, { childList: true, subtree: true }); ajouterBouton(); } catch (e) {}
 
   /* ouvrirFautes : seule entrée « Mes fautes », sur l'accueil (rangement du 19 déc. 2026). */
-  window.DiisooExamensSenegal = { ouvrir: function () { ouvrirEcran(); pile = []; accueil(); }, ouvrirFautes: function () { ouvrirEcran(); pile = []; mesFautes(); }, fermer: fermer, fautes: fautes };
+  window.DiisooExamensSenegal = { ouvrir: function (ex) { if (EXAMENS[ex]) { try { localStorage.setItem(LSE, ex); } catch (e) {} } ouvrirEcran(); pile = []; accueil(); charger().then(function () { if (pile.length === 1 && ov.style.display !== "none") { pile = []; accueil(); } }); }, ouvrirFautes: function () { ouvrirEcran(); pile = []; mesFautes(); }, fermer: fermer, fautes: fautes };
   try { if (new URLSearchParams(location.search).get("examsn") === "1" && location.hash === "#senegal") setTimeout(function () { window.DiisooExamensSenegal.ouvrir(); }, 800); } catch (e) {}
 })();

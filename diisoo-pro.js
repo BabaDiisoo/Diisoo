@@ -802,6 +802,7 @@ async function lireCache(hash) {
   }
 }
 function ecrireCache(cle, donnees2) {
+  return; /* 22 déc. : l'écriture publique dans le cache serveur est fermée (sécurité, 13 déc.) ; l'appel échouait à chaque voix neuve. Les voix se rangent par voix-lot. */
   empaqueter(donnees2).then((p) => {
     if (p.base64.length > MAX_B64) {
       console.warn("Audio garde en local seulement (trop gros pour le cache serveur)");

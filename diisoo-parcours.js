@@ -37,6 +37,9 @@
     ".dp-g.serre{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}" +
     ".dp-t{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:54px;padding:6px 9px;border-radius:13px;border:1px solid #25304F;background:#141A2B;color:#F6F1E7;text-align:left;font-size:13px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}" +
     ".dp-g.serre .dp-t{min-height:48px;font-size:11px;padding:4px 6px}" +
+    /* 22 déc. : petits téléphones, tout l'écran Anglais et Wolof sans défiler */
+    ".dp-outils{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.dp-outils>button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px!important;padding:4px!important;font-size:12px!important;line-height:1.15;text-align:center;border-radius:13px}.dp-outils small{font-size:10.5px!important}" +
+    "@media (max-height:719px){.dp{gap:5px}.dp-go{padding:8px 12px}.dp-general .dp-g:not(.serre){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dp-general .dp-t{min-height:50px;font-size:11.5px;padding:4px 7px}.dp h3{margin-top:2px;margin-bottom:0}.dp-lock{min-height:44px;padding:6px 12px}.dp-lock small{display:none}}" +
     "@media (min-height:720px){.dp-g:not(.serre){gap:9px}.dp-g:not(.serre) .dp-t{min-height:clamp(54px,8.6vh,86px);font-size:14px}}" +
     ".dp-t.fini{border-color:#2F7D55;background:#10261A}.dp-t.cours{border:2px solid #F3A94E}" +
     ".dp-t em{font-style:normal;font-size:10.5px;font-weight:800;color:#F3A94E}.dp-t.fini em{color:#7FD9A8}.dp-t em.dp-av{color:#7C8AA8;font-weight:700}.dp-t em.dp-re{color:#C9B27A}" +
@@ -205,9 +208,10 @@
        20 déc. : les 3 outils Business sont regroupés derrière un seul bouton. */
     /* 20 déc. 2026 : la Révision du jour quitte l'accueil et vient dans l'écran Anglais, juste sous les leçons (en haut, elle poussait les leçons hors de l'écran) */
     if (k === "general") {
+      h += '<div class="dp-outils">';
       try {
         var rv = $("dii-auj") && $("dii-auj").querySelectorAll("button")[0];
-        if (rv && !rv.hidden) { var sm = rv.querySelector("small"); h += '<button type="button" class="dp-rev" data-rev="1"><span>🔁 Révision du jour</span><small>' + esc(sm ? sm.textContent : "") + "</small></button>"; }
+        if (rv && !rv.hidden) { var sm = rv.querySelector("small"); h += '<button type="button" class="dp-rev" data-rev="1"><span>🔁 Révision</span><small>' + esc(sm ? sm.textContent : "") + "</small></button>"; }
       } catch (e) {}
     }
     if (k === "business") h += '<button type="button" class="dp-plus" data-plus="outils">🧰 Outils pour s\'entraîner ' + (outilsBiz ? "▴" : "▾") + "</button>";
@@ -216,8 +220,9 @@
       h += '<button type="button" class="dp-plus dp-sous" data-plus="marches">🛒 Anglais des marchés</button>';
       if (window.DiisooExams2) h += '<button type="button" class="dp-plus dp-sous" data-plus="pro">🎙️ Simulation pro avec ta voix</button>';
     }
-    if (k === "general" && window.DiisooExams2) h += '<button type="button" class="dp-plus" data-plus="parle">🗣️ Parle seul, avec correction</button>';
-    if (k === "general" && typeof openListeningModule === "function") h += '<button type="button" class="dp-plus" data-plus="ecoute">👂 Écoute : comprendre</button>';
+    if (k === "general" && window.DiisooExams2) h += '<button type="button" class="dp-plus" data-plus="parle"><span>🗣️ Parler</span><small>avec correction</small></button>';
+    if (k === "general" && typeof openListeningModule === "function") h += '<button type="button" class="dp-plus" data-plus="ecoute"><span>👂 Écoute</span><small>comprendre</small></button>';
+    if (k === "general") h += "</div>";
     el.innerHTML = h;
 
     el.querySelectorAll("[data-niv]").forEach(function (b) {

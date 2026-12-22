@@ -2565,19 +2565,23 @@ try{
     var o = lire() || { but: "visa", rythme: 5, duree: 30, heure: "20:30" };
     var ov = document.createElement("div"); ov.id = "dii-obj";
     var b = '<div class="ob-box"><h3>🎯 Fixe ton objectif</h3><p class="ob-sub">Un but clair, un rythme, une date. Tu avances chaque jour.</p>';
-    b += '<p class="ob-q">1. Pourquoi tu apprends ?</p><div class="ob-g c2" data-k="but">';
+    b += '<div class="ob-p"><p class="ob-q">1. Pourquoi tu apprends ?</p><div class="ob-g c2" data-k="but">';
     BUTS.forEach(function (x) { b += '<button type="button" class="ob-c' + (o.but === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "<br>" + x[2] + "</button>"; });
-    b += '</div><p class="ob-q">2. Combien d\'exercices par jour ?</p><div class="ob-g c3" data-k="rythme">';
+    b += '</div></div><div class="ob-p"><p class="ob-q">2. Combien d\'exercices par jour ?</p><div class="ob-g c3" data-k="rythme">';
     RYTHMES.forEach(function (x) { b += '<button type="button" class="ob-c' + (o.rythme === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "<small>" + x[2] + "</small></button>"; });
-    b += '</div><p class="ob-q">3. En combien de jours ?</p><div class="ob-g c3" data-k="duree">';
+    b += '</div></div><div class="ob-p"><p class="ob-q">3. En combien de jours ?</p><div class="ob-g c3" data-k="duree">';
     DUREES.forEach(function (x) { b += '<button type="button" class="ob-c' + (o.duree === x ? " on" : "") + '" data-v="' + x + '">' + x + "<small>jours</small></button>"; });
-    b += '</div><p class="ob-q">4. Quand es-tu disponible ? (rappel chaque jour, même si l\'app est fermée)</p><div class="ob-g c3" id="ob-creneaux">';
+    b += '</div></div><div class="ob-p"><p class="ob-q">4. Quand es-tu disponible ? (rappel chaque jour, même si l\'app est fermée)</p><div class="ob-g c3" id="ob-creneaux">';
     [["06:30", "🌅", "Matin"], ["12:30", "☀️", "Midi"], ["20:30", "🌙", "Soir"]].forEach(function (x) { b += '<button type="button" class="ob-c' + (o.heure === x[0] ? " on" : "") + '" data-h="' + x[0] + '">' + x[1] + "<small>" + x[2] + " " + x[0].replace(":", "h") + "</small></button>"; });
     b += '</div><p class="ob-q" style="margin-top:8px">ou une autre heure :</p><input type="time" id="ob-heure" value="' + (o.heure || "20:30") + '">';
-    b += '<button type="button" class="ob-ok" id="ob-valider">✅ Valider mon objectif</button>';
+    b += '<button type="button" class="ob-ok" id="ob-valider">✅ Valider mon objectif</button></div><button type="button" class="ob-ok" id="ob-suite">Suivant</button>';
     b += '<button type="button" class="ob-no" id="ob-plus">' + (modif ? "Fermer" : "Plus tard") + "</button></div>";
     ov.innerHTML = b;
     document.body.appendChild(ov);
+    /* 22 déc. : une question à la fois, rien à faire défiler */
+    var pages = ov.querySelectorAll(".ob-p"), page = 0;
+    function voirPage(n) { page = n; Array.prototype.forEach.call(pages, function (p, i) { p.style.display = i === n ? "" : "none"; }); $("ob-suite").style.display = n === pages.length - 1 ? "none" : ""; }
+    voirPage(0); $("ob-suite").onclick = function () { voirPage(page + 1); };
     Array.prototype.forEach.call(ov.querySelectorAll(".ob-g"), function (g) {
       var k = g.getAttribute("data-k");
       Array.prototype.forEach.call(g.children, function (c) {
@@ -2585,6 +2589,7 @@ try{
           Array.prototype.forEach.call(g.children, function (x) { x.classList.remove("on"); });
           c.classList.add("on");
           var v = c.getAttribute("data-v"); o[k] = k === "but" ? v : +v;
+          if (page < pages.length - 1) setTimeout(function () { voirPage(Math.min(page + 1, pages.length - 1)); }, 220);
         };
       });
     });

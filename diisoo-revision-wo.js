@@ -92,10 +92,14 @@
     }
   });
   /* En anglais, « Review » ouvre la révision wolof partout (onglet et carte de l'accueil). */
+  var branche = false;
   function brancher() {
     if (typeof window.openRevision === "function" && !window.openRevision.__wo) {
-      window.__revOrigine = window.openRevision;
-      var f = function () { if (en()) return ouvrir(); return window.__revOrigine.apply(this, arguments); };
+      /* 22 déc. : chaque branchement garde SA fonction d'origine. Avant, elle était partagée : le suivi d'usage l'entourait, puis on la rebranchait
+         et la révision s'appelait elle-même sans fin (« Révision du jour » ne s'ouvrait plus en français). */
+      if (branche) return; branche = true;
+      var origine = window.openRevision;
+      var f = function () { if (en()) return ouvrir(); return origine.apply(this, arguments); };
       f.__wo = true; window.openRevision = f;
     }
   }

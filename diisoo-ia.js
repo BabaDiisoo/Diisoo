@@ -283,7 +283,7 @@
     var x = contenu().filter(function (y) { return y.wo && simple(y.wo) === k && !sansVoix(y.wo); })[0]; return x ? x.wo : "";
   }
   /* noms en une chaîne : ce sont des libellés français, pas des phrases à faire lire */
-  var PARTIES = {}; "anglais=Anglais|wolof=Wolof|business=Business|examens=Examens|bac=BFEM et Bac|ielts=IELTS|toefl=TOEFL|toeic=TOEIC|cambridge=Cambridge|duolingo=Duolingo English Test|pte=PTE|revision=Ma révision|moi=Moi|pro=Diisoo Pro|installer=Installer Diisoo|whatsapp=WhatsApp Diisoo".split("|").forEach(function (x) { x = x.split("="); PARTIES[x[0]] = x[1]; });
+  var PARTIES = {}; "anglais=Anglais|wolof=Wolof|business=Business|examens=Examens|bac=BFEM, Bac et Concours Général|ielts=IELTS|toefl=TOEFL|toeic=TOEIC|cambridge=Cambridge|duolingo=Duolingo English Test|pte=PTE|revision=Ma révision|moi=Moi|pro=Diisoo Pro|installer=Installer Diisoo|whatsapp=WhatsApp Diisoo".split("|").forEach(function (x) { x = x.split("="); PARTIES[x[0]] = x[1]; });
   /* code de l'IA → partie de l'application, ou null si le code n'existe pas */
   function destination(code) {
     code = String(code || "").replace(/[\[\]\s."]/g, ""); var p = code.split("/"), k = p[0].toLowerCase();
@@ -532,8 +532,8 @@
       return;
     }
     var n = fautesLocales().length;
-    bulleIA("Salut ! Je suis IA Diisoo, ton coach dans l'application. Je connais les leçons, les examens et le Business de Diisoo. Ici, personne ne juge. Écris-moi ou appuie sur le micro pour parler. " +
-      (n ? "Je vois " + n + " question(s) ratée(s) dans tes exercices : on peut les revoir ensemble." : "Pose-moi une question, ou entraîne-toi à parler anglais avec moi."), "", false);
+    bulleIA("Salut ! Je suis IA Diisoo, ton coach dans l'application. Écris-moi ou appuie sur le micro. Ici, personne ne juge. " +
+      (n ? "On peut revoir ensemble tes questions ratées." : "Pose-moi une question, ou entraîne-toi à parler anglais avec moi."), "", false);
     /* libellés en français (pas des phrases anglaises à faire lire) : écrits en une chaîne pour que le contrôle des voix ne les prenne pas pour de l'anglais */
     puces((n ? "Revoir mes fautes|Par où commencer sur Diisoo ?|Négocier un prix au marché" : "Par où commencer sur Diisoo ?|Me présenter en anglais|Négocier un prix au marché").split("|"));
     carteSujet(); demanderBut();

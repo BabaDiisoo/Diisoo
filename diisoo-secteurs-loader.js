@@ -278,7 +278,7 @@
   /* Ecran unique des themes (Anglais, Wolof, Business) : fichier autonome. Interrupteur : ?parcours=0 */
   try {
     var pc = document.createElement("script");
-    pc.src = "diisoo-parcours.js?v=20261220d";
+    pc.src = "diisoo-parcours.js?v=20261222a";
     (document.head || document.documentElement).appendChild(pc);
   } catch (e) {}
 
@@ -299,7 +299,7 @@
   /* Ecran de lecon allege (Anglais, Wolof, Business) : fichier autonome. Interrupteur : ?simple=0 */
   try {
     var es = document.createElement("script");
-    es.src = "diisoo-ecran-simple.js?v=20261220a";
+    es.src = "diisoo-ecran-simple.js?v=20261222a";
     (document.head || document.documentElement).appendChild(es);
   } catch (e) {}
 
