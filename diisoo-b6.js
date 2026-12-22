@@ -1610,7 +1610,7 @@ try{
   var SURNOMS = ["Baobab", "Lion", "Teranga", "Kora", "Djembé", "Thiof", "Pélican", "Gazelle", "Tortue", "Lamantin", "Fromager", "Mbalax", "Calao", "Dauphin", "Acacia", "Pirogue", "Colibri", "Zèbre", "Girafe", "Hibou"];
   function vraiPrenom() { var p = lire("diisoo_profile", null), n = String((p && (p.first_name || p.prenom)) || "").trim(); return /^(ami|joueur|toi|friend)$/i.test(n) ? "" : n.slice(0, 20); }
   function surnom() { var u = String(uid() || "x"), h = 0; for (var i = 0; i < u.length; i++) h = (h * 31 + u.charCodeAt(i)) >>> 0; return SURNOMS[h % SURNOMS.length] + " " + (10 + (h >>> 8) % 90); }
-  function prenom() { return vraiPrenom() || surnom(); }
+  function prenom() { return vraiPrenom() || "Ami"; } /* 22 déc. (Babacar) : « Ami » tant que l'élève n'a pas donné son prénom */
   function visible() { return !lire("diisoo_ligue_off", false); }
 
   function rpc(nom, corps) {
@@ -1680,7 +1680,7 @@ try{
       if (r.mon_rang && r.mon_rang > 1 && r.xp_suivant != null) h += "<p>Encore " + Math.max(1, r.xp_suivant - r.mon_xp + 1) + " XP pour passer " + (r.mon_rang - 1) + (r.mon_rang === 2 ? "er" : "e") + ".</p>";
       if (!r.mon_rang) h += "<p>Fais un exercice pour entrer au classement.</p>";
     }
-    if (!vraiPrenom()) h += '<div class="pn"><input id="lg-pn" maxlength="20" placeholder="Ton prénom (sinon : ' + esc(surnom()) + ')" autocomplete="given-name"><button class="v" id="lg-pn-ok" type="button">OK</button></div>';
+    if (!vraiPrenom()) h += '<div class="pn"><input id="lg-pn" maxlength="20" placeholder="Ton prénom pour le classement" autocomplete="given-name"><button class="v" id="lg-pn-ok" type="button">OK</button></div>';
     h += '<label><input type="checkbox" id="lg-off"' + (visible() ? "" : " checked") + "> Ne pas apparaître dans le classement</label>" +
       '<button class="g" id="lg-x">Fermer</button>';
     bx.innerHTML = h;
