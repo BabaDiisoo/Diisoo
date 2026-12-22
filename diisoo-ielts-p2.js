@@ -43,8 +43,12 @@
         if (r.data) r.data = r.data.filter(function (x) { return FILTRE ? x.code.indexOf(FILTRE) === 0 : x.code.indexOf("lsk-") !== 0; });
         if (r.error || !r.data || !r.data.length) { w.appendChild(el("p", "", "Aucun exercice disponible pour l'instant.")); return; }
         var NOM = { listening: "🎧 Écoute", reading: "📖 Lecture" };
+        /* rangement : un titre par epreuve et par niveau, puis les exercices (la liste vient deja triee) */
+        var grp = "";
         r.data.forEach(function (x) {
-          w.appendChild(bouton("", '<div class="ie-n">' + NOM[x.skill] + " · " + esc(x.titre) + '</div><div class="ie-s">Niveau ' + esc(x.level) + " · " + x.nb_questions + " questions · " + x.duree_min + " min</div>", function () { ouvrirExercice(x.code); }));
+          var g = x.skill + "|" + x.level;
+          if (g !== grp && !FILTRE) { grp = g; var h = el("div", "ie-note", NOM[x.skill] + " · Niveau " + esc(x.level)); h.style.cssText = "font-weight:800;margin:14px 0 4px"; w.appendChild(h); }
+          w.appendChild(bouton("", '<div class="ie-n">' + (FILTRE ? NOM[x.skill] + " · " : "") + esc(x.titre) + '</div><div class="ie-s">' + (FILTRE ? "Niveau " + esc(x.level) + " · " : "") + x.nb_questions + " questions · " + x.duree_min + " min</div>", function () { ouvrirExercice(x.code); }));
         });
         w.appendChild(el("div", "ie-note", "Contenus créés par Diisoo : ce ne sont pas des sujets officiels IELTS."));
       }).catch(function () { w.appendChild(el("p", "", "Connexion impossible. Réessaie.")); });

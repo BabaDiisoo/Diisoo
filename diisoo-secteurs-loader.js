@@ -330,7 +330,7 @@
     ie.src = "diisoo-ielts-p1.js";
     (document.head || document.documentElement).appendChild(ie);
     var ie2 = document.createElement("script");
-    ie2.src = "diisoo-ielts-p2.js";
+    ie2.src = "diisoo-ielts-p2.js?v=20261222b";
     (document.head || document.documentElement).appendChild(ie2);
     var ie3 = document.createElement("script");
     ie3.src = "diisoo-ielts-p3.js?v=20261222a";
