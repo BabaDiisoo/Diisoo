@@ -110,7 +110,7 @@
     "padding:14px 14px 14px 16px;border-radius:16px;background:#F6F1E7;color:#141A2B;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:14px;font-weight:700;line-height:1.35}" +
     "#on-neuf span{flex:1 1 auto}#on-neuf button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#141A2B;color:#F6F1E7;font:inherit;font-size:13px;font-weight:800}" +
     "#on-neuf:after{content:'';position:absolute;bottom:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#F6F1E7}" +
-    "@media (max-height:719px){#on-moi .dm-panel .dm-r{min-height:42px}#on-moi .dm-panel .dm-compte{padding:8px 16px}#on-moi .dm-panel .dm-pied{padding:6px 16px 8px}#on-moi .dm-panel .dm-l{padding:0}#on-moi{padding-top:calc(6px + env(safe-area-inset-top))}#on-moi h2{margin-bottom:6px!important}}" +
+    "@media (max-height:719px){#on-inst{top:calc(8px + env(safe-area-inset-top))!important}#on-moi .dm-panel .dm-r{min-height:42px}#on-moi .dm-panel .dm-compte{padding:8px 16px}#on-moi .dm-panel .dm-pied{padding:6px 16px 8px}#on-moi .dm-panel .dm-l{padding:0}#on-moi{padding-top:calc(6px + env(safe-area-inset-top))}#on-moi h2{margin-bottom:6px!important}}" +
     "#on-moi h2{margin:0 16px 12px;font-size:22px;font-weight:800;color:#F6F1E7}" +
     "#on-moi .dm-panel{margin:0 12px;border:1px solid #1E2740;border-radius:18px;overflow:hidden;background:#111727}";
 
