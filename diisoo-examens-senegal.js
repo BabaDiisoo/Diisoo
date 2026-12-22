@@ -2064,7 +2064,8 @@
 
   /* ---------------- Gratuit / Diisoo Pro ---------------- */
   var MAX_JOUR = 20, LSQ = "diisoo_sn_jour";
-  function pro() { try { return typeof aAcces !== "function" || aAcces("premium"); } catch (e) { return true; } }
+  /* BFEM et Bac : gratuits pour tout le monde, sans limite (décision du 22 déc. 2026). Seul le Concours Général a une partie Pro. */
+  function pro() { if (examen() !== "cg") return true; try { return typeof aAcces !== "function" || aAcces("premium"); } catch (e) { return true; } }
   function aujourdhui() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   function faitsJour() { try { var q = JSON.parse(localStorage.getItem(LSQ) || "{}"); return q.d === aujourdhui() ? q.n || 0 : 0; } catch (e) { return 0; } }
   function compterJour() { try { localStorage.setItem(LSQ, JSON.stringify({ d: aujourdhui(), n: faitsJour() + 1 })); } catch (e) {} }
@@ -2434,7 +2435,7 @@
       var B = BLANCS[c], ok = p || i === 0, s = B.titre.split(" : ");
       bouton(g, (ok ? "" : "⭐ ") + esc(s.slice(1).join(" : ").replace(/^./, function (x) { return x.toUpperCase(); })), !ok ? "Diisoo Pro" : B.modele ? "Modèle officiel " + (/\d{4}/.exec(s[0]) || [""])[0] : "Noté sur 20", ok ? function () { blanc(c); } : offre);
     });
-    if (!p) m.appendChild(el("p", "sn-note", "Gratuit : le premier examen blanc et " + MAX_JOUR + " questions par jour. Diisoo Pro ouvre tout le reste."));
+    if (!p) m.appendChild(el("p", "sn-note", "Gratuit : le premier examen blanc et " + MAX_JOUR + " questions par jour. Diisoo Pro ouvre tout le Concours Général."));
     if (ex === "cg") m.appendChild(el("p", "sn-note", "Niveau Concours Général : texte long, questions à expliquer, deux rédactions."));
   }
   function blanc(cle) {
