@@ -38,7 +38,7 @@ def main():
     for n, texte in enumerate(phrases, 1):
         h = hashlib.sha256(texte.encode("utf-8")).hexdigest()
         if h in deja: deja_voix += 1; continue
-        w = os.path.join(tmp, "%04d.wav" % n)
+        w = os.path.join(tmp, h[:16] + ".wav")
         if not os.path.exists(w): absentes += 1; continue
         d, v = duree(w), volume_moyen(w)
         r = d / max(len(texte), 1) * 100
@@ -59,7 +59,7 @@ def main():
     off = 0
     with open(pack, "wb") as out:
         for n, texte, h, w in retenues:
-            m = os.path.join(tmp, "%04d.mp3" % n)
+            m = os.path.join(tmp, h[:16] + ".mp3")
             sh(["ffmpeg", "-v", "error", "-y", "-i", w, "-ar", "24000", "-ac", "1", "-b:a", "48k", m])
             b = open(m, "rb").read()
             out.write(b); index["i"][h] = [num, off, len(b)]; off += len(b)
