@@ -170,6 +170,12 @@
   var ESSAI_MAX = 5;
   function jourJ() { return new Date().toISOString().slice(0, 10); }
   function essaisFaits() { try { var o = JSON.parse(localStorage.getItem("diisoo_ia_essai") || "null"); return o && o.j === jourJ() ? (+o.n || 0) : 0; } catch (e) { return 0; } }
+  /* 23 déc. 2026 (plan durable) : un seul compteur, celui du serveur. Chaque réponse dit combien de messages il reste
+     (en-tête x-diisoo-reste) ; le téléphone s'aligne dessus et prévient à 2 puis à 1. Sans cette information (ancien serveur), on compte ici comme avant. */
+  var RESTE_SERVEUR = null;
+  function noterReste(v) { if (v === null || v === undefined || v === "") return; var n = parseInt(v, 10); if (!isNaN(n)) RESTE_SERVEUR = n; }
+  function alignerEssai() { if (RESTE_SERVEUR === null) return; try { localStorage.setItem("diisoo_ia_essai", JSON.stringify({ j: jourJ(), n: Math.max(0, ESSAI_MAX - Math.min(ESSAI_MAX, RESTE_SERVEUR)) })); } catch (e) {} }
+  function majInfoEssai(reste) { try { var m = fil && fil.querySelector(".essai-info"); if (m) m.textContent = "Essai gratuit sans compte : il te reste " + reste + " message" + (reste > 1 ? "s" : "") + " aujourd'hui."; } catch (e) {} }
   function essaiPlus() { var n = essaisFaits() + 1; try { localStorage.setItem("diisoo_ia_essai", JSON.stringify({ j: jourJ(), n: n })); } catch (e) {} return n; }
   function boutonCompte(parent, texte) {
     var p = el("div", "puces"), g = el("button", null, texte || "Créer mon compte gratuit avec Google"); g.type = "button";
@@ -184,8 +190,11 @@
   }
   /* après chaque réponse sans compte : on prévient à 2 messages de la fin, puis au dernier */
   async function apresReponseEssai() {
-    if (await jeton()) return;
-    var n = essaiPlus(), reste = ESSAI_MAX - n;
+    if (await jeton()) { if (RESTE_SERVEUR === 3) bulleInfo("Il te reste 3 messages avec IA Diisoo aujourd'hui."); return; }
+    var reste;
+    if (RESTE_SERVEUR !== null) { reste = Math.min(ESSAI_MAX, RESTE_SERVEUR); alignerEssai(); }
+    else { var n = essaiPlus(); reste = ESSAI_MAX - n; }
+    if (reste > 0) majInfoEssai(reste);
     if (reste === 2) { bulleInfo("Il te reste 2 messages d'essai aujourd'hui. Avec un compte gratuit, tu peux continuer sans t'arrêter (40 messages par jour)."); boutonCompte(); }
     else if (reste === 1) bulleInfo("Dernier message d'essai pour aujourd'hui. Ensuite, il faudra te connecter pour continuer.");
     else if (reste <= 0) finEssai();
@@ -336,6 +345,7 @@
           headers: { "Content-Type": "application/json", apikey: cle, Authorization: "Bearer " + (t || cle) },
           body: JSON.stringify(corps)
         });
+        try { noterReste(r.headers.get("x-diisoo-reste")); } catch (e) {}
         if (r.status === 429) return { erreur: 429 };
         if (r.status === 401) return { erreur: 401 };
         var ct = r.headers.get("content-type") || "";
@@ -357,7 +367,7 @@
     try {
       var rr = await sb.functions.invoke("ia-diisoo", { body: { messages: h.slice(-12), fautes: fautesLocales(), appareil: appareil() } });
       if (rr.error) { var st = rr.error.context && rr.error.context.status; return { erreur: st === 429 ? 429 : st === 401 ? 401 : "ia" }; }
-      var d = rr.data || {}; if (!d.texte) return { erreur: "ia" };
+      var d = rr.data || {}; noterReste(d.reste); if (!d.texte) return { erreur: "ia" };
       var tt = d.texte + (d.anglais ? "\nEN: " + d.anglais : ""); try { onMorceau && onMorceau(tt); } catch (e) {}
       return { ok: true, texte: tt };
     } catch (e) { return { erreur: "ia" }; }
@@ -621,7 +631,7 @@
     h = histo(); h.push({ r: "ia", t: res.texte.trim() }); garder(h);
     bulleIA(res.texte.trim(), "", false);
     cv.fluxFini = true;
-    if (!(await jeton())) { var nE = essaiPlus(); if (nE >= ESSAI_MAX) { var cvb = cv; setTimeout(function () { if (cv === cvb) fermerConversation(); finEssai(); }, 4000); return; } }
+    if (!(await jeton())) { var nE = RESTE_SERVEUR !== null ? (alignerEssai(), ESSAI_MAX - Math.min(ESSAI_MAX, RESTE_SERVEUR)) : essaiPlus(); if (nE >= ESSAI_MAX) { var cvb = cv; setTimeout(function () { if (cv === cvb) fermerConversation(); finEssai(); }, 4000); return; } }
     if (!cv.parle && !cv.file.length) cvEcouter();
   }
   function conversation() {
