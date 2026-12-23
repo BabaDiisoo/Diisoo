@@ -409,7 +409,7 @@
     try { localStorage.setItem("diisoo_premiere_faite", "1"); } catch (e) {} /* fin de la première leçon : l'accueil complet s'ouvre */
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">🎉</div><div class="dsn-big">Bravo !</div>' +
       '<div class="dsn-msg">' + n + (S.muet ? ' mots découverts' : ' mots appris') + (vraiePremiere ? '. Ta série commence : 🔥 1 jour.' : '.') + '</div>' +
-      (vraiePremiere ? '<div class="dsn-fr">Continue maintenant, ou reviens demain pour de nouveaux mots.</div>' : '') +
+      (vraiePremiere ? '<div id="dsn-rdv" style="width:100%"></div>' : '') +
       '<div id="dsn-rappel" style="width:100%">' +
       '<div class="dsn-lab" style="margin-top:14px">🔔 Je te rappelle demain à quelle heure ?</div>' +
       '<div class="dsn-row" style="margin-top:8px"><button class="dsn-b" type="button" data-h="06:30" id="dsn-h1">🌅 6h30</button><button class="dsn-b" type="button" data-h="12:30" id="dsn-h2">☀️ 12h30</button><button class="dsn-b" type="button" data-h="20:30" id="dsn-h3">🌙 20h30</button></div></div>' +
@@ -529,6 +529,42 @@
         try { if (window.DiisooRappel && DiisooRappel.activer) DiisooRappel.activer({ heure: h }).then(fini); else fini(false); } catch (e) { fini(false); }
       };
     });
+    /* 23 déc. (plan durable adopté par Babacar) : fin de la toute première leçon = rendez-vous du lendemain + installation en une touche.
+       « Demain : ta leçon 2, 2 minutes », un bouton pour le rappel à la même heure demain, puis « Garde Diisoo sur ton écran » en grand
+       là où le téléphone sait installer (Android), « Continuer » juste en dessous. Mesures : rdv_demain_vu, rdv_rappel, bravo_installer_vu. */
+    var premierRdv = function () {
+      var d = new Date(), m = d.getHours() * 60 + d.getMinutes(); m = Math.min(22 * 60, Math.max(7 * 60, Math.ceil(m / 30) * 30));
+      var hh = ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + (m % 60)).slice(-2), hLu = hh.replace(":", "h");
+      var z = $("dsn-rdv");
+      if (z) {
+        z.innerHTML = '<div style="margin-top:14px;padding:14px;border:1px solid #2A3454;border-radius:16px;background:#141A2B;text-align:center">' +
+          '<div style="font-size:17px;font-weight:800">📅 ' + (EN ? "Tomorrow: lesson 2 (2 min)" : "Demain : ta leçon 2 (2 min)") + '</div>' +
+          (rappelPossible() ? '<button class="dsn-b" type="button" id="dsn-rdv-ok" style="margin-top:10px;width:100%">🔔 ' + (EN ? "Remind me tomorrow at " + hh : "Me le rappeler demain à " + hLu) + '</button>' : '') +
+          '<div id="dsn-rdv-msg" style="display:none;margin-top:8px;font-size:15px;font-weight:700"></div></div>';
+        var bt = $("dsn-rdv-ok");
+        if (bt) bt.onclick = function () {
+          bt.disabled = true; var mm = $("dsn-rdv-msg"); if (mm) { mm.style.display = ""; mm.textContent = "⏳"; }
+          try { var o = JSON.parse(localStorage.getItem("diisoo_obj") || "null") || {}; o.heure = hh; if (!o.debut) o.debut = new Date().toISOString().slice(0, 10); localStorage.setItem("diisoo_obj", JSON.stringify(o)); } catch (e) {}
+          ls("diisoo_rappel_propose", new Date().toISOString().slice(0, 10));
+          var fini = function (bon) {
+            trace("rdv_rappel", bon ? "oui" : "non");
+            var m2 = $("dsn-rdv-msg"); if (m2) m2.textContent = bon ? (EN ? "✅ See you tomorrow at " + hh : "✅ À demain, " + hLu) : (EN ? "Allow notifications when your phone asks." : "Touche « Autoriser » quand ton téléphone demande les notifications.");
+            if (bon) bt.style.display = "none"; else bt.disabled = false;
+          };
+          try { DiisooRappel.activer({ heure: hh }).then(fini, function () { fini(false); }); } catch (e) { fini(false); }
+        };
+      }
+      trace("rdv_demain_vu", rappelPossible() ? "rappel" : "sans_rappel");
+      etapeFin();
+      var e2 = $("dsn-end"); if (e2) e2.style.display = "none";
+      var pi = $("dsn-p-inst"), pe = $("dsn-p-en");
+      if (aInstaller && pi && pe) {
+        pi.textContent = EN ? "📲 Keep Diisoo on your screen" : "📲 Garde Diisoo sur ton écran";
+        pi.className = "dsn-b p"; pi.style.cssText = "min-height:68px;font-size:19px"; pi.style.display = "";
+        pe.className = "dsn-b"; pe.style.cssText = ""; pe.parentNode.insertBefore(pi, pe);
+        trace("bravo_installer_vu", "premiere");
+      }
+    };
     $("dsn-end").onclick = function () { fin(); try { if (key === "wolof") openWolofModule(); else openGeneralModule(); } catch (e) {} };
     if (aInstaller && window.DiisooInstallerApp && window.DiisooInstallerApp.possible()) $("dsn-p-inst").style.display = "";
     $("dsn-p-inst").onclick = function () { window.DiisooInstallerApp.lancer("bravo"); };
@@ -538,6 +574,7 @@
        avant ce moment, « Bravo » puis tout de suite « Continuer » (une seule touche). */
     if (rappelMur()) { ls("diisoo_rappel_propose", new Date().toISOString().slice(0, 10)); trace("rappel_propose", String(tempsMin())); if (rappelPossible()) etapeRappel(); else { trace("bravo_etape", "prenom"); suite(); } }
     else if (prenomMur()) { ls("diisoo_prenom_propose", new Date().toISOString().slice(0, 10)); seulPrenom = true; trace("bravo_etape", "prenom5"); suite(); }
+    else if (vraiePremiere) premierRdv();
     else { /* 22 déc. : « Continuer » reste le grand bouton ; « Garder Diisoo » est un choix en dessous, sans étape en plus (les visites durent 2 min : à 30 min, presque personne ne le voyait) */
       if (aInstaller) trace("bravo_garder_vu", vraiePremiere ? "premiere" : "suite"); etapeFin(); }
     try { if (typeof speak === "function") speak("Bravo", "en-US"); } catch (e) {}
