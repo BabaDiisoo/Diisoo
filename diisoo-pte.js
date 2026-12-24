@@ -44,6 +44,7 @@
         go.remove(); w.setAttribute("data-f", 1);
         bs.forEach(function (b, i) { if (x.b.indexOf(i) >= 0) { b.classList.add("ie-sel"); b.innerHTML = "✓ " + b.innerHTML; } else if (sel[i]) b.style.borderColor = "#F0906B"; });
         if (audio) w.appendChild(el("div", "ie-ctx", "<b>Texte :</b> " + ui.esc(x.t)));
+        if (x.e) w.appendChild(el("div", "ie-ctx", "<b>Pourquoi :</b> " + ui.esc(x.e)));
         c.btnSuite(c.suivant);
       });
     } };

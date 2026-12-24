@@ -2724,8 +2724,39 @@ function playFullDialogue() {
     return playSequence(currentGeneralTheme().dialogue.map((line, i) => ({ text: line.en, lang: "en-GB", rate: 0.85, onStart: () => dlgSuivre(i, true) }))).then(fin, fin);
 }
 
+/* 24 déc. (audit du contenu) : chaque thème a au moins 6 questions, et les choix sont mélangés à l'affichage
+   (avant : la bonne réponse était le 1er choix dans 200 questions sur 237). Rien n'est retiré du contenu. */
+function completerQuizTheme(theme) {
+    if (!theme || theme.__quizComplet) return;
+    theme.__quizComplet = true;
+    const quiz = theme.quiz || (theme.quiz = []);
+    const mots = (theme.vocab || []).filter(v => v && v.en && v.fr && v.en.split(/\s+/).length <= 6 && !/\b[A-Z]-[A-Z]/.test(v.en));
+    if (quiz.length >= 6 || mots.length < 4) return;
+    let h = 0; for (const c of String(theme.id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const alea = () => { h = (h * 1103515245 + 12345) >>> 0; return h / 4294967296; };
+    const pris = new Set(quiz.map(q => q.q));
+    const ordre = mots.slice().sort((a, b) => a.en.localeCompare(b.en)).sort(() => alea() - 0.5);
+    for (let k = 0; k < ordre.length && quiz.length < 6; k++) {
+        const w = ordre[k], versFr = quiz.length % 3 === 2;
+        const champ = versFr ? "fr" : "en";
+        const autres = mots.filter(x => x !== w && x[champ].toLowerCase() !== w[champ].toLowerCase() && x.fr.toLowerCase() !== w.fr.toLowerCase()).sort(() => alea() - 0.5).slice(0, 2).map(x => x[champ]);
+        if (autres.length < 2 || new Set(autres.map(x => x.toLowerCase())).size < 2) continue;
+        const net = t => String(t).replace(/\s*\.+$/, "");
+        const q = versFr ? "« " + net(w.en) + " » veut dire :" : "« " + net(w.fr) + " » se dit :";
+        if (pris.has(q)) continue;
+        pris.add(q);
+        quiz.push({ q: q, o: [w[champ]].concat(autres), a: 0, why: "« " + net(w.en) + " » veut dire « " + net(w.fr) + " ».", auto: true });
+    }
+}
+function melangerQuestion(item) {
+    const idx = item.o.map((_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    return Object.assign({}, item, { o: idx.map(i => item.o[i]), a: idx.indexOf(item.a) });
+}
+
 function renderGeneralQuiz() {
     const theme = currentGeneralTheme();
+    completerQuizTheme(theme);
     const quiz = theme.quiz;
     const box = $("general-quiz-box");
     if (generalQuizIndex >= quiz.length) {
@@ -2745,7 +2776,7 @@ function renderGeneralQuiz() {
         restartWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
     }
-    const item = quiz[generalQuizIndex];
+    const item = melangerQuestion(quiz[generalQuizIndex]);
     box.innerHTML = "";
     const prog = document.createElement("p");
     prog.className = "text-[11px] text-[#8C8064] text-center";
