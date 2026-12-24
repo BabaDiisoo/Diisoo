@@ -5,6 +5,23 @@
   "use strict";
   var WO = {
     /* lots validés : "phrase anglaise": "wolof" */
+    /* lot 1 (24 déc., relu et corrigé par Babacar) : demander son chemin, accueillir un touriste */
+    "Turn left at the corner": "Jàddal ci càmmooñ ci koñ bi",
+    "Go past the bank": "Weesal bànk bi",
+    "It is next to the pharmacy": "Mu ngi ci wetu farmasi bi",
+    "It is opposite the school": "Mu ngi janoo ak ekool bi",
+    "Is it far from here?": "Ndax sori na fii ?",
+    "It is a five minute walk": "Juróomi minit la ci tànk",
+    "Can you show me on the map?": "Ndax mën nga ma ko won ci kart bi ?",
+    "I am lost": "Réer naa",
+    "Did you have a good flight?": "Ndax tukki bi baax na ?",
+    "Let me help you with your bags": "Bàyyil ma dimbali la ci say bagaas",
+    "Please follow me": "Toppal ma, su la neexee",
+    "How long are you staying?": "Ñaata fan ngay toog ?",
+    "Would you like something to drink?": "Ndax bëgg nga naan dara ?",
+    "Senegal is known for its hospitality": "Senegaal siiw na ci teraanga",
+    "Do not hesitate to ask me": "Bul ragal di ma laaj",
+    "Have a nice day": "Yàlla na sa bés bi baax"
   };
   var cle = function (t) { return String(t || "").replace(/\s+/g, " ").trim().toLowerCase(); };
   var M = {}; Object.keys(WO).forEach(function (k) { M[cle(k)] = WO[k]; });

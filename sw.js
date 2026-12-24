@@ -29,6 +29,7 @@ const SHELL = [
   "./synchro.js",
   "./pwa-install.js",
   "./diisoo-tapis.js",
+  "./diisoo-wo-complement.js",
   "./diisoo-wo-voix.js",
   "./diisoo-drapeaux.js",
   "./diisoo-step4.js",
