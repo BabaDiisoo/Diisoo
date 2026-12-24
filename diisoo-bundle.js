@@ -12649,7 +12649,7 @@ try{
 (function () {
   "use strict";
   var CLE = "diisoo_install_plus";
-  function dejaInstallee() { return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; }
+  function dejaInstallee() { var f = null; try { f = localStorage.getItem("diisoo_app_installee"); } catch (e) {} return f === "1" || window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } /* 24 déc. : aussi quand pwa-install.js a reconnu l'appli déjà installée */
   var iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
   var promptEvt = null;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); promptEvt = e; });
@@ -15348,7 +15348,7 @@ try{
     var EN = document.documentElement.getAttribute("data-lang") === "en" || /[?&]lang=en/.test(location.search);
     try { localStorage.setItem("diisoo_premiere_faite", "1"); } catch (e) {} /* fin de la première leçon : l'accueil complet s'ouvre */
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-stars">🎉</div><div class="dsn-big">Bravo !</div>' +
-      '<div class="dsn-msg">' + n + (S.muet ? ' mots découverts' : ' mots appris') + (vraiePremiere ? '. Ta série commence : 🔥 1 jour.' : '.') + '</div>' +
+      /* 24 déc. : la phrase « N mots découverts. Ta série commence » répétait le bloc juste en dessous (mots, série) : on garde le bloc seul */
       blocDemain(key, n) +
       '<div id="dsn-rappel" style="width:100%">' +
       '<div class="dsn-lab" style="margin-top:14px">🔔 Je te rappelle demain à quelle heure ?</div>' +
@@ -15732,9 +15732,10 @@ try{
     var social = premiere || /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
     var choixParler = !social && !repWo();
     ov.classList.remove("hidden");
-    ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Séance guidée</div><div class="dsn-big">' + esc(th.titre) + '</div>' +
+        var lecon2 = court && !premiere; /* 24 déc. : écran de la leçon 2 réduit à l'essentiel (Babacar : « compréhensible par un enfant de 7 ans ») */
+    ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">' + (lecon2 ? (repWo() ? "Lesson 2" : "Leçon 2") : "Séance guidée") + '</div><div class="dsn-big">' + esc(lecon2 ? String(th.titre).replace(/^N\d+\s*·\s*/, "") : th.titre) + '</div>' +
       '<div class="dsn-fr">' + (premiere ? (repWo() ? "about 15 seconds" : "environ 15 secondes") : 'environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min') + '</div>' +
-      '<div class="dsn-fr">' + (repWo() ? (social ? "Listen, then pick the right answer. I move to the next word myself." : "Listen and repeat the Wolof out loud. I move to the next word myself.") : (social ? "Écoute, puis choisis la bonne réponse. Je passe seul au mot suivant." : "Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.")) + '</div>' +
+      (lecon2 && choixParler ? "" : '<div class="dsn-fr">' + (repWo() ? (social ? "Listen, then pick the right answer. I move to the next word myself." : "Listen and repeat the Wolof out loud. I move to the next word myself.") : (social ? "Écoute, puis choisis la bonne réponse. Je passe seul au mot suivant." : "Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.")) + '</div>') +
       (dus.length ? '<div class="dsn-fr" style="color:#5FC98F">🧠 D\'abord ' + dus.length + (dus.length > 1 ? ' mots' : ' mot') + ' à revoir</div>' : "") +
       (court && social ? '<div class="dsn-fr" style="color:#F3A94E">Ici, pas besoin de micro : tu écoutes et tu choisis.</div>' : court && repWo() ? '<div class="dsn-fr" style="color:#F3A94E">Ton téléphone va demander le micro : touche « Autoriser ».</div>' : "") +
       (choixParler ? '<div class="dsn-lab" style="margin-top:12px;color:#F3A94E">Tu peux parler à voix haute maintenant ?</div>' : "") + '</div>' +

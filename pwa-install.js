@@ -1,4 +1,9 @@
-/* pwa-install.js v3 (22 déc. 2026) : plus aucune impasse.
+/* pwa-install.js v4 (24 déc. 2026, demande de Babacar : « le bouton Installer ne mène nulle part »).
+ * Causes trouvées : (1) sur ordinateur, l'écran « fait pour ton téléphone » faisait copier un lien ?garder=1 qui, ouvert sur l'ordinateur, rouvrait le même écran (boucle) ;
+ * (2) quand Diisoo est déjà installé, Chrome ne propose plus l'installation et le bouton restait visible ; (3) dans TikTok/Instagram, « Ouvrir dans Chrome/Safari » a échoué 8 fois sur 8 (installer_sortir_bloque).
+ * v4 : l'appli déjà installée est reconnue (getInstalledRelatedApps, manifest related_applications) et le bouton se cache ; ordinateur = installation directe si Chrome la permet,
+ * sinon « Ouvrir dans l'appli » / ⊕ en haut à droite + QR code pour le téléphone ; ?garder=1 ne rouvre plus rien sur ordinateur ; dans les applis, le geste ⋯ passe en premier.
+ * v3 (22 déc. 2026) : plus aucune impasse.
  * Android : on attend que le téléphone soit prêt (installation en UN toucher) avant de proposer les gestes à la main, qui créaient parfois un simple raccourci.
  * Applis (TikTok, Google...) et navigateurs sans installation : le bouton, l'autre chemin et le lien à copier sont sur le même écran. Ordinateur : son propre écran.
  * v2 : « Garder Diisoo », UNE seule fenêtre d'installation, dans l'application, sans changer de page.
@@ -24,11 +29,22 @@
   let invite = null, installee = lire("diisoo_app_installee") === "1", forme = "";
   try { forme = new URLSearchParams(location.search).get("cas") || ""; } catch (e) {}
 
+  const MOBILE = IOS || /Android/.test(UA);
+  /* 24 déc. : Diisoo déjà installé sur cet appareil ? (Chrome Android, et ordinateur quand le navigateur le permet) */
+  function verifierInstallee() {
+    try {
+      if (!navigator.getInstalledRelatedApps) return;
+      navigator.getInstalledRelatedApps().then((l) => {
+        if (l && l.length) { const avant = installee; installee = true; ecrire("diisoo_app_installee", "1"); if (!avant) suivi("installer_deja", MOBILE ? "mobile" : "ordinateur"); regler(); }
+      }).catch(() => {});
+    } catch (e) {}
+  }
   function cas() {
     if (forme) return forme;
     if (/musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(UA) || /GSA\//.test(UA)) return IOS ? "appios" : "appandroid";
     if (invite) return "direct";
-    if (!IOS && !/Android/.test(UA)) return "ordinateur";
+    if (installee) return "deja";
+    if (!MOBILE) return "ordinateur";
     /* page ouverte à l'intérieur d'une autre appli, ou navigateur Android qui ne sait pas installer : on passe par Chrome ou Safari */
     if (/; wv\)|OPR\/|Opera|Firefox|MiuiBrowser|UCBrowser|HuaweiBrowser|PHX\/|HiBrowser|DuckDuckGo/i.test(UA) && !IOS) return "appandroid";
     if (IOS && !/Safari\//.test(UA)) return "appios";
@@ -90,7 +106,8 @@
   function sortir(c) {
     const nav = c === "appios" ? "Safari" : "Chrome", lien = lienSortie();
     const cible = c === "appios" ? "x-safari-https://" + lien : "intent://" + lien + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent("https://" + lien) + ";end";
-    dessiner("haut", "Ouvre Diisoo dans " + nav, "Ici, l'installation est impossible. Dans " + nav + ", elle est facile.", '<a class="go" id="gd-sortir">Ouvrir dans ' + nav + '</a><p style="margin:12px 0 8px"><b style="color:#F6F1E7">Rien ne s\'ouvre ?</b></p><ol><li><i>⋯</i><span>Touche <b>⋯</b> en haut, puis <b>« Ouvrir dans le navigateur »</b></span></li></ol><button type="button" class="go" id="gd-copier" style="background:#1E2740;color:#F6F1E7;min-height:50px;font-size:16px">📋 Copier le lien</button>' + NON);
+    /* 24 déc. : le bouton « Ouvrir dans … » échouait 8 fois sur 8 dans ces applis ; le geste ⋯ passe en premier, le bouton reste en second */
+    dessiner("haut", "Ouvre Diisoo dans " + nav, "Ici, l'installation est impossible. Un seul geste :", '<ol><li><i>⋯</i><span>Touche <b>⋯</b> en haut à droite, puis <b>« Ouvrir dans le navigateur »</b></span></li></ol><a class="go" id="gd-sortir" style="background:#1E2740;color:#F6F1E7;min-height:50px;font-size:16px">Essayer d\'ouvrir dans ' + nav + '</a><button type="button" class="go" id="gd-copier" style="background:none;color:#C9BFA8;min-height:44px;font-size:15px;margin-top:6px">📋 Copier le lien</button>' + NON);
     q("#gd-sortir").setAttribute("href", cible);
     q("#gd-sortir").onclick = () => {
       suivi("installer_sortir", c);
@@ -102,14 +119,24 @@
      d'envoyer la personne dans les menus. « Faire à la main » reste possible tout de suite. */
   function attendre(c) {
     const reste = Math.max(6, 36 - Math.round(performance.now() / 1000));
-    dessiner("", "Ton téléphone se prépare", "Le bouton Installer arrive ici. Reste sur cette page.", '<div style="height:8px;border-radius:99px;background:#1E2740;overflow:hidden;margin:4px 0 14px"><i id="gd-bar" style="display:block;height:100%;width:4%;background:#25D366;border-radius:99px;transition:width ' + reste + 's linear"></i></div><button type="button" class="no" id="gd-main" style="color:#F3A94E">Installer à la main</button>' + NON);
+    dessiner("", "Ton téléphone se prépare", "Le bouton Installer arrive ici. Reste sur cette page.", '<p style="font-size:13.5px;margin:0 0 10px">Diisoo est déjà sur ton téléphone ? Touche son icône.</p><div style="height:8px;border-radius:99px;background:#1E2740;overflow:hidden;margin:4px 0 14px"><i id="gd-bar" style="display:block;height:100%;width:4%;background:#25D366;border-radius:99px;transition:width ' + reste + 's linear"></i></div><button type="button" class="no" id="gd-main" style="color:#F3A94E">Installer à la main</button>' + NON);
     const barre = q("#gd-bar"); setTimeout(() => { barre.style.width = "100%"; }, 60);
     const t = setTimeout(() => { if (boite && q("#gd-bar") === barre) { suivi("installer_attente_finie", c); gestes(c); } }, reste * 1000);
     q("#gd-main").onclick = () => { clearTimeout(t); suivi("installer_main", c); gestes(c); };
   }
+  /* 24 déc. : plus de lien à copier sur ordinateur (il rouvrait ce même écran). Un seul geste pour l'ordinateur, un QR code pour le téléphone. */
   function ordinateur() {
-    dessiner("", "Diisoo est fait pour ton téléphone", "Sur ton téléphone, ouvre Chrome ou Safari et écris :", '<p style="font-size:30px;font-weight:800;color:#F3A94E;margin:6px 0 14px">diisoo.sn</p><button type="button" class="go" id="gd-copier">📋 Copier le lien</button>' + NON);
-    q("#gd-copier").onclick = (e) => copier(e.currentTarget);
+    const chrome = /Chrome\/|Edg\//.test(UA) && !/OPR\//.test(UA);
+    dessiner("", "Diisoo sur cet ordinateur", chrome ? "Regarde en haut à droite, à côté de l'adresse :" : "Diisoo s'installe avec Chrome ou Edge.",
+      (chrome ? '<ol><li><i>⊕</i><span>Clique sur <b>⊕</b> ou sur <b>« Ouvrir dans l\'appli »</b></span></li></ol>' : "") +
+      '<p style="margin:4px 0 8px"><b style="color:#F6F1E7">Sur ton téléphone :</b> scanne ce code avec l\'appareil photo</p>' +
+      '<img src="qr-diisoo.png" alt="Code QR vers diisoo.sn" width="148" height="148" style="display:block;margin:0 auto 10px;border-radius:12px;image-rendering:pixelated;background:#fff">' +
+      '<button type="button" class="go" id="gd-fin">OK</button>');
+    q("#gd-fin").onclick = () => fermer("ok");
+  }
+  function deja() {
+    dessiner("", "Diisoo est déjà installé", MOBILE ? "Touche l'icône Diisoo sur ton écran d'accueil." : "Clique sur « Ouvrir dans l'appli » en haut à droite.", '<button type="button" class="go" id="gd-fin">OK</button>');
+    q("#gd-fin").onclick = () => fermer("deja");
   }
   function gestes(c) {
     const g = GESTES[c] || GESTES.android;
@@ -132,7 +159,7 @@
     invite = null; suivi("installer_bouton", origine);
     try {
       e.prompt();
-      e.userChoice.then((r) => { suivi("installer_reponse", r && r.outcome === "accepted" ? "accepte" : "refuse"); if (!r || r.outcome !== "accepted") fermer(); else dessiner("", "Installation en cours", "L'icône Diisoo arrive sur ton écran d'accueil.", '<button type="button" class="go" id="gd-fin">Continuer</button>'); const f = q("#gd-fin"); if (f) f.onclick = () => fermer(); }, () => fermer());
+      e.userChoice.then((r) => { suivi("installer_reponse", r && r.outcome === "accepted" ? "accepte" : "refuse"); if (!r || r.outcome !== "accepted") fermer(); else dessiner("", "Installation en cours", MOBILE ? "L'icône Diisoo arrive sur ton écran d'accueil." : "L'icône Diisoo arrive sur ton ordinateur.", '<button type="button" class="go" id="gd-fin">Continuer</button>'); const f = q("#gd-fin"); if (f) f.onclick = () => fermer(); }, () => fermer());
     } catch (x) { gestes("android"); }
   }
   function ouvrir(d) {
@@ -140,10 +167,11 @@
     origine = d || "app"; const c = vue = cas(); suivi("installer_vu", c + "|" + origine);
     if (c === "appios" || c === "appandroid") return sortir(c);
     if (c === "direct") {
-      dessiner("", "Garde Diisoo", "Gratuit. Une icône sur ton téléphone, comme une application.", '<button type="button" class="go" id="gd-go">📲 Installer Diisoo</button>' + NON);
+      dessiner("", "Garde Diisoo", MOBILE ? "Gratuit. Une icône sur ton téléphone, comme une application." : "Gratuit. Une icône sur cet ordinateur, comme une application.", '<button type="button" class="go" id="gd-go">📲 Installer Diisoo</button>' + NON);
       q("#gd-go").onclick = () => demander(c); son(c); return;
     }
     if (c === "ordinateur") return ordinateur();
+    if (c === "deja") return deja();
     if (c === "android" || c === "samsung") return attendre(c);
     gestes(c);
   }
@@ -186,7 +214,9 @@
     document.body.appendChild(b); regler(); setInterval(regler, 700);
     document.addEventListener("click", () => setTimeout(regler, 50), true);
     /* arrivé de TikTok par « Ouvrir dans Chrome / Safari » : on montre directement comment garder Diisoo */
-    if (/[?&]garder=1/.test(location.search)) setTimeout(() => ouvrir("sortie"), 1600);
+    /* 24 déc. : seulement sur téléphone, et pas si Diisoo est déjà installé (sur ordinateur, ce lien rouvrait sans fin l'écran « fait pour ton téléphone ») */
+    verifierInstallee();
+    if (/[?&]garder=1/.test(location.search) && MOBILE) setTimeout(() => { if (!installee || invite) ouvrir("sortie"); }, 1600);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else poser();
 })();

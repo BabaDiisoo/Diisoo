@@ -45,18 +45,20 @@
   }
   /* 20 déc. : une seule page pour le nouveau venu en français : salut + 4 parties. On touche une partie et la leçon s'ouvre.
      « Dalal ak jàmm » garde sa voix wolof : bouton 🔊 à côté (le navigateur ne joue rien avant un premier appui). */
+  /* 24 déc. (Babacar : « même un enfant de 7 ans doit comprendre l'entrée ») : une question, DEUX gros boutons (Anglais, Wolof : 115 choix sur 126 en 14 jours),
+     rien à lire de plus d'une ligne. Examens et Business restent à un toucher, derrière un petit lien. */
   function accueilChoix() {
     el('<button type="button" class="lg" id="tp-lang">🇬🇧 English</button>' +
-      '<div class="hd"><img src="icon-192.png" alt="Diisoo"><div><p class="wo">Dalal ak jàmm <button type="button" class="ec" id="tp-redire" aria-label="Écouter">🔊</button></p><h2>Que veux-tu apprendre ?</h2></div></div>' +
-      /* 24 déc. (diagnostic 1re entrée) : la promesse d'abord, en français ; 26 % partaient de cet écran sans rien toucher */
-      '<div class="pr"><b>⏱️ 2 min</b><b>✓ Gratuit</b><b>✓ Sans inscription</b></div>' +
-      '<div class="g">' + P.map(function (x) {
-        return '<button type="button" data-c="' + x.c + '"><span aria-hidden="true">' + x.i + "</span><b>" + x.n + "</b><small>" + x.t + "</small></button>";
-      }).join("") + "</div>" +
+      '<div class="ac"><img src="icon-192.png" alt="Diisoo"><p class="wo">Dalal ak jàmm <button type="button" class="ec" id="tp-redire" aria-label="Écouter">🔊</button></p>' +
+      '<h2>Tu veux apprendre quoi&nbsp;?</h2><div class="pr"><b>⏱️ 2 min</b><b>✓ Gratuit</b><b>✓ Pas de compte</b></div></div>' +
+      '<div class="dx">' + P.slice(0, 2).map(function (x) {
+        return '<button type="button" data-c="' + x.c + '"><span aria-hidden="true">' + x.i + "</span><b>" + x.n + "</b><i aria-hidden=\"true\">›</i></button>";
+      }).join("") + '<button type="button" class="l" id="tp-autres">Examens ou Business ›</button></div>' +
       '<div class="b"><button type="button" class="l" id="tp-compte">J\'ai déjà un compte</button></div>');
     clic("tp-lang", function () { langue("en"); });
     clic("tp-redire", function () { dire(["Dalal ak jàmm", CHOIX]); });
     clic("tp-compte", function () { fermer(); });
+    clic("tp-autres", function () { trace("tapis_autres"); parties(); });
     Array.prototype.forEach.call(o.querySelectorAll("button[data-c]"), function (b) { b.onclick = function () { choisir(b.getAttribute("data-c"), b); }; });
   }
   function parties() {
@@ -64,8 +66,9 @@
       '<div class="g">' + P.map(function (x) {
         return '<button type="button" data-c="' + x.c + '"><span aria-hidden="true">' + x.i + "</span><b>" + x.n + "</b><small>" + x.t + "</small></button>";
       }).join("") + "</div>" +
-      '<div class="b"><button type="button" class="s" id="tp-redire">🔊 Réécouter</button></div>');
+      '<div class="b"><button type="button" class="s" id="tp-redire">🔊 Réécouter</button>' + (EN ? "" : '<button type="button" class="l" id="tp-retour">‹ Retour</button>') + '</div>');
     clic("tp-redire", function () { dire([CHOIX]); });
+    clic("tp-retour", function () { accueilChoix(); });
     Array.prototype.forEach.call(o.querySelectorAll("button[data-c]"), function (b) { b.onclick = function () { choisir(b.getAttribute("data-c"), b); }; });
   }
   function fermer() { if (o) o.remove(); o = null; }
@@ -112,7 +115,12 @@
       "#dtp .hd{display:flex;align-items:center;gap:12px;width:100%;max-width:340px;margin-top:44px;text-align:left}#dtp .hd img{width:56px;height:56px;border-radius:14px}" +
       "#dtp .hd h2{font-size:26px;display:flex;align-items:center;gap:6px}#dtp .hd p{font-size:16px;margin-top:4px}" +
       "#dtp .ec{min-height:40px!important;width:40px;border-radius:50%!important;font-size:18px!important;background:#141A2B!important;border:1px solid #2A3454!important;padding:0}" +
-      "#dtp .hd~.g,#dtp .hd~.pr~.g{grid-auto-rows:minmax(130px,170px)}#dtp .hd .wo{font-size:15px;font-weight:700;color:#5FC98F;margin:0 0 2px;display:flex;align-items:center;gap:6px}#dtp .hd .wo .ec{width:34px;height:34px;font-size:15px}#dtp .hd+.pr{margin:14px auto 0}";
+      "#dtp .hd~.g,#dtp .hd~.pr~.g{grid-auto-rows:minmax(130px,170px)}#dtp .hd .wo{font-size:15px;font-weight:700;color:#5FC98F;margin:0 0 2px;display:flex;align-items:center;gap:6px}#dtp .hd .wo .ec{width:34px;height:34px;font-size:15px}#dtp .hd+.pr{margin:14px auto 0}" +
+      "#dtp .ac{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:40px}#dtp .ac img{width:64px;height:64px;border-radius:16px}#dtp .ac h2{font-size:28px;text-wrap:balance}#dtp .ac .wo{font-size:15px;font-weight:700;color:#5FC98F;margin:0;display:flex;align-items:center;gap:6px}#dtp .ac .wo .ec{width:34px;height:34px;font-size:15px}#dtp .ac .pr{margin-top:4px}" +
+      "#dtp .dx{flex:1;width:100%;max-width:340px;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:14px 0}" +
+      "#dtp .dx button[data-c]{display:flex;align-items:center;gap:16px;min-height:96px;padding:0 22px;background:#141A2B;border:2px solid #2A3454;color:#F6F1E7;text-align:left}#dtp .dx button[data-c]:first-child{border-color:#E1693F}" +
+      "#dtp .dx span{font-size:48px;line-height:1}#dtp .dx b{flex:1;font-size:26px;font-weight:900}#dtp .dx i{font-style:normal;font-size:34px;color:#F3A94E}#dtp .dx button.on{border-color:#F3A94E;background:#1E2740}#dtp .dx .l{min-height:44px;font-size:15px}" +
+      "@media (max-height:700px){#dtp .ac img{display:none}#dtp .ac{margin-top:34px;gap:6px}#dtp .dx{gap:10px;padding:8px 0}#dtp .dx button[data-c]{min-height:76px}#dtp .dx span{font-size:40px}}";
     document.head.appendChild(st);
     o = document.createElement("div"); o.id = "dtp";
     document.body.appendChild(o);

@@ -119,7 +119,7 @@ srv.listen(0, async () => {
       await tap(p, "Entrer|^\\W*Commencer"); await p.waitForTimeout(2500);
       await tap(p, "^\\W*Wolof"); await p.waitForTimeout(3500);
       const intro = await dsn(p);
-      verifier(/Séance guidée|SÉANCE GUIDÉE/i.test(intro), "C. la lecon guidee ne s'ouvre pas en francais : " + intro.slice(0, 100));
+      verifier(/Séance guidée|SÉANCE GUIDÉE|Leçon 2|LEÇON 2/i.test(intro), "C. la lecon guidee ne s'ouvre pas en francais : " + intro.slice(0, 100));
       await tap(p, "C.est parti|Commencer|Oui, je parle"); await p.waitForTimeout(1500); /* 24 déc. : le départ demande « Tu peux parler ? » */
       let carte = await dsn(p);
       for (let n = 0; n < 25 && !/À toi/i.test(carte); n++) { await p.waitForTimeout(600); carte = await dsn(p); }

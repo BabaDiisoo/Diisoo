@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var CLE = "diisoo_install_plus";
-  function dejaInstallee() { return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; }
+  function dejaInstallee() { var f = null; try { f = localStorage.getItem("diisoo_app_installee"); } catch (e) {} return f === "1" || window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } /* 24 déc. : aussi quand pwa-install.js a reconnu l'appli déjà installée */
   var iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
   var promptEvt = null;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); promptEvt = e; });

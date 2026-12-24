@@ -93,9 +93,10 @@
     "#ds-panel .on-sem .ok i{background:#F3A94E;border-color:#F3A94E;color:#241505}#ds-panel .on-sem .auj{color:#F6F1E7}#ds-panel .on-sem .auj i{border-color:#F3A94E}" +
     "#ds-panel .on-defi{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1A1530,#111727)}" +
     /* « Inviter » discret (20 déc. 2026, Babacar) : un petit lien centré, sans cadre */
-    "#ds-panel .on-ami{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px auto 46px;min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:none;color:#8FCBA8;font-size:13px}" +
+    "#ds-panel .on-ami{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 4px;min-height:44px;padding:8px 18px;border:1px solid #2F7D55;border-radius:999px;background:#0F2A1D;color:#8FCBA8;font-size:14px}" +
+    "#ds-panel .on-plus{display:block;margin:4px auto 46px;min-height:40px;padding:6px 14px;border:0;background:none;color:#A69C86;font-size:13px;font-weight:600}#ds-panel .on-cartes.on-replie{display:none!important}#ds-panel .on-plus[aria-expanded=true]{margin-bottom:6px}#ds-panel .on-plus+.on-cartes{margin-bottom:46px}" +
     "#ds-panel .on-ami u{flex:none;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;text-decoration:none}#ds-panel .on-ami u svg{width:13px;height:13px;fill:#fff}" +
-    "#ds-panel .on-ami b{font-size:13px;font-weight:700}#ds-panel .on-ami em{display:none}#ds-panel .on-ami:active{opacity:.7}" +
+    "#ds-panel .on-ami b{font-size:14px;font-weight:800}#ds-panel .on-ami em{display:none}#ds-panel .on-ami:active{opacity:.7}" +
     /* Haut de l'accueil allégé (20 déc. 2026, Babacar) : pastilles Pro et série plus petites et plus calmes */
     "body.on-tabs .ds-pill{gap:6px}body.on-tabs .ds-pill .ds-pro,body.on-tabs .ds-pill .ds-rang.ds-une{min-height:30px!important;padding:0 10px!important;font-size:12px!important}" +
     "body.on-tabs .ds-pill .ds-pro{background:rgba(225,105,63,.16)!important;color:#F3A94E!important;border-color:rgba(243,169,78,.55)!important}" +
@@ -196,6 +197,8 @@
   function bienvenue(o) {
     var vu; try { vu = localStorage.getItem("diisoo_onglets_vu"); } catch (e) { vu = "1"; }
     var b = $("on-neuf");
+    /* 24 déc. : réservée aux anciens élèves (avant le 20 déc.) ; un nouvel arrivant n'a jamais connu l'ancienne présentation */
+    if (!vu) { var pv = ""; try { pv = localStorage.getItem("diisoo_1re_visite") || ""; } catch (e) {} if (!pv || pv >= "2026-12-20" || localStorage.getItem("diisoo_entree2_nouveau") === "1") { try { localStorage.setItem("diisoo_onglets_vu", "1"); } catch (e) {} vu = "1"; } }
     if (vu || o !== "apprendre" || en()) { if (b && (vu || !o)) b.remove(); return; }
     if (b) return;
     var prise = dejaVue(); if (prise && prise !== "on-neuf") return;
@@ -231,7 +234,7 @@
     var defi = DEFIS[Math.floor(auj.getTime() / 86400000) % DEFIS.length];
     var rev = revisionDuJour();
     var sig = fait + "|" + but + "|" + sem + "|" + defi + "|" + rev;
-    if (c && c.getAttribute("data-sig") === sig && c.previousElementSibling === go) { placer(p, c, g); return; }
+    if (c && c.getAttribute("data-sig") === sig && c.parentNode === p) { placer(p, c, g, go); return; }
     if (!c) {
       c = document.createElement("div"); c.className = "on-cartes";
       c.addEventListener("click", function (ev) {
@@ -249,7 +252,7 @@
         }
       });
     }
-    if (c.previousElementSibling !== go) go.insertAdjacentElement("afterend", c);
+    if (c.parentNode !== p) p.appendChild(c);
     c.setAttribute("data-sig", sig);
     var pc = Math.max(0, Math.min(100, Math.round(fait / Math.max(1, but) * 100)));
     c.innerHTML =
@@ -257,11 +260,13 @@
       '<div class="on-pb"><i style="width:' + pc + '%"></i></div><div class="on-sem">' + sem + "</div></button>" +
       '<button type="button" class="on-defi" data-mode="' + (rev ? "rev" : "ia") + '"><u>' + (rev ? "🔁" : "💬") + "</u><span><b>Pratique du jour</b><small></small></span></button>";
     c.querySelector(".on-defi small").textContent = rev ? "Révision : " + rev + ", puis un défi avec IA Diisoo." : "Défi avec IA Diisoo : " + defi.charAt(0).toLowerCase() + defi.slice(1) + ".";
-    placer(p, c, g);
+    placer(p, c, g, go);
   }
-  /* la carte Révision va entre l'objectif et le défi ; les tuiles Anglais et Wolof passent en dernier */
-  function placer(p, c, g) {
-    if (c.nextElementSibling !== g) c.insertAdjacentElement("afterend", g);
+  /* 24 déc. (Babacar : « l'accueil donne trop d'informations, le bouton partage ne se voit pas ») :
+     mission du jour, leçon, tuiles, « Inviter un ami » visible sans défiler ; Objectif du jour et Pratique du jour repliés derrière « Plus ». */
+  function plusOuvert() { try { return sessionStorage.getItem("diisoo_acc_plus") === "1"; } catch (e) { return false; } }
+  function placer(p, c, g, go) {
+    if (go && go.nextElementSibling !== g) go.insertAdjacentElement("afterend", g);
     /* « Inviter » en bas, sous les tuiles, dans l'espace libre (20 déc. 2026, choix de Babacar) : une bande fine, lien de parrainage existant */
     var a = p.querySelector(":scope > .on-ami");
     if (!a && typeof window.partagerDiisoo === "function") {
@@ -270,6 +275,22 @@
       a.onclick = function () { try { window.partagerDiisoo(); } catch (e) {} };
     }
     if (a && g.nextElementSibling !== a) g.insertAdjacentElement("afterend", a);
+    var pl = p.querySelector(":scope > .on-plus");
+    if (!pl) {
+      pl = document.createElement("button"); pl.type = "button"; pl.className = "on-plus";
+      pl.onclick = function () { var o = !plusOuvert(); try { sessionStorage.setItem("diisoo_acc_plus", o ? "1" : "0"); } catch (e) {} majPlus(p); try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "accueil_plus", o ? "ouvre" : "ferme"); } catch (e) {} };
+    }
+    var avant = a || g;
+    if (avant.nextElementSibling !== pl) avant.insertAdjacentElement("afterend", pl);
+    if (pl.nextElementSibling !== c) pl.insertAdjacentElement("afterend", c);
+    majPlus(p);
+  }
+  function majPlus(p) {
+    var pl = p.querySelector(":scope > .on-plus"), c = p.querySelector(":scope > .on-cartes"); if (!pl || !c) return;
+    var o = plusOuvert(), t = o ? "Moins ▴" : "Plus ▾ · Objectif, révision";
+    if (pl.textContent !== t) pl.textContent = t;
+    pl.setAttribute("aria-expanded", o ? "true" : "false");
+    c.classList.toggle("on-replie", !o);
   }
   /* Installer : une petite pastille discrète en haut à droite de l'accueil (à côté du 🔊), seulement si l'appli n'est pas installée */
   function pastilleInstaller() {
@@ -318,7 +339,7 @@
      L'accueil d'un nouvel arrivant (#dtp puis #dpe) et l'aide « ouvrir dans le navigateur » (#dii-inapp) ne sont pas touchés.
      Parmi les autres (fin de 1re leçon, objectif, bilan de la semaine, installer, défi, rappel, « Nouveau : tout est en bas »),
      la première qui s'ouvre passe ; celles qui arrivent après, pendant la même ouverture, ne s'affichent pas. */
-  var AUTO = ["dii-fin1", "dii-obj", "dii-recap", "dii-inst", "dii-defi", "on-neuf"];
+  var AUTO = ["dii-fin1", "dii-obj", "dii-recap", "dii-inst", "dii-defi", "on-neuf", "dii-inv"]; /* 24 déc. : l'invitation « 3 jours d'affilée » aussi (elle passait par-dessus une autre bulle) */
   function estAuto(n) {
     if (!n || n.nodeType !== 1) return "";
     if (n.id && AUTO.indexOf(n.id) >= 0) return n.id;

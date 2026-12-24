@@ -16,6 +16,12 @@
   "background_color": "#0B0F1C",
   "theme_color": "#0B0F1C",
   "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://diisoo.sn/manifest.json"
+    }
+  ],
   "icons": [
     {
       "src": "icon-192.png",
