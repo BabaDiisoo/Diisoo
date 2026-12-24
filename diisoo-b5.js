@@ -3471,7 +3471,7 @@ try{
       '<button class="dsn-b p" type="button" id="dsn-installer" style="min-height:68px;font-size:19px">📲 Installer Diisoo</button>' +
       '<button class="dsn-b" type="button" id="dsn-inst-non" style="background:none;border:0;font-size:14px">Plus tard</button></div>' +
       '<div class="dsn-row" id="dsn-suite" style="flex-direction:column;display:none">' +
-      '<button class="dsn-b p" type="button" id="dsn-p-en" style="min-height:68px;font-size:19px">' + (vraiePremiere ? (EN ? "▶️ Lesson 2 · 2 min" : "▶️ Leçon 2 · 2 min") : key === "wolof" ? (EN ? "▶️ Continue Wolof" : "▶️ Continuer le wolof") : "▶️ Continuer l\'anglais") + '</button>' +
+      '<button class="dsn-b p" type="button" id="dsn-p-en" style="min-height:68px;font-size:19px">' + (vraiePremiere ? (EN ? "▶️ Lesson 2 · 2 min" : "▶️ Leçon 2 · 2 min") : S && S.court ? (EN ? "▶️ 2 more minutes" : "▶️ Encore 2 minutes") : key === "wolof" ? (EN ? "▶️ Continue Wolof" : "▶️ Continuer le wolof") : "▶️ Continuer l\'anglais") + '</button>' +
       '<button class="dsn-b" type="button" id="dsn-end">' + (EN ? "📚 All topics" : "📚 Tous les thèmes") + '</button>' +
       '<button class="dsn-b" type="button" id="dsn-p-inst" style="display:none">' + (EN ? "📲 Keep Diisoo on my phone" : "📲 Garder Diisoo sur mon téléphone") + '</button></div>';
     liens();
@@ -3583,7 +3583,16 @@ try{
     if (aInstaller && window.DiisooInstallerApp && window.DiisooInstallerApp.possible()) $("dsn-p-inst").style.display = "";
     $("dsn-p-inst").onclick = function () { window.DiisooInstallerApp.lancer("bravo"); };
     /* 24 déc. (diagnostic 1re entrée) : après la leçon de 20 s, la leçon 2 dure 2 min (5 mots nouveaux + quiz au toucher) ; la séance longue vient ensuite, au choix. Mesure : 43 commençaient la séance de 14 min, 9 la finissaient. */
-    $("dsn-p-en").onclick = function () { var vus = (S && S.mots || []).map(function (w) { return w.en; }); fin(); if (vraiePremiere) { trace("lecon2_courte", key); demarrer(key, 5, vus.length ? vus : true); } else demarrer(key); };
+    /* 24 déc. (objectif 9/10) : après une leçon courte, la suite est encore une leçon de 2 min avec des mots nouveaux (avant : séance de 14 min, 9 sur 43 la finissaient).
+       La séance complète reste dans le thème (« Commencer ma leçon »). */
+    var etaitCourt = !!(S && S.court);
+    $("dsn-p-en").onclick = function () {
+      var cle = "diisoo_court_vus_" + key, vus = []; try { vus = JSON.parse(sessionStorage.getItem(cle) || "[]") || []; } catch (e) {}
+      (S && S.mots || []).forEach(function (w) { if (vus.indexOf(w.en) < 0) vus.push(w.en); });
+      try { sessionStorage.setItem(cle, JSON.stringify(vus)); } catch (e) {}
+      fin();
+      if (vraiePremiere || etaitCourt) { trace(vraiePremiere ? "lecon2_courte" : "lecon_courte_suite", key + "|" + vus.length); demarrer(key, 5, vus.length ? vus : true); } else demarrer(key);
+    };
     var h0 = $("dsn-rappel"), r0 = $("dsn-sans-rang"); if (h0) h0.style.display = "none"; if (r0) r0.style.display = "none";
     /* 21 déc. (Babacar) : rappel, prénom et installation seulement après RAPPEL_APRES_MIN minutes d'utilisation, une seule fois ;
        avant ce moment, « Bravo » puis tout de suite « Continuer » (une seule touche). */
@@ -3843,7 +3852,7 @@ try{
     var choixParler = !social && !repWo();
     ov.classList.remove("hidden");
         var lecon2 = court && !premiere; /* 24 déc. : écran de la leçon 2 réduit à l'essentiel (Babacar : « compréhensible par un enfant de 7 ans ») */
-    ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">' + (lecon2 ? (repWo() ? "Lesson 2" : "Leçon 2") : "Séance guidée") + '</div><div class="dsn-big">' + esc(lecon2 ? String(th.titre).replace(/^N\d+\s*·\s*/, "") : th.titre) + '</div>' +
+    ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">' + (lecon2 ? (repWo() ? "Lesson " : "Leçon ") + (Array.isArray(suite) ? Math.max(2, 2 + Math.floor((suite.length - 2) / 5)) : 2) : "Séance guidée") + '</div><div class="dsn-big">' + esc(lecon2 ? String(th.titre).replace(/^N\d+\s*·\s*/, "") : th.titre) + '</div>' +
       '<div class="dsn-fr">' + (premiere ? (repWo() ? "about 15 seconds" : "environ 15 secondes") : 'environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min') + '</div>' +
       (lecon2 && choixParler ? "" : '<div class="dsn-fr">' + (repWo() ? (social ? "Listen, then pick the right answer. I move to the next word myself." : "Listen and repeat the Wolof out loud. I move to the next word myself.") : (social ? "Écoute, puis choisis la bonne réponse. Je passe seul au mot suivant." : "Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.")) + '</div>') +
       (dus.length ? '<div class="dsn-fr" style="color:#5FC98F">🧠 D\'abord ' + dus.length + (dus.length > 1 ? ' mots' : ' mot') + ' à revoir</div>' : "") +

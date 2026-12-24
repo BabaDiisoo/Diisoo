@@ -76,7 +76,13 @@
     "#gd .no{width:100%;min-height:46px;margin-top:4px;border:0;background:none;color:#A69C86;font:600 15px system-ui,sans-serif}" +
     "#gd .gd-fl{position:fixed;left:50%;margin-left:-22px;width:44px;font-size:40px;line-height:1;text-align:center;color:#25D366;font-weight:900;animation:gdf .7s ease-in-out infinite alternate}" +
     "#gd.gd-bas .gd-fl{bottom:calc(4px + env(safe-area-inset-bottom))}#gd.gd-haut .gd-fl{top:calc(4px + env(safe-area-inset-top));left:auto;right:12px}@keyframes gdf{to{transform:translateY(8px)}}" +
-    "@media (prefers-reduced-motion:reduce){#gd .gd-fl{animation:none}}";
+    "@media (prefers-reduced-motion:reduce){#gd .gd-fl{animation:none}}" +
+    /* 24 déc. (objectif « un enfant de 7 ans y arrive seul ») : étapes numérotées, et dessin du menu de l'appli pour sortir de TikTok */
+    "#gd li em{flex:none;width:18px;font-style:normal;font-weight:900;font-size:20px;color:#25D366;text-align:center}" +
+    "#gd .mk{display:flex;align-items:center;justify-content:space-between;height:46px;margin:2px 0 6px;padding:0 10px 0 14px;background:#0B0F1C;border:1px solid #1E2740;border-radius:12px;color:#6F7894;font-size:13px}" +
+    "#gd .mk b{width:36px;height:36px;border-radius:50%;border:3px solid #25D366;display:flex;align-items:center;justify-content:center;color:#F6F1E7;font-size:22px;line-height:1;animation:gdp 1s ease-in-out infinite alternate}@keyframes gdp{to{transform:scale(1.12)}}" +
+    "#gd .mn{display:flex;align-items:center;gap:10px;margin:2px 0 6px;padding:11px 12px;background:#F6F1E7;color:#141A2B;border-radius:12px;font-weight:800;font-size:15px;text-align:left;box-shadow:0 0 0 3px #25D366}" +
+    "#gd .et{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-weight:800;font-size:16px;text-align:left}#gd .et em{font-style:normal;color:#25D366;font-size:20px}";
   let boite = null, origine = "", vue = "";
   const q = (s) => boite && boite.querySelector(s);
   function fermer(raison) { if (!boite) return; if (raison) suivi("installer_ferme", vue + "|" + raison); boite.remove(); boite = null; vue = ""; }
@@ -107,13 +113,19 @@
     const nav = c === "appios" ? "Safari" : "Chrome", lien = lienSortie();
     const cible = c === "appios" ? "x-safari-https://" + lien : "intent://" + lien + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent("https://" + lien) + ";end";
     /* 24 déc. : le bouton « Ouvrir dans … » échouait 8 fois sur 8 dans ces applis ; le geste ⋯ passe en premier, le bouton reste en second */
-    dessiner("haut", "Ouvre Diisoo dans " + nav, "Ici, l'installation est impossible. Un seul geste :", '<ol><li><i>⋯</i><span>Touche <b>⋯</b> en haut à droite, puis <b>« Ouvrir dans le navigateur »</b></span></li></ol><a class="go" id="gd-sortir" style="background:#1E2740;color:#F6F1E7;min-height:50px;font-size:16px">Essayer d\'ouvrir dans ' + nav + '</a><button type="button" class="go" id="gd-copier" style="background:none;color:#C9BFA8;min-height:44px;font-size:15px;margin-top:6px">📋 Copier le lien</button>' + NON);
+    const appli = /TikTok|musical_ly|Bytedance/i.test(UA) ? "TikTok" : /Instagram/i.test(UA) ? "Instagram" : /FBAN|FBAV/.test(UA) ? "Facebook" : "cette appli";
+    dessiner("haut", "Sors de " + appli, "Pour garder Diisoo, ouvre-le dans " + nav + ". 2 touches :",
+      '<div class="et"><em>1</em>Touche ⋯ en haut à droite</div><div class="mk"><span>' + appli + '</span><b>⋯</b></div>' +
+      '<div class="et"><em>2</em>Touche :</div><div class="mn">🌐 Ouvrir dans le navigateur</div>' +
+      '<a class="go" id="gd-sortir" style="background:#1E2740;color:#F6F1E7;min-height:50px;font-size:16px;margin-top:10px">Essayer d\'ouvrir dans ' + nav + '</a><button type="button" class="go" id="gd-copier" style="background:none;color:#C9BFA8;min-height:44px;font-size:15px;margin-top:6px">📋 Copier le lien</button>' + NON);
     q("#gd-sortir").setAttribute("href", cible);
     q("#gd-sortir").onclick = () => {
       suivi("installer_sortir", c);
       setTimeout(() => { if (boite && vue === c && document.visibilityState !== "hidden") suivi("installer_sortir_bloque", c); }, 1800);
     };
     q("#gd-copier").onclick = (e) => copier(e.currentTarget);
+    /* un enfant touche le dessin : on tente aussi l'ouverture (rien de pire qu'un dessin qui ne répond pas) */
+    [q(".mk"), q(".mn")].forEach((el) => { if (el) { el.style.cursor = "pointer"; el.onclick = () => q("#gd-sortir").click(); } });
   }
   /* Android : le téléphone autorise l'installation en un toucher après environ 30 secondes sur Diisoo. On attend ce moment au lieu
      d'envoyer la personne dans les menus. « Faire à la main » reste possible tout de suite. */
@@ -140,7 +152,7 @@
   }
   function gestes(c) {
     const g = GESTES[c] || GESTES.android;
-    dessiner(g.ou, "Garde Diisoo", "Comme une application. " + g.l.length + " gestes :", "<ol>" + g.l.map((e) => "<li><i>" + e[0] + "</i><span>" + e[1] + "</span></li>").join("") + '</ol>' + (IOS ? "" : '<p style="font-size:13.5px;margin:0 0 10px">En navigation privée, l\'installation est impossible.</p>') + '<button type="button" class="go" id="gd-ajoute">J\'ai touché « ' + (c === "android" ? "Installer" : "Ajouter") + " »</button>" + NON);
+    dessiner(g.ou, "Garde Diisoo", "Comme une application. " + g.l.length + " gestes :", "<ol>" + g.l.map((e, k) => "<li><em>" + (k + 1) + "</em><i>" + e[0] + "</i><span>" + e[1] + "</span></li>").join("") + '</ol>' + (IOS ? "" : '<p style="font-size:13.5px;margin:0 0 10px">En navigation privée, l\'installation est impossible.</p>') + '<button type="button" class="go" id="gd-ajoute">J\'ai touché « ' + (c === "android" ? "Installer" : "Ajouter") + " »</button>" + NON);
     q("#gd-ajoute").onclick = () => verifier(c); son(c);
   }
   /* on ne croit plus « C'est fait » : la personne regarde son écran */

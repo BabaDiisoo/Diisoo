@@ -946,7 +946,13 @@ async function obtenirDonnees(cle, hash, langue, texte, voixNom) {
     const d = await donneesDeIDB(rec);
     if (d) return d;
   }
-  const paquet = hash && langue === "wo" ? await lirePaquetWo(hash) : null;
+  let paquet = hash && langue === "wo" ? await lirePaquetWo(hash) : null;
+  /* 24 déc. : « Nanga def? » (2e mot du 1er thème wolof) n'était pas dans le paquet, qui a « Nanga def » sans « ? » : la voix partait en ligne (3 s d'attente, parfois rien).
+     On essaie aussi la phrase sans ponctuation finale. */
+  if (!paquet && hash && langue === "wo") {
+    const nu = String(texte || "").replace(/[\s?!.,;:…]+$/u, "").trim();
+    if (nu && nu !== texte) { const h2 = await hashTexte(nu); paquet = h2 ? await lirePaquetWo(h2) : null; }
+  }
   if (paquet) {
     idbPut(hash, paquet);
     return paquet;
@@ -983,7 +989,7 @@ async function avecSecours(principal, chemin) {
   });
   if (r) return r;
   if (lent) {
-    console.error("Erreur Audio Diisoo :", new Error("voix en ligne trop lente ou en echec, lecture locale"));
+    console.error("Erreur Audio Diisoo :", new Error("voix en ligne trop lente ou en echec, lecture locale : " + String(chemin || "").replace(/^audio\//, "").slice(0, 60))); /* 24 déc. : on note quelle phrase (texte de leçon, rien de personnel) pour savoir quelles voix manquent */
     try {
       const b = await bufferDeSecours(chemin);
       principal.catch(() => {
