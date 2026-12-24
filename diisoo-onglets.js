@@ -232,6 +232,7 @@
       c.addEventListener("click", function (ev) {
         var df = ev.target.closest(".on-defi");
         if (df) {
+          try { if (window.DiisooSuivi && DiisooSuivi.noter) DiisooSuivi.noter("action", "pratique_clic", df.getAttribute("data-mode") || ""); } catch (e) {} /* 24 déc. : clic jamais mesuré avant */
           if (df.getAttribute("data-mode") === "rev") { try { window.openRevision(); } catch (e) {} }
           else { try { window.DiisooIA.ouvrir(); } catch (e) {} }
           return;

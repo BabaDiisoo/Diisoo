@@ -1,4 +1,4 @@
-const VERSION = "diisoo-cache-v551";
+const VERSION = "diisoo-cache-v552";
 /* Liste allégée : ne pas y ajouter les fichiers déjà regroupés dans diisoo-b1.js à b6.js, sinon le téléphone les télécharge deux fois. */
 const SHELL = [
   "./",
@@ -219,7 +219,10 @@ self.addEventListener("notificationclick", (e) => {
   e.waitUntil(journalRappel("rappel_clic", ""));
   const url = (e.notification.data && e.notification.data.url) || "/?source=rappel";
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => {
-    for (const c of cs) { if ("focus" in c) return c.focus(); }
+    /* 24 dec. : le rappel ouvre la mission du jour, meme si Diisoo est deja ouvert (avant : simple retour a l'ecran en cours) */
+    for (const c of cs) {
+      if ("focus" in c) return c.focus().then(function (w) { try { if (w && w.navigate && /mission=1/.test(url)) return w.navigate(url); } catch (x) {} return w; });
+    }
     return self.clients.openWindow(url);
   }));
 });
