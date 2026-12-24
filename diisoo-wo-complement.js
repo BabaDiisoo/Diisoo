@@ -38,7 +38,36 @@
     "Can you wait for me?": "Ndax mën nga ma xaar ?",
     "I am in a hurry": "Dama yàkkamti",
     "Can you pick me up tomorrow?": "Ndax mën nga ma ñëw jël suba ?",
-    "Drive slowly, please": "Doxal ndànk, su la neexee"
+    "Drive slowly, please": "Doxal ndànk, su la neexee",
+    /* lot 3 (24 déc., relu et corrigé par Babacar) : hôtel, Gorée, monuments, excursion */
+    "Do you have any rooms available?": "Ndax am ngeen néeg yu des ?",
+    "A single room for two nights": "Néeg ngir benn nit, ñaari guddi",
+    "What time is check-out?": "Ban waxtu lañu wara génn ci néeg bi ?",
+    "The air conditioning does not work": "Klimatisër bi doxul",
+    "Could I have another towel?": "Ndax mën naa am beneen serwiet ?",
+    "What is the Wi-Fi password?": "Lan mooy kaadu Wi-Fi bi ?",
+    "The boat leaves from Dakar": "Gaal gi ci Dakar lay jóge",
+    "The crossing takes twenty minutes": "Jàll gi ñaar fukki minit la",
+    "This island is a World Heritage Site": "Dun bii dañu ko bind ci ndonol àddina",
+    "There are no cars on the island": "Amul oto ci dun bi",
+    "Please show your respect here": "Su la neexee, nanga yaru fii",
+    "What time is the last boat?": "Ban waxtu la gaal gu mujj gi di dem ?",
+    "The colourful houses are beautiful": "Kër yu am kulëer yi rafet nañu lool",
+    "When was it built?": "Kañ lañu ko tabax ?",
+    "Can we go to the top?": "Ndax mën nañu yéeg ba ci kaw ?",
+    "The view is amazing": "Gis-gis bi dafa rafet lool",
+    "How much is the entrance ticket?": "Ñaata la tiketu dugg bi ?",
+    "Is photography allowed?": "Ndax sañ nañu def ay foto ?",
+    "This mosque is very famous": "Jumaa jii dafa siiw lool",
+    "The museum is closed on Mondays": "Muse bi dañu koy tëj altine",
+    "The excursion lasts one day": "Tukki bi benn bés la",
+    "Bring a hat and sunscreen": "Indil ab mbaxana ak kerem bu aar jant bi",
+    "We will see many birds": "Dinañu gis ay picc yu bari",
+    "Stay close to the group": "Nekkal ci wetu kurél gi",
+    "Lunch is included in the price": "Añ bi bokk na ci njëg gi",
+    "The Pink Lake is near Dakar": "Lac Rose (Retba) jege na Dakar",
+    "We leave at eight o'clock": "Ci juróom ñetti waxtu lanuy dem",
+    "Do not feed the animals": "Buleen jox mala yi lekk"
   };
   var cle = function (t) { return String(t || "").replace(/\s+/g, " ").trim().toLowerCase(); };
   var M = {}; Object.keys(WO).forEach(function (k) { M[cle(k)] = WO[k]; });
