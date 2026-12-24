@@ -118,6 +118,15 @@
   var MOTS_EN = " i you he she we they it is am are was were be have has do does did want go went like my your the a an to of in on at and but with for this that what how where when why can will would please thank yes no not buy sell work market today yesterday ";
   function anglaisProbable(t) { var m = String(t || "").toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean); if (m.length < 3) return false; var n = m.filter(function (x) { return MOTS_EN.indexOf(" " + x + " ") >= 0; }).length; return n / m.length >= 0.3; }
   function simplifie(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
+  /* Règle des voix : aucun wolof sans sa voix. Si le modèle écrit lui-même un mot wolof, la phrase qui le contient n'est pas affichée
+     (le wolof vérifié, avec sa voix, arrive à part sur la ligne WO). */
+  var WOLOF_IA = /(^|[^A-Za-zÀ-ÿ'])(na ?nga def|nanga def|j[aà]mm|diam|dalal|j[eë]r[eë]j[eë]f|maa? ?ngi|waaw|deedeet|ngu[eèé]ne|ba beneen|aleek?um|salaam)(?![A-Za-zÀ-ÿ])/i;
+  function sansWolofIA(t) {
+    t = String(t || ""); if (!WOLOF_IA.test(t)) return t;
+    var p = t.match(/[^.!?…]+[.!?…]*\s*/g) || [t];
+    var r = p.filter(function (x) { return !WOLOF_IA.test(x); }).join("").trim();
+    return r || "Bonne question !";
+  }
   function noterCorrection(dit, juste) {
     try {
       dit = String(dit || "").replace(/^🎤\s*/, "").trim(); juste = String(juste || "").trim();
@@ -421,13 +430,14 @@
     var b = el("div", "m ia ecrit", '<span class="points" aria-label="IA Diisoo écrit"><i></i><i></i><i></i></span>'); fil.appendChild(b); bas();
     try {
       var res = await demander(h, "discussion", function (tout) {
-        var c = couper(tout); b.classList.remove("ecrit"); b.textContent = c.texte;
+        var c = couper(tout); b.classList.remove("ecrit"); b.textContent = sansWolofIA(c.texte);
         if (c.anglais) { var e = el("span", "en"); e.textContent = c.anglais; b.appendChild(e); }
         bas();
       });
       b.remove();
       if (!res.ok) { erreurInfo(res.erreur); return; }
       var c = couper(res.texte), plus = { wolof: wolofSur(c.wolof), ouvrir: destination(c.ouvrir) ? c.ouvrir : "" };
+      c.texte = sansWolofIA(c.texte);
       bulleIA(c.texte, c.anglais, !!parVoix, plus);
       noterCorrection(texte, c.anglais);
       h = histo(); h.push({ r: "ia", t: c.texte.replace(/\s*\n\s*/g, " ") + (c.anglais ? "\n" + c.anglais : ""), w: plus.wolof, o: plus.ouvrir }); garder(h);
