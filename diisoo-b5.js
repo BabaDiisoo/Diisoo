@@ -3471,7 +3471,7 @@ try{
       '<button class="dsn-b p" type="button" id="dsn-installer" style="min-height:68px;font-size:19px">📲 Installer Diisoo</button>' +
       '<button class="dsn-b" type="button" id="dsn-inst-non" style="background:none;border:0;font-size:14px">Plus tard</button></div>' +
       '<div class="dsn-row" id="dsn-suite" style="flex-direction:column;display:none">' +
-      '<button class="dsn-b p" type="button" id="dsn-p-en" style="min-height:68px;font-size:19px">' + (key === "wolof" ? (EN ? "▶️ Continue Wolof" : "▶️ Continuer le wolof") : "▶️ Continuer l\'anglais") + '</button>' +
+      '<button class="dsn-b p" type="button" id="dsn-p-en" style="min-height:68px;font-size:19px">' + (vraiePremiere ? (EN ? "▶️ Lesson 2 · 2 min" : "▶️ Leçon 2 · 2 min") : key === "wolof" ? (EN ? "▶️ Continue Wolof" : "▶️ Continuer le wolof") : "▶️ Continuer l\'anglais") + '</button>' +
       '<button class="dsn-b" type="button" id="dsn-end">' + (EN ? "📚 All topics" : "📚 Tous les thèmes") + '</button>' +
       '<button class="dsn-b" type="button" id="dsn-p-inst" style="display:none">' + (EN ? "📲 Keep Diisoo on my phone" : "📲 Garder Diisoo sur mon téléphone") + '</button></div>';
     liens();
@@ -3582,7 +3582,8 @@ try{
     $("dsn-end").onclick = function () { fin(); try { if (key === "wolof") openWolofModule(); else openGeneralModule(); } catch (e) {} };
     if (aInstaller && window.DiisooInstallerApp && window.DiisooInstallerApp.possible()) $("dsn-p-inst").style.display = "";
     $("dsn-p-inst").onclick = function () { window.DiisooInstallerApp.lancer("bravo"); };
-    $("dsn-p-en").onclick = function () { fin(); demarrer(key); };
+    /* 24 déc. (diagnostic 1re entrée) : après la leçon de 20 s, la leçon 2 dure 2 min (5 mots nouveaux + quiz au toucher) ; la séance longue vient ensuite, au choix. Mesure : 43 commençaient la séance de 14 min, 9 la finissaient. */
+    $("dsn-p-en").onclick = function () { var vus = (S && S.mots || []).map(function (w) { return w.en; }); fin(); if (vraiePremiere) { trace("lecon2_courte", key); demarrer(key, 5, vus.length ? vus : true); } else demarrer(key); };
     var h0 = $("dsn-rappel"), r0 = $("dsn-sans-rang"); if (h0) h0.style.display = "none"; if (r0) r0.style.display = "none";
     /* 21 déc. (Babacar) : rappel, prénom et installation seulement après RAPPEL_APRES_MIN minutes d'utilisation, une seule fois ;
        avant ce moment, « Bravo » puis tout de suite « Continuer » (une seule touche). */
@@ -3820,7 +3821,10 @@ try{
     /* v10 (21 déc., Babacar) : la toute premiere lecon dure environ 15 secondes : 2 mots, pas de question */
     var premiere = false; if (max > 0) { try { premiere = localStorage.getItem("diisoo_premiere_faite") !== "1"; } catch (e) {} if (premiere) max = 2; } premiereVisite();
     /* v8 : « Continuer ma leçon » prend 8 mots, ceux pas encore travaillés d'abord */
-    if (suite) th = { id: th.id, titre: th.titre, mots: motsSuite(key, th, 8) };
+    if (suite) { /* 24 déc. : leçon 2 courte = 5 mots nouveaux (suite peut donner les mots déjà entendus à la 1re leçon) */
+      var dejaVus = Array.isArray(suite) ? suite : [], reste = th.mots.filter(function (w) { return dejaVus.indexOf(w.en) < 0; });
+      th = { id: th.id, titre: th.titre, mots: motsSuite(key, reste.length >= 3 ? { id: th.id, titre: th.titre, mots: reste } : th, max > 0 ? max : 8) };
+    }
     else if (max > 0 && th.mots.length > max) th = { id: th.id, titre: th.titre, mots: th.mots.slice(0, max) }; /* v2 : premiere seance courte */
     var court = max > 0;
     if (S) fin();
@@ -3834,15 +3838,20 @@ try{
     /* Navigateur de TikTok, Instagram, Facebook : le micro ne s'y debloque pas. On le dit des le depart et on passe directement en ecoute + choix. */
     /* 22 déc. : même chose pour la toute première leçon, partout. Mesure : au premier mot, le micro échouait 21 fois sur 26 (bloqué ou rien entendu).
        On écoute et on répète à voix haute sans micro ; la correction au micro arrive à la leçon suivante. */
+    /* 24 déc. (diagnostic 1re entrée) : en français, on demande d'abord si la personne peut parler ; « sans parler » est un vrai choix, pas un petit bouton */
     var social = premiere || /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
+    var choixParler = !social && !repWo();
     ov.classList.remove("hidden");
     ov.innerHTML = entete() + '<div class="dsn-c"><div class="dsn-lab">Séance guidée</div><div class="dsn-big">' + esc(th.titre) + '</div>' +
       '<div class="dsn-fr">' + (premiere ? (repWo() ? "about 15 seconds" : "environ 15 secondes") : 'environ ' + Math.max(2, Math.round(th.mots.length * 0.35)) + ' min') + '</div>' +
       '<div class="dsn-fr">' + (repWo() ? (social ? "Listen, then pick the right answer. I move to the next word myself." : "Listen and repeat the Wolof out loud. I move to the next word myself.") : (social ? "Écoute, puis choisis la bonne réponse. Je passe seul au mot suivant." : "Écoute, répète à voix haute, je corrige. Je passe seul au mot suivant.")) + '</div>' +
       (dus.length ? '<div class="dsn-fr" style="color:#5FC98F">🧠 D\'abord ' + dus.length + (dus.length > 1 ? ' mots' : ' mot') + ' à revoir</div>' : "") +
-      (court ? '<div class="dsn-fr" style="color:#F3A94E">' + (social ? "Ici, pas besoin de micro : tu écoutes et tu choisis." : "Ton téléphone va demander le micro : touche « Autoriser ».") + '</div>' : "") + '</div>' +
-      '<div class="dsn-row" style="flex-direction:column"><button class="dsn-b p" type="button" id="dsn-go">' + (court ? "▶️ C\'est parti" : "▶️ Commencer") + '</button>' +
-      '<button class="dsn-b" type="button" id="dsn-muet">🤫 Je ne peux pas parler maintenant</button></div>';
+      (court && social ? '<div class="dsn-fr" style="color:#F3A94E">Ici, pas besoin de micro : tu écoutes et tu choisis.</div>' : court && repWo() ? '<div class="dsn-fr" style="color:#F3A94E">Ton téléphone va demander le micro : touche « Autoriser ».</div>' : "") +
+      (choixParler ? '<div class="dsn-lab" style="margin-top:12px;color:#F3A94E">Tu peux parler à voix haute maintenant ?</div>' : "") + '</div>' +
+      '<div class="dsn-row" style="flex-direction:column"><button class="dsn-b p" type="button" id="dsn-go">' + (choixParler ? "🎙️ Oui, je parle" : court ? "▶️ C\'est parti" : "▶️ Commencer") + '</button>' +
+      (choixParler ? '<button class="dsn-b" type="button" id="dsn-muet" style="min-height:56px;font-size:17px;font-weight:800">👆 Non : j\'écoute et je touche</button>' +
+        '<div class="dsn-fr" style="font-size:13px;text-align:center">Si tu parles, ton téléphone demande le micro : touche « Autoriser ».</div>'
+        : '<button class="dsn-b" type="button" id="dsn-muet">🤫 Je ne peux pas parler maintenant</button>') + '</div>';
     liens();
     if (social) { S.muet = true; S.micOff = true; S.sansOral = true; trace("seance_sans_parler", S.id + (premiere ? "|premiere" : "|social")); var mt = $("dsn-muet"); if (mt) mt.style.display = "none"; }
     /* Le toucher « Commencer » autorise le son et le micro du navigateur */

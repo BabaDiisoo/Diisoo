@@ -47,7 +47,9 @@
      « Dalal ak jàmm » garde sa voix wolof : bouton 🔊 à côté (le navigateur ne joue rien avant un premier appui). */
   function accueilChoix() {
     el('<button type="button" class="lg" id="tp-lang">🇬🇧 English</button>' +
-      '<div class="hd"><img src="icon-192.png" alt="Diisoo"><div><h2>Dalal ak jàmm <button type="button" class="ec" id="tp-redire" aria-label="Écouter">🔊</button></h2><p>Que veux-tu apprendre ? C\'est gratuit.</p></div></div>' +
+      '<div class="hd"><img src="icon-192.png" alt="Diisoo"><div><p class="wo">Dalal ak jàmm <button type="button" class="ec" id="tp-redire" aria-label="Écouter">🔊</button></p><h2>Que veux-tu apprendre ?</h2></div></div>' +
+      /* 24 déc. (diagnostic 1re entrée) : la promesse d'abord, en français ; 26 % partaient de cet écran sans rien toucher */
+      '<div class="pr"><b>⏱️ 2 min</b><b>✓ Gratuit</b><b>✓ Sans inscription</b></div>' +
       '<div class="g">' + P.map(function (x) {
         return '<button type="button" data-c="' + x.c + '"><span aria-hidden="true">' + x.i + "</span><b>" + x.n + "</b><small>" + x.t + "</small></button>";
       }).join("") + "</div>" +
@@ -110,7 +112,7 @@
       "#dtp .hd{display:flex;align-items:center;gap:12px;width:100%;max-width:340px;margin-top:44px;text-align:left}#dtp .hd img{width:56px;height:56px;border-radius:14px}" +
       "#dtp .hd h2{font-size:26px;display:flex;align-items:center;gap:6px}#dtp .hd p{font-size:16px;margin-top:4px}" +
       "#dtp .ec{min-height:40px!important;width:40px;border-radius:50%!important;font-size:18px!important;background:#141A2B!important;border:1px solid #2A3454!important;padding:0}" +
-      "#dtp .hd~.g{grid-auto-rows:minmax(130px,170px)}";
+      "#dtp .hd~.g,#dtp .hd~.pr~.g{grid-auto-rows:minmax(130px,170px)}#dtp .hd .wo{font-size:15px;font-weight:700;color:#5FC98F;margin:0 0 2px;display:flex;align-items:center;gap:6px}#dtp .hd .wo .ec{width:34px;height:34px;font-size:15px}#dtp .hd+.pr{margin:14px auto 0}";
     document.head.appendChild(st);
     o = document.createElement("div"); o.id = "dtp";
     document.body.appendChild(o);
