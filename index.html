@@ -1946,17 +1946,44 @@ setTimeout(majStatutAcces, 3000);
    La fonction Supabase "bright-action" = paytech-creer. Bouton visible seulement en mode test (?paytest=1) tant que PAIEMENT_PUBLIC = false. */
 const PAIEMENT_PUBLIC = false;
 try { if (new URLSearchParams(location.search).get("paytest") === "1") store.set("diisoo_pay_test", 1); } catch (e) {}
+/* Prestataire : "paytech" ou "bictorys". Essai de Bictorys sur un seul telephone : ?paytest=bictorys (?paytest=0 pour revenir). */
+const PRESTATAIRE_PAIEMENT = "paytech";
+try {
+    const v = new URLSearchParams(location.search).get("paytest");
+    if (v === "bictorys") { store.set("diisoo_pay_test", 1); store.set("diisoo_pay_bictorys", 1); }
+    if (v === "0" || v === "1") store.set("diisoo_pay_bictorys", 0);
+    if (v === "0") store.set("diisoo_pay_test", 0);
+} catch (e) {}
+const PLANS_BICTORYS = { plus30: "30d", plus90: "90d", plus365: "365d" };
+/* Demande la page de paiement au serveur. Rend { url } ou { erreur }. Une seule demande a la fois. */
+let paiementEnCours = false;
+async function demanderPaiement(telephone, offre, code) {
+    const bic = PLANS_BICTORYS[offre] && (PRESTATAIRE_PAIEMENT === "bictorys" || store.get("diisoo_pay_bictorys") === 1);
+    if (navigator.onLine === false) return { erreur: "reseau" };
+    if (paiementEnCours) return { erreur: "encours" };
+    paiementEnCours = true;
+    let minuteur;
+    try {
+        const r = await Promise.race([
+            db.functions.invoke(bic ? "bictorys-creer" : "bright-action", { body: bic ? { whatsapp: telephone, plan: PLANS_BICTORYS[offre], cle: code } : { whatsapp: telephone, offre: offre, cle: code } }),
+            new Promise((_, non) => { minuteur = setTimeout(() => non(new Error("delai")), 35000); })
+        ]);
+        const url = r && r.data && r.data.url;
+        const permis = bic ? /^https:\/\/([a-z0-9-]+\.)*bictorys\.com\// : /^https:\/\/paytech\.sn\//;
+        return url && permis.test(url) ? { url: url } : { erreur: "indisponible" };
+    } catch (e) { return { erreur: "reseau" }; }
+    finally { clearTimeout(minuteur); paiementEnCours = false; }
+}
 function paiementOuvert() { return PAIEMENT_PUBLIC || store.get("diisoo_pay_test") === 1; }
 async function payerOffre(offre) {
     const p = getProfile();
     if (!p || !p.phone) { toast("Ajoute d'abord ton numéro WhatsApp sur l'écran d'accueil, puis reviens ici."); closePremium(); return; }
     if (!db) { toast("Paiement indisponible hors connexion."); return; }
     toast("Ouverture du paiement sécurisé...");
-    try {
-        const r = await db.functions.invoke("bright-action", { body: { whatsapp: p.phone, offre: offre, cle: monCodePro(true) } });
-        const url = r && r.data && r.data.url;
-        if (url && /^https:\/\/paytech\.sn\//.test(url)) { location.href = url; return; }
-    } catch (e) {}
+    const r = await demanderPaiement(p.phone, offre, monCodePro(true));
+    if (r.url) { location.href = r.url; return; }
+    if (r.erreur === "encours") return;
+    if (r.erreur === "reseau") { toast("Connexion trop faible. Rien n'a été débité, réessaie."); return; }
     toast("Paiement indisponible. Commande par WhatsApp.");
 }
 (function () {
