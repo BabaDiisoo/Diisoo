@@ -274,14 +274,17 @@
     "#dmj .l1 small{letter-spacing:0;text-transform:none;font-size:13px;color:#FFAA3C}" +
     "#dmj .th{font-size:17px;font-weight:800;line-height:1.2}#dmj .qq{font-size:13.5px;color:#C9BFA8;font-weight:600}" +
     "#dmj .go{margin-top:4px;border:0;border-radius:14px;min-height:46px;font-size:16.5px;font-weight:800;background:linear-gradient(135deg,#F3A94E,#E1693F);color:#1A1208}" +
-    "#dmj.ok{border-color:#25D366}#dmj.ok .go{background:#141A2B;color:#F6F1E7;border:1px solid #2A3454}";
+    "#dmj.ok{border-color:#25D366}#dmj.ok .go{background:#141A2B;color:#F6F1E7;border:1px solid #2A3454}" +
+    /* 24 déc. : la leçon passe en carte sombre, l'orange est réservé à la mission */
+    "#dmj+.ds-go{background:#141A2B;border:1px solid #2A3454;color:#F6F1E7}#dmj+.ds-go i{background:linear-gradient(135deg,#F3A94E,#E1693F);color:#1A1208}" +
+    "#dmj+.ds-go small{color:#F3A94E;opacity:1}#dmj+.ds-go em{color:#A69C86}";
   document.head.appendChild(stM);
   var vueNotee = "";
   function majMission() {
     var c = document.getElementById("dmj"); if (!c) return;
     var fait = faitAujourdhui(), s = serieApp(), m = fait ? missionDemain() : missionAuj();
     c.className = fait ? "ok" : "";
-    c.innerHTML = '<div class="l1"><span>' + (fait ? "✅ Mission faite" : "🎯 Ta mission du jour · 2 minutes") + '</span><small>' + (s ? "🔥 " + s : "") + '</small></div>' +
+    c.innerHTML = '<div class="l1"><span>' + (fait ? "✅ Mission faite" : "🎯 Ta mission du jour · 2 minutes") + '</span></div>' +
       '<div class="th">' + (fait ? "Demain : " : "") + esc(m.theme) + '</div>' +
       '<div class="qq">' + (fait ? "🔒 Reviens demain pour la débloquer." : esc(m.qui) + " « " + esc(m.q) + " »") + '</div>' +
       '<button type="button" class="go">' + (fait ? "🔁 S'entraîner encore" : "🎙️ Commencer à voix haute") + '</button>';

@@ -93,7 +93,7 @@
     "#ds-panel .on-sem .ok i{background:#F3A94E;border-color:#F3A94E;color:#241505}#ds-panel .on-sem .auj{color:#F6F1E7}#ds-panel .on-sem .auj i{border-color:#F3A94E}" +
     "#ds-panel .on-defi{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1A1530,#111727)}" +
     /* « Inviter » discret (20 déc. 2026, Babacar) : un petit lien centré, sans cadre */
-    "#ds-panel .on-ami{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px auto 0;min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:none;color:#8FCBA8;font-size:13px}" +
+    "#ds-panel .on-ami{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px auto 46px;min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:none;color:#8FCBA8;font-size:13px}" +
     "#ds-panel .on-ami u{flex:none;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;text-decoration:none}#ds-panel .on-ami u svg{width:13px;height:13px;fill:#fff}" +
     "#ds-panel .on-ami b{font-size:13px;font-weight:700}#ds-panel .on-ami em{display:none}#ds-panel .on-ami:active{opacity:.7}" +
     /* Haut de l'accueil allégé (20 déc. 2026, Babacar) : pastilles Pro et série plus petites et plus calmes */
@@ -186,7 +186,9 @@
   function revisionDuJour() {
     var src = $("dii-auj") && $("dii-auj").querySelectorAll("button")[0];
     if (!src || src.hidden) return "";
-    var sm = src.querySelector("small"); return sm ? sm.textContent.trim() : "à faire";
+    var sm = src.querySelector("small"), t = sm ? sm.textContent.trim() : "", n = /(\d+)/.exec(t);
+    /* 24 déc. : « 27 à revoir » faisait peur ; une révision prend 6 mots au plus */
+    return n ? Math.min(6, +n[1]) + " mot" + (+n[1] > 1 ? "s" : "") + " à revoir, 2 min" : "à faire";
   }
   function carteRevision() { var p = $("ds-panel"); var a = p && p.querySelector(".on-rev"); if (a) a.remove(); }
 
@@ -216,11 +218,14 @@
     try { fait = getDailyGoal().done || 0; } catch (e) {}
     try { but = window.DiisooObjectif ? window.DiisooObjectif.cible() : (typeof DAILY_TARGET !== "undefined" ? DAILY_TARGET : 5); } catch (e) {}
     var log = {}; try { log = JSON.parse(localStorage.getItem("diisoo_daily_xp") || "{}") || {}; } catch (e) {}
+    var stk = {}; try { stk = JSON.parse(localStorage.getItem("diisoo_streak") || "{}") || {}; } catch (e) {}
+    var dansSerie = function (iso) { if (!stk.last || !stk.count) return false; var ecart = Math.round((Date.parse(stk.last) - Date.parse(iso)) / 864e5); return ecart >= 0 && ecart < stk.count; };
     var J = "L|M|M|J|V|S|D".split("|"), auj = new Date(), lundi = new Date(auj); lundi.setDate(auj.getDate() - ((auj.getDay() + 6) % 7));
     var sem = "", jIso = auj.toISOString().slice(0, 10);
     for (var i = 0; i < 7; i++) {
       var d = new Date(lundi); d.setDate(lundi.getDate() + i); var iso = d.toISOString().slice(0, 10);
-      var ok = (log[iso] || 0) > 0;
+      /* 24 déc. : même règle que la série (jours d'ouverture, diisoo_streak) pour les jours passés ; aujourd'hui coché seulement après un exercice */
+      var ok = (log[iso] || 0) > 0 || (iso < jIso && dansSerie(iso));
       sem += '<span class="' + (ok ? "ok" : "") + (iso === jIso ? " auj" : "") + '"><i>' + (ok ? "✓" : "") + "</i>" + J[i] + "</span>";
     }
     var defi = DEFIS[Math.floor(auj.getTime() / 86400000) % DEFIS.length];
