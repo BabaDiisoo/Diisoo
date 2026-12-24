@@ -67,7 +67,37 @@
     "Lunch is included in the price": "Añ bi bokk na ci njëg gi",
     "The Pink Lake is near Dakar": "Lac Rose (Retba) jege na Dakar",
     "We leave at eight o'clock": "Ci juróom ñetti waxtu lanuy dem",
-    "Do not feed the animals": "Buleen jox mala yi lekk"
+    "Do not feed the animals": "Buleen jox mala yi lekk",
+    /* lot 4 (24 déc., relu et corrigé par Babacar) : plage, artisanat, entretien, présenter son activité */
+    "The waves are strong today": "Dus yi dañoo bari doole tey",
+    "I would like to rent a chair": "Dama bëggoon a luwe benn siis",
+    "Where can I change?": "Fan laa mën a soppi sama yére ?",
+    "Can we take a canoe ride?": "Ndax mën nañu wër ci gaal ?",
+    "Keep an eye on your things": "Wattul sa yëf yi",
+    "The sunset is beautiful": "Sowu jant bi dafa rafet lool",
+    "Children must be supervised": "Xale yi, fàww ñu leen di wattu",
+    "It is made by hand": "Ci loxo lañu ko defar",
+    "What is it made of?": "Lan lañu ko defare ?",
+    "Can you give me a discount?": "Ndax mën nga ma wàññil ?",
+    "That is my last price": "Lii mooy sama njëg gu mujj",
+    "I will take two": "Dinaa jël ñaar",
+    "Can you wrap it for me?": "Ndax mën nga ma ko pakke ?",
+    "I am just looking": "Damay xool rekk",
+    "This fabric is very nice": "Ndàmpay bii dafa rafet lool",
+    "I have three years of experience": "Am naa ñetti at ci liggéey bi",
+    "What are your strengths?": "Lan mooy say jikko yu baax ?",
+    "I work well in a team": "Dama mën a liggéey ak ñeneen",
+    "I learn quickly": "Dama gaaw a jàng",
+    "When can you start?": "Kañ nga mën a tàmbali ?",
+    "Thank you for your time": "Jërëjëf ci jamono ji nga ma jox",
+    "We solve a real problem": "Danuy saafara jafe-jafe bu wóor",
+    "Our customers are local farmers": "Sunuy kiliyaan ay beykat yu fii lañu",
+    "We have grown every year": "Yokku nañu at mu nekk",
+    "Let me show you an example": "Bàyyil ma won la misaal",
+    "We are looking for a partner": "Danuy wut benn àndandoo",
+    "Our prices are competitive": "Sunuy njëg dañoo yomb bu ñu ko mengale ak yeneen yi",
+    "Can we arrange a meeting?": "Ndax mën nañu def ndaje ?",
+    "Here is my business card": "Sama kartu wisit a ngi nii"
   };
   var cle = function (t) { return String(t || "").replace(/\s+/g, " ").trim().toLowerCase(); };
   var M = {}; Object.keys(WO).forEach(function (k) { M[cle(k)] = WO[k]; });
