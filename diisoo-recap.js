@@ -17,9 +17,13 @@
   }
   function bilan() {
     var log = lire("diisoo_daily_xp", {}), n = Date.now(), cur = { j: 0, xp: 0 }, avant = { j: 0, xp: 0 };
+    /* 24 déc. (Babacar) : un jour actif = un jour de la série (diisoo_streak), comme le compteur 🔥, ou un jour avec des XP */
+    var stk = lire("diisoo_streak", {});
+    var dansSerie = function (iso) { if (!stk.last || !stk.count) return false; var e = Math.round((Date.parse(stk.last) - Date.parse(iso)) / 864e5); return e >= 0 && e < stk.count; };
     for (var i = 0; i < 14; i++) {
-      var v = log[jour(new Date(n - i * 86400000))] || 0, t = i < 7 ? cur : avant;
-      if (v > 0) { t.j++; t.xp += v; }
+      var iso = jour(new Date(n - i * 86400000)), v = log[iso] || 0, t = i < 7 ? cur : avant;
+      if (v > 0 || dansSerie(iso)) t.j++;
+      if (v > 0) t.xp += v;
     }
     var xp = lire("diisoo_xp", { total: 0 }).total || 0;
     return { cur: cur, avant: avant, serie: (lire("diisoo_streak", {}).count) || 0, niveau: Math.floor(xp / 50) + 1 };
