@@ -21,7 +21,24 @@
     "Would you like something to drink?": "Ndax bëgg nga naan dara ?",
     "Senegal is known for its hospitality": "Senegaal siiw na ci teraanga",
     "Do not hesitate to ask me": "Bul ragal di ma laaj",
-    "Have a nice day": "Yàlla na sa bés bi baax"
+    "Have a nice day": "Yàlla na sa bés bi baax",
+    /* lot 2 (24 déc., relu et corrigé par Babacar) : restaurant, taxi */
+    "A table for two, please": "Taabal ngir ñaari nit, su la neexee",
+    "What do you recommend?": "Lan nga ma digal ?",
+    "Is it very spicy?": "Ndax dafa saf kaani lool ?",
+    "I do not eat meat": "Duma lekk yàpp",
+    "Could we have the bill?": "Ndax mën nañu am faktir bi ?",
+    "Do you accept mobile money?": "Ndax dangay nangu fey ak telefon ?",
+    "The food was delicious": "Ñam wi neexoon na lool",
+    "Bottled water, please": "Ndox mu ñu tëj ci butéel, su la neexee",
+    "Turn right here": "Jàddal ci ndijoor fii",
+    "Can you open the window?": "Ndax mën nga ubbi palanteer bi ?",
+    "How long will it take?": "Ñaata waxtu lay jël ?",
+    "There is a lot of traffic": "Yoon wi dafa fees ak oto",
+    "Can you wait for me?": "Ndax mën nga ma xaar ?",
+    "I am in a hurry": "Dama yàkkamti",
+    "Can you pick me up tomorrow?": "Ndax mën nga ma ñëw jël suba ?",
+    "Drive slowly, please": "Doxal ndànk, su la neexee"
   };
   var cle = function (t) { return String(t || "").replace(/\s+/g, " ").trim().toLowerCase(); };
   var M = {}; Object.keys(WO).forEach(function (k) { M[cle(k)] = WO[k]; });
