@@ -3514,8 +3514,8 @@ try{
     "🏢 Un produit ABC-GLOBAL": "🏢 An ABC-GLOBAL product", "Un produit ABC-GLOBAL": "An ABC-GLOBAL product",
     "Préparation indépendante, au format du test. Diisoo n'est pas affilié aux organismes d'examen.": "Independent preparation. Diisoo is not affiliated with any exam organisation.",
     "Enregistrer": "Save", "Plus tard": "Later",
-    "📲 Ajoute ton WhatsApp pour recevoir tes rappels de révision": "📲 Add your WhatsApp to get review reminders",
-    "Ton numéro sert à te contacter pour tes rappels et ton suivi sur Diisoo (ABC-GLOBAL).": "Your number is used for reminders and follow-up on Diisoo (ABC-GLOBAL).",
+    "📲 Ajoute ton WhatsApp pour ton suivi sur Diisoo": "📲 Add your WhatsApp for your Diisoo follow-up",
+    "Ton numéro sert à te contacter pour ton suivi sur Diisoo (ABC-GLOBAL).": "Your number is used for your follow-up on Diisoo (ABC-GLOBAL).",
     "Confidentialité": "Privacy",
     "Ligue": "League", "Rappel": "Reminder",
     /* menu */
