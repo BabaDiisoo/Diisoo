@@ -1,4 +1,4 @@
-/* diisoo-finitions.js v2 (25 déc. 2026) : finitions de qualité, sans rien changer au contenu, aux prix ni aux parcours.
+/* diisoo-finitions.js v3 (25 déc. 2026) : finitions de qualité, sans rien changer au contenu, aux prix ni aux parcours.
  * Corrige ce qui saute ou se chevauche :
  *  1. Accueil : la pastille « 📲 Installer » reste dans l'en-tête (elle ne flotte plus par-dessus le texte quand on défile, ni au bord de l'écran sur ordinateur).
  *  2. Retour à l'accueil : l'ancien accueil ne clignote plus pendant une seconde avant le nouveau.
@@ -10,6 +10,8 @@
  *  7. Examens (IELTS, TOEFL, TOEIC, Duolingo, Cambridge, PTE) : « ← Retour » à gauche, comme partout ailleurs.
  *  8. Ordinateur : la barre du bas et la page « Moi » restent centrées au lieu de s'étirer sur tout l'écran.
  *  9. « Ma progression » ouverte depuis « Moi » : « Fermer » ramène à « Moi ».
+ * 10. Premier chargement : l'ancien accueil ne s'affiche plus 1 à 2 s avant le nouveau.
+ * 11. « 📲 Installer » collé au bord droit de l'en-tête.
  * Fichier autonome : aucun autre fichier n'est modifié.
  * Interrupteur : ?finitions=1 allume (gardé sur ce téléphone), ?finitions=0 éteint. Allumé pour tous depuis le 25 déc. 2026 (oui de Babacar). */
 (function () {
@@ -23,6 +25,22 @@
     if ((localStorage.getItem(CLE) || PAR_DEFAUT) !== "1") return;
   } catch (e) { if (PAR_DEFAUT !== "1") return; }
   document.documentElement.classList.add("dii-fi");
+  /* 10 et 11 (25 déc. matin) : interrupteur à part tant que Babacar n'a pas validé : ?finitions2=1 allume, ?finitions2=0 éteint */
+  var CLE2 = "diisoo_finitions2", PAR_DEFAUT2 = "0", fi2 = PAR_DEFAUT2 === "1";
+  try {
+    var m2 = /[?&]finitions2=([01])/.exec(location.search);
+    if (m2) localStorage.setItem(CLE2, m2[1]);
+    fi2 = (localStorage.getItem(CLE2) || PAR_DEFAUT2) === "1";
+  } catch (e) {}
+  /* 10. Premier chargement : l'ancien accueil reste caché tant que le nouveau se prépare (4 s au plus, puis on montre ce qui est là) */
+  if (fi2 && !/[?&]salon=0/.test(location.search)) {
+    document.documentElement.classList.add("fi-attente");
+    var finAttente = function () { document.documentElement.classList.remove("fi-attente"); };
+    setTimeout(finAttente, 4000);
+    var guetAttente = setInterval(function () { if (document.getElementById("ds-panel")) { clearInterval(guetAttente); finAttente(); } }, 50);
+    setTimeout(function () { clearInterval(guetAttente); }, 4100);
+  }
+  if (fi2) document.documentElement.classList.add("dii-fi2");
 
   function $(id) { return document.getElementById(id); }
   function en() { return document.documentElement.getAttribute("data-lang") === "en"; }
@@ -34,6 +52,11 @@
   var css =
     /* 1. Installer : dans l'en-tête, aligné à droite du logo */
     "html.dii-fi #on-inst{position:static!important;top:auto!important;right:auto!important;margin-left:auto;margin-right:0!important;order:99;flex:none;align-self:center;height:30px!important;line-height:30px}" +
+    /* 10. Ancien accueil invisible pendant la préparation du nouveau (au premier chargement) */
+    "html.fi-attente #screen-dashboard:not(:has(>#ds-panel))>*:not(:first-child){visibility:hidden!important}" +
+    "html.fi-attente #screen-dashboard:not(:has(>#ds-panel))>div:first-child>#welcome-tag{visibility:hidden!important}" +
+    /* 11. Installer collé au bord droit de l'en-tête : la marge de 54 px gardée pour un ancien bouton (menu ☰, caché avec les onglets) est retirée */
+    "html.dii-fi2 body.on-tabs #screen-dashboard>div:first-child{padding-right:0!important}" +
     /* 2. Ancien accueil masqué dès que le nouveau existe (sans attendre le prochain dessin, jusqu'à 0,9 s) */
     D + " #screen-dashboard>*:not(.ds-keep):not(.ds){display:none!important}" +
     D + " #screen-dashboard{justify-content:flex-start!important;margin:0!important;padding-top:.25rem!important;gap:0!important}" +
