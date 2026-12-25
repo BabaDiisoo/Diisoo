@@ -1947,8 +1947,9 @@ setTimeout(majStatutAcces, 3000);
    La fonction Supabase "bright-action" = paytech-creer. Bouton visible seulement en mode test (?paytest=1) tant que PAIEMENT_PUBLIC = false. */
 const PAIEMENT_PUBLIC = false;
 try { if (new URLSearchParams(location.search).get("paytest") === "1") store.set("diisoo_pay_test", 1); } catch (e) {}
-/* Prestataire : "paytech" ou "bictorys". Essai de Bictorys sur un seul telephone : ?paytest=bictorys (?paytest=0 pour revenir). */
-const PRESTATAIRE_PAIEMENT = "paytech";
+/* 25 dec. : Bictorys A COTE de PayTech (choix de Babacar). BICTORYS_A_COTE = true montre le choix des deux a tout le monde.
+   Essai sur un seul telephone : ?paytest=bictorys (?paytest=0 ou ?paytest=1 pour revenir a PayTech seul). */
+const BICTORYS_A_COTE = false;
 try {
     const v = new URLSearchParams(location.search).get("paytest");
     if (v === "bictorys") { store.set("diisoo_pay_test", 1); store.set("diisoo_pay_bictorys", 1); }
@@ -1956,10 +1957,11 @@ try {
     if (v === "0") store.set("diisoo_pay_test", 0);
 } catch (e) {}
 const PLANS_BICTORYS = { plus30: "30d", plus90: "90d", plus365: "365d" };
-/* Demande la page de paiement au serveur. Rend { url } ou { erreur }. Une seule demande a la fois. */
+function bictorysVisible(offre) { return !!PLANS_BICTORYS[offre] && (BICTORYS_A_COTE || store.get("diisoo_pay_bictorys") === 1); }
+/* Demande la page de paiement au serveur (bic = true : Bictorys, sinon PayTech). Rend { url } ou { erreur }. Une seule demande a la fois. */
 let paiementEnCours = false;
-async function demanderPaiement(telephone, offre, code) {
-    const bic = PLANS_BICTORYS[offre] && (PRESTATAIRE_PAIEMENT === "bictorys" || store.get("diisoo_pay_bictorys") === 1);
+async function demanderPaiement(telephone, offre, code, bic) {
+    bic = !!bic && !!PLANS_BICTORYS[offre];
     if (navigator.onLine === false) return { erreur: "reseau" };
     if (paiementEnCours) return { erreur: "encours" };
     paiementEnCours = true;
@@ -2009,14 +2011,45 @@ function demanderNumeroPro(offre) {
         payerOffre(offre);
     };
 }
-async function payerOffre(offre) {
+/* 25 dec. : choix entre PayTech et Bictorys, sous le bouton Payer. Traces pro_moyen_vu et pro_moyen_choisi (offre|paytech ou offre|bictorys). */
+function demanderMoyenPro(offre) {
+    const box = $("premium-offers") || $("screen-premium");
+    if (!box) return;
+    const ancien = $("pro-moyen"); if (ancien) ancien.remove();
+    const EN = document.documentElement.getAttribute("data-lang") === "en";
+    noterPro("pro_moyen_vu", offre);
+    const d = document.createElement("div");
+    d.id = "pro-moyen";
+    d.style.cssText = "margin-top:10px;padding:12px;border:1px solid #2A3454;border-radius:12px;background:#111727";
+    const bouton = function (id, nom) {
+        return '<button type="button" data-moyen="' + id + '" style="flex:1;min-height:56px;border:1.5px solid #F3A94E;border-radius:12px;background:#2A2113;color:#F6F1E7;padding:6px 4px;line-height:1.3">' +
+            '<b style="font-size:14px">' + nom + '</b><br><span style="font-size:11px;color:#C9BFA8">Wave · Orange Money · ' + (EN ? "Card" : "Carte") + '</span></button>';
+    };
+    d.innerHTML = '<div style="font-size:14px;font-weight:700;color:#F6F1E7">' + (EN ? "💳 Choose how to pay" : "💳 Choisis comment payer") + '</div>' +
+        '<div style="display:flex;gap:8px;margin-top:8px">' + bouton("paytech", "PayTech") + bouton("bictorys", "Bictorys") + '</div>' +
+        '<div style="font-size:11px;color:#A69C86;text-align:center;margin-top:6px">' + (EN ? "Same price. If one does not work, try the other." : "Même prix. Si l'un ne marche pas, essaie l'autre.") + '</div>';
+    const btn = Array.prototype.filter.call(document.querySelectorAll("#screen-premium button"), function (b) { return /^💳/.test(b.textContent.trim()); })[0];
+    if (btn && btn.parentNode) btn.parentNode.insertBefore(d, btn.nextSibling); else box.appendChild(d);
+    try { d.scrollIntoView({ block: "center" }); } catch (e) {}
+    Array.prototype.forEach.call(d.querySelectorAll("button[data-moyen]"), function (b) {
+        b.onclick = function () {
+            const m = b.getAttribute("data-moyen");
+            noterPro("pro_moyen_choisi", offre + "|" + m);
+            d.remove();
+            payerOffre(offre, m);
+        };
+    });
+}
+async function payerOffre(offre, moyen) {
     const p = getProfile();
-    noterPro("pro_payer_clic", offre + (p && p.phone ? "|num" : "|sans_num"));
+    if (!moyen) noterPro("pro_payer_clic", offre + (p && p.phone ? "|num" : "|sans_num"));
     if (!p || !p.phone) { demanderNumeroPro(offre); return; }
     if (!db) { toast("Paiement indisponible hors connexion."); return; }
+    if (!moyen && bictorysVisible(offre)) { demanderMoyenPro(offre); return; }
+    const bic = moyen === "bictorys" && bictorysVisible(offre);
     toast("Ouverture du paiement sécurisé...");
-    const r = await demanderPaiement(p.phone, offre, monCodePro(true));
-    noterPro(r.url ? "pro_paytech_ouvert" : "pro_paytech_echec", offre + (r.erreur ? "|" + r.erreur : ""));
+    const r = await demanderPaiement(p.phone, offre, monCodePro(true), bic);
+    noterPro((bic ? "pro_bictorys" : "pro_paytech") + (r.url ? "_ouvert" : "_echec"), offre + (r.erreur ? "|" + r.erreur : ""));
     if (r.url) { location.href = r.url; return; }
     if (r.erreur === "encours") return;
     if (r.erreur === "reseau") { toast("Connexion trop faible. Rien n'a été débité, réessaie."); return; }
