@@ -1,4 +1,5 @@
-/* pwa-install.js v4 (24 déc. 2026, demande de Babacar : « le bouton Installer ne mène nulle part »).
+/* pwa-install.js v5 (25 déc. 2026 : fenêtre « Sors de TikTok » sans faux bouton, voir sortir2).
+ * v4 (24 déc. 2026, demande de Babacar : « le bouton Installer ne mène nulle part »).
  * Causes trouvées : (1) sur ordinateur, l'écran « fait pour ton téléphone » faisait copier un lien ?garder=1 qui, ouvert sur l'ordinateur, rouvrait le même écran (boucle) ;
  * (2) quand Diisoo est déjà installé, Chrome ne propose plus l'installation et le bouton restait visible ; (3) dans TikTok/Instagram, « Ouvrir dans Chrome/Safari » a échoué 8 fois sur 8 (installer_sortir_bloque).
  * v4 : l'appli déjà installée est reconnue (getInstalledRelatedApps, manifest related_applications) et le bouton se cache ; ordinateur = installation directe si Chrome la permet,
@@ -109,11 +110,17 @@
     const secours = () => { try { const t = document.createElement("textarea"); t.value = u; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); ok(); } catch (e) { b.textContent = "Écris dans le navigateur : diisoo.sn"; } };
     try { navigator.clipboard.writeText(u).then(ok, secours); } catch (e) { secours(); }
   }
+  /* 25 déc. (Babacar, capture Android) : le cadre vert « Ouvrir dans le navigateur » ressemblait à un bouton ; le toucher lançait l'ouverture forcée
+     et TikTok affichait « L'action ne peut pas être réalisée ». Le bouton gris « Essayer d'ouvrir dans Chrome » n'a marché pour personne (9 sur 9).
+     v5 : deux dessins du vrai menu de l'appli, qui ne font rien quand on les touche (sauf montrer la flèche), plus de bouton gris, « Copier le lien » et « Plus tard » gardés.
+     Interrupteur : ?sortie2=0 remet l'ancienne fenêtre sur ce téléphone, ?sortie2=1 la nouvelle (par défaut : nouvelle). */
+  const SORTIE2 = (() => { try { const m = /[?&]sortie2=([01])/.exec(location.search); if (m) ecrire("diisoo_sortie2", m[1]); } catch (e) {} return lire("diisoo_sortie2") !== "0"; })();
   function sortir(c) {
     const nav = c === "appios" ? "Safari" : "Chrome", lien = lienSortie();
+    const appli = /TikTok|musical_ly|Bytedance/i.test(UA) ? "TikTok" : /Instagram/i.test(UA) ? "Instagram" : /FBAN|FBAV/.test(UA) ? "Facebook" : "cette appli";
+    if (SORTIE2) return sortir2(c, nav, appli);
     const cible = c === "appios" ? "x-safari-https://" + lien : "intent://" + lien + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent("https://" + lien) + ";end";
     /* 24 déc. : le bouton « Ouvrir dans … » échouait 8 fois sur 8 dans ces applis ; le geste ⋯ passe en premier, le bouton reste en second */
-    const appli = /TikTok|musical_ly|Bytedance/i.test(UA) ? "TikTok" : /Instagram/i.test(UA) ? "Instagram" : /FBAN|FBAV/.test(UA) ? "Facebook" : "cette appli";
     dessiner("haut", "Sors de " + appli, "Pour garder Diisoo, ouvre-le dans " + nav + ". 2 touches :",
       '<div class="et"><em>1</em>Touche ⋯ en haut à droite</div><div class="mk"><span>' + appli + '</span><b>⋯</b></div>' +
       '<div class="et"><em>2</em>Touche :</div><div class="mn">🌐 Ouvrir dans le navigateur</div>' +
@@ -126,6 +133,44 @@
     q("#gd-copier").onclick = (e) => copier(e.currentTarget);
     /* un enfant touche le dessin : on tente aussi l'ouverture (rien de pire qu'un dessin qui ne répond pas) */
     [q(".mk"), q(".mn")].forEach((el) => { if (el) { el.style.cursor = "pointer"; el.onclick = () => q("#gd-sortir").click(); } });
+  }
+  function sortir2(c, nav, appli) {
+    let EN = false; try { EN = (window.DiisooLang && DiisooLang.actuelle === "en") || lire("diisoo_lang") === "en"; } catch (e) {}
+    const T = EN
+      ? { t: "Open Diisoo in " + nav, s: "It doesn't work well inside " + appli + ".", e1: "Tap <b>⋯</b> at the very top right", e2: "In " + appli + "'s menu, tap:", m: "Open in browser", d: "Picture only", h: "This is a picture. Tap the real <b>⋯</b> at the very top of your screen ↑", cp: "📋 Copy the link", non: "Later" }
+      : { t: "Ouvre Diisoo dans " + nav, s: "Dans " + appli + ", Diisoo marche mal.", e1: "Touche <b>⋯</b> tout en haut à droite", e2: "Dans le menu de " + appli + ", touche :", m: "Ouvrir dans le navigateur", d: "Dessin", h: "Ceci est un dessin. Touche le vrai <b>⋯</b> tout en haut de ton écran ↑", cp: "📋 Copier le lien", non: "Plus tard" };
+    if (!document.getElementById("gd-css2")) {
+      const st = document.createElement("style"); st.id = "gd-css2";
+      st.textContent =
+        "#gd .dz{position:relative;margin:4px 0 8px;padding:10px;border:2px dashed #3A4766;border-radius:14px;pointer-events:auto;user-select:none;-webkit-user-select:none;cursor:default}" +
+        "#gd .dz s{position:absolute;top:-10px;right:10px;padding:0 6px;background:#111727;color:#6F7894;font:600 11px system-ui,sans-serif;text-decoration:none;letter-spacing:.3px}" +
+        "#gd .dz .br{display:flex;align-items:center;justify-content:space-between;height:34px;padding:0 6px 0 10px;background:#0B0F1C;border-radius:8px;color:#6F7894;font-size:12px}" +
+        "#gd .dz .br b{width:30px;height:30px;border-radius:50%;border:3px solid #25D366;display:flex;align-items:center;justify-content:center;color:#F6F1E7;font-size:18px;line-height:1}" +
+        "#gd .dz .me{width:72%;margin-left:auto;background:#F6F1E7;border-radius:8px;padding:6px 8px;text-align:left;box-shadow:0 4px 10px rgba(0,0,0,.4)}" +
+        "#gd .dz .me i{display:block;height:7px;margin:5px 0;border-radius:4px;background:#D9D1BF;width:70%}" +
+        "#gd .dz .me u{display:block;margin:4px -4px;padding:5px 4px;border-radius:6px;background:#DFF7E8;color:#141A2B;font:700 13px system-ui,sans-serif;text-decoration:none;outline:2px solid #25D366}" +
+        "#gd .hn{display:none;margin:2px 0 8px;padding:8px 10px;border-radius:10px;background:#2A2410;color:#F5D58A;font-size:14px;line-height:1.35;text-align:left}#gd .hn.on{display:block}" +
+        "#gd.gd-haut .gd-fl.gd-fort{animation-duration:.25s;color:#F5D58A}";
+      document.head.appendChild(st);
+    }
+    dessiner("haut", T.t, T.s,
+      '<div class="et"><em>1</em><span>' + T.e1 + '</span></div>' +
+      '<div class="dz" aria-hidden="true"><s>' + T.d + '</s><div class="br"><span>' + appli + '</span><b>⋯</b></div></div>' +
+      '<div class="et"><em>2</em><span>' + T.e2 + '</span></div>' +
+      '<div class="dz" aria-hidden="true"><s>' + T.d + '</s><div class="me"><i></i><u>🌐 ' + T.m + '</u><i style="width:55%"></i></div></div>' +
+      '<div class="hn" role="status">' + T.h + '</div>' +
+      '<button type="button" class="go" id="gd-copier" style="background:none;color:#C9BFA8;min-height:44px;font-size:15px;margin-top:2px;border:1px solid #2A3654">' + T.cp + '</button>' +
+      '<button type="button" class="no">' + T.non + '</button>');
+    suivi("installer_sortie2_vue", c);
+    q("#gd-copier").onclick = (e) => copier(e.currentTarget);
+    /* un dessin touché : rien ne s'ouvre, on montre le vrai ⋯ (flèche plus forte) et on le note */
+    boite.querySelectorAll(".dz").forEach((el, k) => {
+      el.onclick = (ev) => {
+        ev.preventDefault(); suivi("installer_dessin_touche", c + "|" + (k + 1));
+        const h = q(".hn"); if (h) h.classList.add("on");
+        const f = boite && boite.querySelector(".gd-fl"); if (f) { f.classList.add("gd-fort"); setTimeout(() => f.classList.remove("gd-fort"), 2500); }
+      };
+    });
   }
   /* Android : le téléphone autorise l'installation en un toucher après environ 30 secondes sur Diisoo. On attend ce moment au lieu
      d'envoyer la personne dans les menus. « Faire à la main » reste possible tout de suite. */
