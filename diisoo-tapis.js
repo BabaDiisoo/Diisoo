@@ -34,7 +34,9 @@
     try { ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ""; } catch (e) {}
     try { if (!ref && document.referrer && /^android-app:\/\//.test(document.referrer)) ref = document.referrer.replace(/^android-app:\/\//, "").split("/")[0].toLowerCase(); } catch (e) {}
     var nav = /musical_ly|TikTok|Bytedance/i.test(ua) ? "tiktok" : /Instagram/i.test(ua) ? "instagram" : /FBAN|FBAV|FB_IAB|FB4A/i.test(ua) ? "facebook" : /Snapchat/i.test(ua) ? "snapchat" : /WhatsApp/i.test(ua) ? "whatsapp" : /GSA\//.test(ua) ? "google" : "";
-    var lien = String(q.source || q.utm_source || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
+    var lien = String(q.source || q.utm_source || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20), lienOrigine = "";
+    /* 25 déc. : un lien partagé par WhatsApp garde sa source d'origine (defi, mission…) et porte via=whatsapp (diisoo-lien-whatsapp.js) */
+    if (String(q.via || "").toLowerCase() === "whatsapp" && lien !== "whatsapp") { lienOrigine = lien; lien = "whatsapp"; }
     function deRef(h) {
       if (!h) return "";
       if (/whatsapp|^wa\.me$/.test(h)) return "whatsapp"; if (/tiktok|musically/.test(h)) return "tiktok"; if (/instagram/.test(h)) return "instagram";
@@ -44,7 +46,7 @@
     }
     var r = deRef(ref), src = nav || lien || r || "direct", indice = nav ? "ua" : lien ? "lien" : r ? "ref" : "aucun";
     var camp = String(q.utm_campaign || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
-    return { src: src, detail: src + "|" + indice + (nav ? "|integre" : "") + (camp ? "|" + camp : "") };
+    return { src: src, detail: src + "|" + indice + (nav ? "|integre" : "") + (lienOrigine && !nav ? "|de-" + lienOrigine : "") + (camp ? "|" + camp : "") };
   }
   var ENTREE = (function () { try { return entree(); } catch (e) { return { src: "direct", detail: "direct|erreur" }; } })();
   ecrire("diisoo_entree_source", ENTREE.src);
