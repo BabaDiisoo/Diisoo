@@ -140,7 +140,8 @@
       localStorage.setItem("diisoo_ia_fautes", JSON.stringify(l.slice(0, 8)));
     } catch (e) {}
   }
-  function fautesIA() { if (!IA8) return []; try { return (JSON.parse(localStorage.getItem("diisoo_ia_fautes") || "[]") || []).slice(0, 5).map(function (f) { return { q: "Discussion avec IA Diisoo", donne: f.d || "", juste: f.j || "" }; }); } catch (e) { return []; } }
+  var ETIQ_IA = "Discussion avec IA Diisoo"; /* étiquette en français, jamais lue à voix haute */
+  function fautesIA() { if (!IA8) return []; try { return (JSON.parse(localStorage.getItem("diisoo_ia_fautes") || "[]") || []).slice(0, 5).map(function (f) { return { q: ETIQ_IA, donne: f.d || "", juste: f.j || "" }; }); } catch (e) { return []; } }
   function fautesLocales() { return fautesIA().concat(fautesExamens()).slice(0, 10); }
   function fautesExamens() {
     try { return (window.DiisooExamensSenegal && window.DiisooExamensSenegal.fautes ? window.DiisooExamensSenegal.fautes() : []).slice(0, 10).map(function (f) { return { q: f.k, donne: f.d || "", juste: f.j || "" }; }); } catch (e) { return []; }
