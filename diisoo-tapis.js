@@ -22,7 +22,8 @@
      On ouvre tout de suite la 1re leçon d'anglais (15 s) : les vidéos TikTok de Diisoo parlent d'anglais. Les autres parties restent sur l'accueil après la leçon.
      Interrupteur gardé sur ce téléphone : ?direct=0 remet l'écran de choix, ?direct=1 force l'entrée directe (aussi hors TikTok, pour essayer). */
   var TIKTOK = /musical_ly|TikTok|Bytedance/i.test(navigator.userAgent || "");
-  var DIRECT = (function () { try { var m = /[?&]direct=([01])/.exec(location.search); if (m) ecrire("diisoo_direct", m[1]); } catch (e) {} var v = lire("diisoo_direct"); return v === "1" || (TIKTOK && v !== "0"); })();
+  /* 25 déc. (Babacar : « WhatsApp tu mets anglais d'abord ») : même entrée directe pour les visiteurs venus de WhatsApp (navigateur intégré, ?source=whatsapp ou site d'origine WhatsApp, voir entree()). */
+  var CHOIX_DIRECT = (function () { try { var m = /[?&]direct=([01])/.exec(location.search); if (m) ecrire("diisoo_direct", m[1]); } catch (e) {} return lire("diisoo_direct"); })(), DIRECT = false;
   function langue(l) { ecrire("diisoo_lang", l); try { var u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.toString()); } catch (e) { location.reload(); } }
   /* 25 déc. (Babacar : « tu notes l'entrée aussi ») : d'où vient chaque nouveau visiteur. Trace « entree » : source|indice|navigateur.
      source : tiktok, whatsapp, facebook, instagram, snapchat, google, youtube, x, linkedin, autre site (nom du site seul), direct.
@@ -47,6 +48,7 @@
   }
   var ENTREE = (function () { try { return entree(); } catch (e) { return { src: "direct", detail: "direct|erreur" }; } })();
   ecrire("diisoo_entree_source", ENTREE.src);
+  DIRECT = CHOIX_DIRECT === "1" || ((TIKTOK || ENTREE.src === "whatsapp") && CHOIX_DIRECT !== "0");
   (function () { var k = 0, te = setInterval(function () { if (window.DiisooSuivi || ++k > 60) { clearInterval(te); trace("entree", ENTREE.detail); } }, 250); })();
   var o, choisi = false, vuA = 0;
   var CHOIX = "Tànnal li nga bëgg."; // voix Oolel déjà gardée dans la base (diisoo_lecons) : aucun quota
@@ -93,7 +95,7 @@
   function direct() {
     el('<div class="c"><img src="icon-192.png" alt="Diisoo"><p class="wo">Dalal ak jàmm</p><h2>Ta 1re leçon d\'anglais</h2>' +
       '<div class="pr"><b>⏱️ 15 secondes</b><b>✓ Gratuit</b><b>✓ Pas de compte</b></div><p>Un instant…</p></div>');
-    var k = 0, td = setInterval(function () { if (window.DiisooSuivi || ++k > 60) { clearInterval(td); trace("tapis_direct", TIKTOK ? "tiktok" : "essai"); } }, 250);
+    var k = 0, td = setInterval(function () { if (window.DiisooSuivi || ++k > 60) { clearInterval(td); trace("tapis_direct", TIKTOK ? "tiktok" : ENTREE.src === "whatsapp" ? "whatsapp" : "essai"); } }, 250);
     choisir("anglais", null);
   }
   function parties() {
