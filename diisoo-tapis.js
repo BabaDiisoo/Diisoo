@@ -24,6 +24,30 @@
   var TIKTOK = /musical_ly|TikTok|Bytedance/i.test(navigator.userAgent || "");
   var DIRECT = (function () { try { var m = /[?&]direct=([01])/.exec(location.search); if (m) ecrire("diisoo_direct", m[1]); } catch (e) {} var v = lire("diisoo_direct"); return v === "1" || (TIKTOK && v !== "0"); })();
   function langue(l) { ecrire("diisoo_lang", l); try { var u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.toString()); } catch (e) { location.reload(); } }
+  /* 25 déc. (Babacar : « tu notes l'entrée aussi ») : d'où vient chaque nouveau visiteur. Trace « entree » : source|indice|navigateur.
+     source : tiktok, whatsapp, facebook, instagram, snapchat, google, youtube, x, linkedin, autre site (nom du site seul), direct.
+     indice : ua (navigateur intégré d'une appli), lien (?source= ou ?utm_source=), ref (site d'où l'on vient), aucun. Aucune donnée personnelle. */
+  function entree() {
+    var ua = navigator.userAgent || "", q = {}, ref = "";
+    try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e) {}
+    try { ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ""; } catch (e) {}
+    try { if (!ref && document.referrer && /^android-app:\/\//.test(document.referrer)) ref = document.referrer.replace(/^android-app:\/\//, "").split("/")[0].toLowerCase(); } catch (e) {}
+    var nav = /musical_ly|TikTok|Bytedance/i.test(ua) ? "tiktok" : /Instagram/i.test(ua) ? "instagram" : /FBAN|FBAV|FB_IAB|FB4A/i.test(ua) ? "facebook" : /Snapchat/i.test(ua) ? "snapchat" : /WhatsApp/i.test(ua) ? "whatsapp" : /GSA\//.test(ua) ? "google" : "";
+    var lien = String(q.source || q.utm_source || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
+    function deRef(h) {
+      if (!h) return "";
+      if (/whatsapp|^wa\.me$/.test(h)) return "whatsapp"; if (/tiktok|musically/.test(h)) return "tiktok"; if (/instagram/.test(h)) return "instagram";
+      if (/facebook|^fb\.|messenger|com\.facebook/.test(h)) return "facebook"; if (/snapchat/.test(h)) return "snapchat"; if (/youtube|youtu\.be/.test(h)) return "youtube";
+      if (/(^|\.)google\.|googlequicksearch|com\.google/.test(h)) return "google"; if (/^t\.co$|twitter|(^|\.)x\.com$/.test(h)) return "x"; if (/linkedin|lnkd/.test(h)) return "linkedin";
+      if (/(^|\.)diisoo\.sn$|localhost/.test(h)) return "interne"; return h.replace(/^www\./, "").slice(0, 30);
+    }
+    var r = deRef(ref), src = nav || lien || r || "direct", indice = nav ? "ua" : lien ? "lien" : r ? "ref" : "aucun";
+    var camp = String(q.utm_campaign || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
+    return { src: src, detail: src + "|" + indice + (nav ? "|integre" : "") + (camp ? "|" + camp : "") };
+  }
+  var ENTREE = (function () { try { return entree(); } catch (e) { return { src: "direct", detail: "direct|erreur" }; } })();
+  ecrire("diisoo_entree_source", ENTREE.src);
+  (function () { var k = 0, te = setInterval(function () { if (window.DiisooSuivi || ++k > 60) { clearInterval(te); trace("entree", ENTREE.detail); } }, 250); })();
   var o, choisi = false, vuA = 0;
   var CHOIX = "Tànnal li nga bëgg."; // voix Oolel déjà gardée dans la base (diisoo_lecons) : aucun quota
   function trace(n, d) { try { if (window.DiisooSuivi) DiisooSuivi.noter("action", n, d || ""); } catch (e) {} }
