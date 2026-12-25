@@ -25,4 +25,6 @@ jobs:
               if [ "$c" = "repetition" ]; then echo "relance repetition"; node scripts/controle-$c.js || code=1; else code=1; fi
             fi
           done
+          echo "=== rubriques sur main (comparaison)"
+          git fetch --depth=1 origin main && git worktree add /tmp/main origin/main && (cd /tmp/main && NODE_PATH=$GITHUB_WORKSPACE/node_modules node scripts/controle-rubriques.js) || true
           exit $code

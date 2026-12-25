@@ -57,7 +57,8 @@ async function nouvelleVersion(p) {
     let e = await etat(p);
     verifier(e.caches.includes("diisoo-cache-v1"), "version 1 installee (" + e.caches.join(",") + ")");
     verifier(e.calme === true, "accueil reconnu comme moment calme");
-    await p.evaluate(() => document.body.classList.add("en-lecon"));
+    /* une lecon = une seance posee par-dessus l'accueil (comme la vraie seance guidee, role dialog) */
+    await p.evaluate(() => { const d = document.createElement("div"); d.id = "controle-lecon"; d.setAttribute("role", "dialog"); d.style.cssText = "position:fixed;inset:0;background:#000;z-index:99999"; document.body.appendChild(d); });
     await nouvelleVersion(p);
     await p.waitForTimeout(3000);
     e = await etat(p);
@@ -70,7 +71,7 @@ async function nouvelleVersion(p) {
     await p.waitForTimeout(2500);
     e = await etat(p);
     verifier(e.attente && e.marque, "3. ancien message SKIP_WAITING ignore");
-    await p.evaluate(() => document.body.classList.remove("en-lecon"));
+    await p.evaluate(() => document.getElementById("controle-lecon").remove());
     await p.waitForTimeout(1000);
     e = await etat(p);
     verifier(e.attente && e.marque, "3b. retour a l'accueil visible : pas de rechargement sous les yeux");
