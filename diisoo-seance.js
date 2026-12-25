@@ -92,6 +92,7 @@
     var th = null; try { th = themeCourant(key); } catch (e) {}
     var titre = th && th.titre ? String(th.titre).replace(/^[^A-Za-zÀ-ÿ0-9]+/, "").replace(/^N\d+\s*[·:-]\s*/, "") : "";
     var serie = 0; try { serie = ((JSON.parse(ls("diisoo_streak") || "null")) || {}).count || 0; } catch (e) {}
+    try { if (window.DiisooMission && DiisooMission.sauterVues && th) DiisooMission.sauterVues(th.mots.slice(0, Math.max(n || 0, 2))); } catch (e) {} /* 24 déc. : pas de « Demain » déjà appris aujourd'hui */
     var dem = null; try { dem = window.DiisooMission && DiisooMission.demain(); } catch (e) {}
     var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     trace("fin_demain_vu", dem ? String(dem.n) : "");
@@ -112,8 +113,19 @@
   }
   function liens() { var q = $("dsn-quit"); if (q) q.onclick = fin; }
   function maj(pct) { S.pct = pct; var b = $("dsn-prog"); if (b) b.style.width = pct + "%"; }
+  /* 24 déc. (diagnostic général) : si le téléphone ne lit rien (fin en moins de 0,25 s pour une vraie phrase), on le dit et l'élève continue en lisant. */
+  var muetVu = 0;
   function dire(t, l) {
-    try { return Promise.resolve(speak(t, l, l === "en-US" ? 0.85 : undefined)).catch(function () {}); } catch (e) { return Promise.resolve(); }
+    var t0 = Date.now();
+    var fin = function () {
+      try {
+        if (String(t || "").length > 3 && Date.now() - t0 < 250 && !(S && S.muet)) {
+          var m = $("dsn-msg"); if (m && !$("dsn-muet")) { var x = document.createElement("div"); x.id = "dsn-muet"; x.className = "dsn-fr"; x.style.color = "#FFAA3C"; x.textContent = "🔇 Pas de son ? Lis-le à voix haute."; m.parentNode.insertBefore(x, m.nextSibling); }
+          if (!muetVu) { muetVu = 1; trace("voix_muette", (l || "") + "|" + (window.speechSynthesis ? "synth" : "sans_synth")); }
+        }
+      } catch (e) {}
+    };
+    try { return Promise.resolve(speak(t, l, l === "en-US" ? 0.85 : undefined)).catch(function () {}).then(fin); } catch (e) { fin(); return Promise.resolve(); }
   }
 
   /* ---------- la répétition d'un mot ---------- */

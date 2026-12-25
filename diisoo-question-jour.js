@@ -305,7 +305,23 @@
     if (!c) { c = document.createElement("div"); c.id = "dmj"; }
     ref.parentNode.insertBefore(c, ref); majMission();
   }
-  window.DiisooMission = { ouvrir: ouvrirMission, aujourdhui: missionAuj, demain: missionDemain, fait: faitAujourdhui, serie: serieApp };
+  /* 24 déc. (diagnostic général) : une mission facile déjà vue dans la leçon (ex. « Ton prénom » après « Se présenter »)
+     est sautée, pour que « Demain » annonce un vrai sujet nouveau. Ne touche ni la série ni le jour de la dernière mission. */
+  function sauterVues(mots) {
+    try {
+      var vus = (mots || []).map(function (w) { return String(w && w.en || "").toLowerCase().replace(/[^a-z ]/g, "").trim().split(" ").slice(0, 3).join(" "); });
+      var e = etat(), t = e.tot, avant = t;
+      if (e.last === jour(0)) return 0; /* mission déjà faite aujourd'hui : on ne change rien */
+      while (t < FACILE.length) {
+        var cle = String(FACILE[t][1]).toLowerCase().replace(/[^a-z ]/g, "").trim().split(" ").slice(0, 3).join(" ");
+        if (vus.indexOf(cle) < 0) break;
+        t++;
+      }
+      if (t !== avant) { var o = {}; try { o = JSON.parse(lire("diisoo_qj") || "{}") || {}; } catch (x) {} o.tot = t; ecrire("diisoo_qj", JSON.stringify(o)); noter("mission_sautee", avant + ">" + t); }
+      return t - avant;
+    } catch (x) { return 0; }
+  }
+  window.DiisooMission = { ouvrir: ouvrirMission, aujourdhui: missionAuj, demain: missionDemain, fait: faitAujourdhui, serie: serieApp, sauterVues: sauterVues };
   if (!coupe) {
     var essaisM = 0;
     (function boucleM() { try { monterMission(); } catch (e) {} if (++essaisM < 40) setTimeout(boucleM, 750); })();
