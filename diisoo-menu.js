@@ -116,7 +116,12 @@
     if (a === "progres") appel("openProgress");
     else if (a === "pro") appel("openPremium");
     else if (a === "rang") { fermerMenu(); try { window.DiisooLigue.ouvrir(); } catch (e) {} }
-    else if (a === "fautes") { fermerMenu(); try { window.DiisooExamensSenegal.ouvrirFautes(); } catch (e) {} }
+    else if (a === "fautes") {
+      /* 25 déc. 2026 : ouvert depuis Moi, « ← Retour » revient à Moi (avant : l'écran du dessous, souvent Apprendre). ?progfix=0 coupe. */
+      var depuisMoi = false; try { depuisMoi = !!(window.DiisooOnglets && window.DiisooOnglets.actuel() === "moi"); } catch (e) {}
+      fermerMenu();
+      try { window.DiisooExamensSenegal.ouvrirFautes(depuisMoi ? function () { try { window.DiisooOnglets.ouvrirMoi(); } catch (e) {} } : undefined); } catch (e) {}
+    }
     else if (a === "partager") appel("partagerDiisoo");
     else if (a === "tuto") appel("showTutorial");
     else if (a === "avis") appel("openFeedback");

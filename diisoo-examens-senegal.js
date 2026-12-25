@@ -2158,7 +2158,9 @@
     if (!ov) { ov = el("div"); ov.id = "sn-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Examens au Sénégal"); w = el("div", "sn-w"); ov.appendChild(w); document.body.appendChild(ov); }
     ov.style.display = "block"; document.documentElement.style.overflow = "hidden";
   }
-  function fermer() { if (ov) ov.style.display = "none"; document.documentElement.style.overflow = ""; pile = []; try { speechSynthesis.cancel(); } catch (e) {} }
+  var retourFautes = null; /* 25 déc. 2026 : « Mes fautes » ouvert depuis Moi revient à Moi (avant : l'écran du dessous, souvent Apprendre) */
+  function fermer() { if (ov) ov.style.display = "none"; document.documentElement.style.overflow = ""; pile = []; try { speechSynthesis.cancel(); } catch (e) {}
+    var rf = retourFautes; retourFautes = null; if (rf) { try { rf(); } catch (e) {} } }
   /* un écran = le titre, « Retour », puis une zone de contenu (m) */
   function ecran(titre, sous, fn, haut) {
     pile.push(fn); w.innerHTML = "";
@@ -2506,14 +2508,39 @@
     bouton(m, "Terminer", "", function () { pile = []; accueil(); }, "sn-p");
   }
 
+  /* 25 déc. 2026 (diagnostic, priorité 2) : « Mes fautes » rassemble 3 sources, gardées sur le téléphone :
+     les corrections d'IA Diisoo (diisoo_ia_fautes), les réponses fausses du quiz des leçons (diisoo_lecon_fautes)
+     et les questions ratées des Examens au Sénégal (diisoo_sn_fautes, Pro pour le Concours Général comme avant).
+     Avant, seules les fautes d'examen y étaient : l'écran restait vide après une correction de l'IA.
+     Interrupteur : ?progfix=0 revient à l'ancien écran (examens seulement) sur ce téléphone, ?progfix=1 rallume. */
+  function progfix() { try { var mpf = /[?&]progfix=([01])/.exec(location.search); if (mpf) localStorage.setItem("diisoo_progfix", mpf[1]); return (localStorage.getItem("diisoo_progfix") || "1") === "1"; } catch (e) { return true; } }
+  function lireListe(c) { try { var l = JSON.parse(localStorage.getItem(c) || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+  function sansEtoiles(t) { return String(t || "").replace(/[*_`]+/g, "").trim(); }
+  function fautesAutres() {
+    if (!progfix()) return [];
+    var ia = [], lecons = lireListe("diisoo_lecon_fautes").filter(function (x) { return x && x.k && x.j; }).map(function (x) {
+      return { src: "lecon", id: x.c, titre: "Quiz d'une leçon", k: x.k, d: x.d, j: x.j, t: x.t || 0 };
+    });
+    try { if ((localStorage.getItem("diisoo_ia8") || "1") === "1") ia = lireListe("diisoo_ia_fautes").filter(function (x) { return x && x.d && x.j; }).map(function (x) {
+      return { src: "ia", id: x.d, titre: "Discussion avec IA Diisoo", k: "Tu as écrit : « " + x.d + " »", d: "", j: sansEtoiles(x.j), t: x.t || 0 };
+    }); } catch (e) {}
+    return ia.concat(lecons).sort(function (a, b) { return (b.t || 0) - (a.t || 0); });
+  }
+  function fautesExamen() { return fautes().map(function (x) { return { src: "sn", id: x.k, titre: progfix() ? "Examens au Sénégal" : "", k: x.k, d: x.d, j: x.j, t: x.t || 0 }; }); }
+  function toutesFautes() { return fautesAutres().concat(pro() ? fautesExamen() : []); }
+  function oublier(x) {
+    if (x.src === "sn") return oublierFaute(x.k);
+    var c = x.src === "ia" ? "diisoo_ia_fautes" : "diisoo_lecon_fautes", champ = x.src === "ia" ? "d" : "c";
+    try { localStorage.setItem(c, JSON.stringify(lireListe(c).filter(function (y) { return !y || y[champ] !== x.id; }))); } catch (e) {}
+  }
   function mesFautes() {
-    var f = fautes();
-    if (!pro()) { var m0 = ecran("Mes fautes", null, mesFautes); boitePro(m0, "« Mes fautes » garde tes questions ratées pour que tu les revoies."); return; }
-    if (!f.length) { ecran("Mes fautes", "Aucune faute gardée. Fais un exercice ou un examen blanc.", mesFautes); return; }
+    var f = toutesFautes();
+    if (!pro() && !f.length && fautes().length) { var m0 = ecran("Mes fautes", null, mesFautes); boitePro(m0, "« Mes fautes » garde tes questions ratées pour que tu les revoies."); return; }
+    if (!f.length) { ecran("Mes fautes", progfix() ? "Aucune faute gardée. Fais une leçon, parle avec IA Diisoo ou fais un exercice d'examen : tes erreurs viendront ici." : "Aucune faute gardée. Fais un exercice ou un examen blanc.", mesFautes); return; }
     pages("Mes fautes", f.map(function (x) {
       return { dom: function () {
-        var b = el("div", "sn-box", '<div class="sn-n">' + esc(x.k) + "</div>" + (x.d ? "<p>Ta réponse : " + esc(x.d) + "</p>" : "")), v = el("button", null, "Voir la bonne réponse"); v.type = "button";
-        v.onclick = function () { v.remove(); b.appendChild(el("p", null, "Réponse attendue : <b>" + esc(x.j) + "</b>")); var ok = el("button", "sn-ok", "✓ C'est compris, retirer"); ok.type = "button"; ok.onclick = function () { oublierFaute(x.k); ok.disabled = true; ok.textContent = "Retirée"; }; b.appendChild(ok); };
+        var b = el("div", "sn-box", (x.titre ? '<p class="sn-note" style="margin:0 0 6px">' + esc(x.titre) + "</p>" : "") + '<div class="sn-n">' + esc(x.k) + "</div>" + (x.d ? "<p>Ta réponse : " + esc(x.d) + "</p>" : "")), v = el("button", null, "Voir la bonne réponse"); v.type = "button";
+        v.onclick = function () { v.remove(); b.appendChild(el("p", null, (x.src === "ia" ? "On dit : " : "Réponse attendue : ") + "<b>" + esc(x.j) + "</b>")); var ok = el("button", "sn-ok", "✓ C'est compris, retirer"); ok.type = "button"; ok.onclick = function () { oublier(x); ok.disabled = true; ok.textContent = "Retirée"; }; b.appendChild(ok); };
         b.appendChild(v); return b;
       } };
     }), mesFautes);
@@ -2540,6 +2567,6 @@
   try { new MutationObserver(ajouterBouton).observe(document.documentElement, { childList: true, subtree: true }); ajouterBouton(); } catch (e) {}
 
   /* ouvrirFautes : seule entrée « Mes fautes », sur l'accueil (rangement du 19 déc. 2026). */
-  window.DiisooExamensSenegal = { ouvrir: function (ex) { suivi("sn_ouvert", ex || ""); if (EXAMENS[ex]) { try { localStorage.setItem(LSE, ex); } catch (e) {} } ouvrirEcran(); pile = []; accueil(); charger().then(function () { if (pile.length === 1 && ov.style.display !== "none") { pile = []; accueil(); } }); }, ouvrirFautes: function () { ouvrirEcran(); pile = []; mesFautes(); }, fermer: fermer, fautes: fautes };
+  window.DiisooExamensSenegal = { ouvrir: function (ex) { retourFautes = null; suivi("sn_ouvert", ex || ""); if (EXAMENS[ex]) { try { localStorage.setItem(LSE, ex); } catch (e) {} } ouvrirEcran(); pile = []; accueil(); charger().then(function () { if (pile.length === 1 && ov.style.display !== "none") { pile = []; accueil(); } }); }, ouvrirFautes: function (retour) { ouvrirEcran(); pile = []; retourFautes = (typeof retour === "function" && progfix()) ? retour : null; mesFautes(); }, fermer: fermer, fautes: fautes, nbFautes: function () { return toutesFautes().length; } };
   try { if (new URLSearchParams(location.search).get("examsn") === "1" && location.hash === "#senegal") setTimeout(function () { window.DiisooExamensSenegal.ouvrir(); }, 800); } catch (e) {}
 })();

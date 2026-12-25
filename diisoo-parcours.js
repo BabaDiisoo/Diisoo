@@ -66,7 +66,10 @@
   function mots() {
     var s = {}; try { s = getWordStats() || {}; } catch (e) {}
     var r = lireJson("diisoo_srs");
-    return function (cle) { return !!(s[cle] || r[cle]); };
+    /* 25 déc. 2026 : les mots écoutés sans micro (diisoo_vus, écrit par la séance) comptent aussi pour la barre du thème.
+       Avant, une leçon faite sans parler laissait le thème à « Prochain ». ?progfix=0 coupe sur ce téléphone. */
+    var v = {}; try { var mpf = /[?&]progfix=([01])/.exec(location.search); if (mpf) localStorage.setItem("diisoo_progfix", mpf[1]); if ((localStorage.getItem("diisoo_progfix") || "1") === "1") v = lireJson("diisoo_vus"); } catch (e) {}
+    return function (cle) { return !!(s[cle] || r[cle] || v[cle]); };
   }
 
   /* ---------- Les thèmes d'une partie, avec leur niveau, leur groupe et leurs mots ---------- */

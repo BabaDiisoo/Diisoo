@@ -269,7 +269,7 @@
     try { return Object.keys(BUSINESS_SECTORS).filter(function (k) { return CHINA_TRADE_WOLOF[k] && CHINA_TRADE_WOLOF[k].vocab.length; }).length; } catch (e) { return ""; }
   }
   function nbFautes() {
-    try { var n = window.DiisooExamensSenegal.fautes().length; return n ? n + " à revoir" : "Aucune"; } catch (e) { return ""; }
+    try { var X = window.DiisooExamensSenegal, n = X.nbFautes ? X.nbFautes() : X.fautes().length; return n ? n + " à revoir" : "Aucune"; } catch (e) { return ""; } /* 25 déc. : compte aussi les fautes d'IA et des leçons */
   }
 
   function aideSerie() {

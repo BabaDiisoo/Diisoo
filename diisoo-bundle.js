@@ -15163,6 +15163,35 @@ try{
     } catch (e) {}
   }
 
+  /* 25 déc. 2026 (diagnostic, priorité 2) : une leçon faite sans micro, ou son quiz, ne laissait aucune trace.
+     Le thème restait « Prochain » et les réponses fausses du quiz n'allaient pas dans « Mes fautes ».
+     Mot écouté sans micro : gardé dans diisoo_vus (compte pour la barre du thème, pas comme réussi).
+     Quiz : bonne ou mauvaise réponse notée comme un mot dit (sans XP en plus) ; réponse fausse gardée dans diisoo_lecon_fautes.
+     Interrupteur : ?progfix=0 coupe sur ce téléphone, ?progfix=1 rallume. Allumé par défaut. */
+  var PROGFIX = true;
+  try { var mpf = /[?&]progfix=([01])/.exec(location.search); if (mpf) localStorage.setItem("diisoo_progfix", mpf[1]); PROGFIX = (localStorage.getItem("diisoo_progfix") || "1") === "1"; } catch (e) {}
+  function cleMot(w) { return S.key === "general" ? "gen:" + S.id + ":" + w.en : S.key === "business" ? "biz:" + S.id + ":" + w.en : "wo:" + w.en; }
+  function marquerVu(w) {
+    if (!PROGFIX || !S || !w || !w.en) return;
+    try {
+      var v = JSON.parse(localStorage.getItem("diisoo_vus") || "{}") || {}, c = cleMot(w);
+      if (!v[c]) { v[c] = new Date().toISOString().slice(0, 10); localStorage.setItem("diisoo_vus", JSON.stringify(v)); }
+    } catch (e) {}
+  }
+  function noterQuiz(w, bon, question, donne, juste) {
+    if (!PROGFIX || !S || !w || !w.en) return;
+    try {
+      if (S.key === "general" || S.key === "business") bumpStat("diisoo_word_stats", cleMot(w), bon ? "correct" : "wrong");
+      else { bumpWordStat(w.en, bon ? "correct" : "wrong"); if (window.DiisooSRS) DiisooSRS.noter("wo:" + w.en, bon); }
+    } catch (e) {}
+    try {
+      var c = cleMot(w), l = JSON.parse(localStorage.getItem("diisoo_lecon_fautes") || "[]") || [];
+      l = l.filter(function (f) { return f.c !== c; });
+      if (!bon) l.unshift({ c: c, k: String(question || "").slice(0, 160), d: String(donne || "").slice(0, 120), j: String(juste || "").slice(0, 120), t: Date.now() });
+      localStorage.setItem("diisoo_lecon_fautes", JSON.stringify(l.slice(0, 40)));
+    } catch (e) {}
+  }
+
   /* micro refusé ou absent : on le dit clairement et la personne choisit (rien ne change sans son toucher) */
   function microBloque(absent, mon) {
     return new Promise(function (res) {
@@ -15212,6 +15241,7 @@ try{
       if (r === "stop" || (!S || mon !== S.jeton)) return "stop";
       var orb = $("dsn-orb"), msg = $("dsn-msg");
       if (reecouter) return carte(w, i, 1, mon);
+      if (r && r.muet) marquerVu(w);
       if (passer || r.muet) return "suite";
       if (S.court) trace("etape_micro", S.id + "|" + (i + 1) + "|" + (r.indispo ? "indispo" : (norm(r.text || "") ? "entendu" : "rien")) + "|essai" + essai);
       if (r.indispo) { S.micOff = true; return microBloque(r.unsupported, mon).then(function (choix) { return choix === "encore" ? carte(w, i, 1, mon) : choix; }); }
@@ -15267,6 +15297,7 @@ try{
           b.className = "dsn-opt " + (bon ? "bon" : "mal");
           if (!bon) Array.prototype.forEach.call(tous, function (x) { if (x.textContent === Q.bonne) x.className = "dsn-opt bon"; });
           if (bon) { S.qbons++; try { addXP(2); } catch (e) {} }
+          noterQuiz(Q.mot, bon, Q.q, o, Q.bonne);
           $("dsn-msg").textContent = repWo() ? (bon ? "✅ Correct!" : "Not quite. It was: " + Q.bonne) : (bon ? "✅ Exact !" : "Pas tout à fait. C'était : " + Q.bonne);
           var l = S.key === "wolof" ? "en-US" : "en-US";
           (repWo() ? dire(Q.mot.wo, "wo") : dire(Q.mot.en, l)).then(function () { return pause(700); }).then(res);
@@ -15321,6 +15352,7 @@ try{
       var orb = $("dsn-orb"), msg = $("dsn-msg");
       if (!bon && !etat && !(r && r.text)) return "qcm";
       trace("quiz_oral", S.id + "|" + (bon ? "ok" : "ko"));
+      noterQuiz(w, bon, Q.q, r && r.text ? r.text : "", Q.bonne);
       if (bon) { S.qbons++; try { addXP(2); } catch (e) {} }
       if (orb) { orb.textContent = bon ? "✅" : "💪"; orb.className = "dsn-orb" + (bon ? " ok" : ""); }
       if (msg) msg.textContent = bon ? "Exact : " + Q.bonne : "C'était : " + Q.bonne;
