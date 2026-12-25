@@ -981,7 +981,8 @@ B> Yes, I listen and I repeat every morning. | Oui, j'écoute et je répète cha
     t = t.replace(/\s*\([^)]*\)/g, "");
     t = t.replace(/\s+\/\s+/g, ", ").replace(/\s*;\s*/g, ", ").replace(/\s+:\s+/g, ", ");
     t = t.replace(/(\d+)\s*V\b/g, (m, n) => nombre(+n) + " volt");
-    t = t.replace(/\d{1,4}/g, (n) => nombre(+n));
+    /* 25 déc. 2026 : un chiffre collé à une lettre (niveau B1, A2, 1er) reste tel quel, sinon « B1 » devenait « Bbenn » */
+    t = t.replace(/\d{1,4}/g, (n, i, s) => (/[A-Za-zÀ-ÿ]/.test(s.charAt(i - 1)) || /[A-Za-zÀ-ÿ]/.test(s.charAt(i + n.length))) ? n : nombre(+n));
     MOTS.forEach(([re, to]) => { t = t.replace(re, to); });
     return t.trim();
   }
