@@ -1,4 +1,4 @@
-/* diisoo-finitions.js v1 (25 déc. 2026) : finitions de qualité, sans rien changer au contenu, aux prix ni aux parcours.
+/* diisoo-finitions.js v2 (25 déc. 2026) : finitions de qualité, sans rien changer au contenu, aux prix ni aux parcours.
  * Corrige ce qui saute ou se chevauche :
  *  1. Accueil : la pastille « 📲 Installer » reste dans l'en-tête (elle ne flotte plus par-dessus le texte quand on défile, ni au bord de l'écran sur ordinateur).
  *  2. Retour à l'accueil : l'ancien accueil ne clignote plus pendant une seconde avant le nouveau.
@@ -33,7 +33,7 @@
   var D = "body.on-tabs:has(#screen-dashboard>#ds-panel)";
   var css =
     /* 1. Installer : dans l'en-tête, aligné à droite du logo */
-    "html.dii-fi #on-inst{position:static!important;top:auto!important;right:auto!important;margin-left:auto;flex:none;align-self:center;height:30px!important;line-height:30px}" +
+    "html.dii-fi #on-inst{position:static!important;top:auto!important;right:auto!important;margin-left:auto;margin-right:0!important;order:99;flex:none;align-self:center;height:30px!important;line-height:30px}" +
     /* 2. Ancien accueil masqué dès que le nouveau existe (sans attendre le prochain dessin, jusqu'à 0,9 s) */
     D + " #screen-dashboard>*:not(.ds-keep):not(.ds){display:none!important}" +
     D + " #screen-dashboard{justify-content:flex-start!important;margin:0!important;padding-top:.25rem!important;gap:0!important}" +
@@ -66,8 +66,8 @@
     var dmj = racine.id === "dmj" ? racine : racine.querySelector("#dmj");
     if (dmj && !dmjAnime) { dmjAnime = true; if (Date.now() - t0 < 9000) dmj.classList.add("fi-arrive"); }
     if (en()) return;
-    /* 6. bouton principal de la leçon d'Anglais : le bon nom tout de suite */
-    [].forEach.call(racine.querySelectorAll(".ga-acts>.ga-g1"), function (b) { if (b.textContent !== "▶️ Commencer ma leçon") b.textContent = "▶️ Commencer ma leçon"; });
+    /* 6. bouton principal des leçons (Anglais, Wolof, Business) : le bon nom tout de suite */
+    [].forEach.call(racine.querySelectorAll(".ga-acts>.ga-g1,.wo-acts>.wo-g1,.bz-acts>.bz-g1"), function (b) { if (b.textContent !== "▶️ Commencer ma leçon") b.textContent = "▶️ Commencer ma leçon"; });
     /* 6. titre du thème court, une fois placé dans l'en-tête de la leçon */
     [].forEach.call(racine.querySelectorAll(".ga-top>.ga-theme,.wo-top>.wo-theme"), function (b) {
       var t = (b.textContent || "").replace(/\s+/g, " ").trim(), m = /^📚\s*(?:N\d\s*·\s*)?(.+?)\s*:\s*changer de th[eè]me$/.exec(t);
