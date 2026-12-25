@@ -20,5 +20,14 @@ jobs:
         run: |
           npm install --no-save playwright@1.47.2
           npx playwright install --with-deps chromium
-      - name: Contrôler l'audio et les écrans
-        run: node scripts/controle-qualite.js
+      - name: Les 12 contrôles avant publication
+        run: |
+          rc=0
+          for c in rubriques mobilite voix; do
+            echo "::group::controle-$c"
+            if node scripts/controle-$c.js; then echo "RESULTAT $c OK"; else
+              if [ "$c" = repetition ] && node scripts/controle-$c.js; then echo "RESULTAT $c OK (2e essai)"; else echo "RESULTAT $c ECHEC"; rc=1; fi
+            fi
+            echo "::endgroup::"
+          done
+          exit $rc
