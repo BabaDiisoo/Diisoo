@@ -11,12 +11,12 @@
  *  8. Ordinateur : la barre du bas et la page « Moi » restent centrées au lieu de s'étirer sur tout l'écran.
  *  9. « Ma progression » ouverte depuis « Moi » : « Fermer » ramène à « Moi ».
  * Fichier autonome : aucun autre fichier n'est modifié.
- * Interrupteur : ?finitions=1 allume (gardé sur ce téléphone), ?finitions=0 éteint. Éteint par défaut tant que Babacar n'a pas validé. */
+ * Interrupteur : ?finitions=1 allume (gardé sur ce téléphone), ?finitions=0 éteint. Allumé pour tous depuis le 25 déc. 2026 (oui de Babacar). */
 (function () {
   "use strict";
   if (window.__finitions) return; window.__finitions = true;
 
-  var CLE = "diisoo_finitions", PAR_DEFAUT = "0";
+  var CLE = "diisoo_finitions", PAR_DEFAUT = "1";
   try {
     var m = /[?&]finitions=([01])/.exec(location.search);
     if (m) localStorage.setItem(CLE, m[1]);
