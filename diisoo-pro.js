@@ -1620,14 +1620,18 @@ function enregistrerServiceWorker() {
     persisterReservoir();
     window.location.reload();
   };
+  /* 25 dec. : les mises a jour sont gerees par diisoo-update.js v2 (moment calme, jamais sous les yeux). Ici : seulement si l'interrupteur ?majcalme=0. */
+  const majCalme = () => !!(window.DiisooMajCalme && window.DiisooMajCalme.actif);
   navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (majCalme()) return;
     if (!avaitControleur || rechargement) return;
     rechargement = true;
     recharger();
   });
   const brancher = (reg) => {
     const activer = (sw) => {
-      if (sw) sw.postMessage({ type: "SKIP_WAITING" });
+      if (majCalme()) return;
+      if (sw) sw.postMessage({ type: "SKIP_WAITING", calme: true });
     };
     if (reg.waiting && navigator.serviceWorker.controller) activer(reg.waiting);
     reg.addEventListener("updatefound", () => {

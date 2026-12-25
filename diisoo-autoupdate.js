@@ -59,6 +59,7 @@
     }
     function tenter() {
         if (!pret) return;
+        if (window.DiisooMajCalme && window.DiisooMajCalme.actif) return;   /* 25 dec. : diisoo-update.js v2 recharge seulement page cachee */
         if (peutRecharger()) {
             var dr = parseInt(lire(CLE_RELOAD) || "0", 10) || 0;
             if (Date.now() - dr < PAUSE_RELOAD) return;     /* garde-fou anti-boucle */

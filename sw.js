@@ -1,4 +1,4 @@
-const VERSION = "diisoo-cache-v588";
+const VERSION = "diisoo-cache-v589";
 /* Liste allégée : ne pas y ajouter les fichiers déjà regroupés dans diisoo-b1.js à b6.js, sinon le téléphone les télécharge deux fois. */
 const SHELL = [
   "./",
@@ -141,12 +141,17 @@ async function prechargerParLots(c, urls, taille, vieux) {
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    Promise.all([caches.open(VERSION), versionPrecedente()]).then(([c, vieux]) => prechargerParLots(c, liste(), IOS_SW ? 6 : 12, vieux)).then(() => self.skipWaiting())
+    Promise.all([caches.open(VERSION), versionPrecedente()]).then(([c, vieux]) => prechargerParLots(c, liste(), IOS_SW ? 6 : 12, vieux))
+    /* 25 dec. : une MISE A JOUR ne prend plus la main toute seule. Elle attend que la page la demande a un moment calme
+       (diisoo-update.js : eleve sorti de l'appli depuis l'accueil, ou appli fermee). Premiere installation : prise immediate. */
+    .then(() => { if (!self.registration.active) return self.skipWaiting(); })
   );
 });
 
 self.addEventListener("message", (e) => {
-  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
+  /* Seul diisoo-update.js v2 (moment calme) peut faire prendre la main a la nouvelle version.
+     Les anciennes pages envoyaient SKIP_WAITING des le telechargement : ignore, la version attend la fermeture. */
+  if (e.data && e.data.type === "SKIP_WAITING" && e.data.calme === true) self.skipWaiting();
 });
 
 self.addEventListener("activate", (e) => {
