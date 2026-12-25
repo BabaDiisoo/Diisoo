@@ -37,11 +37,13 @@ async function leconSansParler(p, nom) {
   const id = await p.evaluate(() => { const g = document.querySelector("#screen-general .dp-t.cours") || document.querySelector("#screen-general .dp-t"); return g ? g.getAttribute("data-id") : ""; });
   const avant = await tuile(p, id);
   await p.evaluate(() => { const g = document.querySelector("#screen-general .dp-go"); g && g.click(); }); await p.waitForTimeout(2500);
-  const muet = await p.$("#dsn-muet"); if (muet) await muet.click().catch(() => {});
+  console.log("     " + nom + " depart : " + (await dsn(p)).slice(0, 200));
+  const muet = await p.$("#dsn-muet"); if (muet) await muet.click().catch(() => {}); else console.log("     " + nom + " : pas de bouton #dsn-muet");
   let fini = false, faux = false;
   for (let n = 0; n < 200 && !fini; n++) {
     await p.waitForTimeout(600);
     const t = await dsn(p);
+    if (n % 10 === 0 && process.env.DEBUG_PROG !== "0") console.log("     " + nom + " " + n + " : " + t.slice(0, 160));
     const opts = await p.$$("#dsn-opts button:not([disabled])");
     if (opts.length) {
       if (!faux) {

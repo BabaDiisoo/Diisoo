@@ -3280,7 +3280,7 @@ try{
      Interrupteur : ?progfix=0 coupe sur ce téléphone, ?progfix=1 rallume. Allumé par défaut. */
   var PROGFIX = true;
   try { var mpf = /[?&]progfix=([01])/.exec(location.search); if (mpf) localStorage.setItem("diisoo_progfix", mpf[1]); PROGFIX = (localStorage.getItem("diisoo_progfix") || "1") === "1"; } catch (e) {}
-  function cleMot(w) { return S.key === "general" ? "gen:" + S.id + ":" + w.en : S.key === "business" ? "biz:" + S.id + ":" + w.en : "wo:" + w.en; }
+  function cleMot(w) { var pre = S.key === "general" ? "gen:" + S.id + ":" : S.key === "business" ? "biz:" + S.id + ":" : "wo:"; return pre + w.en; }
   function marquerVu(w) {
     if (!PROGFIX || !S || !w || !w.en) return;
     try {

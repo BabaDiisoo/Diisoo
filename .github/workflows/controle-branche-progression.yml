@@ -3,6 +3,10 @@ on:
   push:
     branches: [progression-fautes]
   workflow_dispatch:
+    inputs:
+      controles:
+        description: liste
+        default: ""
 jobs:
   controle:
     runs-on: ubuntu-latest
@@ -19,12 +23,13 @@ jobs:
       - name: Controles
         run: |
           OK=""; KO=""
-          for c in progression qualite accueil examens business wolof rubriques conformite mobilite referencement doublons repetition voix maj; do
+          LISTE="${{ github.event.inputs.controles }}"; [ -z "$LISTE" ] && LISTE="progression qualite accueil examens business wolof rubriques conformite mobilite referencement doublons repetition voix maj"
+          for c in $LISTE; do
             echo "::group::$c"
             if timeout 900 node scripts/controle-$c.js > /tmp/$c.log 2>&1; then OK="$OK $c"; else
               if [ "$c" = "repetition" ] && timeout 900 node scripts/controle-$c.js > /tmp/$c.log 2>&1; then OK="$OK $c(2e)"; else KO="$KO $c"; fi
             fi
-            tail -40 /tmp/$c.log
+            tail -80 /tmp/$c.log
             echo "::endgroup::"
           done
           echo "BONS:$OK"
