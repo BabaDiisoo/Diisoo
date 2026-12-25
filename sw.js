@@ -1,4 +1,4 @@
-const VERSION = "diisoo-cache-v576";
+const VERSION = "diisoo-cache-v582";
 /* Liste allégée : ne pas y ajouter les fichiers déjà regroupés dans diisoo-b1.js à b6.js, sinon le téléphone les télécharge deux fois. */
 const SHELL = [
   "./",
@@ -18,6 +18,7 @@ const SHELL = [
   "./diisoo-ia.js",
   "./diisoo-menu.js",
   "./diisoo-onglets.js",
+  "./diisoo-finitions.js",
   "./diisoo-revision-wo.js",
   "./diisoo-b1.js",
   "./diisoo-b2.js",

@@ -115,6 +115,9 @@
   function garder(h) { try { localStorage.setItem(LSH, JSON.stringify(h.slice(-MAXH))); } catch (e) {} }
   /* 24 déc. 2026 (Babacar, « Ajouter les 3 ») : IA Diisoo se souvient des dernières corrections qu'elle a faites, même sans compte.
      Gardées sur le téléphone seulement (8 au plus), envoyées avec les fautes d'examen pour qu'elle les reprenne une à une. */
+  /* Interrupteur (25 déc. 2026) : ?ia8=0 coupe la mémoire des corrections et le masque du wolof sur ce téléphone, ?ia8=1 les rallume. Allumé par défaut. */
+  var IA8 = true;
+  try { var mi8 = /[?&]ia8=([01])/.exec(location.search); if (mi8) localStorage.setItem("diisoo_ia8", mi8[1]); IA8 = (localStorage.getItem("diisoo_ia8") || "1") === "1"; } catch (e) {}
   var MOTS_EN = " i you he she we they it is am are was were be have has do does did want go went like my your the a an to of in on at and but with for this that what how where when why can will would please thank yes no not buy sell work market today yesterday ";
   function anglaisProbable(t) { var m = String(t || "").toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean); if (m.length < 3) return false; var n = m.filter(function (x) { return MOTS_EN.indexOf(" " + x + " ") >= 0; }).length; return n / m.length >= 0.3; }
   function simplifie(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
@@ -122,13 +125,14 @@
      (le wolof vérifié, avec sa voix, arrive à part sur la ligne WO). */
   var WOLOF_IA = /(^|[^A-Za-zÀ-ÿ'])(na ?nga def|nanga def|j[aà]mm|diam|dalal|j[eë]r[eë]j[eë]f|maa? ?ngi|waaw|deedeet|ngu[eèé]ne|ba beneen|aleek?um|salaam)(?![A-Za-zÀ-ÿ])/i;
   function sansWolofIA(t) {
-    t = String(t || ""); if (!WOLOF_IA.test(t)) return t;
+    t = String(t || ""); if (!IA8 || !WOLOF_IA.test(t)) return t;
     var p = t.match(/[^.!?…]+[.!?…]*\s*/g) || [t];
     var r = p.filter(function (x) { return !WOLOF_IA.test(x); }).join("").trim();
     return r || "Bonne question !";
   }
   function noterCorrection(dit, juste) {
     try {
+      if (!IA8) return;
       dit = String(dit || "").replace(/^🎤\s*/, "").trim(); juste = String(juste || "").trim();
       if (!dit || !juste || !anglaisProbable(dit) || simplifie(dit) === simplifie(juste)) return;
       var l = JSON.parse(localStorage.getItem("diisoo_ia_fautes") || "[]") || [];
@@ -136,7 +140,7 @@
       localStorage.setItem("diisoo_ia_fautes", JSON.stringify(l.slice(0, 8)));
     } catch (e) {}
   }
-  function fautesIA() { try { return (JSON.parse(localStorage.getItem("diisoo_ia_fautes") || "[]") || []).slice(0, 5).map(function (f) { return { q: "Discussion avec IA Diisoo", donne: f.d || "", juste: f.j || "" }; }); } catch (e) { return []; } }
+  function fautesIA() { if (!IA8) return []; try { return (JSON.parse(localStorage.getItem("diisoo_ia_fautes") || "[]") || []).slice(0, 5).map(function (f) { return { q: "Discussion avec IA Diisoo", donne: f.d || "", juste: f.j || "" }; }); } catch (e) { return []; } }
   function fautesLocales() { return fautesIA().concat(fautesExamens()).slice(0, 10); }
   function fautesExamens() {
     try { return (window.DiisooExamensSenegal && window.DiisooExamensSenegal.fautes ? window.DiisooExamensSenegal.fautes() : []).slice(0, 10).map(function (f) { return { q: f.k, donne: f.d || "", juste: f.j || "" }; }); } catch (e) { return []; }
