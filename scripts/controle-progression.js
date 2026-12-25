@@ -38,7 +38,7 @@ async function leconSansParler(p, nom) {
   const avant = await tuile(p, id);
   await p.evaluate(() => { const g = document.querySelector("#screen-general .dp-go"); g && g.click(); }); await p.waitForTimeout(2500);
   console.log("     " + nom + " depart : " + (await dsn(p)).slice(0, 200));
-  const muet = await p.$("#dsn-muet"); if (muet) await muet.click().catch(() => {}); else console.log("     " + nom + " : pas de bouton #dsn-muet");
+  const muet = await p.evaluate(() => { const m = document.getElementById("dsn-muet"); if (m) m.click(); return !!m; }); if (!muet) console.log("     " + nom + " : pas de bouton #dsn-muet");
   let fini = false, faux = false;
   for (let n = 0; n < 200 && !fini; n++) {
     await p.waitForTimeout(600);
@@ -49,13 +49,13 @@ async function leconSansParler(p, nom) {
       if (!faux) {
         const q = await p.evaluate(() => { const o = [...document.querySelectorAll("#dsn-opts button")]; return o.map(x => x.textContent); });
         /* on choisit une mauvaise reponse : celle qui n'est pas la bonne (la bonne n'est pas connue ici : on prend la 1re puis on verifie) */
-        await opts[0].click().catch(() => {}); await p.waitForTimeout(300);
+        await p.evaluate(() => { const o = document.querySelector("#dsn-opts button:not([disabled])"); o && o.click(); }); await p.waitForTimeout(300);
         faux = await p.evaluate(() => !!document.querySelector("#dsn-opts .dsn-opt.mal"));
         if (!faux) continue; /* c'etait la bonne : on essaiera la question suivante */
-      } else await opts[0].click().catch(() => {});
+      } else await p.evaluate(() => { const o = document.querySelector("#dsn-opts button:not([disabled])"); o && o.click(); });
     }
     if (/Bravo|%|Tous les thèmes|Terminer/.test(t) && !opts.length && !(await p.$("#dsn-opts"))) fini = /Terminer|Tous les thèmes|Continuer|Sans rappel/.test(t);
-    if (await p.$("#dsn-later")) await p.click("#dsn-later").catch(() => {});
+    await p.evaluate(() => { const l = document.getElementById("dsn-later"); if (l) l.click(); });
   }
   verifier(fini, nom + " : la lecon arrive a son bilan");
   await p.evaluate(() => { const x = document.querySelector("#dsn-end") || [...document.querySelectorAll("#dsn button")].find(e => /Terminer|Tous les thèmes|Sans rappel/.test(e.textContent)); x && x.click(); });
