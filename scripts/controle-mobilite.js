@@ -26,6 +26,7 @@ const srv = http.createServer((q, r) => { let f = path.join(R, decodeURIComponen
     if (!d) continue;
     verifier(d.niveau === 3 && d.titre === "N3 · " + A.titre, A.id + " : titre ou niveau incorrect (" + d.titre + ")");
     verifier(d.nvoc === 12 && d.enFr, A.id + " : il faut 12 expressions avec anglais et francais");
+    if (JSON.stringify(d.wo) !== JSON.stringify(A.wo)) console.log("DIFF " + A.id + " " + JSON.stringify(d.wo.map((w, i) => w === A.wo[i] ? null : [w, A.wo[i]]).filter(Boolean)));
     verifier(JSON.stringify(d.wo) === JSON.stringify(A.wo), A.id + " : le wolof des expressions n'est pas celui que tu as valide");
     verifier(d.ndia === 8 && d.diaWo === 0, A.id + " : le dialogue doit avoir 8 lignes, sans wolof non valide");
     verifier(d.quiz.length === 5 && d.quiz.every(Boolean), A.id + " : il faut 5 questions a 3 choix avec une bonne reponse valide");

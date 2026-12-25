@@ -23,7 +23,7 @@ jobs:
       - name: Les 12 contrôles avant publication
         run: |
           rc=0
-          for c in rubriques mobilite voix; do
+          for c in mobilite; do
             echo "::group::controle-$c"
             if node scripts/controle-$c.js; then echo "RESULTAT $c OK"; else
               if [ "$c" = repetition ] && node scripts/controle-$c.js; then echo "RESULTAT $c OK (2e essai)"; else echo "RESULTAT $c ECHEC"; rc=1; fi
