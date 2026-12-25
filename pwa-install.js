@@ -154,7 +154,7 @@
     const non = q(".no"); if (non && !non.onclick) non.onclick = () => fermer("plus_tard");
   }
   /* voix wolof déjà validées ; les gestes d'iOS 26 et de Chrome n'ont pas encore la leur : pas de bouton plutôt qu'une mauvaise consigne */
-  const VOIX = { direct: "installer", android: "installer", safari: "iphone" };
+  const VOIX = { direct: "installer", android: "installer", safari: "iphone", appandroid: "sortie-tiktok", appios: "sortie-tiktok" }; /* sortie-tiktok : vocal Oolel envoyé par Babacar le 25 déc. 23:40, silences retirés */
   function son(c) {
     const t = q(".tt"); if (!VOIX[c] || !t) return;
     const s = document.createElement("button"); s.type = "button"; s.textContent = "🔊"; s.setAttribute("aria-label", "Écouter en wolof");
@@ -224,6 +224,11 @@
           '<button type="button" class="go" id="gd-copier" style="background:none;color:#C9BFA8;min-height:44px;font-size:15px;margin-top:2px;border:1px solid #2A3654">' + T.cp + '</button>' +
           '<button type="button" class="no">' + T.non + '</button>');
         const p0 = q(".tt p"); if (p0 && !p0.textContent) p0.remove();
+        if (!EN) {
+          son(c);
+          /* la voix wolof part une fois toute seule quand le téléphone le permet ; sinon le bouton 🔊 reste */
+          try { new Audio("aide-installation/sortie-tiktok.mp3").play().then(() => suivi("installer_voix_auto", c), () => {}); } catch (e) {}
+        }
       } else {
       coinSuivant = { c: "hd", t: E.bulle + " ⋯" };
       dessiner("haut", E.t, E.s,
