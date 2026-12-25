@@ -25,8 +25,8 @@
     if ((localStorage.getItem(CLE) || PAR_DEFAUT) !== "1") return;
   } catch (e) { if (PAR_DEFAUT !== "1") return; }
   document.documentElement.classList.add("dii-fi");
-  /* 10 et 11 (25 déc. matin) : interrupteur à part tant que Babacar n'a pas validé : ?finitions2=1 allume, ?finitions2=0 éteint */
-  var CLE2 = "diisoo_finitions2", PAR_DEFAUT2 = "0", fi2 = PAR_DEFAUT2 === "1";
+  /* 10 et 11 (25 déc. matin) : allumés pour tous le 25 déc. (oui de Babacar) : ?finitions2=1 allume, ?finitions2=0 éteint */
+  var CLE2 = "diisoo_finitions2", PAR_DEFAUT2 = "1", fi2 = PAR_DEFAUT2 === "1";
   try {
     var m2 = /[?&]finitions2=([01])/.exec(location.search);
     if (m2) localStorage.setItem(CLE2, m2[1]);
