@@ -18,6 +18,11 @@
     { c: "examen", i: "🎓", n: "Examens", t: "BFEM, Bac, IELTS…" }
   ];
   var EN = /[?&]lang=en/.test(location.search) || lire("diisoo_lang") === "en";
+  /* 25 déc. (Babacar : « Oui, prépare-la ») : dans TikTok, pas d'écran « Tu veux apprendre quoi ? » (5 visiteurs TikTok sur 13 partaient là en 7 jours).
+     On ouvre tout de suite la 1re leçon d'anglais (15 s) : les vidéos TikTok de Diisoo parlent d'anglais. Les autres parties restent sur l'accueil après la leçon.
+     Interrupteur gardé sur ce téléphone : ?direct=0 remet l'écran de choix, ?direct=1 force l'entrée directe (aussi hors TikTok, pour essayer). */
+  var TIKTOK = /musical_ly|TikTok|Bytedance/i.test(navigator.userAgent || "");
+  var DIRECT = (function () { try { var m = /[?&]direct=([01])/.exec(location.search); if (m) ecrire("diisoo_direct", m[1]); } catch (e) {} var v = lire("diisoo_direct"); return v === "1" || (TIKTOK && v !== "0"); })();
   function langue(l) { ecrire("diisoo_lang", l); try { var u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.toString()); } catch (e) { location.reload(); } }
   var o, choisi = false, vuA = 0;
   var CHOIX = "Tànnal li nga bëgg."; // voix Oolel déjà gardée dans la base (diisoo_lecons) : aucun quota
@@ -34,7 +39,7 @@
   }
 
   function bienvenue() {
-    if (!EN) return accueilChoix();
+    if (!EN) return DIRECT ? direct() : accueilChoix();
     el('<div class="c"><img src="icon-192.png" alt="Diisoo"><h2>Dalal ak jàmm</h2><p>' + (EN ? "Welcome to Diisoo. Learn Wolof with your voice." : "Bienvenue sur Diisoo") + '</p><div class="pr"><b>' + (EN ? "✓ Free" : "✓ Gratuit") + '</b><b>' + (EN ? "✓ Nothing to install" : "✓ Rien à installer") + '</b><b>' + (EN ? "✓ First phrase in 2 min" : "✓ 1re phrase en 2 min") + '</b></div></div>' +
       '<div class="b"><button type="button" class="p" id="tp-entrer">' + (EN ? "🔊 Start" : "🔊 Entrer") + '</button>' +
       '<button type="button" class="l" id="tp-compte">' + (EN ? "I already have an account" : "J\'ai déjà un compte") + '</button>' +
@@ -61,6 +66,12 @@
     clic("tp-autres", function () { trace("tapis_autres"); parties(); });
     Array.prototype.forEach.call(o.querySelectorAll("button[data-c]"), function (b) { b.onclick = function () { choisir(b.getAttribute("data-c"), b); }; });
   }
+  function direct() {
+    el('<div class="c"><img src="icon-192.png" alt="Diisoo"><p class="wo">Dalal ak jàmm</p><h2>Ta 1re leçon d\'anglais</h2>' +
+      '<div class="pr"><b>⏱️ 15 secondes</b><b>✓ Gratuit</b><b>✓ Pas de compte</b></div><p>Un instant…</p></div>');
+    var k = 0, td = setInterval(function () { if (window.DiisooSuivi || ++k > 60) { clearInterval(td); trace("tapis_direct", TIKTOK ? "tiktok" : "essai"); } }, 250);
+    choisir("anglais", null);
+  }
   function parties() {
     el('<h2>Que veux-tu apprendre ?</h2>' +
       '<div class="g">' + P.map(function (x) {
@@ -83,7 +94,7 @@
       clearInterval(t);
       ecrire("diisoo_entree2_vu", "1"); ecrire("diisoo_tuto_seen", "true");
       try { window.terminerInscription({ first_name: "Ami", last_name: "", email: null, phone: null, whatsapp_optin: false }); } catch (e) {}
-      trace("tapis_choix", c); trace("tapis_delai", String(delai));
+      trace("tapis_choix", c + (DIRECT && !EN ? "|direct" : "")); trace("tapis_delai", String(delai));
       if (window.DiisooEntree2) setTimeout(function () { window.DiisooEntree2.aller(c); }, 300);
       /* 22 déc. : l'entrée reste à l'écran jusqu'à ce que la leçon soit prête (avant, l'ancien accueil apparaissait un instant) */
       var cible = c === "business" ? "#screen-business .dp" : c === "examen" ? "#xh-hub" : "#dsn:not(.hidden)", m = 0;
@@ -103,6 +114,7 @@
       "#dtp .g button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#141A2B;border:2px solid #2A3454;color:#F6F1E7;padding:10px 6px}" +
       "#dtp .g button.on{border-color:#F3A94E}#dtp .g b{font-size:20px}#dtp .g small{font-size:13px;font-weight:600;color:#C9BFA8;line-height:1.3}" +
       "#dtp .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}" +
+      "#dtp .c .wo{font-size:16px;font-weight:700;color:#5FC98F}" +
       "#dtp img{width:104px;height:104px;border-radius:24px}#dtp span{font-size:54px;line-height:1.1}" +
       "#dtp h2{font-size:32px;font-weight:900;margin:0;line-height:1.15}#dtp p{font-size:18px;color:#C9BFA8;margin:0;max-width:300px;line-height:1.4}" +
       "#dtp .b{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px}" +
@@ -124,6 +136,7 @@
     document.head.appendChild(st);
     o = document.createElement("div"); o.id = "dtp";
     document.body.appendChild(o);
+    vuA = Date.now(); /* 25 déc. : avant bienvenue(), car l'entrée directe choisit tout de suite */
     bienvenue();
     document.documentElement.classList.add("dii-ok"); try { window.diiPret && window.diiPret(); } catch (e) {} /* cet écran est complet : on retire le rideau de démarrage */
     /* 22 déc. : combien voient l'entrée, et combien de secondes avant de choisir (les départs à l'entrée n'étaient pas mesurés) */
