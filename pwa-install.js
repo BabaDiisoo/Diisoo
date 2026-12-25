@@ -1,4 +1,5 @@
-/* pwa-install.js v5 (25 déc. 2026 : fenêtre « Sors de TikTok » sans faux bouton, voir sortir2).
+/* pwa-install.js v6 (25 déc. 2026 soir : mode « enfant de 7 ans », grande flèche vers le vrai bouton du téléphone, ?enfant=0 coupe).
+ * v5 (25 déc. 2026 : fenêtre « Sors de TikTok » sans faux bouton, voir sortir2).
  * v4 (24 déc. 2026, demande de Babacar : « le bouton Installer ne mène nulle part »).
  * Causes trouvées : (1) sur ordinateur, l'écran « fait pour ton téléphone » faisait copier un lien ?garder=1 qui, ouvert sur l'ordinateur, rouvrait le même écran (boucle) ;
  * (2) quand Diisoo est déjà installé, Chrome ne propose plus l'installation et le bouton restait visible ; (3) dans TikTok/Instagram, « Ouvrir dans Chrome/Safari » a échoué 8 fois sur 8 (installer_sortir_bloque).
@@ -84,6 +85,31 @@
     "#gd .mk b{width:36px;height:36px;border-radius:50%;border:3px solid #25D366;display:flex;align-items:center;justify-content:center;color:#F6F1E7;font-size:22px;line-height:1;animation:gdp 1s ease-in-out infinite alternate}@keyframes gdp{to{transform:scale(1.12)}}" +
     "#gd .mn{display:flex;align-items:center;gap:10px;margin:2px 0 6px;padding:11px 12px;background:#F6F1E7;color:#141A2B;border-radius:12px;font-weight:800;font-size:15px;text-align:left;box-shadow:0 0 0 3px #25D366}" +
     "#gd .et{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-weight:800;font-size:16px;text-align:left}#gd .et em{font-style:normal;color:#25D366;font-size:20px}";
+  /* 25 déc. soir (Babacar : « qu'un enfant de 7 ans puisse installer », capture TikTok Android) : la petite flèche verte tombait sur le bouton « Install » de la page
+     et semblait le montrer. Mode « enfant » : fond opaque (la page ne se voit plus), très grande flèche animée qui pointe le VRAI bouton du téléphone
+     (⋯ en haut à droite dans TikTok, ⋯ en bas à droite dans Safari d'iOS 26, Partager en bas au milieu avant iOS 26), une bulle « Touche ici », moins de mots.
+     Interrupteur : ?enfant=0 remet l'affichage d'avant sur ce téléphone, ?enfant=1 le nouveau (par défaut : nouveau). */
+  const ENFANT = (() => { try { const m = /[?&]enfant=([01])/.exec(location.search); if (m) ecrire("diisoo_enfant", m[1]); } catch (e) {} return lire("diisoo_enfant") !== "0"; })();
+  const CSS_ENFANT =
+    "#gd.gd-enf{background:rgba(5,8,16,.97)}" +
+    "#gd.gd-enf .gd-fl{display:none}" +
+    "#gd .gd-gf{position:fixed;z-index:2;display:flex;flex-direction:column;align-items:center;pointer-events:none;color:#25D366;font-family:system-ui,sans-serif}" +
+    "#gd .gd-gf b{display:block;font-size:92px;line-height:.8;font-weight:900;text-shadow:0 0 18px rgba(37,211,102,.55);animation:gdg .6s ease-in-out infinite alternate}" +
+    "#gd .gd-gf span{display:block;margin:4px 0;padding:7px 13px;border-radius:999px;background:#25D366;color:#06210F;font:900 17px system-ui,sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.5)}" +
+    "#gd .gd-gf.hd{top:calc(2px + env(safe-area-inset-top));right:4px}#gd .gd-gf.hd b{animation-name:gdgh}" +
+    "#gd .gd-gf.bd{bottom:calc(2px + env(safe-area-inset-bottom));right:4px;flex-direction:column-reverse}" +
+    "#gd .gd-gf.bc{bottom:calc(2px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);flex-direction:column-reverse}" +
+    "@keyframes gdg{to{transform:translateY(14px)}}@keyframes gdgh{from{transform:translateY(10px)}to{transform:translateY(-4px)}}" +
+    "#gd .gd-gf.gd-fort b{color:#F5D58A;animation-duration:.22s}" +
+    "@media (prefers-reduced-motion:reduce){#gd .gd-gf b{animation:none}}" +
+    "#gd.gd-enf.gd-haut{align-items:flex-end}#gd.gd-enf.gd-bas{align-items:flex-start;padding-top:calc(14px + env(safe-area-inset-top))}" +
+    "#gd.gd-enf.gd-bas .bx{max-height:calc(100dvh - 170px)}#gd.gd-enf.gd-haut .bx{max-height:calc(100dvh - 170px)}" +
+    "#gd .ge{display:flex;align-items:center;gap:12px;margin:8px 0;padding:10px 12px;background:#0B0F1C;border:1px solid #1E2740;border-radius:16px;text-align:left;font-size:18px;font-weight:800;line-height:1.3}" +
+    "#gd .ge>em{flex:none;font-style:normal;color:#25D366;font-size:24px;font-weight:900;width:18px;text-align:center}" +
+    "#gd .ge>i{flex:none;width:54px;height:54px;border-radius:14px;background:#F6F1E7;color:#141A2B;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:28px;font-weight:900}" +
+    "#gd .ge>i svg{width:30px;height:30px}" +
+    "#gd .ge .pi{display:inline-block;margin-top:4px;padding:6px 10px;border-radius:9px;background:#DFF7E8;color:#141A2B;font-size:15px;font-weight:800;outline:2px solid #25D366}";
+  let coinSuivant = null; /* {c:"hd"|"bd"|"bc", t:"Touche ici"} : posé juste avant dessiner() */
   let boite = null, origine = "", vue = "";
   const q = (s) => boite && boite.querySelector(s);
   function fermer(raison) { if (!boite) return; if (raison) suivi("installer_ferme", vue + "|" + raison); boite.remove(); boite = null; vue = ""; }
@@ -92,6 +118,14 @@
     if (!boite) { boite = document.createElement("div"); boite.id = "gd"; boite.setAttribute("role", "dialog"); boite.setAttribute("aria-modal", "true"); boite.setAttribute("aria-label", "Garder Diisoo"); document.body.appendChild(boite); }
     boite.className = cls ? "gd-" + cls : "";
     boite.innerHTML = '<div class="bx"><div class="tt"><img src="icon-192.png" alt=""><div><h3>' + titre + "</h3><p>" + sous + "</p></div></div>" + corps + "</div>" + (cls ? '<div class="gd-fl" aria-hidden="true">' + (cls === "bas" ? "↓" : "↑") + "</div>" : "");
+    const gc = coinSuivant; coinSuivant = null;
+    if (ENFANT && gc && cls) {
+      if (!document.getElementById("gd-css-enf")) { const st = document.createElement("style"); st.id = "gd-css-enf"; st.textContent = CSS_ENFANT; document.head.appendChild(st); }
+      boite.classList.add("gd-enf");
+      const g = document.createElement("div"); g.className = "gd-gf " + gc.c; g.setAttribute("aria-hidden", "true");
+      g.innerHTML = "<b>" + (gc.c === "hd" ? "↑" : "↓") + "</b><span>" + gc.t + "</span>"; boite.appendChild(g);
+      suivi("installer_enfant_vue", vue + "|" + gc.c);
+    }
     const non = q(".no"); if (non && !non.onclick) non.onclick = () => fermer("plus_tard");
   }
   /* voix wolof déjà validées ; les gestes d'iOS 26 et de Chrome n'ont pas encore la leur : pas de bouton plutôt qu'une mauvaise consigne */
@@ -153,6 +187,19 @@
         "#gd.gd-haut .gd-fl.gd-fort{animation-duration:.25s;color:#F5D58A}";
       document.head.appendChild(st);
     }
+    if (ENFANT) {
+      const E = EN
+        ? { t: "2 taps to keep Diisoo", s: "", h1: "Tap <b>⋯</b> up there", h2: "Then tap:", m: "Open in browser", bulle: "Tap here", h: "That's a picture. Tap the real <b>⋯</b> where the green arrow points ↑" }
+        : { t: "2 touches pour garder Diisoo", s: "", h1: "Touche <b>⋯</b> là-haut", h2: "Puis touche :", m: "Ouvrir dans le navigateur", bulle: "Touche ici", h: "C'est un dessin. Touche le vrai <b>⋯</b>, là où montre la flèche verte ↑" };
+      coinSuivant = { c: "hd", t: E.bulle + " ⋯" };
+      dessiner("haut", E.t, E.s,
+        '<div class="ge dz"><em>1</em><i>⋯</i><span>' + E.h1 + ' <span style="color:#25D366">↗</span></span></div>' +
+        '<div class="ge dz"><em>2</em><i>🌐</i><span>' + E.h2 + '<br><span class="pi">' + E.m + '</span></span></div>' +
+        '<div class="hn" role="status">' + E.h + '</div>' +
+        '<button type="button" class="go" id="gd-copier" style="background:none;color:#C9BFA8;min-height:44px;font-size:15px;margin-top:4px;border:1px solid #2A3654">' + T.cp + '</button>' +
+        '<button type="button" class="no">' + T.non + '</button>');
+      const p = q(".tt p"); if (p && !p.textContent) p.remove();
+    } else
     dessiner("haut", T.t, T.s,
       '<div class="et"><em>1</em><span>' + T.e1 + '</span></div>' +
       '<div class="dz" aria-hidden="true"><s>' + T.d + '</s><div class="br"><span>' + appli + '</span><b>⋯</b></div></div>' +
@@ -168,7 +215,7 @@
       el.onclick = (ev) => {
         ev.preventDefault(); suivi("installer_dessin_touche", c + "|" + (k + 1));
         const h = q(".hn"); if (h) h.classList.add("on");
-        const f = boite && boite.querySelector(".gd-fl"); if (f) { f.classList.add("gd-fort"); setTimeout(() => f.classList.remove("gd-fort"), 2500); }
+        const f = boite && boite.querySelector(".gd-gf, .gd-fl"); if (f) { f.classList.add("gd-fort"); setTimeout(() => f.classList.remove("gd-fort"), 2500); }
       };
     });
   }
@@ -195,8 +242,22 @@
     dessiner("", "Diisoo est déjà installé", MOBILE ? "Touche l'icône Diisoo sur ton écran d'accueil." : "Clique sur « Ouvrir dans l'appli » en haut à droite.", '<button type="button" class="go" id="gd-fin">OK</button>');
     q("#gd-fin").onclick = () => fermer("deja");
   }
+  /* mode enfant : où est le vrai bouton sur ce téléphone, et ce que dit la bulle */
+  const COINS = { safari26: { c: "bd", t: "Touche ⋯" }, safari: { c: "bc", t: "Touche Partager" }, chromeios: { c: "hd", t: "Touche Partager" }, samsung: { c: "bd", t: "Touche ≡" }, android: { c: "hd", t: "Touche ⋮" } };
+  const COURT = {
+    safari26: [["⋯", "Touche <b>⋯</b> en bas à droite"], [PARTAGE, "Touche <b>Partager</b>"], [PLUS, "Descends, touche <b>« Sur l'écran d'accueil »</b>"], ["✓", "Touche <b>Ajouter</b>"]],
+    safari: [[PARTAGE, "Touche <b>Partager</b> en bas"], [PLUS, "Descends, touche <b>« Sur l'écran d'accueil »</b>"], ["✓", "Touche <b>Ajouter</b>"]],
+    chromeios: [[PARTAGE, "Touche <b>Partager</b> en haut"], [PLUS, "Descends, touche <b>« Sur l'écran d'accueil »</b>"], ["✓", "Touche <b>Ajouter</b>"]]
+  };
   function gestes(c) {
     const g = GESTES[c] || GESTES.android;
+    if (ENFANT) {
+      const k = GESTES[c] ? c : "android", l = COURT[k] || g.l;
+      coinSuivant = COINS[k] || null;
+      dessiner(g.ou, "Garde Diisoo", "", l.map((e, n) => '<div class="ge"><em>' + (n + 1) + "</em><i>" + e[0] + "</i><span>" + e[1] + "</span></div>").join("") + (IOS ? "" : '<p style="font-size:13.5px;margin:4px 0 8px">En navigation privée, l\'installation est impossible.</p>') + '<button type="button" class="go" id="gd-ajoute" style="margin-top:6px">J\'ai touché « ' + (c === "android" ? "Installer" : "Ajouter") + " »</button>" + NON);
+      const p = q(".tt p"); if (p && !p.textContent) p.remove();
+      q("#gd-ajoute").onclick = () => verifier(c); son(c); return;
+    }
     dessiner(g.ou, "Garde Diisoo", "Comme une application. " + g.l.length + " gestes :", "<ol>" + g.l.map((e, k) => "<li><em>" + (k + 1) + "</em><i>" + e[0] + "</i><span>" + e[1] + "</span></li>").join("") + '</ol>' + (IOS ? "" : '<p style="font-size:13.5px;margin:0 0 10px">En navigation privée, l\'installation est impossible.</p>') + '<button type="button" class="go" id="gd-ajoute">J\'ai touché « ' + (c === "android" ? "Installer" : "Ajouter") + " »</button>" + NON);
     q("#gd-ajoute").onclick = () => verifier(c); son(c);
   }
