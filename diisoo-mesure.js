@@ -10,7 +10,8 @@
   function maintenant() { return Math.round(window.performance && performance.now ? performance.now() : Date.now() - t0); }
   function G(n) { try { return (0, eval)(n); } catch (e) { return ""; } }
   function anon() { var a = ""; try { a = localStorage.getItem("diisoo_anon") || ""; if (!a) { a = "a" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem("diisoo_anon", a); } } catch (e) {} return a || "a?"; }
-  function appareil() {
+  function appareil() { var a = appareil0(); try { if (navigator.webdriver) a = ("Robot " + a).slice(0, 60); } catch (e) {} return a; } /* 26 déc. : navigateurs automatiques marqués */
+  function appareil0() {
     var u = navigator.userAgent || "", m = /Android [^;)]*; ([^;)]*)/.exec(u);
     return (m ? "Android " + m[1] : /iPhone|iPad/.test(u) ? ("iOS" + (/OS (\d+)[_.](\d+)/.test(u) ? " " + RegExp.$1 + "." + RegExp.$2 : "") + (/musical_ly|TikTok|Bytedance/i.test(u) ? " TikTok" : " Safari")) : /Windows|Macintosh|Linux/.test(u) ? "Ordinateur" : "Autre").slice(0, 60);
   }
