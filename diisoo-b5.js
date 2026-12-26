@@ -3576,7 +3576,11 @@ try{
     };
     var aInstaller = !!(window.DiisooInstallerApp && window.DiisooInstallerApp.possible());
     var social = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
-    var rappelPossible = function () { try { return !social && !!(window.DiisooRappel && DiisooRappel.ok && DiisooRappel.ok()); } catch (e) { return false; } };
+    var rappelPush = function () { try { return !social && !!(window.DiisooRappel && DiisooRappel.ok && DiisooRappel.ok()); } catch (e) { return false; } };
+    /* 26 déc. (diagnostic : 8 personnes sur 28 voyaient l'heure du rappel, 0 rappel enregistré depuis le 23) : sans notifications (iPhone hors appli, navigateurs sans push), le rappel va dans l'agenda */
+    var rappelAgenda = function () { try { if (/[?&]agenda=0/.test(location.search)) localStorage.setItem("diisoo_agenda_off", "1"); if (/[?&]agenda=1/.test(location.search)) localStorage.removeItem("diisoo_agenda_off"); if (localStorage.getItem("diisoo_agenda_off")) return false; return !social && !rappelPush() && !!(window.DiisooObjectif && DiisooObjectif.rappelCalendrier); } catch (e) { return false; } };
+    var rappelPossible = function () { return rappelPush() || rappelAgenda(); };
+    var modeRappel = function () { return rappelPush() ? "push" : "agenda"; };
     var etapeFin = function () { ["dsn-nom", "dsn-inst", "dsn-rappel", "dsn-sans-rang"].forEach(function (id) { var x = $(id); if (x) x.style.display = "none"; }); var s = $("dsn-suite"); if (s) s.style.display = "flex"; var hm = $("dsn-hmsg"); if (hm && !String(hm.textContent || "").trim()) hm.style.display = "none"; /* ligne vide de 44 px */ avis1(); };
     var rappelFait = false;
     var apresRappel = function () { rappelFait = true; ["dsn-rappel", "dsn-sans-rang"].forEach(function (id) { var x = $(id); if (x) x.style.display = "none"; }); if (rappelPremiere) return etapeFin(); /* 1re leçon : rien d'autre après l'heure */ trace("bravo_etape", "prenom"); suite(); };
@@ -3618,9 +3622,25 @@ try{
       bt.onclick = function () {
         var h = bt.getAttribute("data-h"); apresRappel();
         try { var o = JSON.parse(localStorage.getItem("diisoo_obj") || "null") || {}; o.heure = h; if (!o.debut) o.debut = new Date().toISOString().slice(0, 10); localStorage.setItem("diisoo_obj", JSON.stringify(o)); } catch (e) {}
-        var m = $("dsn-hmsg"); if (m) m.textContent = "⏳ Un instant…";
-        var fini = function (bon) { var mm = $("dsn-hmsg"); if (mm) mm.textContent = bon ? "✅ C'est noté : rappel à " + h.replace(":", "h") : (EN ? "🔔 Reminder at " + h + " : allow notifications when your phone asks." : "🔔 Rappel à " + h.replace(":", "h") + " : touche « Autoriser » quand ton téléphone te le demande."); };
-        try { if (window.DiisooRappel && DiisooRappel.activer) DiisooRappel.activer({ heure: h }).then(fini); else fini(false); } catch (e) { fini(false); }
+        var m = $("dsn-hmsg"); if (m) { m.style.display = ""; m.textContent = "⏳ Un instant…"; } /* 26 déc. : le message restait caché (etapeFin le masquait avant qu'il soit écrit) */
+        var fini = function (bon) { var mm = $("dsn-hmsg"), perm = ""; try { perm = Notification.permission; } catch (e) {} if (mm) mm.style.display = ""; if (mm) mm.textContent = bon ? "✅ C'est noté : rappel à " + h.replace(":", "h") : perm === "denied" ? (EN ? "🔕 Notifications are blocked on this phone." : "🔕 Les notifications sont bloquées sur ce téléphone.") : (EN ? "🔔 The reminder did not work on this phone." : "🔔 Le rappel n'a pas marché sur ce téléphone."); };
+        if (m) m.textContent = EN ? "⏳ Your phone will ask: tap « Allow »." : "⏳ Ton téléphone va demander : touche « Autoriser ».";
+        var mode = modeRappel(); trace("rappel_heure_touchee", h + "|" + mode);
+        var agenda = function (auto) {
+          try { DiisooObjectif.rappelCalendrier({ heure: h, duree: 30, rythme: 5 }); trace("rappel_agenda", h + (auto ? "|apres_echec" : "")); } catch (e) {}
+          var mm = $("dsn-hmsg"); if (mm) mm.style.display = ""; if (mm) mm.textContent = EN ? "📅 Your calendar opens: tap « Add » to get the reminder at " + h + "." : "📅 Ton agenda s'ouvre : touche « Ajouter » pour le rappel à " + h.replace(":", "h") + ".";
+        };
+        var bilanPush = function (bon) {
+          var perm = ""; try { perm = Notification.permission; } catch (e) {}
+          trace(bon ? "rappel_enregistre" : perm === "denied" ? "rappel_refuse" : "rappel_echec", h + "|" + perm);
+          fini(bon);
+          if (!bon && window.DiisooObjectif && DiisooObjectif.rappelCalendrier) {
+            var mm = $("dsn-hmsg");
+            if (mm && !$("dsn-agenda")) { var b2 = document.createElement("button"); b2.type = "button"; b2.id = "dsn-agenda"; b2.className = "dsn-b"; b2.style.cssText = "width:100%;margin-top:8px;flex:none;min-height:52px;height:auto"; b2.textContent = EN ? "📅 Put it in my calendar" : "📅 Mettre le rappel dans mon agenda"; b2.onclick = function () { b2.remove(); agenda(true); }; mm.parentNode.insertBefore(b2, mm.nextSibling); }
+          }
+        };
+        if (mode === "agenda") { agenda(false); return; }
+        try { if (window.DiisooRappel && DiisooRappel.activer) DiisooRappel.activer({ heure: h }).then(bilanPush); else bilanPush(false); } catch (e) { bilanPush(false); }
       };
     });
     $("dsn-end").onclick = function () { fin(); try { if (key === "wolof") openWolofModule(); else openGeneralModule(); } catch (e) {} };
@@ -3642,7 +3662,7 @@ try{
        avant ce moment, « Bravo » puis tout de suite « Continuer » (une seule touche). */
     /* 24 déc. (cahier « Rétention » de Babacar) : l'heure du rappel se demande dès la fin de la 1re leçon, en 1 toucher (avant : après 30 min, presque personne ne la voyait) */
     var rappelPremiere = vraiePremiere && !ls("diisoo_rappel_propose") && rappelPossible() && (function () { try { var o = JSON.parse(ls("diisoo_obj") || "null"); return !(o && o.heure); } catch (e) { return true; } })();
-    if (rappelPremiere) { ls("diisoo_rappel_propose", new Date().toISOString().slice(0, 10)); trace("rappel_propose", "premiere"); etapeRappel(); }
+    if (rappelPremiere) { ls("diisoo_rappel_propose", new Date().toISOString().slice(0, 10)); trace("rappel_propose", "premiere|" + modeRappel()); etapeRappel(); }
     else if (rappelMur()) { ls("diisoo_rappel_propose", new Date().toISOString().slice(0, 10)); trace("rappel_propose", String(tempsMin())); if (rappelPossible()) etapeRappel(); else { trace("bravo_etape", "prenom"); suite(); } }
     else if (prenomMur()) { ls("diisoo_prenom_propose", new Date().toISOString().slice(0, 10)); seulPrenom = true; trace("bravo_etape", "prenom5"); suite(); }
     else { /* 22 déc. : « Continuer » reste le grand bouton ; « Garder Diisoo » est un choix en dessous, sans étape en plus (les visites durent 2 min : à 30 min, presque personne ne le voyait) */

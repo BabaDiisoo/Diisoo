@@ -2675,7 +2675,7 @@ try{
 
   if (/[?&]objectif=1/.test(location.search)) setTimeout(function () { fiche(true); }, 2500);
   rendre();
-  window.DiisooObjectif = { version: 1, fiche: fiche, cible: cible };
+  window.DiisooObjectif = { version: 1, fiche: fiche, cible: cible, rappelCalendrier: telechargerRappel }; /* 26 déc. : le Bravo propose l'agenda quand les notifications sont impossibles */
 })();
 
 }catch(e){console.error("Diisoo : erreur dans diisoo-objectif.js",e);}
@@ -2736,7 +2736,7 @@ try{
         });
       });
     }).then(function (r) { if (r) { try { localStorage.setItem("diisoo_rappel_on", "1"); } catch (e) {} } return !!r; })
-      .catch(function () { return false; });
+      .catch(function (e) { try { window.DiisooSuivi && DiisooSuivi.noter && DiisooSuivi.noter("action", "rappel_erreur", String((e && e.message) || e).slice(0, 120)); } catch (x) {} return false; }); /* 26 déc. : on note la cause */
   }
 
   var envoye = "";
