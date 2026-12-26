@@ -734,7 +734,7 @@
     if (new URLSearchParams(location.search).get("parler") === "1") {
       var essais = 0, t = setInterval(function () {
         essais++;
-        if (bouton && client() !== undefined && document.readyState === "complete") { clearInterval(t); setTimeout(ouvrir, 600); }
+        if (bouton && client() !== undefined && document.readyState === "complete") { clearInterval(t); if (!window.DiisooChat) setTimeout(ouvrir, 600); } /* 26 déc. : avec le chat, c'est diisoo-chat.js qui ouvre */
         else if (essais > 40) clearInterval(t);
       }, 250);
     }
