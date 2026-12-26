@@ -586,13 +586,13 @@
       bt.onclick = function () {
         var h = bt.getAttribute("data-h"); apresRappel();
         try { var o = JSON.parse(localStorage.getItem("diisoo_obj") || "null") || {}; o.heure = h; if (!o.debut) o.debut = new Date().toISOString().slice(0, 10); localStorage.setItem("diisoo_obj", JSON.stringify(o)); } catch (e) {}
-        var m = $("dsn-hmsg"); if (m) m.textContent = "⏳ Un instant…";
-        var fini = function (bon) { var mm = $("dsn-hmsg"), perm = ""; try { perm = Notification.permission; } catch (e) {} if (mm) mm.textContent = bon ? "✅ C'est noté : rappel à " + h.replace(":", "h") : perm === "denied" ? (EN ? "🔕 Notifications are blocked on this phone." : "🔕 Les notifications sont bloquées sur ce téléphone.") : (EN ? "🔔 The reminder did not work on this phone." : "🔔 Le rappel n'a pas marché sur ce téléphone."); };
+        var m = $("dsn-hmsg"); if (m) { m.style.display = ""; m.textContent = "⏳ Un instant…"; } /* 26 déc. : le message restait caché (etapeFin le masquait avant qu'il soit écrit) */
+        var fini = function (bon) { var mm = $("dsn-hmsg"), perm = ""; try { perm = Notification.permission; } catch (e) {} if (mm) mm.style.display = ""; if (mm) mm.textContent = bon ? "✅ C'est noté : rappel à " + h.replace(":", "h") : perm === "denied" ? (EN ? "🔕 Notifications are blocked on this phone." : "🔕 Les notifications sont bloquées sur ce téléphone.") : (EN ? "🔔 The reminder did not work on this phone." : "🔔 Le rappel n'a pas marché sur ce téléphone."); };
         if (m) m.textContent = EN ? "⏳ Your phone will ask: tap « Allow »." : "⏳ Ton téléphone va demander : touche « Autoriser ».";
         var mode = modeRappel(); trace("rappel_heure_touchee", h + "|" + mode);
         var agenda = function (auto) {
           try { DiisooObjectif.rappelCalendrier({ heure: h, duree: 30, rythme: 5 }); trace("rappel_agenda", h + (auto ? "|apres_echec" : "")); } catch (e) {}
-          var mm = $("dsn-hmsg"); if (mm) mm.textContent = EN ? "📅 Your calendar opens: tap « Add » to get the reminder at " + h + "." : "📅 Ton agenda s'ouvre : touche « Ajouter » pour le rappel à " + h.replace(":", "h") + ".";
+          var mm = $("dsn-hmsg"); if (mm) mm.style.display = ""; if (mm) mm.textContent = EN ? "📅 Your calendar opens: tap « Add » to get the reminder at " + h + "." : "📅 Ton agenda s'ouvre : touche « Ajouter » pour le rappel à " + h.replace(":", "h") + ".";
         };
         var bilanPush = function (bon) {
           var perm = ""; try { perm = Notification.permission; } catch (e) {}
@@ -600,7 +600,7 @@
           fini(bon);
           if (!bon && window.DiisooObjectif && DiisooObjectif.rappelCalendrier) {
             var mm = $("dsn-hmsg");
-            if (mm && !$("dsn-agenda")) { var b2 = document.createElement("button"); b2.type = "button"; b2.id = "dsn-agenda"; b2.className = "dsn-b"; b2.style.cssText = "width:100%;margin-top:8px"; b2.textContent = EN ? "📅 Put it in my calendar" : "📅 Mettre le rappel dans mon agenda"; b2.onclick = function () { b2.remove(); agenda(true); }; mm.parentNode.insertBefore(b2, mm.nextSibling); }
+            if (mm && !$("dsn-agenda")) { var b2 = document.createElement("button"); b2.type = "button"; b2.id = "dsn-agenda"; b2.className = "dsn-b"; b2.style.cssText = "width:100%;margin-top:8px;flex:none;min-height:52px;height:auto"; b2.textContent = EN ? "📅 Put it in my calendar" : "📅 Mettre le rappel dans mon agenda"; b2.onclick = function () { b2.remove(); agenda(true); }; mm.parentNode.insertBefore(b2, mm.nextSibling); }
           }
         };
         if (mode === "agenda") { agenda(false); return; }
