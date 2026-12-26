@@ -21,4 +21,4 @@ jobs:
           npm install --no-save playwright@1.47.2
           npx playwright install --with-deps chromium
       - name: Contrôler l'audio et les écrans
-        run: node scripts/controle-qualite.js
+        run: node scripts/controle-rubriques.js
