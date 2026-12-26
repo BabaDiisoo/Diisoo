@@ -83,7 +83,7 @@
     "#dch .m.moi{align-self:flex-end;background:#005C4B;border-top-right-radius:3px}" +
     "#dch .m.ia{align-self:flex-start;background:#1F2C34;border-top-left-radius:3px}" +
     "#dch .m.ia .fr{display:block;margin-top:6px;font-size:13.5px;line-height:1.35;color:#A8B4BA;font-style:italic}" +
-    "#dch .m .lire{display:inline-flex;align-items:center;margin-top:6px;min-height:34px;padding:0 10px;border:1px solid #2A3942;border-radius:17px;background:none;color:#8696A0;font-size:13px}" +
+    "#dch .m .lire{display:flex;width:max-content;align-items:center;margin-top:6px;min-height:34px;padding:0 10px;border:1px solid #2A3942;border-radius:17px;background:none;color:#8696A0;font-size:13px}" +
     "#dch .corr{align-self:flex-end;max-width:86%;margin-top:-2px;padding:7px 10px;border-radius:10px;background:#13232B;border:1px solid #1F3A44;font-size:13.5px;line-height:1.4;color:#C9D1D5}" +
     "#dch .corr b{color:#7EE2B8;font-weight:700}#dch .corr span{display:block;color:#8696A0;margin-top:3px}" +
     "#dch .corr button{margin-top:5px;min-height:32px;padding:0 10px;border:1px solid #2A3942;border-radius:16px;background:none;color:#8696A0;font-size:12.5px}" +
@@ -212,7 +212,7 @@
     m.textContent = texte;
     if (fr) { var f = el("span", "fr"); f.textContent = "🇫🇷 " + fr; m.appendChild(f); }
   }
-  function bulleIA(texte, fr, place) { var m = el("div", "m ia"); remplirIA(m, texte, fr); m.appendChild(document.createElement("br")); m.appendChild(boutonLire(texte)); if (place && place.parentNode === fil) fil.insertBefore(m, place); else fil.appendChild(m); return m; }
+  function bulleIA(texte, fr, place) { var m = el("div", "m ia"); remplirIA(m, texte, fr); m.appendChild(boutonLire(texte)); if (place && place.parentNode === fil) fil.insertBefore(m, place); else fil.appendChild(m); return m; }
   function carteCorr(apres, c) {
     if (!c || !c.b) return;
     var d = el("div", "corr"); d.innerHTML = "✏️ Plus juste : <b>" + esc(c.b) + "</b>" + (c.r ? "<span>" + esc(c.r) + "</span>" : "");
@@ -251,7 +251,7 @@
       else txt.push(l);
     });
     var t = txt.join(" ").replace(/[*_]{1,2}/g, "").replace(/\s+/g, " ").trim();
-    if (!premier) t = t.replace(/^(hi|hello|hey|salut|bonjour)\b[^.!?]{0,22}[!.,]\s*/i, "");
+    if (!premier) t = t.replace(/^(hi|hello|hey|salut|bonjour|welcome)\b[^.!?]{0,24}[!.,]\s*/i, "");
     if (o.relance) t = (t + " " + o.relance).trim();
     o.texte = t;
     return o;
@@ -261,7 +261,17 @@
   function adresse() { try { return typeof SUPABASE_URL !== "undefined" ? SUPABASE_URL : null; } catch (e) { return null; } }
   function cleSite() { try { return typeof SUPABASE_KEY !== "undefined" ? SUPABASE_KEY : null; } catch (e) { return null; } }
   async function jeton() { try { if (typeof db === "undefined" || !db || !db.auth) return null; var r = await db.auth.getSession(); return (r && r.data && r.data.session && r.data.session.access_token) || null; } catch (e) { return null; } }
-  function histoServeur() { return etat.m.filter(function (x) { return x.r === "moi" || x.r === "ia"; }).slice(-24).map(function (x) { return { r: x.r, t: x.t }; }); }
+  /* l'IA revoit ses corrections déjà données (sinon elle corrigeait encore une ancienne phrase) */
+  function histoServeur() {
+    var L = etat.m.filter(function (x) { return x.r === "moi" || x.r === "ia"; }), out = [];
+    L.forEach(function (x, i) { var t = x.t, p = L[i - 1]; if (x.r === "ia" && p && p.r === "moi" && p.c && p.c.b) t += "\nCORR: " + (p.c.a || p.t) + " => " + p.c.b; out.push({ r: x.r, t: t }); });
+    return out.slice(-24);
+  }
+  /* une correction ne vaut que si elle parle du DERNIER message de l'élève */
+  function corrSurMessage(c, texte) {
+    if (!c || !c.b) return false; var a = simplifie(c.a).split(" ").filter(Boolean), m = " " + simplifie(texte) + " ";
+    if (!a.length) return true; var n = a.filter(function (w) { return m.indexOf(" " + w + " ") >= 0; }).length; return n / a.length >= 0.6;
+  }
   async function demander(corps, onMorceau) {
     var url = adresse(), cle = cleSite();
     if (!url || !cle || !window.fetch) return { erreur: "serveur" };
@@ -311,12 +321,14 @@
       suite(); return;
     }
     var c = lignes(res.texte, premier);
+    if (c.corr && !corrSurMessage(c.corr, texte)) c.corr = null;
     if (!c.texte) c.texte = "Tell me more!";
     var bi = bulleIA(c.texte, c.fr, b); b.remove(); descendre(true); /* à la place des « … », même si l'élève a déjà écrit la suite */
     if (c.corr) { carteCorr(bm, c.corr); garderFaute(c.corr.a || texte, c.corr.b); noter("chat_corr", etat.sc); }
     etat.m.push({ r: "ia", t: c.texte, fr: c.fr, i: c.idees.join("|") });
     if (c.corr) { for (var k = etat.m.length - 2; k >= 0; k--) if (etat.m[k].r === "moi") { etat.m[k].c = c.corr; break; } }
     garder(); statutRepos(); montrerIdees(c.idees);
+    setTimeout(function () { descendre(true); }, 60); /* après la correction et les idées, qui changent la hauteur */
     if (typeof res.reste === "number" && res.reste >= 0 && res.reste <= 3 && !(await jeton())) bulleInfo(res.reste === 0 ? "C'était ton dernier message d'essai aujourd'hui." : "Essai sans compte : encore " + res.reste + " message" + (res.reste > 1 ? "s" : "") + " aujourd'hui.");
     var lu = voix || voixAuto;
     if (lu) dire(c.texte, function () { if (voixAuto && ov.style.display === "flex" && !occupe && !attente.length) ecouter(); });
