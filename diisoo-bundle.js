@@ -15468,7 +15468,7 @@ try{
     var social = /musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent || "");
     var rappelPush = function () { try { return !social && !!(window.DiisooRappel && DiisooRappel.ok && DiisooRappel.ok()); } catch (e) { return false; } };
     /* 26 déc. (diagnostic : 8 personnes sur 28 voyaient l'heure du rappel, 0 rappel enregistré depuis le 23) : sans notifications (iPhone hors appli, navigateurs sans push), le rappel va dans l'agenda */
-    var rappelAgenda = function () { try { return !social && !rappelPush() && !!(window.DiisooObjectif && DiisooObjectif.rappelCalendrier); } catch (e) { return false; } };
+    var rappelAgenda = function () { try { if (/[?&]agenda=0/.test(location.search)) localStorage.setItem("diisoo_agenda_off", "1"); if (/[?&]agenda=1/.test(location.search)) localStorage.removeItem("diisoo_agenda_off"); if (localStorage.getItem("diisoo_agenda_off")) return false; return !social && !rappelPush() && !!(window.DiisooObjectif && DiisooObjectif.rappelCalendrier); } catch (e) { return false; } };
     var rappelPossible = function () { return rappelPush() || rappelAgenda(); };
     var modeRappel = function () { return rappelPush() ? "push" : "agenda"; };
     var etapeFin = function () { ["dsn-nom", "dsn-inst", "dsn-rappel", "dsn-sans-rang"].forEach(function (id) { var x = $(id); if (x) x.style.display = "none"; }); var s = $("dsn-suite"); if (s) s.style.display = "flex"; var hm = $("dsn-hmsg"); if (hm && !String(hm.textContent || "").trim()) hm.style.display = "none"; /* ligne vide de 44 px */ avis1(); };
