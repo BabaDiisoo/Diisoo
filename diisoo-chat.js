@@ -125,6 +125,9 @@
   var ov, fil, champ, envoi, micro, barreIdees, sousTitre, prog, boutonVoix, acc, zoneChat;
   var etat = null;          /* { sc, m: [...], tour, fini } */
   var occupe = false, attente = [], voixAuto = false, ecoute = null, minuteur = null, aidesDonnees = 0, ctl = null;
+  var gen = 0;    /* change à chaque nouvelle discussion ou sortie : une réponse en retard d'une ancienne discussion est ignorée */
+  var parole = 0; /* numéro de la dernière phrase lue : seule elle peut relancer le micro */
+  function couper() { gen++; try { ctl && ctl.abort(); } catch (e) {} ctl = null; occupe = false; attente = []; }
 
   /* ---------- mémoire de la discussion (sur le téléphone) ---------- */
   function lireEtat() { try { var x = JSON.parse(localStorage.getItem(LS) || "null"); return x && SC[x.sc] && Array.isArray(x.m) ? x : null; } catch (e) { return null; } }
@@ -190,10 +193,10 @@
   }
   function dire(t, ensuite) {
     try {
-      speechSynthesis.cancel();
+      var id = ++parole; speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(String(t || "").replace(/[\u{1F300}-\u{1FAFF}]/gu, "")), v = voixAnglaise();
       if (v) u.voice = v; u.lang = (v && v.lang) || "en-GB"; u.rate = debutant() ? 0.88 : 0.97;
-      u.onend = u.onerror = function () { if (ensuite) ensuite(); };
+      u.onend = u.onerror = function () { if (id === parole && ensuite) ensuite(); };
       speechSynthesis.speak(u);
     } catch (e) { if (ensuite) ensuite(); }
   }
@@ -251,7 +254,7 @@
       else txt.push(l);
     });
     var t = txt.join(" ").replace(/[*_]{1,2}/g, "").replace(/\s+/g, " ").trim();
-    if (!premier) t = t.replace(/^(hi|hello|hey|salut|bonjour|welcome)\b[^.!?]{0,24}[!.,]\s*/i, "");
+    if (!premier) { var t2 = t.replace(/^(hi|hello|hey|salut|bonjour|welcome)(\s+[A-Za-zÀ-ÿ'-]+){0,3}\s*[!.,]\s*/i, ""); if (t2.length >= 15) t = t2; }
     if (o.relance) t = (t + " " + o.relance).trim();
     o.texte = t;
     return o;
@@ -275,10 +278,11 @@
   async function demander(corps, onMorceau) {
     var url = adresse(), cle = cleSite();
     if (!url || !cle || !window.fetch) return { erreur: "serveur" };
-    try { ctl = new AbortController(); } catch (e) { ctl = null; }
+    var moi = null, delai = null, tropLong = false;
+    try { moi = new AbortController(); ctl = moi; delai = setTimeout(function () { tropLong = true; try { moi.abort(); } catch (e) {} }, 30000); } catch (e) { moi = null; }
     try {
       var t = await jeton();
-      var r = await fetch(url + "/functions/v1/ia-diisoo-chat", { method: "POST", signal: ctl ? ctl.signal : undefined, headers: { "Content-Type": "application/json", apikey: cle, Authorization: "Bearer " + (t || cle) }, body: JSON.stringify(corps) });
+      var r = await fetch(url + "/functions/v1/ia-diisoo-chat", { method: "POST", signal: moi ? moi.signal : undefined, headers: { "Content-Type": "application/json", apikey: cle, Authorization: "Bearer " + (t || cle) }, body: JSON.stringify(corps) });
       var reste = r.headers.get("x-diisoo-reste");
       if (r.status === 429) return { erreur: 429 };
       if (r.status === 401) return { erreur: 401 };
@@ -288,8 +292,9 @@
         var lec = r.body.getReader(), dec = new TextDecoder();
         while (true) { var x = await lec.read(); if (x.done) break; var s = dec.decode(x.value, { stream: true }); if (!s) continue; tout += s; try { onMorceau && onMorceau(tout); } catch (e) {} }
       } else { tout = await r.text(); try { onMorceau && onMorceau(tout); } catch (e) {} }
+      clearTimeout(delai);
       return tout.trim() ? { ok: true, texte: tout, reste: reste === null ? null : parseInt(reste, 10) } : { erreur: "ia" };
-    } catch (e) { return { erreur: ctl && ctl.signal.aborted ? "stop" : "ia" }; }
+    } catch (e) { clearTimeout(delai); return { erreur: tropLong ? "ia" : (moi && moi.signal.aborted ? "stop" : "ia") }; }
   }
   function erreur(e, refaire) {
     if (e === 429) bulleInfo("Tu as bien parlé aujourd'hui ! Tes 40 messages du jour sont utilisés. On continue demain.");
@@ -310,10 +315,11 @@
     noter("chat_message", etat.sc + "|" + etat.tour);
     occupe = true; statut("écrit…", true);
     var b = el("div", "m ia", '<span class="points" aria-label="IA Diisoo écrit"><i></i><i></i><i></i></span>'); fil.appendChild(b); descendre(true);
-    var premier = !etat.m.some(function (x, i) { return x.r === "ia" && i > 0; });
+    var premier = !etat.m.some(function (x, i) { return x.r === "ia" && i > 0; }), g = gen;
     var res = await demander({ messages: histoServeur(), scenario: etat.sc, tour: etat.tour, profil: profil(), fautes: fautes(), appareil: appareil() }, function (tout) {
-      var c = lignes(tout, premier); if (!c.texte) return; var bas = enBas(); remplirIA(b, c.texte, ""); if (bas) descendre(true);
+      if (g !== gen) return; var c = lignes(tout, premier); if (!c.texte) return; var bas = enBas(); remplirIA(b, c.texte, ""); if (bas) descendre(true);
     });
+    if (g !== gen) { try { b.remove(); } catch (e) {} return; }
     occupe = false;
     if (!res.ok) {
       b.remove(); etat.m.pop(); etat.tour--; garder(); majProgres(); statutRepos();
@@ -332,7 +338,7 @@
     if (typeof res.reste === "number" && res.reste >= 0 && res.reste <= 3 && !(await jeton())) bulleInfo(res.reste === 0 ? "C'était ton dernier message d'essai aujourd'hui." : "Essai sans compte : encore " + res.reste + " message" + (res.reste > 1 ? "s" : "") + " aujourd'hui.");
     var lu = voix || voixAuto;
     if (lu) dire(c.texte, function () { if (voixAuto && ov.style.display === "flex" && !occupe && !attente.length) ecouter(); });
-    if (!etat.fini && etat.tour >= (etat.sc === "libre" ? FIN_LIBRE : FIN_SCENE)) carteFin();
+    if (!etat.fini && !etat.carteVue && etat.tour >= (etat.sc === "libre" ? FIN_LIBRE : FIN_SCENE)) { etat.carteVue = true; garder(); carteFin(); }
     else if (!lu) lancerAide();
     suite();
     void bi;
@@ -360,11 +366,12 @@
   async function bilan() {
     if (!etat || occupe) return;
     if (etat.m.filter(function (x) { return x.r === "moi"; }).length < 2) { bulleInfo("Échange encore un peu avec moi, puis je te ferai ton bilan."); return; }
-    occupe = true; stopAide(); statut("prépare ton bilan…", true);
+    occupe = true; stopAide(); stopEcoute(); montrerIdees([]); statut("prépare ton bilan…", true); var g = gen;
     var b = el("div", "m ia", '<span class="points"><i></i><i></i><i></i></span>'); fil.appendChild(b); descendre(true);
     var res = await demander({ messages: histoServeur(), scenario: etat.sc, bilan: true, profil: profil(), appareil: appareil() });
+    if (g !== gen) { try { b.remove(); } catch (e) {} return; }
     occupe = false; b.remove(); statutRepos();
-    if (!res.ok) { erreur(res.erreur, bilan); return; }
+    if (!res.ok) { erreur(res.erreur, bilan); suite(); return; }
     var o = {}; String(res.texte).replace(/\r/g, "").split("\n").forEach(function (l) { var m = /^\s*(BRAVO|A_TRAVAILLER|A_RETENIR|NOTE|SUITE)\s*:\s*(.*)$/.exec(l); if (m) o[m[1]] = m[2].replace(/[*_]{1,2}/g, "").trim(); });
     var note = Math.max(1, Math.min(10, parseInt(o.NOTE, 10) || 6)), etoiles = Math.round(note / 2);
     var d = el("div", "bilan");
@@ -385,6 +392,7 @@
     fil.appendChild(d); descendre(true);
     etat.fini = true; etat.m.push({ r: "bilan", t: res.texte }); garder();
     noter("chat_bilan", etat.sc + "|" + note);
+    suite();
   }
 
   /* ---------- micro : un toucher, l'envoi part tout seul à la fin de la phrase ---------- */
@@ -393,7 +401,7 @@
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { bulleInfo("Le micro ne marche pas sur ce navigateur. Ouvre Diisoo dans Chrome, ou écris ton message."); return; }
     if (ecoute) { stopEcoute(); return; }
-    stopAide(); try { speechSynthesis.cancel(); } catch (e) {}
+    stopAide(); parole++; try { speechSynthesis.cancel(); } catch (e) {}
     var r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
     var dit = ""; ecoute = r; micro.classList.add("ecoute"); statut("je t'écoute… parle en anglais", true);
     r.onresult = function (e) { dit = ""; for (var i = 0; i < e.results.length; i++) dit += e.results[i][0].transcript; champ.value = dit; };
@@ -456,6 +464,7 @@
     acc.appendChild(li);
   }
   function demarrer(k) {
+    couper();
     var s = SC[k], n = prenom();
     etat = { sc: k, m: [], tour: 0, fini: false, d: Date.now() };
     aidesDonnees = 0; attente = [];
@@ -470,6 +479,7 @@
     setTimeout(function () { try { if (!("ontouchstart" in window)) champ.focus(); } catch (e) {} }, 200);
   }
   function reprendre(x) {
+    couper();
     etat = x; aidesDonnees = 0; attente = [];
     voir(true); fil.innerHTML = ""; majProgres(); statutRepos();
     bulleInfo("On reprend où on s'était arrêtés.");
@@ -481,7 +491,7 @@
     var der = etat.m[etat.m.length - 1]; montrerIdees(der && der.r === "ia" ? idees(der.i) : []);
     descendre(true); noter("chat_reprise", etat.sc);
   }
-  function retour() { if (zoneChat.style.display !== "none" && acc) { try { ctl && ctl.abort(); } catch (e) {} occupe = false; attente = []; accueil(); } else fermer(); }
+  function retour() { if (zoneChat.style.display !== "none" && acc) { couper(); accueil(); } else fermer(); }
 
   function ouvrir() {
     construire(); accueil();
@@ -490,8 +500,7 @@
     try { if (window.DiisooIA && DiisooIA.fermer) { var io = $("ia-ov"); if (io && io.style.display === "flex") DiisooIA.fermer(); } } catch (e) {}
   }
   function fermer() {
-    stopAide(); stopEcoute(); try { speechSynthesis.cancel(); } catch (e) {} try { ctl && ctl.abort(); } catch (e) {}
-    occupe = false; attente = [];
+    stopAide(); stopEcoute(); parole++; try { speechSynthesis.cancel(); } catch (e) {} couper();
     if (ov) ov.style.display = "none"; document.documentElement.style.overflow = ""; libererEcran();
   }
 
