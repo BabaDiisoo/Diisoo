@@ -1,4 +1,5 @@
-/* pwa-install.js v6 (25 déc. 2026 soir : mode « enfant de 7 ans », grande flèche vers le vrai bouton du téléphone, ?enfant=0 coupe).
+/* pwa-install.js v7 (25 déc. 2026 23:30 : flèche en diagonale vers le coin, fenêtre TikTok en une ligne, ?enfant2=0 coupe).
+ * v6 (25 déc. 2026 soir : mode « enfant de 7 ans », grande flèche vers le vrai bouton du téléphone, ?enfant=0 coupe).
  * v5 (25 déc. 2026 : fenêtre « Sors de TikTok » sans faux bouton, voir sortir2).
  * v4 (24 déc. 2026, demande de Babacar : « le bouton Installer ne mène nulle part »).
  * Causes trouvées : (1) sur ordinateur, l'écran « fait pour ton téléphone » faisait copier un lien ?garder=1 qui, ouvert sur l'ordinateur, rouvrait le même écran (boucle) ;
@@ -109,6 +110,26 @@
     "#gd .ge>i{flex:none;width:54px;height:54px;border-radius:14px;background:#F6F1E7;color:#141A2B;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:28px;font-weight:900}" +
     "#gd .ge>i svg{width:30px;height:30px}" +
     "#gd .ge .pi{display:inline-block;margin-top:4px;padding:6px 10px;border-radius:9px;background:#DFF7E8;color:#141A2B;font-size:15px;font-weight:800;outline:2px solid #25D366}";
+  /* 25 déc. 23:25 (Babacar : « la flèche doit être en 135 degrés », « plus simple pour un enfant de 7 ans ») : flèche en diagonale qui pointe le coin du vrai bouton,
+     doigt 👆 dans la bulle, fenêtre TikTok réduite à une ligne « Touche ⋯ là-haut » + un seul dessin ⋯ → Ouvrir dans le navigateur.
+     Interrupteur : ?enfant2=0 remet la flèche droite et les 2 étapes du 25 déc. soir (?enfant=0 coupe tout le mode enfant). */
+  const ENFANT2 = (() => { try { const m = /[?&]enfant2=([01])/.exec(location.search); if (m) ecrire("diisoo_enfant2", m[1]); } catch (e) {} return lire("diisoo_enfant2") !== "0"; })();
+  const FLECHE = '<svg viewBox="0 0 100 100" width="104" height="104" aria-hidden="true"><path d="M50 8 L88 50 H64 V92 H36 V50 H12 Z" fill="#25D366" stroke="#06210F" stroke-width="3" stroke-linejoin="round"/></svg>';
+  const CSS_ENFANT2 =
+    "#gd .gd-gf.d2{flex-direction:column;align-items:flex-end}" +
+    "#gd .gd-gf.d2 i{display:block;line-height:0;filter:drop-shadow(0 0 14px rgba(37,211,102,.6))}" +
+    "#gd .gd-gf.d2.hd i{transform:rotate(45deg);animation:gd2h .55s ease-in-out infinite alternate}" +
+    "#gd .gd-gf.d2.bd{flex-direction:column-reverse}#gd .gd-gf.d2.bd i{transform:rotate(135deg);animation:gd2b .55s ease-in-out infinite alternate}" +
+    "#gd .gd-gf.d2.bc{align-items:center}#gd .gd-gf.d2.bc i{transform:rotate(180deg);animation:gd2c .55s ease-in-out infinite alternate}" +
+    "@keyframes gd2h{from{transform:translate(-16px,16px) rotate(45deg)}to{transform:translate(0,0) rotate(45deg)}}" +
+    "@keyframes gd2b{from{transform:translate(-16px,-16px) rotate(135deg)}to{transform:translate(0,0) rotate(135deg)}}" +
+    "@keyframes gd2c{from{transform:translateY(-16px) rotate(180deg)}to{transform:translateY(0) rotate(180deg)}}" +
+    "#gd .gd-gf.d2 span{margin:-6px 22px 0 0;font-size:19px}#gd .gd-gf.d2.bd span,#gd .gd-gf.d2.bc span{margin:0 22px -6px 0}#gd .gd-gf.d2.bc span{margin-right:0}" +
+    "#gd .gd-gf.d2.gd-fort span{background:#F5D58A}" +
+    "@media (prefers-reduced-motion:reduce){#gd .gd-gf.d2 i{animation:none!important}}" +
+    "#gd .g1{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 12px;padding:14px 10px;background:#0B0F1C;border:2px dashed #2A3654;border-radius:18px}" +
+    "#gd .g1 i{flex:none;width:64px;height:64px;border-radius:16px;background:#F6F1E7;color:#141A2B;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:34px;font-weight:900}" +
+    "#gd .g1 b{font-size:30px;color:#25D366}#gd .g1 .pi{display:inline-block;border-radius:10px;background:#DFF7E8;color:#141A2B;font-weight:800;outline:2px solid #25D366;font-size:16px;padding:9px 11px;text-align:left;line-height:1.25}";
   let coinSuivant = null; /* {c:"hd"|"bd"|"bc", t:"Touche ici"} : posé juste avant dessiner() */
   let boite = null, origine = "", vue = "";
   const q = (s) => boite && boite.querySelector(s);
@@ -123,13 +144,17 @@
       if (!document.getElementById("gd-css-enf")) { const st = document.createElement("style"); st.id = "gd-css-enf"; st.textContent = CSS_ENFANT; document.head.appendChild(st); }
       boite.classList.add("gd-enf");
       const g = document.createElement("div"); g.className = "gd-gf " + gc.c; g.setAttribute("aria-hidden", "true");
-      g.innerHTML = "<b>" + (gc.c === "hd" ? "↑" : "↓") + "</b><span>" + gc.t + "</span>"; boite.appendChild(g);
+      if (ENFANT2) {
+        if (!document.getElementById("gd-css-enf2")) { const st = document.createElement("style"); st.id = "gd-css-enf2"; st.textContent = CSS_ENFANT2; document.head.appendChild(st); }
+        g.classList.add("d2"); g.innerHTML = "<i>" + FLECHE + "</i><span>👆 " + gc.t + "</span>";
+      } else g.innerHTML = "<b>" + (gc.c === "hd" ? "↑" : "↓") + "</b><span>" + gc.t + "</span>";
+      boite.appendChild(g);
       suivi("installer_enfant_vue", vue + "|" + gc.c);
     }
     const non = q(".no"); if (non && !non.onclick) non.onclick = () => fermer("plus_tard");
   }
   /* voix wolof déjà validées ; les gestes d'iOS 26 et de Chrome n'ont pas encore la leur : pas de bouton plutôt qu'une mauvaise consigne */
-  const VOIX = { direct: "installer", android: "installer", safari: "iphone" };
+  const VOIX = { direct: "installer", android: "installer", safari: "iphone", appandroid: "sortie-tiktok2", appios: "sortie-tiktok2" }; /* sortie-tiktok : vocal Oolel envoyé par Babacar le 25 déc. 23:40, silences retirés */
   function son(c) {
     const t = q(".tt"); if (!VOIX[c] || !t) return;
     const s = document.createElement("button"); s.type = "button"; s.textContent = "🔊"; s.setAttribute("aria-label", "Écouter en wolof");
@@ -189,8 +214,22 @@
     }
     if (ENFANT) {
       const E = EN
-        ? { t: "2 taps to keep Diisoo", s: "", h1: "Tap <b>⋯</b> up there", h2: "Then tap:", m: "Open in browser", bulle: "Tap here", h: "That's a picture. Tap the real <b>⋯</b> where the green arrow points ↑" }
-        : { t: "2 touches pour garder Diisoo", s: "", h1: "Touche <b>⋯</b> là-haut", h2: "Puis touche :", m: "Ouvrir dans le navigateur", bulle: "Touche ici", h: "C'est un dessin. Touche le vrai <b>⋯</b>, là où montre la flèche verte ↑" };
+        ? { t: "2 taps to keep Diisoo", s: "", h1: "Tap <b>⋯</b> up there", h2: "Then tap:", m: "Open in browser", bulle: "Tap here", h: "That's a picture. Tap the real <b>⋯</b> where the green arrow points ↗" }
+        : { t: "2 touches pour garder Diisoo", s: "", h1: "Touche <b>⋯</b> là-haut", h2: "Puis touche :", m: "Ouvrir dans le navigateur", bulle: "Touche ici", h: "C'est un dessin. Touche le vrai <b>⋯</b>, là où montre la flèche verte ↗" };
+      if (ENFANT2) {
+        coinSuivant = { c: "hd", t: E.bulle };
+        dessiner("haut", EN ? "Tap ⋯ up there" : "Touche ⋯ là-haut", "",
+          '<div class="g1 dz"><i>⋯</i><b>→</b><span class="pi">🌐 ' + E.m + '</span></div>' +
+          '<div class="hn" role="status">' + E.h + '</div>' +
+          '<button type="button" class="go" id="gd-copier" style="background:none;color:#C9BFA8;min-height:44px;font-size:15px;margin-top:2px;border:1px solid #2A3654">' + T.cp + '</button>' +
+          '<button type="button" class="no">' + T.non + '</button>');
+        const p0 = q(".tt p"); if (p0 && !p0.textContent) p0.remove();
+        if (!EN) {
+          son(c);
+          /* la voix wolof part une fois toute seule quand le téléphone le permet ; sinon le bouton 🔊 reste */
+          try { new Audio("aide-installation/sortie-tiktok2.mp3").play().then(() => suivi("installer_voix_auto", c), () => {}); } catch (e) {}
+        }
+      } else {
       coinSuivant = { c: "hd", t: E.bulle + " ⋯" };
       dessiner("haut", E.t, E.s,
         '<div class="ge dz"><em>1</em><i>⋯</i><span>' + E.h1 + ' <span style="color:#25D366">↗</span></span></div>' +
@@ -199,6 +238,7 @@
         '<button type="button" class="go" id="gd-copier" style="background:none;color:#C9BFA8;min-height:44px;font-size:15px;margin-top:4px;border:1px solid #2A3654">' + T.cp + '</button>' +
         '<button type="button" class="no">' + T.non + '</button>');
       const p = q(".tt p"); if (p && !p.textContent) p.remove();
+      }
     } else
     dessiner("haut", T.t, T.s,
       '<div class="et"><em>1</em><span>' + T.e1 + '</span></div>' +
