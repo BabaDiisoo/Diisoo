@@ -187,5 +187,5 @@
 
   if (/[?&]objectif=1/.test(location.search)) setTimeout(function () { fiche(true); }, 2500);
   rendre();
-  window.DiisooObjectif = { version: 1, fiche: fiche, cible: cible };
+  window.DiisooObjectif = { version: 1, fiche: fiche, cible: cible, rappelCalendrier: telechargerRappel }; /* 26 déc. : le Bravo propose l'agenda quand les notifications sont impossibles */
 })();

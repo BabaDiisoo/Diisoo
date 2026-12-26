@@ -52,7 +52,7 @@
         });
       });
     }).then(function (r) { if (r) { try { localStorage.setItem("diisoo_rappel_on", "1"); } catch (e) {} } return !!r; })
-      .catch(function () { return false; });
+      .catch(function (e) { try { window.DiisooSuivi && DiisooSuivi.noter && DiisooSuivi.noter("action", "rappel_erreur", String((e && e.message) || e).slice(0, 120)); } catch (x) {} return false; }); /* 26 déc. : on note la cause */
   }
 
   var envoye = "";
