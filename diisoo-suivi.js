@@ -40,7 +40,9 @@
     } catch (x) {}
     return "";
   }
-  function appareil() {
+  /* 26 déc. : un navigateur automatique (nos vérifications, robots) est marqué « Robot » pour ne pas compter comme un vrai visiteur */
+  function appareil() { var a = appareil0(); try { if (navigator.webdriver) a = ("Robot " + a).slice(0, 60); } catch (e) {} return a; }
+  function appareil0() {
     var u = navigator.userAgent || "", m = /Android [^;)]*; ([^;)]*)/.exec(u);
     return (m ? "Android " + m[1] : /iPhone|iPad/.test(u) ? ("iOS" + ((/OS (\d+)[_.](\d+)/.exec(u) || []).length ? " " + /OS (\d+)[_.](\d+)/.exec(u)[1] + "." + /OS (\d+)[_.](\d+)/.exec(u)[2] : "") + (/musical_ly|TikTok|Bytedance/i.test(u) ? " TikTok" : /Instagram/i.test(u) ? " Instagram" : /FBAN|FBAV/.test(u) ? " Facebook" : /CriOS/.test(u) ? " Chrome" : /Safari/.test(u) ? " Safari" : " integre")) : /Windows|Mac|Linux/.test(u) ? "Ordinateur" : "Autre").slice(0, 160);
   }
