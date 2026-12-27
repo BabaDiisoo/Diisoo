@@ -1,0 +1,1 @@
+window.DIISOO_CONFIG={whatsapp:"221768426961",msgPaiement:"Bonjour Diisoo, j'ai un problème de paiement.",msgServices:"Bonjour Diisoo, je suis intéressé par vos services.",email:"abcglobal33@gmail.com",eur:655.957,usd:1.07};

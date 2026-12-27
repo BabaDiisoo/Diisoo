@@ -1,0 +1,757 @@
+{
+"ctw": [
+{
+"titre": "Working from home",
+"texte": "Since 2020, many companies allow employees to work from [[home]] for part of the week. Workers save [[time]] because they do not travel to the [[office]]. Some say they can [[concentrate]] better in a quiet room. Others feel [[lonely]] and miss talking with their [[colleagues]]. Managers also [[worry]] that young employees learn more [[slowly]] when they do not see experienced [[people]] at work."
+},
+{
+"titre": "Recycling phones",
+"texte": "Old mobile phones contain small amounts of [[valuable]] metals such as gold and copper. When phones are thrown [[away]], these metals are lost and can [[pollute]] the soil. Recycling centres take the phones [[apart]] and recover the materials. However, only a small [[percentage]] of old phones are recycled, because many people keep them in a [[drawer]] for years. Some shops now [[offer]] discounts to customers who [[bring]] back an old device."
+},
+{
+"titre": "A famous explorer",
+"texte": "Ibn Battuta was born in Morocco in 1304. At the age of twenty-one, he left home to [[visit]] the holy city of Mecca. He did not [[return]] for almost thirty years. During this time, he [[travelled]] across Africa, the Middle East and Asia. He even [[reached]] the empire of Mali, where he described the [[wealth]] of its rulers. Later, he [[told]] his stories to a writer, and the book became one of the most [[important]] travel [[accounts]] of the Middle Ages."
+}
+],
+"rdl": [
+{
+"titre": "Restaurant review",
+"texte": "CHEZ AWA, Rue 10, Médina. Four stars. This small family restaurant serves some of the best thieboudienne in the city. Portions are generous and prices are reasonable: a full meal costs about 3,000 francs. The room is simple and can be very hot at lunchtime, so we recommend going in the evening. Service is friendly but slow when the restaurant is full. Closed on Fridays.",
+"q": [
+{
+"p": "What does the reviewer praise most?",
+"o": [
+"The fast service",
+"The air conditioning",
+"The modern decoration",
+"The quality of the food"
+],
+"b": 3,
+"e": "« some of the best thieboudienne in the city »."
+},
+{
+"p": "Why does the reviewer recommend the evening?",
+"o": [
+"The room is very hot at lunchtime",
+"Prices are lower in the evening",
+"The restaurant opens only at night",
+"There is music at night"
+],
+"b": 0,
+"e": "« can be very hot at lunchtime »."
+},
+{
+"p": "What is said about the service?",
+"o": [
+"It is always fast",
+"It is rude",
+"It is not available on weekdays",
+"It is friendly but can be slow"
+],
+"b": 3,
+"e": "« friendly but slow when the restaurant is full »."
+},
+{
+"p": "On which day is the restaurant closed?",
+"o": [
+"Monday",
+"Saturday",
+"Friday",
+"Sunday"
+],
+"b": 2,
+"e": "« Closed on Fridays »."
+}
+]
+},
+{
+"titre": "Email from a professor",
+"texte": "Dear students,\nI am sorry to tell you that I am ill and cannot teach tomorrow's class. Instead of the lecture, please read chapter 6 and answer the three questions at the end of the chapter. Send your answers to me by Thursday evening. We will discuss them together next week. The quiz planned for tomorrow will take place next Tuesday.\nBest wishes,\nDr. Ndiaye",
+"q": [
+{
+"p": "Why did Dr. Ndiaye write this email?",
+"o": [
+"To cancel a class and give work instead",
+"To give quiz results",
+"To invite students to a party",
+"To announce a new course"
+],
+"b": 0,
+"e": "Elle est malade et donne un travail à faire."
+},
+{
+"p": "What must students send by Thursday?",
+"o": [
+"A medical certificate",
+"Answers to three questions",
+"A summary of chapter 7",
+"Their quiz"
+],
+"b": 1,
+"e": "« answer the three questions … Send your answers to me by Thursday »."
+},
+{
+"p": "When will the quiz take place?",
+"o": [
+"On Thursday",
+"Tomorrow",
+"Next Tuesday",
+"It is cancelled"
+],
+"b": 2,
+"e": "« will take place next Tuesday »."
+}
+]
+},
+{
+"titre": "Bus timetable notice",
+"texte": "CITY BUS LINE 23 – HOLIDAY TIMETABLE. From 20 December to 3 January, buses will run every 30 minutes instead of every 15 minutes. The first bus will leave the central station at 7 a.m. and the last one at 9 p.m. On 25 December and 1 January, there will be no service. Monthly passes remain valid. For more information, visit our website or ask the driver.",
+"q": [
+{
+"p": "What changes during the holidays?",
+"o": [
+"Buses run less often",
+"The route changes",
+"Buses run all night",
+"Tickets become free"
+],
+"b": 0,
+"e": "« every 30 minutes instead of every 15 minutes »."
+},
+{
+"p": "When is there no bus at all?",
+"o": [
+"After 7 a.m.",
+"From 20 December",
+"On 25 December and 1 January",
+"Every Sunday"
+],
+"b": 2,
+"e": "« On 25 December and 1 January, there will be no service »."
+},
+{
+"p": "What is said about monthly passes?",
+"o": [
+"They are cheaper",
+"They can still be used",
+"They are not accepted",
+"They must be renewed"
+],
+"b": 1,
+"e": "« Monthly passes remain valid »."
+}
+]
+}
+],
+"ap": [
+{
+"titre": "The return of the mangroves",
+"texte": "Mangroves are forests that grow along tropical coasts, where salt water meets fresh water. Their roots stand above the mud like the legs of a table, and they create calm waters where young fish and shrimp can grow. For centuries, coastal communities have depended on mangroves for wood, fish and oysters. During the second half of the twentieth century, however, large areas of mangrove disappeared. Trees were cut for fuel, land was cleared for rice fields and shrimp farms, and droughts made the water saltier. In the Saloum Delta and in Casamance, in Senegal, local groups and associations began replanting mangroves in the 2000s. Volunteers collect seeds from adult trees and push them into the mud at low tide. Millions of trees have been planted, and in some villages fishers report that catches have improved. Experts point out, though, that planting is not enough. Young mangroves survive only if the water flow is right and if people avoid cutting them before they are mature.",
+"q": [
+{
+"p": "What is the passage mainly about?",
+"o": [
+"The loss and replanting of mangrove forests",
+"The life of shrimp in the ocean",
+"How rice is grown in Senegal",
+"Why droughts happen"
+],
+"b": 0,
+"e": "Le texte parle de la disparition puis du replantage des mangroves."
+},
+{
+"p": "Why are mangrove roots compared to the legs of a table?",
+"o": [
+"They can be moved",
+"They are made of wood",
+"They stand above the mud",
+"They are very short"
+],
+"b": 2,
+"e": "« Their roots stand above the mud like the legs of a table »."
+},
+{
+"p": "Which cause of mangrove loss is mentioned?",
+"o": [
+"Clearing land for shrimp farms",
+"Forest fires caused by lightning",
+"Tourism hotels",
+"Too much rain"
+],
+"b": 0,
+"e": "« land was cleared for rice fields and shrimp farms »."
+},
+{
+"p": "According to the passage, what have some fishers noticed?",
+"o": [
+"Seeds are hard to find",
+"Water has become cleaner",
+"Their catches have improved",
+"Fish have disappeared"
+],
+"b": 2,
+"e": "« catches have improved »."
+},
+{
+"p": "What do experts say about planting?",
+"o": [
+"It is a waste of time",
+"It should stop immediately",
+"It works only in Casamance",
+"It must be combined with good water flow and protection"
+],
+"b": 3,
+"e": "« planting is not enough … only if the water flow is right and if people avoid cutting them »."
+},
+{
+"p": "The word \"mature\" in the passage is closest in meaning to",
+"o": [
+"very wet",
+"fully grown",
+"planted",
+"expensive"
+],
+"b": 1,
+"e": "« mature » : adulte, arrivé à maturité."
+}
+]
+},
+{
+"titre": "Why we yawn",
+"texte": "Almost all animals with a backbone yawn, from fish to humans, yet scientists still debate why. One old theory suggested that people yawn to bring more oxygen into the blood. Experiments did not support this idea: people who breathed air with extra oxygen yawned just as often. A newer theory proposes that yawning cools the brain. When we yawn, we take in a large amount of air and stretch the jaw, which increases blood flow to the head. Studies found that people yawn less when the air outside is very hot, which fits this explanation. Yawning is also contagious: seeing or even reading about a yawn can make us yawn. Some researchers link this to empathy, because people tend to catch yawns more easily from friends and family than from strangers. However, the link with empathy remains uncertain, and some studies have failed to find it.",
+"q": [
+{
+"p": "What was the old theory about yawning?",
+"o": [
+"It is a sign of hunger",
+"It helps people sleep",
+"It brings more oxygen into the blood",
+"It cools the stomach"
+],
+"b": 2,
+"e": "« people yawn to bring more oxygen into the blood »."
+},
+{
+"p": "Why was the oxygen theory rejected?",
+"o": [
+"Animals do not need oxygen",
+"People stopped yawning in experiments",
+"It was too expensive to test",
+"Extra oxygen did not reduce yawning"
+],
+"b": 3,
+"e": "« people who breathed air with extra oxygen yawned just as often »."
+},
+{
+"p": "Which finding supports the brain-cooling theory?",
+"o": [
+"Children yawn more than adults",
+"People yawn less when the air is very hot",
+"People yawn more at night",
+"Fish never yawn"
+],
+"b": 1,
+"e": "« people yawn less when the air outside is very hot, which fits this explanation »."
+},
+{
+"p": "Why do some researchers link yawning to empathy?",
+"o": [
+"People catch yawns more easily from people close to them",
+"Empathy causes tiredness",
+"Strangers yawn more often",
+"Friends sleep at the same time"
+],
+"b": 0,
+"e": "On attrape plus facilement le bâillement des proches."
+},
+{
+"p": "What does the author say about the empathy link?",
+"o": [
+"It is still uncertain",
+"It has been proven",
+"It is only true for animals",
+"It explains all yawning"
+],
+"b": 0,
+"e": "« the link with empathy remains uncertain »."
+}
+]
+}
+],
+"lcr": [
+{
+"t": "When does the lab report have to be submitted?",
+"o": [
+"It's about acids.",
+"By Friday at noon.",
+"In the chemistry lab.",
+"Professor Ba wrote it."
+],
+"b": 1,
+"e": "« When » demande un moment."
+},
+{
+"t": "Is this seat taken?",
+"o": [
+"I'll take it later.",
+"No, go ahead.",
+"Yes, I took the bus.",
+"It's a comfortable chair."
+],
+"b": 1,
+"e": "On demande si la place est libre."
+},
+{
+"t": "Why don't we study in the garden today?",
+"o": [
+"Good idea, the weather is lovely.",
+"Because I studied yesterday.",
+"The garden is behind the library.",
+"I don't know why."
+],
+"b": 0,
+"e": "« Why don't we…? » est une proposition."
+},
+{
+"t": "How much does the student bus pass cost?",
+"o": [
+"I passed the test.",
+"Twenty dollars a month.",
+"It goes downtown.",
+"Every ten minutes."
+],
+"b": 1,
+"e": "« How much » demande un prix."
+},
+{
+"t": "I'm thinking of taking a gap year.",
+"o": [
+"I took it last year.",
+"The gap is very small.",
+"What would you do during that year?",
+"Years go by quickly."
+],
+"b": 2,
+"e": "On réagit à un projet en posant une question."
+},
+{
+"t": "Did you understand the last part of the lecture?",
+"o": [
+"The lecture hall is full.",
+"It was the last part.",
+"Not really, could you explain it to me?",
+"Yes, I lectured."
+],
+"b": 2,
+"e": "On répond honnêtement et on demande de l'aide."
+},
+{
+"t": "Should I email the professor or visit her office?",
+"o": [
+"Yes, you should.",
+"I emailed my mother.",
+"Visiting is better, she rarely answers emails.",
+"Her office is very nice."
+],
+"b": 2,
+"e": "On demande un choix : on conseille l'un des deux."
+},
+{
+"t": "What time does the cafeteria open on weekends?",
+"o": [
+"It serves rice and fish.",
+"Every weekend.",
+"On the ground floor.",
+"At nine, an hour later than usual."
+],
+"b": 3,
+"e": "« What time » demande une heure."
+},
+{
+"t": "My roommate keeps playing loud music at night.",
+"o": [
+"The night was very dark.",
+"I like that song too.",
+"Music is my favourite subject.",
+"Have you tried talking to him about it?"
+],
+"b": 3,
+"e": "On propose une solution au problème."
+},
+{
+"t": "Are the exam results online yet?",
+"o": [
+"I'm online every day.",
+"The exam was easy.",
+"Yes, I passed the bus.",
+"They'll be posted tomorrow morning."
+],
+"b": 3,
+"e": "Réponse sur la date de publication."
+},
+{
+"t": "Can I pay by mobile money here?",
+"o": [
+"I paid yesterday.",
+"My mobile is new.",
+"Yes, just scan the code at the counter.",
+"Money is important."
+],
+"b": 2,
+"e": "On répond sur le moyen de paiement."
+},
+{
+"t": "Who should I talk to about changing my major?",
+"o": [
+"Next semester.",
+"Your academic advisor in the main building.",
+"I changed my phone.",
+"Majors are interesting."
+],
+"b": 1,
+"e": "« Who » demande une personne."
+}
+],
+"conv": [
+{
+"t": "Woman: Hi, I'd like to join the photography club. Man: Great! We meet every Wednesday at six. Do you have a camera? Woman: Only my phone. Is that a problem? Man: Not at all. Most members start with their phones. We also lend cameras for the weekend trips. Woman: Perfect. How much is the membership? Man: Fifteen dollars for the year.",
+"q": [
+{
+"p": "When does the club meet?",
+"o": [
+"Every weekend",
+"Once a month",
+"Every Wednesday at six",
+"Every Monday morning"
+],
+"b": 2,
+"e": "« every Wednesday at six »."
+},
+{
+"p": "What does the man say about cameras?",
+"o": [
+"Cameras cost fifteen dollars",
+"Members can borrow them for weekend trips",
+"Phones are not allowed",
+"Members must buy a camera"
+],
+"b": 1,
+"e": "« We also lend cameras for the weekend trips »."
+},
+{
+"p": "How much is the membership?",
+"o": [
+"Fifteen dollars a year",
+"It is free",
+"Fifteen dollars a month",
+"Fifty dollars"
+],
+"b": 0,
+"e": "« Fifteen dollars for the year »."
+}
+]
+},
+{
+"t": "Student: Professor, I missed last week's lab because I was sick. Can I make it up? Professor: Yes. Do you have a note from the health center? Student: I do, here it is. Professor: Good. You can join the Thursday group this week. But you'll need to read the safety instructions before you come. Student: I'll read them tonight. Thank you.",
+"q": [
+{
+"p": "Why did the student miss the lab?",
+"o": [
+"They forgot",
+"They were sick",
+"They had an exam",
+"They were travelling"
+],
+"b": 1,
+"e": "« because I was sick »."
+},
+{
+"p": "What must the student do before the lab?",
+"o": [
+"Pay a fee",
+"Read the safety instructions",
+"Write a report",
+"Buy equipment"
+],
+"b": 1,
+"e": "« you'll need to read the safety instructions »."
+}
+]
+},
+{
+"t": "Man: I'm thinking of selling my old textbooks. Do you know a good way? Woman: The student association has a website where you can post them. Man: Do they charge anything? Woman: No, it's free, and buyers usually pick up the books on campus. Last term I sold five books in a week. Man: I'll try it tonight.",
+"q": [
+{
+"p": "What does the man want to do?",
+"o": [
+"Borrow books",
+"Join the association",
+"Buy new textbooks",
+"Sell his old textbooks"
+],
+"b": 3,
+"e": "« I'm thinking of selling my old textbooks »."
+},
+{
+"p": "What does the woman say about the website?",
+"o": [
+"It delivers books by post",
+"It is free to use",
+"It charges a small fee",
+"It only sells new books"
+],
+"b": 1,
+"e": "« No, it's free »."
+}
+]
+},
+{
+"t": "Woman: Did you see the email about the field trip to Lake Retba? Man: Yes, but I didn't understand what we need to bring. Woman: A hat, water and a notebook. The bus leaves at seven sharp. Man: Seven? That's early. Woman: We need to arrive before the sun gets too strong. The pink color of the water is also easier to see in the morning light.",
+"q": [
+{
+"p": "What should students bring?",
+"o": [
+"Lunch and money",
+"A hat, water and a notebook",
+"A camera and a laptop",
+"A swimsuit and a towel"
+],
+"b": 1,
+"e": "« A hat, water and a notebook »."
+},
+{
+"p": "Why does the bus leave early?",
+"o": [
+"To have breakfast there",
+"To arrive before the sun is too strong",
+"Because the lake closes at noon",
+"Because of traffic"
+],
+"b": 1,
+"e": "« We need to arrive before the sun gets too strong »."
+}
+]
+}
+],
+"ann": [
+{
+"t": "Attention, residents. Hot water will be unavailable in Building C tomorrow from nine in the morning until two in the afternoon, while technicians replace a pipe. Showers in Building D will be open to Building C residents during this time.",
+"q": [
+{
+"p": "Why will there be no hot water?",
+"o": [
+"The water is too expensive",
+"The building is being painted",
+"There is a power cut",
+"A pipe is being replaced"
+],
+"b": 3,
+"e": "« technicians replace a pipe »."
+},
+{
+"p": "What can Building C residents do?",
+"o": [
+"Use the gym showers",
+"Get a discount",
+"Use the showers in Building D",
+"Stay in a hotel"
+],
+"b": 2,
+"e": "« Showers in Building D will be open to Building C residents »."
+}
+]
+},
+{
+"t": "Good afternoon. The university's free English conversation sessions start next Monday. Sessions are held every day at five in the language center. You don't need to register, but places are limited to twenty students per session, so please come on time.",
+"q": [
+{
+"p": "Where are the sessions held?",
+"o": [
+"Online",
+"In the library",
+"In the cafeteria",
+"In the language center"
+],
+"b": 3,
+"e": "« in the language center »."
+},
+{
+"p": "Why should students come on time?",
+"o": [
+"There is a test first",
+"Places are limited",
+"The doors close at five",
+"The teacher leaves early"
+],
+"b": 1,
+"e": "« places are limited to twenty students »."
+}
+]
+},
+{
+"t": "This is an announcement for all first-year students. The orientation meeting has been moved from the main hall to the outdoor theater, because more students than expected have registered. Please bring water and a hat, as there is little shade.",
+"q": [
+{
+"p": "Why has the meeting been moved?",
+"o": [
+"More students registered than expected",
+"The speaker prefers outdoor places",
+"The main hall is being repaired",
+"The date has changed"
+],
+"b": 0,
+"e": "« more students than expected have registered »."
+},
+{
+"p": "What are students advised to bring?",
+"o": [
+"Water and a hat",
+"Their timetable",
+"An umbrella",
+"A chair"
+],
+"b": 0,
+"e": "« Please bring water and a hat »."
+}
+]
+}
+],
+"talk": [
+{
+"t": "In today's history class, I want to talk about the trans-Saharan trade. For more than a thousand years, camel caravans crossed the Sahara, linking West Africa with North Africa and the Mediterranean. Camels were essential because they can travel for days without drinking. From the south, traders carried gold, ivory and, sadly, enslaved people. From the north came salt, cloth and horses. Salt was so valuable in West Africa that it was sometimes traded for gold of almost equal weight. Cities such as Timbuktu grew rich because they stood where the desert routes met the Niger River. Timbuktu also became a center of learning, with libraries holding thousands of manuscripts.",
+"q": [
+{
+"p": "Why were camels essential to the trade?",
+"o": [
+"They can travel for days without water",
+"They eat salt",
+"They were cheap to buy",
+"They are very fast"
+],
+"b": 0,
+"e": "« they can travel for days without drinking »."
+},
+{
+"p": "What came from North Africa?",
+"o": [
+"Salt, cloth and horses",
+"Gold and ivory",
+"Fish",
+"Manuscripts"
+],
+"b": 0,
+"e": "« From the north came salt, cloth and horses »."
+},
+{
+"p": "Why does the speaker mention gold of almost equal weight?",
+"o": [
+"To explain how gold was mined",
+"To describe camel loads",
+"To compare prices today",
+"To show how valuable salt was"
+],
+"b": 3,
+"e": "Le sel valait presque son poids en or."
+},
+{
+"p": "Why did Timbuktu grow rich?",
+"o": [
+"It stood where desert routes met the river",
+"It was on the coast",
+"It had gold mines",
+"It produced salt"
+],
+"b": 0,
+"e": "« where the desert routes met the Niger River »."
+}
+]
+},
+{
+"t": "Today's topic in environmental science is plastic in the ocean. Every year, millions of tons of plastic reach the sea, mostly from rivers and coastal towns. Large pieces can trap turtles and birds, but scientists are now more worried about microplastics, tiny pieces smaller than five millimeters. Sunlight and waves break bigger objects into these small fragments. Fish and shellfish eat them, and they can end up on our plates. Cleaning the ocean is extremely difficult, so most experts say the best solution is to stop plastic before it reaches the water, for example by improving waste collection in cities.",
+"q": [
+{
+"p": "Where does most ocean plastic come from?",
+"o": [
+"Ships",
+"Factories at sea",
+"Rivers and coastal towns",
+"Fishing boats only"
+],
+"b": 2,
+"e": "« mostly from rivers and coastal towns »."
+},
+{
+"p": "What are microplastics?",
+"o": [
+"Plastic bags only",
+"Plastic bottles",
+"Pieces smaller than five millimeters",
+"Fishing nets"
+],
+"b": 2,
+"e": "« tiny pieces smaller than five millimeters »."
+},
+{
+"p": "How are microplastics formed?",
+"o": [
+"Fish produce them",
+"Rain creates them",
+"Factories make them on purpose",
+"Sunlight and waves break larger objects"
+],
+"b": 3,
+"e": "« Sunlight and waves break bigger objects into these small fragments »."
+},
+{
+"p": "What solution do most experts prefer?",
+"o": [
+"Using more boats",
+"Cleaning the whole ocean",
+"Eating less fish",
+"Stopping plastic before it reaches the water"
+],
+"b": 3,
+"e": "« stop plastic before it reaches the water »."
+}
+]
+},
+{
+"t": "Let's look at a question from psychology: why do we procrastinate, that is, delay tasks we know we should do? Many people think it's simply laziness, but research suggests it's more about emotions. When a task makes us feel bored, anxious or unsure, we avoid it to feel better in the short term. Unfortunately, the relief doesn't last, and the stress comes back stronger. One useful strategy is to break a big task into very small steps. Starting with a five-minute step reduces the bad feeling and often gives us the energy to continue.",
+"q": [
+{
+"p": "According to research, what is procrastination mainly about?",
+"o": [
+"Lack of intelligence",
+"Too much sleep",
+"Laziness",
+"Managing unpleasant emotions"
+],
+"b": 3,
+"e": "« research suggests it's more about emotions »."
+},
+{
+"p": "What happens after we avoid a task?",
+"o": [
+"The task disappears",
+"The stress comes back stronger",
+"We learn faster",
+"We feel better for a long time"
+],
+"b": 1,
+"e": "« the relief doesn't last, and the stress comes back stronger »."
+},
+{
+"p": "Which strategy does the speaker recommend?",
+"o": [
+"Doing several tasks at once",
+"Breaking a task into very small steps",
+"Working only at night",
+"Waiting for motivation"
+],
+"b": 1,
+"e": "« break a big task into very small steps »."
+}
+]
+}
+]
+}
