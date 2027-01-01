@@ -1,4 +1,4 @@
-const VERSION = "diisoo-cache-v666";
+const VERSION = "diisoo-cache-v667";
 /* Liste allégée : ne pas y ajouter les fichiers déjà regroupés dans diisoo-b1.js à b6.js, sinon le téléphone les télécharge deux fois. */
 const SHELL = [
   "./",
@@ -65,9 +65,6 @@ const SHELL = [
   "./diisoo-toefl.js",
   "./toefl-data.json",
   "./toefl-full-test-01.json",
-  "./toefl-full-test-02.json",
-  "./toefl-full-test-03.json",
-  "./toefl-full-test-04.json",
   "./diisoo-toeic.js",
   "./toeic-data.json",
   "./toeic-full-test-01.json",
@@ -79,8 +76,6 @@ const SHELL = [
   "./diisoo-duolingo.js",
   "./duolingo-data.json",
   "./duolingo-full-test-01.json",
-  "./duolingo-full-test-02.json",
-  "./duolingo-full-test-03.json",
   "./diisoo-pte.js",
   "./diisoo-voix-en.js",
   "./diisoo-voix-wo.js",
