@@ -1,4 +1,4 @@
-const VERSION = "diisoo-cache-v686";
+const VERSION = "diisoo-cache-v687";
 /* Liste allégée : ne pas y ajouter les fichiers déjà regroupés dans diisoo-b1.js à b6.js, sinon le téléphone les télécharge deux fois. */
 /* 1er janv. 2027 (lot 5) : retirés du préchargement : supabase-js de jsdelivr en version non module (jamais chargée : la page prend
    la copie locale supabase-js-2.118.0.js et diisoo-pro.js la version +esm) et le client Gradio (seulement pour la voix Oolel en ligne,
