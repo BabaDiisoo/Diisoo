@@ -1,5 +1,8 @@
-const VERSION = "diisoo-cache-v684";
+const VERSION = "diisoo-cache-v685";
 /* Liste allégée : ne pas y ajouter les fichiers déjà regroupés dans diisoo-b1.js à b6.js, sinon le téléphone les télécharge deux fois. */
+/* 1er janv. 2027 (lot 5) : retirés du préchargement : supabase-js de jsdelivr en version non module (jamais chargée : la page prend
+   la copie locale supabase-js-2.118.0.js et diisoo-pro.js la version +esm) et le client Gradio (seulement pour la voix Oolel en ligne,
+   inutile sans internet). Ils restent chargés à la demande comme avant. */
 const SHELL = [
   "./",
   "./index.html",
@@ -79,6 +82,7 @@ const SHELL = [
   "./diisoo-pte.js",
   "./diisoo-voix-en.js",
   "./diisoo-voix-wo.js",
+  "./diisoo-hors-ligne.js",
   "./pte-data.json",
   "./diisoo-ecran-simple.js",
   "./diisoo-mobilite.js",
@@ -94,9 +98,7 @@ const SHELL = [
   "./diisoo-pilier3-business.js",
   "./diisoo-pilier4-ielts.js",
   "./wolof_extraction_v1.json",
-  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0",
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm",
-  "https://cdn.jsdelivr.net/npm/@gradio/client@2.9.0/dist/index.min.js",
   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
 ];
 const RUNTIME = "diisoo-runtime";
@@ -131,8 +133,10 @@ async function ranger(c, vieux, u) {
       if (r.status === 304) { await c.put(u, ancien.clone()); return; }
       if (r.ok) { await c.put(u, r); return; }
     }
-    /* cache: "reload" : on ne reprend jamais une copie ancienne gardee par le navigateur (10 minutes chez l'hebergeur) */
-    await c.add(new Request(u, { cache: "reload" }));
+    /* 1er janv. 2027 : cache "no-cache" au lieu de "reload". Le navigateur redemande toujours a l'hebergeur si le fichier a change
+       (jamais de copie ancienne, comme avant), mais s'il est identique (304) il reprend la copie qu'il vient de telecharger pour la page,
+       au lieu de tout retelecharger : premiere visite = environ deux fois moins de donnees. */
+    await c.add(new Request(u, { cache: "no-cache" }));
   } catch (x) {}
 }
 async function prechargerParLots(c, urls, taille, vieux) {
