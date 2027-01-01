@@ -1,4 +1,4 @@
-const VERSION = "diisoo-cache-v688";
+const VERSION = "diisoo-cache-v689";
 /* Liste allégée : ne pas y ajouter les fichiers déjà regroupés dans diisoo-b1.js à b6.js, sinon le téléphone les télécharge deux fois. */
 /* 1er janv. 2027 (lot 5) : retirés du préchargement : supabase-js de jsdelivr en version non module (jamais chargée : la page prend
    la copie locale supabase-js-2.118.0.js et diisoo-pro.js la version +esm) et le client Gradio (seulement pour la voix Oolel en ligne,
@@ -222,16 +222,18 @@ self.addEventListener("push", (e) => {
     self.registration.showNotification(d.titre || "Diisoo", {
       body: d.corps || "Ton objectif du jour t'attend.",
       icon: "./icon-192.png", badge: "./badge-96.png",
-      tag: "diisoo-rappel", renotify: false,
-      data: { url: d.url || "/?source=rappel" }
-    }).then(function () { return journalRappel("rappel_affiche", ""); }, function (err) { return journalRappel("rappel_erreur", err && err.message); })
+      tag: d.tag || "diisoo-rappel", renotify: false,
+      data: { url: d.url || "/?source=rappel", admin: !!d.admin } /* 1er janv. 2027 : alertes d'achat de l'administrateur, hors du compte des rappels */
+    }).then(function () { return d.admin ? null : journalRappel("rappel_affiche", ""); }, function (err) { return journalRappel("rappel_erreur", err && err.message); })
   ]));
 });
 
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
-  e.waitUntil(journalRappel("rappel_clic", ""));
+  const admin = !!(e.notification.data && e.notification.data.admin);
+  if (!admin) e.waitUntil(journalRappel("rappel_clic", ""));
   const url = (e.notification.data && e.notification.data.url) || "/?source=rappel";
+  if (admin) { e.waitUntil(self.clients.openWindow(url)); return; }
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => {
     /* 24 dec. : le rappel ouvre la mission du jour, meme si Diisoo est deja ouvert (avant : simple retour a l'ecran en cours) */
     for (const c of cs) {
